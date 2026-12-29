@@ -55,8 +55,8 @@ function face(out: Builder, plan: Plan, dx: number, dz: number, from: number, to
     });
   };
   const plant = (low: number, high: number): void => {
-    out.pane("opening", along(0, low, 0.02), sub(along(1, low), along(0, low)), [0, high - low, 0]);
-    if (full) for (let y = low + 0.4; y < high; y += 0.8) out.rib("opening", along(0, y, 0.05), along(1, y, 0.05), 0.22, 0.16, facing);
+    out.pane("anodized", along(0, low, 0.02), sub(along(1, low), along(0, low)), [0, high - low, 0]);
+    if (full) for (let y = low + 0.4; y < high; y += 0.8) out.rib("anodized", along(0, y, 0.05), along(1, y, 0.05), 0.22, 0.16, facing);
     for (const y of [low, high]) out.rib("anodized", along(0, y, 0.1), along(1, y, 0.1), 0.5, 0.25, facing);
   };
   let base = from;
@@ -165,7 +165,7 @@ export const willisTower: Landmark = {
   year: 1974,
   height: 527,
   heights: { architectural: 442.1, roof: 442.1, floor: 412.7 },
-  heightSource: { en: "Wikipedia, Willis Tower: 1,451 ft (442 m) to the roof, 1,729 ft (527 m) to the antenna tip", ja: "ウィキペディア英語版の記事「Willis Tower」：屋根まで442m、アンテナの先端まで527m" },
+  heightSource: { en: "CTBUH, the council that keeps tall-building records: 442.1 m to the roof, 527 m to the tip, highest floor 412.7 m", ja: "高層ビル・都市居住協議会（CTBUH）：屋根まで442.1m、先端まで527m、最上階412.7m" },
   shape: {
     licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージで作成（MITライセンス）" },
     credit: { en: "Photographs by Potro (CC BY-SA 4.0), w_lemay and Harshil Shah (CC BY-SA 2.0), Wikimedia Commons", ja: "写真：Potro（CC BY-SA 4.0）、w_lemay、Harshil Shah（CC BY-SA 2.0）、ウィキメディア・コモンズ" },

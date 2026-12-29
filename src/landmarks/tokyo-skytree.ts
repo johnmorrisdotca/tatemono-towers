@@ -95,11 +95,11 @@ function build(detail: Detail): Mesh {
       else out.stick("blueWhite", point(legs[k]!, c / 3), point(legs[k + 1]!, c / 3), 3.4);
     }
   // the core inside: the lift and stair shafts in their grey cladding, and its floors
-  out.turned("louvre", [[12, 0], [9, 120], [9, 334]], 0, 0, full ? 36 : 6, () => 0.95);
+  out.turned("shaft", [[12, 0], [9, 120], [9, 334]], 0, 0, full ? 36 : 6);
   if (full)
     for (let y = 12; y < 334; y += 4) {
       const r = (y < 120 ? 12 - (3 * y) / 120 : 9) + 0.25;
-      round("blackMetal", [[r, y], [r, y + 0.45]], 36);
+      round("louvre", [[r, y], [r, y + 0.35]], 36);
     }
   // the props that carry the lower deck out from the lattice
   for (let i = 0; full && i < 24; i++) out.tube("blueWhite", point(318, i / 24), way((i / 24) * Math.PI * 2, 20.8, 334), 1);
@@ -119,7 +119,7 @@ function build(detail: Detail): Mesh {
     [361, 365, "cladding"],
   ];
   rows.forEach(([from, to, material], i) => {
-    if (material === "glassBronze") curtainWall(out, { plan: ring(sides, flare(from)), top: ring(sides, flare(to)), from, to, floor: (to - from) / (to - from > 4 ? 2 : 1), bay: 2.4, glass: "glassBronze", mullion: { material: "cladding", width: 0.12, depth: 0.1 }, seed: 3 + i, detail });
+    if (material === "glassBronze") curtainWall(out, { plan: ring(sides, flare(from)), top: ring(sides, flare(to)), from, to, floor: (to - from) / (to - from > 4 ? 2 : 1), bay: 2.4, glass: "glassDeck", mullion: { material: "cladding", width: 0.12, depth: 0.1 }, seed: 3 + i, detail });
     else round("cladding", [[flare(from), from], [flare(to), to]]);
   });
   if (full) {
@@ -161,7 +161,7 @@ function build(detail: Detail): Mesh {
   round("aluminium", [[19.6, 443.5], [19.8, 445.2], [18.2, 445.6]]);
   curtainWall(out, { plan: ring(sides, 18.2), top: ring(sides, 19), from: 445.6, to: 450.6, floor: 5, bay: 1.7, glass: "glassSilver", mullion: { material: "blueWhite", width: 0.14, depth: 0.2 }, band: { material: "aluminium", height: 0.5, depth: 0.3 }, seed: 17, detail });
   round("aluminium", [[19, 450.6], [19.4, 452], [17, 452.6]]);
-  curtainWall(out, { plan: ring(sides, 17), from: 452.6, to: 455.4, floor: 2.8, bay: 1.7, glass: "glassBronze", mullion: { material: "aluminium", width: 0.14, depth: 0.15 }, seed: 19, detail });
+  curtainWall(out, { plan: ring(sides, 17), from: 452.6, to: 455.4, floor: 2.8, bay: 1.7, glass: "glassDeck", mullion: { material: "aluminium", width: 0.14, depth: 0.15 }, seed: 19, detail });
   round("aluminium", [[17, 455.4], [17.4, 456.4], [17.4, 458], [13, 460], [12.4, 463]]);
 
   // the last of the white lattice, the disc over it and the slender mast
@@ -194,7 +194,7 @@ export const tokyoSkytree: Landmark = {
   year: 2012,
   height: 634,
   heights: { architectural: 634, roof: 495 },
-  heightSource: { en: "Wikipedia, Tokyo Skytree: 634 m in all, the roof at 495.2 m, decks at 350 m and 450 m", ja: "ウィキペディア英語版の記事「Tokyo Skytree」：全高634m、屋根495.2m、展望台350mと450m" },
+  heightSource: { en: "Tokyo Skytree's official site: 634 m in all; Wikipedia: the roof at 495.2 m", ja: "東京スカイツリー公式サイト：全高634m。屋根495.2mはウィキペディア英語版の記事「Tokyo Skytree」" },
   shape: {
     licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージで作成（MITライセンス）" },
     credit: { en: "Photographs by Kakidai and Alexey laa (CC BY-SA 3.0), Wikimedia Commons", ja: "写真：Kakidai、Alexey laa（CC BY-SA 3.0、ウィキメディア・コモンズ）" },
