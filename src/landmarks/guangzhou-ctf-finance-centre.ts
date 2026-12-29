@@ -201,7 +201,7 @@ export const guangzhouCtfFinanceCentre: Landmark = {
   heights: { architectural: TOP, roof: ROOF, floor: HIGHEST },
   heightSource: {
     en: "CTBUH, the council that keeps tall-building records: architectural height 530 m, the same to the tip, highest floor 495.5 m; the 518 m roof is from Wikipedia",
-    ja: "高層ビル・都市居住協議会（CTBUH）：建築上の高さ530m（先端まで同じ）、最上階495.5m。屋上の518mはウィキペディアによります",
+    ja: "高層ビル・都市居住協議会（CTBUH）：建築上の高さ530m（先端まで同じ）、最上階495.5m。屋根の518mはウィキペディア英語版の数字です",
   },
   shape: {
     licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
@@ -211,7 +211,7 @@ export const guangzhouCtfFinanceCentre: Landmark = {
     },
     basedOn: {
       en: "Setbacks, slanted parapets, uprights and plant floors from photographs, scaled to the published height; the plan's widths are estimates",
-      ja: "段状の後退、斜めの屋上の縁、縦の部材、設備階は写真から取り、公表されている高さに合わせています。平面の幅は推定です",
+      ja: "段状のセットバック、斜めの屋上の縁、縦の部材、設備階は写真から取り、公表されている高さに合わせています。平面の幅は推定です",
     },
   },
   tags: ["skyscraper", "glass", "asia"],
