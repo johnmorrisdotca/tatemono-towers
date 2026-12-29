@@ -66,6 +66,7 @@ export const MATERIALS = {
   white: of("#e6e9ec", 0.6, 0.1),
   limestone: of("#d2c8b2", 0.9),
   red: of("#b4483a", 0.6),
+  concreteWarm: of("#b2a896", 0.9),
 } as const satisfies Record<string, Material>;
 
 /**
