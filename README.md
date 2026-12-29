@@ -92,6 +92,7 @@ The package is not on npm yet. Both work from the first release.
 | `petronas-towers` | 451.9 m | Petronas Towers | ペトロナスツインタワー |
 | `willis-tower` | 442.1 m (tip 527 m) | Willis Tower | ウィリス・タワー |
 | `empire-state-building` | 381 m (tip 443.2 m) | Empire State Building | エンパイアステートビル |
+| `tokyo-tower` | 333 m | Tokyo Tower | 東京タワー |
 | `eiffel-tower` | 330 m | Eiffel Tower | エッフェル塔 |
 | `statue-of-liberty` | 92.99 m | Statue of Liberty | 自由の女神像 |
 | `ten-storey-building` | 30 m | Ten-storey building | 10階建てのビル |

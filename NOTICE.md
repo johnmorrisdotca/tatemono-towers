@@ -102,6 +102,10 @@ CTBUHと記した高さは、データベース「The Skyscraper Center」の数
 
 **10階建てのビルと人。** 独自のデザインです。
 
+**Tokyo Tower.** The outline, the floors of the lattice, the arches, the two decks, the drums of the broadcasting antenna, the dishes and where each band of orange and white begins are traced from a photograph by [Laitr Keiows](https://commons.wikimedia.org/wiki/File:Tokyo_Tower_during_daytime.jpg) (CC BY-SA 3.0); no part of the image is in the package. The 88 m between the feet is from [Japanese Wikipedia](https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC). The five-storey building between the legs is a plain block with no signs. Height: [Tokyo Tower](https://www.tokyotower.co.jp/tower/).
+
+**東京タワー。** 輪郭、骨組みの段、アーチ、2つの展望台、放送用アンテナの円筒、パラボラアンテナ、赤と白の塗り分けの位置は、[Laitr Keiows](https://commons.wikimedia.org/wiki/File:Tokyo_Tower_during_daytime.jpg)の写真（CC BY-SA 3.0）をなぞりました。画像はこのパッケージに含まれません。脚の間隔88mは[日本語版ウィキペディア](https://ja.wikipedia.org/wiki/%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC)によります。脚のあいだの5階建ての建物は、看板のない簡単な形にしています。高さは[東京タワーの公式サイト](https://www.tokyotower.co.jp/tower/)の数字です。
+
 ## Also looked at / ほかに参考にした写真
 
 These photographs, on Wikimedia Commons, were looked at to judge how each thing looks. Nothing was traced or measured from them.
