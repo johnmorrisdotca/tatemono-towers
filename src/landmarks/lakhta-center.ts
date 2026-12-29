@@ -1,15 +1,16 @@
-// Lakhta Center: a needle of dark green-blue glass on a five-pointed plan that turns a quarter as it climbs, its five wings parted by shallow narrow slots,
-// their edges drawn in steel, and above the last floor a spire of the same glass barred with thin steel rungs. Traced from photographs (NOTICE.md).
+// Lakhta Center: a needle of dark green-blue glass on five square petals about a round core. Each petal turns on its own axis, a quarter turn over the
+// height, while the corners of the plan go only about a tenth of the way round the tower; the steel lines follow the corners. Over the last floor, a spire
+// of the same glass barred with thin steel rungs. The plan is traced from the engineers' paper and photographs (NOTICE.md).
 import { Builder, type Mesh } from "../mesh.ts";
 import type { MaterialName } from "../materials.ts";
 import type { Detail, Landmark } from "../types.ts";
 import { hash, type Vec3 } from "../vec.ts";
 
 const TOP = 462;
-/** Where the floors end, one floor, and how far the plan has turned by the top, in radians. */
-const [GLASS, FLOOR, TURN] = [390, 4.2, Math.PI / 2];
+/** Where the floors end, one floor, and how far the corners of the plan have gone round the tower by the top, in radians. */
+const [GLASS, FLOOR, TURN] = [390, 4.2, (35 * Math.PI) / 180];
 
-/** How far the tip of each wing stands from the middle, going up. */
+/** How far the outermost corners stand from the middle, going up. */
 const REACH: readonly (readonly [number, number])[] = [
   [0, 32.2],
   [64, 34],
@@ -28,16 +29,25 @@ const REACH: readonly (readonly [number, number])[] = [
   [TOP, 0.4],
 ];
 
-/** One fifth of the plan: each place as a bearing from the wing's tip, in degrees, and a share of its reach. */
-const WING: readonly (readonly [number, number])[] = [
-  [-36, 0.89],
-  [-33.5, 0.945],
-  [-16, 0.96],
-  [0, 1],
-  [16, 0.96],
-  [33.5, 0.945],
-  [36, 0.89],
-];
+const clamp = (value: number, low: number, high: number): number => Math.min(high, Math.max(low, value));
+
+/** One fifth of the plan at a height: the inner corner of a slot, the petal's two outer corners, and the next slot's inner corner, each as a bearing from the
+ * first petal corner in degrees and a share of the reach. Read off the combined plans of floors 19, 39 and 59 and carried on to the foot and the top: as
+ * the petal turns, one of its corners draws in and the other stands out. */
+function fifth(y: number): readonly (readonly [number, number])[] {
+  const floor = y / FLOOR;
+  const lead = clamp(0.816 + 0.0055 * (floor - 19), 0.79, 1.18);
+  const tip = 1 / Math.max(1, lead);
+  const side = lead * tip;
+  const inner = Math.min(0.75, side - 0.04);
+  const step = -36 - clamp(0.6 + 0.19 * (floor - 19), 0.6, 8);
+  return [
+    [step, inner],
+    [-36, side],
+    [0, tip],
+    [72 + step, inner],
+  ];
+}
 
 function reach(y: number): number {
   let i = 0;
@@ -46,16 +56,17 @@ function reach(y: number): number {
   return a + ((b - a) * (y - y0)) / (y1 - y0);
 }
 
-/** A place on wing `wing`, `u` of the way along its outline (0 to 6), at a height, pushed out by `proud`. */
+/** A place on fifth `wing`, `u` of the way along its outline (0 to 3), at a height, pushed out by `proud`. */
 function place(wing: number, u: number, y: number, proud = 0): Vec3 {
-  const i = Math.min(WING.length - 2, Math.floor(u));
+  const outline = fifth(y);
+  const i = Math.min(outline.length - 2, Math.floor(u));
   const t = u - i;
   const point = ([bearing, share]: readonly [number, number]): [number, number] => {
-    const a = ((bearing + 72 * wing - 8) * Math.PI) / 180 + (TURN * y) / TOP;
+    const a = ((bearing + 72 * wing - 24) * Math.PI) / 180 + (TURN * y) / TOP;
     const r = reach(y) * share;
     return [r * Math.sin(a), r * Math.cos(a)];
   };
-  const [[x0, z0], [x1, z1]] = [point(WING[i]!), point(WING[i + 1]!)];
+  const [[x0, z0], [x1, z1]] = [point(outline[i]!), point(outline[i + 1]!)];
   const [x, z] = [x0 + (x1 - x0) * t, z0 + (z1 - z0) * t];
   const long = Math.hypot(x, z) || 1;
   return [x + (x / long) * proud, y, z + (z / long) * proud];
@@ -86,21 +97,20 @@ function edge(out: Builder, wing: number, u: number, from: number, to: number, w
   }
 }
 
-/** Each wing ends its floors at its own height, a little apart from the next. */
+/** Each fifth ends its floors at its own height, a little apart from the next. */
 const glassTop = (wing: number): number => GLASS - 9 + [9, 1, 14, 4, 11][wing]!;
 
 function glazing(out: Builder, wing: number): void {
   const top = glassTop(wing);
   const floors = levels(0.15, top, FLOOR);
   const sheets = [...floors, ...levels(top, 452, 7).slice(1)];
-  // the two faces of the wing and the two walls of its slots, each one smooth skin as the bent panes are
-  for (const [from, to, tone] of [
-    [1, 3, 1],
-    [3, 5, 1],
-    [0, 1, 1.3],
-    [5, 6, 1.3],
+  // the step of the slot and the two long faces, each one smooth skin as the bent panes are
+  for (const [from, parts, tone] of [
+    [0, 1, 1.2],
+    [1, 4, 1],
+    [2, 4, 1],
   ] as const) {
-    const across = Array.from({ length: (to - from) * 2 + 1 }, (_, i) => from + i / 2);
+    const across = Array.from({ length: parts + 1 }, (_, i) => from + i / parts);
     out.skin(
       "glassTeal",
       sheets.map((y) => across.map((u) => place(wing, u, y))),
@@ -108,15 +118,15 @@ function glazing(out: Builder, wing: number): void {
     );
   }
   // the lines of the floors
-  for (const y of floors.slice(0, -1)) for (let k = 1; k < 5; k++) pane(out, "frame", wing, k, k + 1, y, y + 0.2, 1, 0.06);
+  for (const y of floors.slice(0, -1)) for (const u of [1, 1.5, 2, 2.5]) pane(out, "frame", wing, u, u + 0.5, y, y + 0.2, 1, 0.06);
   // the glazing bars that run aslant across the glass
   const rise = 46;
   const apart = rise / 2.6;
   for (let from = -2 * apart; from < top; from += apart)
     for (let y = Math.max(0.15, from); y < Math.min(top, from + rise) - 0.01; y += FLOOR * 2) {
       const next = Math.min(top, from + rise, y + FLOOR * 2);
-      for (let face = 0; face < 2; face++) {
-        const u = (v: number): number => 1 + face * 2 + (2 * (v - from)) / rise;
+      for (let face = 1; face < 3; face++) {
+        const u = (v: number): number => face + (v - from) / rise;
         out.rib("cladding", place(wing, u(y), y, 0.05), place(wing, u(next), next, 0.05), 0.12, 0.1, outward(wing, u(y), y));
       }
     }
@@ -127,7 +137,14 @@ function rungs(out: Builder, wing: number, detail: Detail): void {
   const full = detail === "full";
   const hoops = levels(glassTop(wing), 446, full ? 3.2 : 11);
   for (const y of hoops)
-    for (let k = 0; k < 6; k += full ? 1 : 2) pane(out, "steelShade", wing, k, k + (full ? 1 : 2), y, y + (full ? 0.75 : 1.6), k === 0 || k === 5 ? 0.6 : 0.72, 0.08);
+    for (const [u, to] of [
+      [0, 1],
+      [1, 1.5],
+      [1.5, 2],
+      [2, 2.5],
+      [2.5, 3],
+    ] as const)
+      pane(out, "steelShade", wing, u, to, y, y + (full ? 0.75 : 1.6), u === 0 ? 0.6 : 0.72, 0.08);
 }
 
 function build(detail: Detail): Mesh {
@@ -140,22 +157,19 @@ function build(detail: Detail): Mesh {
       for (let f = 0; f + 1 < floors.length; f++) {
         const [y0, y1] = [floors[f]!, floors[f + 1]!];
         const line = y0 + (y1 - y0) * 0.1;
-        for (const [a, b] of [
-          [1, 3],
-          [3, 5],
-        ] as const) {
-          pane(out, "farSkyLine", wing, a, b, y0, line);
-          pane(out, "farPetrol", wing, a, b, line, y1);
+        for (const u of [1, 2]) {
+          pane(out, "farSkyLine", wing, u, u + 1, y0, line);
+          pane(out, "farPetrol", wing, u, u + 1, line, y1);
         }
-        for (const u of [0, 5]) pane(out, "farPetrol", wing, u, u + 1, y0, y1, 0.9);
+        pane(out, "farPetrol", wing, 0, 1, y0, y1, 0.9);
       }
     }
     rungs(out, wing, detail);
-    // the edges of the wing: its tip and the two lips of its slots, on up to the point of the spire
+    // the steel on the petal's two corners and, finer, in the slot, on up to the point of the spire
     for (const [u, width] of [
-      [3, 0.7],
-      [1, 0.45],
-      [5, 0.45],
+      [2, 0.7],
+      [1, 0.6],
+      [0, 0.35],
     ] as const)
       edge(out, wing, u, 0.15, 452, full ? width : width * 1.2, full ? 0.7 : 0.5, full ? 9 : 40);
   }
@@ -184,14 +198,14 @@ export const lakhtaCenter: Landmark = {
   heights: { architectural: TOP, floor: 357 },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 462 m to the tip, observation deck and highest floor 357 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで462m、展望台と最上階は357m" },
   shape: {
-    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
+    licence: { en: "Made for this package (MIT), traced from the engineers' paper and photographs", ja: "技術者の論文と写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from photographs by Florstein (Telegram: WikiPhoto.Space) and Ad Meskens (CC BY-SA 4.0), Wikimedia Commons; no image is included",
       ja: "Florstein（Telegram: WikiPhoto.Space）とAd Meskens（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません",
     },
     basedOn: {
-      en: "The five wings and the quarter turn as published; outline, edges and spire from photographs, scaled to the published height",
-      ja: "公表されている5つの翼と90度のねじれを使い、輪郭、稜線、尖塔は写真から取り、公表されている高さに合わせています",
+      en: "The five petals and their turn from the engineers' published paper; outline, steel lines and spire from photographs, scaled to the published height",
+      ja: "5つの翼とそのねじれは技術者が公表した論文をもとにし、輪郭、稜線、尖塔は写真から取り、公表されている高さに合わせています",
     },
   },
   tags: ["skyscraper", "glass", "twisted", "europe"],
