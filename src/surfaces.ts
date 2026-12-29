@@ -47,14 +47,22 @@ const CONCRETE: Surface = {
 }`,
 };
 
-// copper gone green: uneven, with faint runs where the rain goes, darker and paler
+// copper gone green: mottled pale and dark, streaked where the rain runs down it, and showing the seams between its sheets
 const PATINA: Surface = {
   colour: `{
   float blot = fine(vAt * 0.35) - 0.5;
   float run = smoothstep(0.55, 0.85, fine(vec3(vAt.x * 2.1, vAt.y * 0.11, vAt.z * 2.1)));
-  float pale = smoothstep(0.58, 0.88, fine(vec3(vAt.x * 1.2 + 9.0, vAt.y * 0.07, vAt.z * 1.2)));
-  diffuseColor.rgb *= 1.0 + blot * 0.2 - run * 0.2;
-  diffuseColor.rgb *= mix(vec3(1.0), vec3(1.2, 1.16, 1.12), pale * 0.7);
+  float pale = smoothstep(0.52, 0.86, fine(vec3(vAt.x * 1.2 + 9.0, vAt.y * 0.07, vAt.z * 1.2)));
+  float grime = smoothstep(0.64, 0.88, fine(vec3(vAt.x * 1.6 + 3.0, vAt.y * 0.09, vAt.z * 1.6 + 7.0)));
+  // the sheets: courses of them, each course stepped along from the one below, the joints never quite straight
+  float high = vAt.y / 1.7 + (noiseAt(vAt * 0.6) - 0.5) * 0.22;
+  float along = (vAt.x + vAt.z * 0.73) / 1.35 + hashAt(vec3(floor(high), 5.0, 1.0)) + (noiseAt(vAt * 0.8 + 4.0) - 0.5) * 0.16;
+  vec2 wide = fwidth(vec2(high, along));
+  float seam = max((1.0 - smoothstep(0.0, max(0.012, wide.x), abs(fract(high) - 0.5))) * min(1.0, 0.02 / max(wide.x, 0.001)),
+                   (1.0 - smoothstep(0.0, max(0.015, wide.y), abs(fract(along) - 0.5))) * min(1.0, 0.025 / max(wide.y, 0.001)));
+  diffuseColor.rgb *= 1.0 + blot * 0.24 - run * 0.14 - seam * 0.2;
+  diffuseColor.rgb *= mix(vec3(1.0), vec3(1.22, 1.17, 1.13), pale * 0.75);
+  diffuseColor.rgb *= mix(vec3(1.0), vec3(0.66, 0.68, 0.71), grime * 0.8);
 }`,
 };
 
