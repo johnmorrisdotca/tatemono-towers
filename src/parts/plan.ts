@@ -1,6 +1,4 @@
 // Outlines seen from above, as [x, z] corners in metres, going round so that the walls on them face outward (x to the right, z towards the viewer).
-import type { Vec3 } from "../vec.ts";
-
 export type Point = readonly [number, number];
 export type Plan = readonly Point[];
 
@@ -31,24 +29,5 @@ export const ring = (sides: number, radius: number, turn = 0, x = 0, z = 0): Pla
 		),
 	);
 
-/** A square or a rectangle with its corners cut off, `cut` metres along each side. */
-export const chamfered = (width: number, depth: number, cut: number): Plan => {
-	const [w, d] = [width / 2, depth / 2];
-	return outward([
-		[-w + cut, d],
-		[w - cut, d],
-		[w, d - cut],
-		[w, -d + cut],
-		[w - cut, -d],
-		[-w + cut, -d],
-		[-w, -d + cut],
-		[-w, d - cut],
-	]);
-};
-
-export const scaled = (plan: Plan, by: number): Plan => plan.map(([x, z]): Point => [x * by, z * by]);
-
 export const turned = (plan: Plan, angle: number): Plan =>
 	plan.map(([x, z]): Point => [x * Math.cos(angle) + z * Math.sin(angle), z * Math.cos(angle) - x * Math.sin(angle)]);
-
-export const at = (plan: Plan, y: number): Vec3[] => plan.map(([x, z]): Vec3 => [x, y, z]);
