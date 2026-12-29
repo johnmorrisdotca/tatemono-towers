@@ -169,10 +169,11 @@ function robe(out: Builder, detail: Detail): void {
       const swell = Math.sin(t * 9 + h * 0.42) * 0.07 + Math.sin(t * 23 - h * 0.9) * 0.035;
       // the side drawings are busier than the front: they are pressed less deeply
       const depth = 0.65 + 0.35 * nz * nz;
-      const out_ = (ridge * 0.11 - hollow * 0.24) * depth + proud * 0.24 + pleat * 0.34 + swell;
+      const collar = 1 - 0.75 * smooth(69.4, 70.6, h);
+      const out_ = ((ridge * 0.11 - hollow * 0.24) * depth + proud * 0.24) * collar + pleat * 0.34 + swell;
       row.push(at(x + nx * out_, h, z + nz * out_));
       const streak = 1 + (hash(Math.floor(c / (full ? 5 : 2))) - 0.5) * 0.09 + Math.sin(h * 1.3 + c * 0.11) * Math.sin(h * 0.47 - c * 0.07) * 0.035;
-      tone.push(streak * (1 - 0.24 * hollow * depth) * (1 + 0.05 * proud) * (1 - 0.18 * Math.max(0, -pleat)) * (1 - 0.12 * smooth(0.0, -0.12, cloak) * smooth(-0.45, -0.1, cloak)));
+      tone.push(streak * (1 - 0.24 * hollow * depth * collar) * (1 + 0.05 * proud) * (1 - 0.18 * Math.max(0, -pleat)) * (1 - 0.12 * smooth(0.0, -0.12, cloak) * smooth(-0.45, -0.1, cloak)));
     }
     rows.push(row);
     shades.push(tone);
@@ -490,7 +491,21 @@ function feet(out: Builder, detail: Detail): void {
   const segs = full ? 24 : 8;
   const rings = full ? 14 : 5;
   // the left foot forward, the right heel raised behind as she steps
-  sweep(out, "copper", [[1.7, 44.0, 4.4, 0.55], [1.85, 43.85, 5.5, 0.46], [1.95, 43.72, 6.35, 0.2]], rings, segs);
+  const rows = Array.from({ length: rings + 1 }, (_, i) => {
+    const t = i / rings;
+    const [wide, high] = [0.5 - 0.04 * t, 0.3 - 0.17 * t];
+    return Array.from({ length: segs }, (_, c): Vec3 => {
+      const a = (c / segs) * Math.PI * 2;
+      return at(1.75 + 0.2 * t + wide * Math.cos(a), 43.7 + high + high * Math.sin(a), 4.2 + 1.85 * t);
+    });
+  });
+  out.skin("copper", rows);
+  const end = at(1.95, 43.83, 6.05);
+  for (let c = 0; c < segs; c++) out.tri("copper", end, rows[rings]![c]!, rows[rings]![(c + 1) % segs]!);
+  for (let i = 0; i < 5; i++) {
+    const x = 1.6 + i * 0.18;
+    sweep(out, "copper", [[x, 43.81, 5.9, 0.1], [x + 0.02, 43.8, 6.32 - i * 0.05, 0.085]], full ? 4 : 1, full ? 10 : 5);
+  }
   sweep(out, "copper", [[-2.2, 46.1, -4.3, 0.55], [-2.45, 45.0, -5.0, 0.62], [-2.6, 44.2, -5.05, 0.55], [-2.7, 43.75, -4.55, 0.4]], rings, segs);
   out.box("copperDark", [1.1, 43.49 + LIFT, 3.9], [2.75, 43.72 + LIFT, 6.6]);
   // the broken chain at her feet
