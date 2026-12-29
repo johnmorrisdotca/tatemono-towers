@@ -2,7 +2,7 @@
 
 ## [0.1.0] - not yet released
 
-- Burj Khalifa, Merdeka 118, Tokyo Skytree, Shanghai Tower, Canton Tower, Makkah Clock Royal Tower, CN Tower, One World Trade Center, Taipei 101, Petronas Towers, Willis Tower, Empire State Building, the Eiffel Tower, the Statue of Liberty and a ten-storey building, with a 1.8 m person for scale, as three.js meshes and to-scale SVG drawings.
+- Burj Khalifa, Merdeka 118, Tokyo Skytree, Shanghai Tower, Canton Tower, Makkah Clock Royal Tower, CN Tower, One World Trade Center, Taipei 101, the Shanghai World Financial Center, the Oriental Pearl Tower, Petronas Towers, Willis Tower, Empire State Building, the Eiffel Tower, the Statue of Liberty and a ten-storey building, with a 1.8 m person for scale, as three.js meshes and to-scale SVG drawings.
 - A demo page: a large 3D model with a search and groups to choose from beside it, the drawing from five sides as a second view, a line-up of all of them to scale with the tallest first, and where each shape and height comes from. In English and Japanese, light and dark.
 - Guides, examples and a README with pictures.
 - A tall building shows its official height, and the height to the tip where that differs.
