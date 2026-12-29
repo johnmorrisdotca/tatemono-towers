@@ -14,6 +14,10 @@ The code and the shapes of this package are under the MIT licence (see LICENSE).
 
 **エッフェル塔。** 各段の高さと脚の幅は、ギュスターヴ・エッフェル『300メートルの塔』（1900年）の図版Iから読み取りました。チューリッヒ工科大学図書館の画像で、パブリックドメインです。アンテナと今の塗装の色は独自に作りました。夜のライトアップは著作権で保護されているため、作っていません。
 
+**Burj Khalifa.** The steps are traced from [BurjKhalifaHeight.svg](https://commons.wikimedia.org/wiki/File:BurjKhalifaHeight.svg) by Astronaut (CC BY-SA 3.0) and the outline is checked against [Dubai Skyline, Dubai.jpg](https://commons.wikimedia.org/wiki/File:Dubai_Skyline,_Dubai.jpg) by Essam2K6 (CC BY-SA 4.0). The wings' plan, the facade and the plant floors are our own modelling. Heights: [CTBUH](https://www.skyscrapercenter.com/building/burj-khalifa/3).
+
+**ブルジュ・ハリファ。** 段の形は、Astronaut作の[高さの比較図](https://commons.wikimedia.org/wiki/File:BurjKhalifaHeight.svg)（CC BY-SA 3.0）をなぞりました。輪郭は、Essam2K6撮影の[写真](https://commons.wikimedia.org/wiki/File:Dubai_Skyline,_Dubai.jpg)（CC BY-SA 4.0）に重ねて確かめました。翼の平面、外壁、設備階は独自に作りました。高さは[CTBUH](https://www.skyscrapercenter.com/building/burj-khalifa/3)の数字です。
+
 **Ten-storey building and the person.** Our own designs.
 
 **10階建てのビルと人。** 独自のデザインです。
