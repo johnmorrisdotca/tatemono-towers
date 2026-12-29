@@ -2,6 +2,7 @@
 
 ## [0.2.0] - not yet released
 
+- Tokyo Tower, with its lattice, two decks, antenna and bands of orange and white.
 - Smaller SVG drawings, identical on screen: the common stroke width is written once.
 
 ## [0.1.0] - not yet released
