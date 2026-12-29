@@ -21,6 +21,12 @@ export interface Viewer {
 }
 
 const FOV = 30;
+// a person's eye, in metres, and the tilt at which the camera has left the street and looks at the middle of the thing
+const EYE = 2;
+// pixels kept clear above the thing, where the 3D and Drawing switch lies over the picture, and below it
+const HEAD = 54;
+const FOOT = 12;
+const RAISED = (25 * Math.PI) / 180;
 
 interface Built {
   object: THREE.Object3D;
@@ -44,19 +50,21 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
   const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 10_000);
   const built = new Map<string, Built>();
   let shown: Built | undefined;
-  let view: View = { yaw: 0, tilt: -8, zoom: 1, panX: 0, panY: 0 };
+  let view: View = { yaw: 0, tilt: 0, zoom: 1, panX: 0, panY: 0 };
   let waiting = false;
   // the dark in corners is added when the picture has stood still a moment, and never where it would be slow
   const corners = quick(set.renderer) ? gaps(set.scene) : undefined;
   let still = 0;
 
+  // with a graphics chip the picture is drawn finer than it is shown, up to a limit, so that thin ribs and small panes stay calm as it turns; without one,
+  // only once it has stood still
+  const fineness = (width: number, height: number): number => Math.max(Math.min(2, window.devicePixelRatio), Math.min(2 * window.devicePixelRatio, Math.sqrt(6e6 / (width * height))));
+
   const draw = (): void => {
     waiting = false;
     const { clientWidth: width, clientHeight: height } = canvas;
     if (!shown || !width || !height) return;
-    // with a graphics chip the picture is drawn finer than it is shown, up to a limit, so that thin ribs and small panes stay calm as it turns
-    const fine = corners ? Math.min(2 * window.devicePixelRatio, Math.sqrt(6e6 / (width * height))) : 0;
-    set.renderer.setPixelRatio(Math.max(Math.min(2, window.devicePixelRatio), fine));
+    set.renderer.setPixelRatio(corners ? fineness(width, height) : Math.min(2, window.devicePixelRatio));
     set.renderer.setSize(width, height, false);
     const az = (-view.yaw * Math.PI) / 180;
     // never from under the ground
@@ -64,23 +72,31 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
     const { centre, size } = shown;
     // the plan seen corner on is the widest it gets, so the thing keeps one size while it turns
     const across = Math.hypot(size.x, size.z);
-    const half = Math.max(size.y / 2, across / 2 / (width / height)) * 1.08;
+    const half = Math.max((size.y / 2) * (height / (height - HEAD - FOOT)), (across / 2 / (width / height)) * 1.08);
     const distance = half / Math.tan((FOV * Math.PI) / 360) + across / 2;
     camera.aspect = width / height;
     camera.zoom = view.zoom;
     camera.near = Math.max(0.5, distance / 200);
     camera.far = distance * 4;
-    camera.position.copy(centre).add(new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(distance));
-    camera.lookAt(centre);
-    camera.setViewOffset(width, height, -view.panX, -view.panY, width, height);
+    // as a person in the street sees it: the camera is level at eye height and the lens is shifted up, so that walls stand upright and glass mirrors the
+    // sky and not the ground. Tilting lifts the camera until it looks at the middle
+    const aim = centre.clone().setY(EYE + (centre.y - EYE) * Math.min(1, el / RAISED));
+    camera.position.copy(aim).add(new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(distance));
+    camera.lookAt(aim);
+    const shift = (((centre.y - aim.y) * Math.cos(el)) / distance) * (height / 2 / Math.tan((FOV * Math.PI) / 360)) * view.zoom;
+    camera.setViewOffset(width, height, -view.panX, -view.panY - shift - (HEAD - FOOT) / 2, width, height);
     light(set, centre, Math.max(size.x, size.y, size.z) * 0.6, az);
     set.renderer.render(set.scene, camera);
     canvas.dataset.detail = shown.detail;
     clearTimeout(still);
-    if (corners && shown.detail === "full")
+    delete canvas.dataset.still;
+    if (shown.detail === "full")
       still = window.setTimeout(() => {
+        set.renderer.setPixelRatio(fineness(width, height));
+        set.renderer.setSize(width, height, false);
         set.renderer.render(set.scene, camera);
-        corners.draw(set.renderer, camera, Math.max(2, half * 0.02));
+        corners?.draw(set.renderer, camera, Math.max(2, half * 0.02));
+        canvas.dataset.still = "";
       }, 250);
   };
   const ask = (): void => {

@@ -11,6 +11,10 @@
 .view { height: clamp(340px, 100vh - 482px, 640px); }
 #scene, #picture { display: block; width: 100%; height: 100%; }
 #scene { cursor: grab; touch-action: pan-y; }
+/* the model stands against the daytime sky its glass and steel were matched to */
+:root:not([data-theme="dark"]) #scene { background: linear-gradient(#7fa8dc, #dde9f4); }
+:root[data-theme="dark"] #scene { background: #1c2b3c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #scene { background: #1c2b3c; } }
 #picture { display: flex; align-items: flex-end; justify-content: center; padding: 52px 10px 10px; }
 .caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
 .caption h3 { margin: 0; font-size: 1.25rem; }
@@ -23,8 +27,9 @@
 /* The chooser takes no height of its own on a desk: it is as tall as the picture beside it, and its cards scroll. */
 .chooser { contain: size; }
 .chooser h3 { margin: 0; }
-.cards { flex: 1; min-height: 0; overflow-y: auto; position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: max-content; align-content: start; gap: 6px; padding: 3px; }
+.cards { flex: 1; min-height: 0; overflow-y: auto; position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: max-content; align-content: start; gap: 6px; padding: 3px; scroll-snap-type: y proximity; scroll-padding-top: 3px; }
 .cards button { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: end; gap: 3px; padding: 8px 4px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.cards button { scroll-snap-align: start; }
 .cards button[aria-pressed="true"] { border-color: var(--on); box-shadow: inset 0 0 0 2px var(--on); }
 .thumb { display: flex; align-items: flex-end; justify-content: center; height: 76px; width: 100%; }
 .thumb svg { max-width: 100%; height: auto; max-height: 100%; }
