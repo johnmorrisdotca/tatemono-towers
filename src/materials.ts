@@ -85,6 +85,8 @@ export const MATERIALS = {
   enamelNavy: of("#18244a", 0.45, 0.05),
   ivory: of("#e6dcb6", 0.55),
   glassRuby: of("#a23862", 0.08, 0.7),
+  // even glass with no blind showing, for walls that read as one sheet
+  glassSlate: of("#617188", 0.03, 0.92),
   // the light forms: flat colours, matched to what the full faces look like from far off
   farBronze: of("#4a4540", 0.8),
   farBronzeLine: of("#91867b", 0.8),

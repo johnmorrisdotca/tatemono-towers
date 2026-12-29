@@ -66,7 +66,7 @@ const FACES: readonly Face[] = [
       spans: (y) => [[0, (TRIMMED - cut(y)) / HALF]],
       out: [sx! * HALF, 0, sz! * HALF],
       flip: sx! * sz! > 0,
-      glass: "glassBlue",
+      glass: "glassSlate",
       slit: [0.16, 0.84],
     }),
   ),
@@ -83,7 +83,7 @@ const FACES: readonly Face[] = [
           : [[-cut(y), cut(y)]],
       out: [0, 0, sz],
       flip: sz < 0,
-      glass: "glassBlue",
+      glass: "glassSlate",
       slit: [0.16, 0.84],
       cutFace: true,
     }),
@@ -136,7 +136,7 @@ function glaze(out: Builder, face: Face, index: number): void {
         const clamp = (v: number, a: number, b: number): number => Math.min(b, Math.max(a, v));
         const [p, q, r, s] = [clamp(k * BAY, a0, b0), clamp((k + 1) * BAY, a0, b0), clamp((k + 1) * BAY, a1, b1), clamp(k * BAY, a1, b1)];
         if (q - p < 0.02 && r - s < 0.02) continue;
-        const tone = 0.97 + 0.06 * hash(index * 41, k, f);
+        const tone = 0.99 + 0.02 * hash(index * 41, k, f);
         if (q - p > BAY - 0.001 && r - s > BAY - 0.001) {
           const o = face.at(face.flip ? q : p, y0);
           out.pane(face.glass, o, add(face.at(face.flip ? p : q, y0), scale(o, -1)), add(face.at(face.flip ? q : p, y1), scale(o, -1)), tone);
@@ -171,7 +171,7 @@ function far(out: Builder, face: Face): void {
       const [c, d] = high[i]!;
       if (Math.max(b - a, d - c) < 4) return;
       const corners: [Vec3, Vec3, Vec3, Vec3] = face.flip ? [face.at(b, y0), face.at(a, y0), face.at(c, y1), face.at(d, y1)] : [face.at(a, y0), face.at(b, y0), face.at(d, y1), face.at(c, y1)];
-      striped(out, corners, { glass: "farSky", line: "farSkyLine", share: 0.3 }, Math.max(1, Math.round((y1 - y0) / 16)), 0, face.cutFace ? 1 : 0.86);
+      striped(out, corners, { glass: "farSlate", line: "farSlateLine", share: 0.3 }, Math.max(1, Math.round((y1 - y0) / 16)), 0, face.cutFace ? 1 : 0.86);
     });
   }
 }
