@@ -78,8 +78,9 @@ export function curtainWall(out: Builder, wall: Wall): void {
 					out.pane(band.material, a, sub(corner(t, 1), corner(t, 0)), rise);
 					continue;
 				}
-				const lift = scale(faceOut, band.depth / 2);
-				out.stick(band.material, add(corner(t, 0), lift), add(corner(t, 1), lift), band.height, band.depth);
+				// the lowest line of a wall that stands on the ground sits on it, not half in it
+				const lift = add(scale(faceOut, band.depth / 2), [0, from === 0 && f === 0 ? band.height / 2 : 0, 0]);
+				out.stick(band.material, add(corner(t, 0), lift), add(corner(t, 1), lift), band.depth, band.height);
 			}
 		const rib = (u: number, kind: { material: MaterialName; width: number; depth: number }): void => {
 			out.rib(kind.material, corner(0, u), corner(1, u), kind.width, kind.depth, faceOut);
