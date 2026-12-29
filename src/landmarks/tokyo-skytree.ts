@@ -58,11 +58,13 @@ function lattice(out: Builder, { at, levels, posts, width }: Lattice, full: bool
       const [here, next] = [i / posts, (i + 1) / posts];
       const thick = width(y0);
       member(at(y0, here), at(y1, here), thick);
-      if (full) member(at(y1, here), at(y1, next), thick * 0.55);
+      member(at(y1, here), at(y1, next), thick * 0.55);
       const lean = (i + k) % 2 === 0;
       member(at(y0, lean ? here : next), at(y1, lean ? next : here), thick * 0.65);
       // the lower bays are braced both ways
-      if (full && y0 < 200 && i % 2 === 0) out.tube("blueWhite", at(y0, lean ? next : here), at(y1, lean ? here : next), thick * 0.4);
+      // far off every cell is crossed, so that the mesh stays fine
+      if (!full) member(at(y0, lean ? next : here), at(y1, lean ? here : next), thick * 0.65);
+      else if (y0 < 200 && i % 2 === 0) out.tube("blueWhite", at(y0, lean ? next : here), at(y1, lean ? here : next), thick * 0.4);
     }
   }
 }
@@ -95,7 +97,7 @@ function build(detail: Detail): Mesh {
     return [px * 1.04, pz * 1.04] as const;
   }), 0, FOOTING + 0.1);
   // the lattice to the lower deck, and the three great legs at its corners
-  lattice(out, { at: point, levels: full ? bays(FOOTING, 334, 12.5, 7.4) : bays(FOOTING, 334, 100, 80), posts: full ? 24 : 6, width: (y) => (full ? lerp(1.9, 1.1, y / 334) : lerp(3.6, 2.4, y / 334)) }, full);
+  lattice(out, { at: point, levels: full ? bays(FOOTING, 334, 12.5, 7.4) : bays(FOOTING, 334, 42, 28), posts: full ? 24 : 12, width: (y) => (full ? lerp(1.9, 1.1, y / 334) : lerp(1.5, 1, y / 334)) }, full);
   const legs = full ? bays(FOOTING, 334, 26, 22) : [FOOTING, 168, 334];
   for (let c = 0; c < 3; c++)
     for (let k = 0; k + 1 < legs.length; k++) {
@@ -151,7 +153,7 @@ function build(detail: Detail): Mesh {
 
   // above it: a narrower lattice hung with antennas on their platforms
   const middle = (r: number) => (y: number, turn: number) => way(turn * Math.PI * 2, r, y);
-  lattice(out, { at: middle(12.6), levels: full ? bays(373, 438, 9, 9) : [373, 405, 438], posts: full ? 16 : 8, width: () => (full ? 1 : 1.9) }, full);
+  lattice(out, { at: middle(12.6), levels: full ? bays(373, 438, 9, 9) : [373, 395, 416, 438], posts: full ? 16 : 9, width: () => (full ? 1 : 1) }, full);
   round("louvre", [[8, 373], [8, 440]], full ? 36 : 8);
   if (full)
     for (const a of [0.5, 1.25, 1.95, 4.35, 5.05, 5.8])

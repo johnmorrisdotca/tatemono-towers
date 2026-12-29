@@ -53,6 +53,9 @@ function star(reach: number, x: number, full: boolean): Plan {
   return outward(points);
 }
 
+/** Far off, the sunshades and the glass between them are all that show. */
+const FAR = { glass: "farSilver", line: "farSilverLine", rows: FLOOR * 3, share: 0.38 } as const;
+
 /** The blade that shades each floor, all round a stretch of wall: the bright lines the towers are known by. */
 function shades(out: Builder, plan: Plan, from: number, to: number, floor: number): void {
   const floors = Math.max(1, Math.round((to - from) / floor));
@@ -86,6 +89,7 @@ function tower(out: Builder, x: number, detail: Detail): void {
       ...(full ? { mullion: { material: "aluminium" as const, width: 0.14, depth: 0.2 } } : { band: { material: "steel" as const, height: 1.2, depth: 0.1 } }),
       vary: 0.22,
       seed: 300 + i * 7 + (x > 0 ? 1 : 0),
+      far: FAR,
       tint: () => 0.86,
       detail,
     });
@@ -141,6 +145,7 @@ function annex(out: Builder, x: number, detail: Detail): void {
     band: { material: "stainless", height: 1.4, depth: 0.4 },
     vary: 0.2,
     seed: side > 0 ? 331 : 330,
+    far: FAR,
     tint: () => 0.86,
     detail,
   });
@@ -155,7 +160,7 @@ function annex(out: Builder, x: number, detail: Detail): void {
     [x + side * 4, -20],
     [x - side * 9, -20],
   ]);
-  curtainWall(out, { plan: link, from: 0, to: 170, floor: FLOOR, bay: 2.6, glass: "glassSilver", band: { material: "stainless", height: 1.1, depth: 0.2 }, vary: 0.2, seed: 334, tint: () => 0.8, detail });
+  curtainWall(out, { plan: link, from: 0, to: 170, floor: FLOOR, bay: 2.6, glass: "glassSilver", band: { material: "stainless", height: 1.1, depth: 0.2 }, vary: 0.2, seed: 334, tint: () => 0.8, far: FAR, detail });
   deck(out, "steel", link, 170.6, 0.8);
 }
 

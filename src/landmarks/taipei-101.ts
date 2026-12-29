@@ -95,6 +95,7 @@ function segment(out: Builder, k: number, detail: Detail): void {
     band: { material: "aluminium", height: 0.5, depth: 0.28 },
     vary: 0.14,
     seed: 100 + k,
+    far: { glass: "farTeal", line: "farTealLine", rows: HIGH / 4 },
     detail,
   });
   deck(out, "roof", notched(WIDE - 0.3, step), y1, 0.5);
@@ -137,6 +138,7 @@ function foot(out: Builder, detail: Detail): void {
     band: { material: "cladding", height: 0.8, depth: 0.3 },
     vary: 0.14,
     seed: 90,
+    far: { glass: "farTeal", line: "farTealLine", rows: 8.6 },
     detail,
   });
   out.prism("cladding", notched(high, step), FOOT, FIRST, { top: "roof" });
@@ -183,6 +185,7 @@ function crown(out: Builder, detail: Detail): void {
       mullion: { material: "aluminium", width: 0.09, depth: 0.14 },
       band: { material: "cladding", height: 0.95, depth: ledge },
       seed,
+      far: { glass: "farTeal", line: "farTealLine", rows: 6, share: 0.4 },
       detail,
     });
     deck(out, "roof", notched(top - 0.2, side * 0.035), to, 0.4);

@@ -3,6 +3,7 @@
 // are traced from the published elevation and photographs (NOTICE.md).
 import { Builder, type Mesh } from "../mesh.ts";
 import type { MaterialName } from "../materials.ts";
+import { striped } from "../parts/facade.ts";
 import type { Detail, Landmark } from "../types.ts";
 import { add, hash, scale, sub, unit, type Vec3 } from "../vec.ts";
 
@@ -106,6 +107,8 @@ function pane(out: Builder, material: MaterialName, a: Spoke, b: Spoke, y0: numb
   out.pane(material, p, sub(skin(b, y0, proud), p), sub(skin(a, y1, proud), p), shade);
 }
 
+const FAR = { glass: "farSage", line: "farSageLine", share: 0.35 } as const;
+
 /** A ring round the whole skin at one height. */
 function ringAt(out: Builder, material: MaterialName, points: Spoke[], y: number, high: number, proud: number): void {
   points.forEach((a, i) => {
@@ -143,8 +146,12 @@ function build(detail: Detail): Mesh {
     const plant = BANDS.some(([low, high]) => y0 >= low - 0.1 && y1 <= high + 0.1);
     for (let i = 0; i < count; i++) {
       const [a, b] = [points[i]!, points[(i + 1) % count]!];
-      pane(out, "glassPale", a, b, y0, y1, tone(i, f) * (plant ? 0.78 : 1));
-      if (!full) continue;
+      const shade = tone(i, f) * (plant ? 0.78 : 1);
+      if (!full) {
+        striped(out, [skin(a, y0), skin(b, y0), skin(b, y1), skin(a, y1)], FAR, Math.max(1, Math.round((y1 - y0) / 22)), 0, shade);
+        continue;
+      }
+      pane(out, "glassPale", a, b, y0, y1, shade);
       // each floor's panes lap the ones below: a thin bright line at its foot
       if (f > 0) pane(out, "aluminium", a, b, y0, y0 + 0.55, 0.95, 0.09);
       if (i % 2 === 0) upright(out, "cladding", a, y0 || 0.1, y1, 0.14, 0.12);
@@ -152,7 +159,7 @@ function build(detail: Detail): Mesh {
   }
   // the dark gap at the foot and head of each plant floor
   for (const [low, high] of BANDS) {
-    for (const y of [low, high]) ringAt(out, "blackMetal", points, y, full ? 0.6 : 2, full ? 0.2 : 0.4);
+    for (const y of [low, high]) ringAt(out, full ? "blackMetal" : "louvre", points, y, full ? 0.6 : 2, full ? 0.2 : 0.4);
     if (full) ringAt(out, "stainless", points, (low + high) / 2, 0.7, 0.14);
   }
   if (full)
@@ -176,7 +183,7 @@ function build(detail: Detail): Mesh {
       const [ta, tb] = [k / rows, (k + 1) / rows];
       const corner = (p: Spoke, top: number, t: number, proud: number): Vec3 => skin(p, ROOF + (top - ROOF) * t, proud);
       const face = [corner(a, ha, ta, 0), corner(b, hb, ta, 0), corner(b, hb, tb, 0), corner(a, ha, tb, 0)] as const;
-      out.quad("glassPale", face[0], face[1], face[2], face[3], tone(i, 200 + k));
+      out.quad(full ? "glassPale" : "farSage", face[0], face[1], face[2], face[3], tone(i, 200 + k));
       // and its back, seen over the edge from across
       const inner = [corner(a, ha, ta, -0.4), corner(b, hb, ta, -0.4), corner(b, hb, tb, -0.4), corner(a, ha, tb, -0.4)] as const;
       out.quad("frame", inner[1], inner[0], inner[3], inner[2]);

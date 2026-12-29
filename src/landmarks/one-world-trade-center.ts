@@ -2,6 +2,7 @@
 // square set corner to edge, with a steel ring and a mast above. The form is from the published description; the base's fins, the slots near the top,
 // the ring and the mast are traced from photographs (NOTICE.md).
 import { Builder, type Mesh } from "../mesh.ts";
+import { striped } from "../parts/facade.ts";
 import { rect } from "../parts/plan.ts";
 import type { Detail, Landmark } from "../types.ts";
 import { add, cross, dot, hash, mix, scale, sub, unit, type Vec3 } from "../vec.ts";
@@ -53,14 +54,16 @@ function glaze(out: Builder, face: Face, seed: number, full: boolean): void {
     return add(row.left, scale(h, s - row.l));
   };
   const clamp = (s: number, t: number): number => Math.min(at(t).r, Math.max(at(t).l, s));
-  const floors = full ? Math.round((TOP - FOOT) / FLOOR) : 8;
+  if (!full) {
+    // far off, the floors as broad stripes; the faces turned to one side are evened out, as the sky does on the glass
+    const side = face.out[0] > 0.1 ? 1.35 : face.out[0] < -0.1 ? 0.84 : 1;
+    striped(out, [face.bl, face.br, face.tr, face.tl], { glass: "farSky", line: "farSkyLine", share: 0.35 }, 40, 0, side);
+    return;
+  }
+  const floors = Math.round((TOP - FOOT) / FLOOR);
   for (let f = 0; f < floors; f++) {
     const [t0, t1] = [f / floors, (f + 1) / floors];
     const [low, high] = [at(t0), at(t1)];
-    if (!full) {
-      out.quad("glassBlue", low.left, point(t0, low.r), point(t1, high.r), high.left);
-      continue;
-    }
     for (let k = Math.floor(Math.min(low.l, high.l) / PANE); k * PANE < Math.max(low.r, high.r); k++) {
       const [s0, s1] = [k * PANE, (k + 1) * PANE];
       const tone = 0.97 + 0.06 * hash(seed, k, f);
@@ -73,7 +76,6 @@ function glaze(out: Builder, face: Face, seed: number, full: boolean): void {
       if (b - a > 0.02 || c - d > 0.02) out.quad("glassBlue", point(t0, a), point(t0, b), point(t1, c), point(t1, d), tone);
     }
   }
-  if (!full) return;
   const proud = (p: Vec3, by: number): Vec3 => add(p, scale(facing, by));
   for (let f = 0; f <= floors; f++) {
     const t = f / floors;
@@ -116,7 +118,7 @@ function base(out: Builder, full: boolean): void {
     out.pane("glassBlue", on(-9, 0, 0.06), scale(h, 18), [0, 15, 0]);
     out.stick("steel", on(-10, 15.4, 1.6), on(10, 15.4, 1.6), 3.2, 0.5, n);
     if (!full) {
-      for (let s = -28; s <= 28; s += 8) out.pane("glassSilver", on(s - 1.5, 17, 0.08), scale(h, 3), [0, FOOT - 19, 0], 0.9);
+      striped(out, [on(-HALF, 17, 0.08), on(HALF, 17, 0.08), on(HALF, FOOT, 0.08), on(-HALF, FOOT, 0.08)], { glass: "cladding", line: "farSilverLine", share: 0.45 }, 7);
       continue;
     }
     for (let s = -9; s <= 9; s += 3) out.stick("aluminium", on(s, 0, 0.15), on(s, 15, 0.15), 0.18, 0.3, n);
