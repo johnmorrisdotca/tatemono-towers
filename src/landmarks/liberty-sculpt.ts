@@ -33,13 +33,13 @@ export function egg(x: number, y: number, z: number, cx: number, cy: number, cz:
 /** A point of a rod: x, height, z and how thick it is there. */
 export type Knot = readonly [number, number, number, number];
 
-/** A rod through the knots, round at both ends. */
-export function rod(knots: readonly Knot[]): Field {
+/** A rod through the knots, round at both ends. Farther than `reach` from its box it answers with the box's distance. */
+export function rod(knots: readonly Knot[], reach = 0.6): Field {
   const box = [0, 1, 2].map((k) => [Math.min(...knots.map((p) => p[k]! - p[3])), Math.max(...knots.map((p) => p[k]! + p[3]))]);
   return (x, y, z) => {
     // well away from it, the distance to its box will do
     const far = Math.max(box[0]![0]! - x, x - box[0]![1]!, box[1]![0]! - y, y - box[1]![1]!, box[2]![0]! - z, z - box[2]![1]!);
-    if (far > 0.6) return far;
+    if (far > reach) return far;
     let best = Infinity;
     for (let i = 0; i + 1 < knots.length; i++) {
       const [ax, ay, az, ar] = knots[i]!;
@@ -53,20 +53,43 @@ export function rod(knots: readonly Knot[]): Field {
   };
 }
 
+/** A part of the box sampled more finely than the rest, and never thinned. */
+export interface Fine {
+  min: Vec3;
+  max: Vec3;
+  cell: number;
+}
+
+/** The places sampled along one axis: `cell` apart, and closer inside the fine part. */
+function steps(from: number, to: number, cell: number, fine?: readonly [number, number, number]): number[] {
+  const marks = [from];
+  while (marks[marks.length - 1]! < to) {
+    const v = marks[marks.length - 1]!;
+    marks.push(v + (fine && v >= fine[0] - fine[2] / 2 && v < fine[1] ? fine[2] : cell));
+  }
+  return marks;
+}
+
 /** Skins a field inside a box, `cell` metres to a step. Hollows are darkened, and `paint` may darken further. */
-export function skinField(field: Field, min: Vec3, max: Vec3, cell: number, paint?: (p: Vec3) => number, most?: number): Skin {
-  const [nx, ny, nz] = [0, 1, 2].map((k) => Math.ceil((max[k]! - min[k]!) / cell) + 1) as [number, number, number];
+export function skinField(field: Field, min: Vec3, max: Vec3, cell: number, paint?: (p: Vec3) => number, most?: number, fine?: Fine): Skin {
+  const axes = [0, 1, 2].map((k) => steps(min[k]!, max[k]!, cell, fine && [fine.min[k]!, fine.max[k]!, fine.cell]));
+  const [nx, ny, nz] = axes.map((axis) => axis.length) as [number, number, number];
+  const place = (k: number, i: number): number => {
+    const axis = axes[k]!;
+    const low = Math.max(0, Math.min(axis.length - 2, Math.floor(i)));
+    return axis[low]! + (axis[low + 1]! - axis[low]!) * (i - low);
+  };
   const values = new Float32Array(nx * ny * nz);
   const BLOCK = 4;
   const reach = cell * BLOCK * 1.5;
   for (let bk = 0; bk < nz; bk += BLOCK)
     for (let bj = 0; bj < ny; bj += BLOCK)
       for (let bi = 0; bi < nx; bi += BLOCK) {
-        const middle = field(min[0] + (bi + 1.5) * cell, min[1] + (bj + 1.5) * cell, min[2] + (bk + 1.5) * cell);
+        const middle = field(place(0, bi + 1.5), place(1, bj + 1.5), place(2, bk + 1.5));
         const skip = Math.abs(middle) > reach;
         for (let k = bk; k < Math.min(nz, bk + BLOCK); k++)
           for (let j = bj; j < Math.min(ny, bj + BLOCK); j++)
-            for (let i = bi; i < Math.min(nx, bi + BLOCK); i++) values[(k * ny + j) * nx + i] = skip ? middle : field(min[0] + i * cell, min[1] + j * cell, min[2] + k * cell);
+            for (let i = bi; i < Math.min(nx, bi + BLOCK); i++) values[(k * ny + j) * nx + i] = skip ? middle : field(axes[0]![i]!, axes[1]![j]!, axes[2]![k]!);
       }
   const at = (i: number, j: number, k: number): number => values[(k * ny + j) * nx + i]!;
   const made = new Int32Array(nx * ny * nz).fill(-1);
@@ -89,15 +112,16 @@ export function skinField(field: Field, min: Vec3, max: Vec3, cell: number, pain
         sz += ((a >> 2) & 1) + (((b >> 2) & 1) - ((a >> 2) & 1)) * t;
         n++;
       }
-    let p: Vec3 = [min[0] + (i + sx / n) * cell, min[1] + (j + sy / n) * cell, min[2] + (k + sz / n) * cell];
-    const e = cell * 0.4;
+    let p: Vec3 = [place(0, i + sx / n), place(1, j + sy / n), place(2, k + sz / n)];
+    const size = Math.min(axes[0]![i + 1]! - axes[0]![i]!, axes[1]![j + 1]! - axes[1]![j]!, axes[2]![k + 1]! - axes[2]![k]!);
+    const e = size * 0.4;
     const slope = (q: Vec3): Vec3 => {
       const g: Vec3 = [field(q[0] + e, q[1], q[2]) - field(q[0] - e, q[1], q[2]), field(q[0], q[1] + e, q[2]) - field(q[0], q[1] - e, q[2]), field(q[0], q[1], q[2] + e) - field(q[0], q[1], q[2] - e)];
       const l = Math.hypot(g[0], g[1], g[2]) || 1;
       return [g[0] / l, g[1] / l, g[2] / l];
     };
     let normal = slope(p);
-    const off = Math.max(-cell * 0.5, Math.min(cell * 0.5, field(p[0], p[1], p[2])));
+    const off = Math.max(-size * 0.5, Math.min(size * 0.5, field(p[0], p[1], p[2])));
     p = [p[0] - normal[0] * off, p[1] - normal[1] * off, p[2] - normal[2] * off];
     normal = slope(p);
     const open = (d: number): number => clamp(field(p[0] + normal[0] * d, p[1] + normal[1] * d, p[2] + normal[2] * d) / d);
@@ -125,14 +149,15 @@ export function skinField(field: Field, min: Vec3, max: Vec3, cell: number, pain
         if (j + 1 < ny && i > 0 && k > 0 && i + 1 < nx && k + 1 < nz && inside !== at(i, j + 1, k) < 0) face(vertex(i - 1, j, k - 1), vertex(i - 1, j, k), vertex(i, j, k), vertex(i, j, k - 1), inside);
         if (k + 1 < nz && i > 0 && j > 0 && i + 1 < nx && j + 1 < ny && inside !== at(i, j, k + 1) < 0) face(vertex(i - 1, j - 1, k), vertex(i, j - 1, k), vertex(i, j, k), vertex(i - 1, j, k), inside);
       }
-  return most ? thin(out, field, most, cell * 6) : out;
+  const kept = fine && ((p: Vec3): boolean => p.every((v, k) => v >= fine.min[k]! && v <= fine.max[k]!));
+  return most ? thin(out, field, most, cell * 6, kept) : out;
 }
 
 /**
  * Fewer triangles for the same form: the short edges across the flattest cloth and skin are closed up, pass by pass, until no more than `most` are left. A new corner is put
  * back onto the field, so the shape does not shrink, and no triangle is allowed to turn over.
  */
-function thin(skin: Skin, field: Field, most: number, longest: number): Skin {
+function thin(skin: Skin, field: Field, most: number, longest: number, kept?: (p: Vec3) => boolean): Skin {
   const { positions, normals, shades } = skin;
   let faces: [number, number, number][] = [];
   for (let i = 0; i < skin.indices.length; i += 3) faces.push([skin.indices[i]!, skin.indices[i + 1]!, skin.indices[i + 2]!]);
@@ -149,7 +174,7 @@ function thin(skin: Skin, field: Field, most: number, longest: number): Skin {
     for (const face of faces)
       for (let k = 0; k < 3; k++) {
         const [a, b] = [face[k]!, face[(k + 1) % 3]!];
-        if (a > b) continue;
+        if (a > b || (kept?.(positions[a]!) && kept(positions[b]!))) continue;
         const [p, q, m, n] = [positions[a]!, positions[b]!, normals[a]!, normals[b]!];
         const long = Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
         const bend = 1 - (m[0] * n[0] + m[1] * n[1] + m[2] * n[2]);

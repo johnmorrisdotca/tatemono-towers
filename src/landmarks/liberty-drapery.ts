@@ -73,11 +73,13 @@ const cloth = (t: number, h: number, off: number): Vec3 => {
   return at(p[0] + n[0] * off, p[1] + n[1] * off, p[2] + n[2] * off);
 };
 
-/** A point as one of the four elevations shows it: from the front `f` or back `b` by its distance across the sheet, from her left `w` or her right `e` likewise. */
-type Seen = readonly ["f" | "b" | "w" | "e", number, number];
+/** A point as one of the four elevations shows it: from the front `f` or back `b` by its distance across the sheet, from her left `w` or her right `e` likewise, or
+ * `t`, straight by its angle in degrees round the body, for a long loop that runs from one view into the next. */
+type Seen = readonly ["f" | "b" | "w" | "e" | "t", number, number];
 type Round = [number, number];
 
 function round([view, u, h]: Seen): Round {
+  if (view === "t") return [(u * Math.PI) / 180, h];
   const [cx, cz, a, b] = section(h);
   const lean = (q: number): number => power(clamp(q, -0.995, 0.995), 1 / SQUARE);
   if (view === "f") return [Math.asin(lean((u - cx) / a)), h];
@@ -170,7 +172,9 @@ interface Sheet {
 
 /** A piece of cloth on the body, stretched from fold to fold, with its edges turned down to the body. */
 function sheet(out: Builder, full: boolean, { folds, off, amp, strength, crease = CREASE }: Sheet): void {
-  const curves = folds.map((fold) => {
+  // a small drawing needs only every other fold of the busiest pieces
+  const used = full || folds.length < 6 ? folds : folds.filter((_, k) => k % 2 === 0 || k === folds.length - 1);
+  const curves = used.map((fold) => {
     const points = fold.map(round);
     for (let i = 1; i < points.length; i++) {
       while (points[i]![0] - points[i - 1]![0] > Math.PI) points[i]![0] -= Math.PI * 2;
@@ -309,18 +313,19 @@ const LEFT: Sheet = {
   ],
 };
 
-// The folds that hang in loops from her back, round her right side.
+// The folds that hang in loops from her back, round her right side: each is a long line of the drawing, down from the back and up again towards the front.
 const LOOPS: Sheet = {
   off: 0.2,
-  amp: 0.25,
-  strength: [1.3, 0.8, 1.1, 0.6],
-  crease: SWAG,
+  amp: 0.3,
+  strength: [1.25, 0.85, 1.3, 0.8, 1.2, 0.9],
   folds: [
-    [["b", -2.6, 71], ["b", -0.8, 68.6], ["b", 1.2, 66.6], ["b", 3.2, 65], ["e", -1.6, 64.6], ["e", 0.5, 64], ["e", 2.5, 65.2], ["e", 4.2, 67.4]],
-    [["b", -2.9, 70.4], ["b", -1.4, 66.8], ["b", 0.6, 64.4], ["b", 2.8, 62.8], ["e", -1.8, 62.5], ["e", 0.5, 62], ["e", 2.5, 62.9], ["e", 4.5, 65.6]],
-    [["b", -3.1, 69.4], ["b", -2, 65.4], ["b", -0.2, 62], ["b", 2.2, 60.2], ["e", -1.2, 59.6], ["e", 1, 59], ["e", 3, 60.6], ["e", 5, 64]],
-    [["b", -3.3, 67.5], ["b", -2.4, 62], ["b", -0.8, 58.6], ["b", 1.6, 56.8], ["e", -1.2, 55.8], ["e", 1, 55.2], ["e", 3, 56.8], ["e", 5.2, 61]],
-    [["b", -3.5, 65], ["b", -2.8, 59], ["b", -1.6, 55.5], ["b", 1, 53.6], ["e", -1.4, 52.8], ["e", 1, 52.5], ["e", 3, 53.8], ["e", 5.3, 57.8]],
+    [["t", 115, 71], ["t", 150, 69.8], ["t", 185, 68.2], ["t", 215, 66.6], ["t", 245, 64.9], ["t", 270, 63.95], ["t", 295, 64.3], ["t", 325, 65.6], ["t", 354, 67.2]],
+    [["t", 115, 70.6], ["t", 150, 69], ["t", 185, 66.8], ["t", 215, 64.6], ["t", 245, 62.8], ["t", 270, 62], ["t", 295, 62.4], ["t", 325, 63.8], ["t", 354, 65.8]],
+    [["t", 115, 69.8], ["t", 150, 67.4], ["t", 185, 64.6], ["t", 215, 62.3], ["t", 245, 60.9], ["t", 270, 60.4], ["t", 295, 61.1], ["t", 325, 62.8], ["t", 354, 65]],
+    [["t", 115, 68.8], ["t", 150, 65.6], ["t", 185, 62.4], ["t", 215, 60.4], ["t", 245, 59.3], ["t", 270, 58.8], ["t", 295, 59.2], ["t", 325, 61.2], ["t", 354, 64.4]],
+    [["t", 115, 67.4], ["t", 150, 63.2], ["t", 185, 59.6], ["t", 215, 57.6], ["t", 245, 56.1], ["t", 270, 55.7], ["t", 295, 57.2], ["t", 325, 59.8], ["t", 354, 62]],
+    [["t", 115, 66], ["t", 150, 61.6], ["t", 185, 57.4], ["t", 215, 55.2], ["t", 245, 54], ["t", 270, 54.4], ["t", 295, 55.8], ["t", 325, 57.6], ["t", 354, 60]],
+    [["t", 115, 65], ["t", 150, 59], ["t", 185, 54.6], ["t", 215, 53.1], ["t", 245, 52.7], ["t", 270, 52.65], ["t", 295, 53], ["t", 325, 54], ["t", 354, 55.8]],
   ],
 };
 
@@ -337,17 +342,18 @@ const BACK: Sheet = {
   ],
 };
 
-// The lower sweep of the cloak, behind and on her right.
+// The lower sweep of the cloak, behind and on her right: long folds running aslant from the front down to the back.
 const SKIRT: Sheet = {
   off: 0.27,
-  amp: 0.2,
-  strength: [1.0, 0.45, 1.2],
-  crease: SWAG,
+  amp: 0.24,
+  strength: [1.0, 0.75, 1.3, 0.8, 1.1],
   folds: [
-    [["b", -3.2, 53.4], ["b", -1, 53], ["b", 1.5, 52.2], ["e", -3, 52.4], ["e", 0, 52.6], ["e", 2.5, 53.8], ["e", 4.8, 56.4]],
-    [["b", -3.1, 52], ["b", -1, 50.8], ["b", 1.5, 50.2], ["e", -3.2, 50], ["e", 0, 50.2], ["e", 2.5, 51.8], ["e", 5, 54.2]],
-    [["b", -3, 50.6], ["b", -1.4, 49.2], ["b", 1.5, 48.3], ["e", -3.5, 47.7], ["e", 0, 48], ["e", 2.5, 49.7], ["e", 5.1, 52]],
-    [["b", -3, 49.6], ["b", -2, 48.6], ["b", 0.5, 47], ["b", 2.5, 46.7], ["e", -3, 45.5], ["e", 0, 45.4], ["e", 2.5, 47], ["e", 5, 48.9]],
+    [["t", 155, 53.4], ["t", 180, 53], ["t", 205, 52.3], ["t", 232, 52.4], ["t", 258, 52.6], ["t", 280, 53.2], ["t", 300, 54.2], ["t", 325, 56.4]],
+    [["t", 155, 52.2], ["t", 180, 51.1], ["t", 205, 50.3], ["t", 232, 50.1], ["t", 258, 50.2], ["t", 280, 51.2], ["t", 300, 52.9], ["t", 325, 55.4]],
+    [["t", 155, 51.2], ["t", 180, 49.8], ["t", 205, 48.8], ["t", 232, 48.5], ["t", 258, 48.8], ["t", 280, 50.2], ["t", 300, 52.4], ["t", 325, 54.6]],
+    [["t", 155, 50.4], ["t", 180, 48.9], ["t", 205, 47.7], ["t", 232, 47.4], ["t", 258, 47.7], ["t", 280, 49.3], ["t", 300, 51.4], ["t", 325, 53.6]],
+    [["t", 155, 50], ["t", 180, 48.2], ["t", 205, 47], ["t", 232, 46.4], ["t", 258, 46.5], ["t", 280, 47.7], ["t", 300, 50], ["t", 325, 52.2]],
+    [["t", 155, 49.6], ["t", 180, 47.8], ["t", 205, 46.6], ["t", 232, 45.6], ["t", 258, 45.4], ["t", 280, 46.2], ["t", 300, 47], ["t", 325, 48.9]],
   ],
 };
 
@@ -491,16 +497,16 @@ function armSleeve(out: Builder, full: boolean, axis: readonly (readonly [number
 /** The cloth hanging from her left forearm, under the tablet: one fold inside another. */
 function pouch(out: Builder, full: boolean): void {
   const folds = 5;
-  // each hollow hangs from the wrist side (front) round to the shoulder side (behind)
+  // each hollow hangs from the wrist side (front) down and round to the back, where it is tucked into the cloak
   const curve = (k: number): [number, number, number][] => {
-    const f = k === 0 ? -0.22 : (k + 0.32 * Math.sin(k * 2.7)) / folds;
-    const bulge = 6.15 + 0.45 * Math.sin(Math.PI * f) - 0.8 * f * f;
+    const f = k === 0 ? -0.12 : (k + 0.32 * Math.sin(k * 2.7)) / folds;
+    const bulge = 6.1 + 0.45 * Math.sin(Math.PI * f) - 0.8 * f * f;
     return [
-      [5.6 - 0.5 * f, 63.5 - 1.7 * f, 0.15 - 0.9 * f],
-      [bulge - 0.1, 63.0 - 2.6 * f, -0.8 - 0.3 * f],
-      [bulge, 63.0 - 3.4 * f, -1.9],
-      [bulge - 0.25, 64.3 - 3.7 * f, -2.9],
-      [4.6 - 0.2 * f, 66.6 - 4.4 * f, -3.55 + 0.7 * f],
+      [5.5 - 0.5 * f, 63.4 - 1.6 * f, 0.1 - 0.9 * f],
+      [bulge - 0.15, 62.8 - 2.6 * f, -0.8 - 0.3 * f],
+      [bulge - 0.05, 62.7 - 3.1 * f, -1.8],
+      [bulge - 0.6, 63.7 - 3.5 * f, -2.6],
+      [3.3 - 0.2 * f, 65.3 - 3.8 * f, -2.2 + 0.4 * f],
     ];
   };
   const along = full ? 24 : 3;
@@ -512,19 +518,25 @@ function pouch(out: Builder, full: boolean): void {
       grid.push(
         lines[k]!.map((a, i) => {
           const b = lines[k + 1]![i]!;
-          const high = creaseAt(s) * Math.sqrt(Math.max(0.15, Math.sin((Math.PI * i) / along)));
+          const swell = Math.sqrt(Math.max(0, Math.sin((Math.PI * i) / along)));
+          const high = creaseAt(s) * swell;
           const p = a.map((v, j) => v + (b[j]! - v) * s) as Vec3;
-          return [p[0] + 0.3 * (0.35 + hash(k, 11)) * (high - 0.4), p[1] + 0.05 * high, p[2] + 0.12 * Math.sin(i * 0.5 + k * 2), 1 - 0.3 * (1 - creaseAt(s)) ** 2];
+          return [p[0] + 0.3 * (0.35 + hash(k, 11)) * (high - 0.4 * swell), p[1] + 0.05 * high, p[2] + 0.12 * swell * Math.sin(i * 0.5 + k * 2), 1 - 0.3 * (1 - creaseAt(s)) ** 2];
         }),
       );
-  // every edge goes back into the body
-  const back = ([x, h, z, shade]: [number, number, number, number]): [number, number, number, number] => [x - 1.7, h, z, shade * 0.75];
+  // every edge rolls over and goes in towards the middle of the body, so no flat face shows
+  const tuck = ([x, h, z, shade]: [number, number, number, number], share: number, drop: number): [number, number, number, number] => {
+    const [cx, cz] = section(h);
+    return [cx + (x - cx) * share, h - drop, cz + (z - cz) * share, shade * (0.4 + 0.6 * share)];
+  };
   for (const row of grid) {
-    row.unshift(back(row[0]!));
-    row.push(back(row[row.length - 1]!));
+    const [first, last] = [row[0]!, row[row.length - 1]!];
+    row.unshift(tuck(first, 0.5, 0), tuck(first, 0.93, 0));
+    row.push(tuck(last, 0.93, 0), tuck(last, 0.5, 0));
   }
-  grid.unshift(grid[0]!.map(back));
-  grid.push(grid[grid.length - 1]!.map(back));
+  const [top, bottom] = [grid[0]!, grid[grid.length - 1]!];
+  grid.unshift(top.map((p) => tuck(p, 0.5, 0.3)), top.map((p) => tuck(p, 0.93, -0.06)));
+  grid.push(bottom.map((p) => tuck(p, 0.93, 0.06)), bottom.map((p) => tuck(p, 0.5, -0.2)));
   const rows = grid.map((row) => row.map(([x, h, z]) => at(x, h, z)));
   const shades = grid.map((row) => row.map(([x, h, z, shade]) => shade * patina(x, h, z)));
   lay(out, rows, shades, [1, 0, 0]);
