@@ -1,20 +1,21 @@
-// A static server for the demo: node scripts/serve.mjs <port>. Only this project's ports, 6600 to 6624.
+// A static server for ./site: node scripts/serve.mjs <port>. Only this project's ports, 6600 to 6624.
+import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
-import { extname, join, normalize } from "node:path";
-import { fileURLToPath } from "node:url";
+import { extname, join, normalize, resolve } from "node:path";
 
 const port = Number(process.argv[2]);
 if (!(port >= 6600 && port <= 6624)) throw new Error("name a port from 6600 to 6624");
-const root = fileURLToPath(new URL("..", import.meta.url));
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
+const root = resolve(import.meta.dirname, "..", "site");
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".wasm": "application/wasm", ".xml": "application/xml" };
 
-export const server = createServer(async (request, response) => {
-  const path = normalize(decodeURIComponent(new URL(request.url, "http://x").pathname)).replace(/^\/+/, "") || "demo/render.html";
-  try {
-    const body = await readFile(join(root, path.endsWith("/") ? `${path}index.html` : path));
-    response.writeHead(200, { "content-type": TYPES[extname(path)] ?? "application/octet-stream" }).end(body);
-  } catch {
+export const server = createServer((request, response) => {
+  const path = normalize(decodeURIComponent(new URL(request.url ?? "/", "http://x").pathname));
+  let file = join(root, path);
+  if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
+  if (!file.startsWith(root) || !existsSync(file)) {
     response.writeHead(404).end("not found");
+    return;
   }
-}).listen(port, "127.0.0.1", () => console.log(`http://localhost:${port}/demo/render.html`));
+  response.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream", "cache-control": "no-store" });
+  createReadStream(file).pipe(response);
+}).listen(port, "127.0.0.1", () => console.log(`http://127.0.0.1:${port}/`));

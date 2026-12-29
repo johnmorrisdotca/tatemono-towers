@@ -3,3 +3,6 @@ dist/
 pictures/
 coverage/
 .DS_Store
+site/
+.usage/
+.docs-examples/

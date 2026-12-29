@@ -2,7 +2,7 @@
   "name": "@johnmorrisdotca/tatemono-towers",
   "version": "0.1.0",
   "private": true,
-  "description": "Tatemono Towers 建物 — real towers, monuments and buildings in metres: one description gives a 3D mesh and a to-scale SVG drawing.",
+  "description": "Tatemono Towers 建物 — real towers and buildings, to scale: the Eiffel Tower, the Statue of Liberty and more in metres, each as a 3D mesh and an SVG drawing.",
   "keywords": [
     "landmarks",
     "buildings",
@@ -42,6 +42,12 @@
   "author": "John Morris",
   "license": "MIT",
   "type": "module",
+  "homepage": "https://johnmorrisdotca.github.io/tatemono-towers/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/johnmorrisdotca/tatemono-towers.git"
+  },
+  "bugs": "https://github.com/johnmorrisdotca/tatemono-towers/issues",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -64,11 +70,20 @@
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.json",
+    "site": "pnpm build && node scripts/site.ts",
+    "preview": "node scripts/serve.mjs 6600",
     "lint": "biome lint .",
     "typecheck": "tsc -p tsconfig.check.json",
     "test": "vitest run",
-    "check": "pnpm lint && pnpm typecheck && pnpm build && pnpm test",
-    "pictures": "pnpm build && node scripts/shoot.mjs pictures scripts/shots.json"
+    "test:coverage": "vitest run --coverage",
+    "test:usage": "pnpm site && node scripts/check-usage.ts",
+    "check:standard": "node scripts/check-standard.mjs",
+    "check:readme": "vitest run test/readme.test.ts",
+    "family:readme": "node scripts/family-block.ts",
+    "docs:check": "kazoku-docs-site check",
+    "pictures": "pnpm site && node scripts/readme-pictures.mjs",
+    "shoot": "node scripts/shoot.ts pictures scripts/shots.json",
+    "check": "pnpm lint && pnpm typecheck && pnpm test:usage && pnpm test:coverage && pnpm docs:check && node scripts/family-block.ts --check"
   },
   "peerDependencies": {
     "three": ">=0.160.0"
@@ -80,11 +95,32 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
+    "@johnmorrisdotca/kazoku-ui": "^2.3.0",
     "@playwright/test": "1.63.0",
+    "@types/node": "^24.0.0",
     "@types/three": "^0.188.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "esbuild": "^0.28.2",
+    "marked": "^18.0.0",
+    "pagefind": "^1.5.2",
     "three": "^0.188.0",
-    "typescript": "^5.9.3",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.1",
     "vitest": "5.1.2"
   },
-  "packageManager": "pnpm@10.34.10"
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "packageManager": "pnpm@10.34.10",
+  "family": {
+    "ownButtons": { ".cards button": "a card in the grid of landmarks, with its picture", ".cards button[aria-pressed=\"true\"]": "the chosen card" },
+    "notApplicable": {
+      "react": "a data package: there is no element or component; svgOf returns a string that any framework can show",
+      "vue": "a data package: there is no element or component; svgOf returns a string that any framework can show",
+      "svelte": "a data package: there is no element or component; svgOf returns a string that any framework can show",
+      "angular": "a data package: there is no element or component; svgOf returns a string that any framework can show"
+    }
+  },
+  "sideEffects": false
 }

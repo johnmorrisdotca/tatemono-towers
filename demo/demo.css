@@ -1,0 +1,52 @@
+/* What is Tatemono Towers' own on the family's pages. */
+.sky { background: #e8f0f7; border-radius: 10px; }
+:root[data-theme="dark"] .sky { background: #1c2b3c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sky { background: #1c2b3c; } }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.cards button { display: grid; grid-template-columns: 1fr; justify-items: center; align-content: end; gap: 4px; padding: 10px 6px; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.cards button[aria-pressed="true"] { border-color: var(--on); box-shadow: inset 0 0 0 2px var(--on); }
+.thumb { display: flex; align-items: flex-end; justify-content: center; height: 100px; width: 100%; }
+.thumb svg { max-width: 100%; height: auto; max-height: 100%; }
+.card-name { font-weight: 700; line-height: 1.25; word-break: auto-phrase; text-wrap: balance; }
+.card-height { color: var(--muted); font-size: .85rem; }
+@media (max-width: 560px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .cards button { padding: 8px 4px; }
+  .thumb { height: 76px; }
+  .card-name { font-size: .85rem; }
+}
+
+.chosen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-bottom: 12px; }
+.chosen > .fam-panel { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; }
+.chosen h3, .sources h3 { margin: 0; font-size: 1rem; }
+@media (max-width: 760px) { .chosen { grid-template-columns: minmax(0, 1fr); } }
+
+.lineup { margin-top: 10px; color: var(--ink); }
+.lineup svg { display: block; }
+#scene { display: block; width: 100%; height: 460px; cursor: grab; touch-action: pan-y; }
+#picture { display: flex; align-items: flex-end; justify-content: center; height: 460px; padding: 10px; box-sizing: border-box; }
+#picture svg { width: 100%; height: 100%; }
+#sides { flex-wrap: wrap; }
+@media (max-width: 560px) { #scene, #picture { height: 380px; } }
+
+.facts, .sources dl { display: grid; gap: 6px; margin: 0; }
+.facts > div, .sources dl > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 8px; }
+.facts dt, .sources dt { color: var(--muted); }
+.facts dd, .sources dd { margin: 0; overflow-wrap: anywhere; }
+pre { margin: 0; padding: 10px 12px; overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; white-space: pre-wrap; font-size: .78rem; }
+pre code { font-size: inherit; background: none; padding: 0; }
+
+.names { display: grid; justify-content: center; margin: 6px 0; padding: 0; list-style: none; text-align: center; font-size: .85rem; line-height: 1.25; }
+.names li { display: grid; align-content: start; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.names span { color: var(--muted); }
+
+.sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.sources > .fam-panel { margin: 0; }
+.sources dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+
+@media (max-width: 560px) {
+  .facts > div { grid-template-columns: 7.25rem minmax(0, 1fr); }
+  #sides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #sides button { padding-inline: 4px; }
+}

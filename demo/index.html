@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--family:head-->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <main>
+      <!--family:header-->
+      <!--family:tabs-->
+      <!--tab:browse-->
+      <h2 class="fam-sr" data-say="choose">Choose a landmark</h2>
+      <div class="cards" id="cards" role="group" data-say-label="choose">{{CARDS}}</div>
+      <div class="chosen">
+        <section class="fam-panel turntable" aria-labelledby="model-h">
+          <h3 id="model-h" data-say="model">3D model</h3>
+          <canvas id="scene" class="sky" tabindex="0" role="img"></canvas>
+          <p id="no3d" hidden data-say="no3d">This browser cannot show 3D. The drawing still works.</p>
+          <kazoku-view-controls id="turn" for="scene" tilt="-8" tilt-max="60" zoom-min="0.6" zoom-max="12" layout="compact" zooming="focus"></kazoku-view-controls>
+          <p class="fam-fine" data-say="turnHint">Drag to turn it. Pinch or scroll to zoom.</p>
+        </section>
+        <section class="fam-panel" aria-labelledby="drawing-h">
+          <h3 id="drawing-h" data-say="drawing">Drawing</h3>
+          <div class="fam-seg" id="sides" role="group" data-say-label="side">{{SIDES}}</div>
+          <div class="sheet sky" id="picture"></div>
+          <div class="fam-actions"><button type="button" class="fam-button" id="save" data-say="saveSvg">Save SVG</button></div>
+        </section>
+      </div>
+      <div class="chosen">
+        <section class="fam-panel" aria-labelledby="facts-name">
+          <h3 id="facts-name">Eiffel Tower</h3>
+          <dl class="facts" id="facts"></dl>
+        </section>
+        <section class="fam-panel" aria-labelledby="code-h">
+          <h3 id="code-h" data-say="code">Use it in your code</h3>
+          <pre><code id="import"></code></pre>
+          <div class="fam-actions"><button type="button" class="fam-button" data-primary="true" id="copy" data-family-copy="" data-say="copy">Copy</button></div>
+        </section>
+      </div>
+      <!--tab:lineup-->
+      <p data-say="lineupLede">All at one scale, beside a person 1.8 m tall.</p>
+      <div class="fam-row">
+        <span class="fam-label" data-say="fit">Show up to</span>
+        <div class="fam-seg" id="fit" role="group" data-say-label="fit">{{FITS}}</div>
+      </div>
+      <div class="sheet sky lineup" id="to-scale"></div>
+      <ul class="names" id="to-scale-names"></ul>
+      <p class="fam-fine" id="left-out" hidden data-say="leftOut">Taller ones are left out, so the small ones can be seen.</p>
+      <!--tab:sources-->
+      <p data-say="sourcesLede">What each shape is made from, and where each height comes from.</p>
+      <p data-say="rule">Every shape is our own work, drawn from public domain sources or our own design.</p>
+      <div class="sources" id="source-cards"></div>
+      <p class="fam-actions">
+        <a class="fam-button" href="{{REPO}}/blob/main/NOTICE.md" data-say="notice">Notice and licence</a>
+        <a class="fam-button" href="{{REPO}}/blob/main/docs/open-sources.md" data-say="looked">Open sources looked at</a>
+      </p>
+      <!--tab:use-->
+      <p data-say="useLede">Put a landmark in your own page.</p>
+      <!--family:install-->
+      <kazoku-embed-panel id="panel" heading kinds="html module iframe" sizes="160 240 320 480" size="240" aspect="1.3" docs-href="docs/"></kazoku-embed-panel>
+      <!--/family:tabs-->
+      <!--frame:credits-->
+      <!--family:unreviewed-->
+      <!--family:footer-->
+    </main>
+    <!--family:script-->
+    <script type="module" src="kazoku-parts.js"></script>
+    <script type="module" src="demo.js"></script>
+  </body>
+</html>
