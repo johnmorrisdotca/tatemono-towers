@@ -45,11 +45,11 @@ function joint(i: number, k: number): Vec3 {
   return [low[0] + (high[0] - low[0]) * t, FOOT + (TOP - FOOT) * t, low[2] + (high[2] - low[2]) * t];
 }
 
-/** The part of a member above the ground. */
+/** The part of a member above the foot: it starts a metre up, inside the ring of concrete. */
 function clipped(a: Vec3, b: Vec3): [Vec3, Vec3] | undefined {
-  if (a[1] < 0 && b[1] < 0) return undefined;
-  const cut = (low: Vec3, high: Vec3): Vec3 => add(low, scale(sub(high, low), -low[1] / (high[1] - low[1])));
-  return [a[1] < 0 ? cut(a, b) : a, b[1] < 0 ? cut(b, a) : b];
+  if (a[1] < 1 && b[1] < 1) return undefined;
+  const cut = (low: Vec3, high: Vec3): Vec3 => add(low, scale(sub(high, low), (1 - low[1]) / (high[1] - low[1])));
+  return [a[1] < 1 ? cut(a, b) : a, b[1] < 1 ? cut(b, a) : b];
 }
 
 const oval = (y: number, share: number, sides: number): Plan =>
@@ -115,7 +115,7 @@ function frame(out: Builder, detail: Detail): void {
       member(here, joint(i + 1, k), full ? 0.65 : 0.9);
       // the brace leans against the columns
       if (n + 1 < rings.length) member(here, joint(i - 1 + COLUMNS, rings[n + 1]!), full ? 0.65 : 0.9);
-      if (full && here[1] > 1) {
+      if (full && here[1] > 2) {
         const [low, high] = ends(i);
         const along = unit(sub(high, low));
         out.tube("cladding", sub(here, scale(along, 0.6)), add(here, scale(along, 0.6)), 2.3 - (0.9 * here[1]) / TOP);
