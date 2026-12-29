@@ -81,6 +81,8 @@ The package is not on npm yet. Both work from the first release.
 | `cn-tower` | 553.3 m | CN Tower | CNタワー |
 | `one-world-trade-center` | 541.3 m (tip 546.2 m) | One World Trade Center | ワン・ワールドトレードセンター |
 | `taipei-101` | 508 m | Taipei 101 | 台北101 |
+| `shanghai-world-financial-center` | 492 m (tip 494.3 m) | Shanghai World Financial Center | 上海環球金融中心 |
+| `oriental-pearl-tower` | 468 m | Oriental Pearl Tower | 東方明珠電視塔 |
 | `petronas-towers` | 451.9 m | Petronas Towers | ペトロナスツインタワー |
 | `willis-tower` | 442.1 m (tip 527 m) | Willis Tower | ウィリス・タワー |
 | `empire-state-building` | 381 m (tip 443.2 m) | Empire State Building | エンパイアステートビル |
@@ -266,7 +268,7 @@ The colours are in `MATERIALS`, one for each surface. A drawing is filled paths 
 
 ## Limits / できないこと
 
-- Fine carving, lettering, logos and the buildings around each one are simplified or left out. / 細かい彫刻、文字、ロゴ、周りの建物は、簡単にするか省いています。
+- Fine carving, most lettering, logos and the buildings around each one are simplified or left out. / 細かい彫刻、ほとんどの文字、ロゴ、周りの建物は、簡単にするか省いています。
 - The shapes are drawings for comparing and looking, not surveys. / 形は比べたり眺めたりするためのもので、測量図ではありません。
 - A drawing in `full` detail can be several megabytes. Left out, `detail` is `full` for a thing drawn over 700 pixels high and `light` below that; ask for `light` for anything small. / `full` の図は数MBになることがあります。指定しないと、高さが700ピクセルを超えるときは `full`、それ以下は `light` になります。小さく見せるときは `light` を指定してください。
 - The tower's night lighting is a protected work and is not modelled. / エッフェル塔の夜のライトアップは著作権で保護されているため、作っていません。
