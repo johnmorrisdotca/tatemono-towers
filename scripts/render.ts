@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { boundsOf, meshOf } from "../src/index.ts";
 import { groupOf } from "../src/three.ts";
-import { light, stage } from "../demo/stage.ts";
+import { light, reflect, sky, stage } from "../demo/stage.ts";
 
 interface Shot {
   name: string;
@@ -16,6 +16,8 @@ interface Shot {
   span?: number;
   perspective?: boolean;
   shadow?: number;
+  /** A daytime sky behind, in place of the night. */
+  day?: boolean;
 }
 
 declare global {
@@ -33,6 +35,7 @@ function landmark(id: string, detail: "light" | "full") {
 window.shoot = (shot) => {
   const set = stage(document.getElementById("c") as HTMLCanvasElement, { keep: true });
   set.renderer.setPixelRatio(1);
+  if (shot.day) set.renderer.domElement.style.background = "linear-gradient(#a9c6e6, #e8f0f7)";
   set.renderer.setSize(shot.width, shot.height, false);
   const things = shot.items.map((item) => ({ ...landmark(item.id, item.detail), item }));
   const gap = shot.gap ?? 8;
@@ -43,6 +46,7 @@ window.shoot = (shot) => {
   things.forEach((thing, i) => {
     thing.object.position.x = things.length > 1 ? x - thing.bounds.min[0] : 0;
     x += widths[i] + gap;
+    reflect(thing.object, sky());
     set.scene.add(thing.object);
     box.expandByObject(thing.object);
   });

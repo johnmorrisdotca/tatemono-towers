@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { boundsOf, LANDMARKS, landmarkOf, type Mesh, meshOf, PERSON, svgGroupOf, svgOf, triangleCount } from "../src/index.ts";
+import { boundsOf, flatten, LANDMARKS, landmarkOf, type Mesh, meshOf, PERSON, svgGroupOf, svgOf, triangleCount } from "../src/index.ts";
 import { objectOf } from "../src/three.ts";
 
 const ALL = [...LANDMARKS, PERSON];
@@ -7,7 +7,7 @@ const ALL = [...LANDMARKS, PERSON];
 /** The share of triangles wound against their own normals: those are seen from the wrong side. */
 function backwards(mesh: Mesh): number {
   let wrong = 0;
-  for (const group of mesh.groups)
+  for (const group of flatten(mesh).groups)
     for (let i = 0; i < group.indices.length; i += 3) {
       const [a, b, c] = [group.indices[i]!, group.indices[i + 1]!, group.indices[i + 2]!];
       const at = (k: number): number[] => group.positions.slice(k * 3, k * 3 + 3);
@@ -18,7 +18,7 @@ function backwards(mesh: Mesh): number {
       const normal = [0, 1, 2].map((j) => group.normals[a * 3 + j]! + group.normals[b * 3 + j]! + group.normals[c * 3 + j]!);
       if (face[0]! * normal[0]! + face[1]! * normal[1]! + face[2]! * normal[2]! < -1e-9) wrong++;
     }
-  return wrong / triangleCount(mesh);
+  return wrong / triangleCount(flatten(mesh));
 }
 
 describe.each(ALL)("$id", (landmark) => {
@@ -41,7 +41,7 @@ describe.each(ALL)("$id", (landmark) => {
   });
 
   it("is far lighter in the light form", () => {
-    expect(triangleCount(meshOf(landmark.id, "light"))).toBeLessThan(triangleCount(meshOf(landmark.id, "full")));
+    expect(triangleCount(flatten(meshOf(landmark.id, "light")))).toBeLessThan(triangleCount(flatten(meshOf(landmark.id, "full"))));
   });
 
   it("draws to scale as SVG", () => {

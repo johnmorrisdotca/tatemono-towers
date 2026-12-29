@@ -1,0 +1,178 @@
+// The parts of a tall building's face: a curtain wall of panes, mullions and floor lines, the recessed floors where the plant is, roofs, and masts.
+import type { MaterialName } from "../materials.ts";
+import type { Builder } from "../mesh.ts";
+import type { Detail } from "../types.ts";
+import { add, cross, hash, scale, sub, unit, type Vec3 } from "../vec.ts";
+import { outward, type Plan } from "./plan.ts";
+
+export interface Wall {
+	/** The outline at the foot of the wall. */
+	plan: Plan;
+	/** The outline at its head, with as many corners: left out, the wall is upright. */
+	top?: Plan;
+	from: number;
+	to: number;
+	/** How high a floor is, and how wide a pane, in metres. The floors are fitted exactly between `from` and `to`. */
+	floor: number;
+	bay: number;
+	glass: MaterialName;
+	/** The upright ribs between panes: their width and how far they stand out. */
+	mullion?: { material: MaterialName; width: number; depth: number; every?: number };
+	/** The line at each floor: its height and how far it stands out. */
+	band?: { material: MaterialName; height: number; depth: number };
+	/** Ribs standing further out, every so many bays. */
+	fin?: { material: MaterialName; width: number; depth: number; every: number };
+	/** Which edges to leave bare, by their number in the plan. */
+	skip?: (edge: number) => boolean;
+	/** How much the panes differ in tone, and which lot of differences. */
+	vary?: number;
+	seed?: number;
+	detail: Detail;
+}
+
+const between = (a: Vec3, b: Vec3, t: number): Vec3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+
+/**
+ * Panes, ribs and floor lines over every side of an outline. In the light form the panes are a few tall sheets to each side and the floor lines one in many,
+ * so that it reads the same from far off.
+ */
+export function curtainWall(out: Builder, wall: Wall): void {
+	const { from, to, detail, glass, mullion, band, fin, vary = 0.22, seed = 1 } = wall;
+	const full = detail === "full";
+	const low = outward(wall.plan);
+	const high = wall.top ? outward(wall.top) : low;
+	const floors = Math.max(1, Math.round((to - from) / wall.floor));
+	const step = full ? 1 : Math.max(1, Math.round(floors / Math.max(1, Math.round((to - from) / 40))));
+	const lines = full ? 1 : Math.max(1, Math.round(16 / wall.floor));
+	for (let edge = 0; edge < low.length; edge++) {
+		if (wall.skip?.(edge)) continue;
+		const next = (edge + 1) % low.length;
+		const a0: Vec3 = [low[edge]![0], from, low[edge]![1]];
+		const b0: Vec3 = [low[next]![0], from, low[next]![1]];
+		const a1: Vec3 = [high[edge]![0], to, high[edge]![1]];
+		const b1: Vec3 = [high[next]![0], to, high[next]![1]];
+		const long = Math.max(Math.hypot(b0[0] - a0[0], b0[2] - a0[2]), Math.hypot(b1[0] - a1[0], b1[2] - a1[2]));
+		if (long < 0.05) continue;
+		const bays = full ? Math.max(1, Math.round(long / wall.bay)) : 1;
+		const corner = (t: number, u: number): Vec3 => between(between(a0, a1, t), between(b0, b1, t), u);
+		const faceOut = unit(cross(sub(b0, a0), sub(a1, a0)));
+		for (let f = 0; f < floors; f += step) {
+			const [t0, t1] = [f / floors, Math.min(1, (f + step) / floors)];
+			for (let j = 0; j < bays; j++) {
+				const p = corner(t0, j / bays);
+				const tone = 1 - vary / 2 + vary * hash(seed + edge * 37, j, f);
+				out.pane(glass, p, sub(corner(t0, (j + 1) / bays), p), sub(corner(t1, j / bays), p), tone);
+			}
+		}
+		if (band)
+			for (let f = 0; f <= floors; f += lines) {
+				const lift = scale(faceOut, band.depth / 2);
+				out.stick(band.material, add(corner(f / floors, 0), lift), add(corner(f / floors, 1), lift), band.height, band.depth);
+			}
+		const rib = (u: number, kind: { material: MaterialName; width: number; depth: number }): void => {
+			const lift = scale(faceOut, kind.depth / 2);
+			// across the face, so that a rib's depth always stands out of it
+			out.stick(kind.material, add(corner(0, u), lift), add(corner(1, u), lift), kind.width, kind.depth, faceOut);
+		};
+		if (mullion) for (let j = 0; j <= (full ? bays : 1); j += full ? (mullion.every ?? 1) : 1) rib(j / bays, mullion);
+		if (fin && full) for (let j = fin.every / 2; j < bays; j += fin.every) rib(j / bays, fin);
+	}
+}
+
+/** A flat roof or floor over an outline that can be seen whole from its middle, `thick` metres down from `y`. */
+export function deck(out: Builder, material: MaterialName, plan: Plan, y: number, thick = 0.5, shade = 1): void {
+	out.prism(material, plan, y - thick, y, { shade });
+}
+
+/** A band of floors set back and louvred, where a tall building keeps its plant: the dark wall behind, and the blades across it. */
+export function louvres(
+	out: Builder,
+	plan: Plan,
+	from: number,
+	to: number,
+	detail: Detail,
+	materials: { back: MaterialName; blade: MaterialName },
+	recess = 0.6,
+): void {
+	const round = outward(plan);
+	const cx = round.reduce((sum, p) => sum + p[0], 0) / round.length;
+	const cz = round.reduce((sum, p) => sum + p[1], 0) / round.length;
+	const inner = round.map(([x, z]) => {
+		const far = Math.hypot(x - cx, z - cz) || 1;
+		return [x - ((x - cx) / far) * recess, z - ((z - cz) / far) * recess] as const;
+	});
+	out.prism(materials.back, inner, from, to, { top: false });
+	const blades = detail === "full" ? Math.max(3, Math.round((to - from) / 0.9)) : 2;
+	for (let k = 0; k <= blades; k++) {
+		const y = from + ((to - from) * k) / blades;
+		for (let i = 0; i < round.length; i++) {
+			const [a, b] = [round[i]!, round[(i + 1) % round.length]!];
+			out.stick(materials.blade, [a[0], y, a[1]], [b[0], y, b[1]], detail === "full" ? 0.16 : 0.6, 0.3);
+		}
+	}
+}
+
+/** A mast or a spire: [radius, height] going up, round, with a ring at each step of its width. */
+export function mast(
+	out: Builder,
+	material: MaterialName,
+	profile: readonly (readonly [number, number])[],
+	x: number,
+	z: number,
+	detail: Detail,
+	sides = 16,
+): void {
+	out.turned(material, profile, x, z, detail === "full" ? sides : 6);
+	if (detail !== "full") return;
+	for (let i = 1; i + 1 < profile.length; i++) {
+		const [radius, y] = profile[i]!;
+		if (profile[i - 1]![0] > radius + 0.05)
+			out.turned(
+				material,
+				[
+					[radius, y],
+					[radius * 1.35, y + 0.15],
+					[radius, y + 0.3],
+				],
+				x,
+				z,
+				sides,
+			);
+	}
+}
+
+/**
+ * A round lattice: posts from level to level round a changing circle, rings, and diagonals both ways. `radius` gives the circle at a height and `turn` where
+ * its first post stands.
+ */
+export function roundLattice(
+	out: Builder,
+	material: MaterialName,
+	options: {
+		radius: (y: number) => number;
+		levels: readonly number[];
+		posts: number;
+		thick: (y: number) => number;
+		turn?: number;
+		x?: number;
+		z?: number;
+		diagonals?: boolean;
+		rings?: boolean;
+	},
+): void {
+	const { radius, levels, posts, thick, turn = 0, x = 0, z = 0, diagonals = true, rings = true } = options;
+	const point = (y: number, i: number): Vec3 => {
+		const a = turn + (i / posts) * Math.PI * 2;
+		return [x + radius(y) * Math.sin(a), y, z + radius(y) * Math.cos(a)];
+	};
+	for (let k = 0; k + 1 < levels.length; k++) {
+		const [y0, y1] = [levels[k]!, levels[k + 1]!];
+		for (let i = 0; i < posts; i++) {
+			out.stick(material, point(y0, i), point(y1, i), thick(y0));
+			if (rings) out.stick(material, point(y1, i), point(y1, i + 1), thick(y1) * 0.7);
+			if (!diagonals) continue;
+			out.stick(material, point(y0, i), point(y1, i + 1), thick(y0) * 0.55);
+			out.stick(material, point(y0, i + 1), point(y1, i), thick(y0) * 0.55);
+		}
+	}
+}

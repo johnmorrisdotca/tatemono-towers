@@ -7,7 +7,7 @@ import { type Angle, drawMesh, type Drawing, type Placing, type ViewName, VIEWS 
 import type { Detail, Landmark } from "./types.ts";
 
 export { MATERIALS, type Material, type MaterialName } from "./materials.ts";
-export { boundsOf, type Group, type Mesh, triangleCount, type Vec3 } from "./mesh.ts";
+export { boundsOf, flatten, type Group, type Mesh, triangleCount, type Vec3 } from "./mesh.ts";
 export { SHOWN_NAME } from "./name.ts";
 export type { Detail, Landmark, Words } from "./types.ts";
 export { type Angle, drawMesh, type Drawing, type Placing, type ViewName, VIEWS };
