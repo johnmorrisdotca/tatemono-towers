@@ -43,7 +43,16 @@ export interface Mesh {
   groups: Group[];
 }
 
-/** The parts that are repeated: a box, a face, and a box with only the three sides that show on a wall (front and flanks), each one metre on a side with a corner at the origin. */
+/** Six sides of a round tube one metre long and one across, standing in the middle of that cube, open at its ends, each corner with the normal of the round. */
+const TUBE = Array.from({ length: 6 }, (_, i) => {
+  const at = (k: number, y: number): { p: Vec3; n: Vec3 } => {
+    const a = (-k / 6) * Math.PI * 2;
+    return { p: [0.5 + Math.cos(a) * 0.5, y, 0.5 + Math.sin(a) * 0.5], n: [Math.cos(a), 0, Math.sin(a)] };
+  };
+  return [at(i, 0), at(i + 1, 0), at(i + 1, 1), at(i, 1)];
+});
+
+/** The parts that are repeated: a box, a face, a box with only the three sides that show on a wall (front and flanks), and a tube, each one metre on a side with a corner at the origin. */
 const UNIT = {
   face: { faces: [[[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]]] },
   bar: {
@@ -63,7 +72,8 @@ const UNIT = {
       [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]],
     ],
   },
-} as const satisfies Record<string, { faces: readonly (readonly Vec3[])[] }>;
+  tube: { faces: TUBE.map((face) => face.map(({ p }) => p)), normals: TUBE.map((face) => face.map(({ n }) => n)) },
+} as const satisfies Record<string, { faces: readonly (readonly Vec3[])[]; normals?: readonly (readonly Vec3[])[] }>;
 
 export class Builder {
   private readonly byMaterial = new Map<MaterialName, Group>();
@@ -74,14 +84,16 @@ export class Builder {
     let group = this.repeated.get(key);
     if (!group) {
       group = { material, positions: [], normals: [], shades: [], indices: [], copies: [] };
-      for (const [a, b, c, d] of UNIT[part].faces as readonly (readonly Vec3[])[]) {
-        const n = unit(cross(sub(c!, a!), sub(d!, b!)));
-        const i = this.vertex(group, a!, n, 1);
-        this.vertex(group, b!, n, 1);
-        this.vertex(group, c!, n, 1);
-        this.vertex(group, d!, n, 1);
-        group.indices.push(i, i + 1, i + 2, i, i + 2, i + 3);
-      }
+      const smooth = (UNIT[part] as { normals?: readonly (readonly Vec3[])[] }).normals;
+      (UNIT[part].faces as readonly (readonly Vec3[])[]).forEach((corners, f) => {
+        const [a, b, c, d] = corners;
+        const flat = unit(cross(sub(c!, a!), sub(d!, b!)));
+        const i = group!.shades.length;
+        corners.forEach((p, k) => {
+          this.vertex(group!, p, smooth?.[f]?.[k] ?? flat, 1);
+        });
+        group!.indices.push(i, i + 1, i + 2, i, i + 2, i + 3);
+      });
       this.repeated.set(key, group);
     }
     group.copies!.push(...x, ...y, ...z, ...o, shade);
@@ -121,6 +133,16 @@ export class Builder {
     const x = scale(u, width);
     const z = scale(v, depth);
     this.block(material, sub(a, add(scale(x, 0.5), scale(z, 0.5))), x, along, z, shade);
+  }
+
+  /** A round tube from a to b, `width` across: a member of a tubular lattice. */
+  tube(material: MaterialName, a: Vec3, b: Vec3, width: number, shade = 1): void {
+    const along = sub(b, a);
+    const forward = unit(along);
+    const u = unit(cross(forward, Math.abs(forward[1]) > 0.95 ? [1, 0, 0] : [0, 1, 0]));
+    const x = scale(u, width);
+    const z = scale(unit(cross(u, forward)), width);
+    this.copy("tube", material, sub(a, add(scale(x, 0.5), scale(z, 0.5))), x, along, z, shade);
   }
 
   group(material: MaterialName): Group {

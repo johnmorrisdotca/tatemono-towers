@@ -65,6 +65,8 @@ export const MATERIALS = {
   blackMetal: of("#2c2f33", 0.4, 0.6),
   louvre: of("#737981", 0.45, 0.75),
   white: of("#e6e7e4", 0.55),
+  blueWhite: of("#dde5ee", 0.45, 0.15),
+  cladding: of("#a9b3ba", 0.5, 0.45),
   limestone: of("#d2c8b2", 0.9),
   red: of("#b4483a", 0.6),
   concreteWarm: of("#b0aa9c", 0.95),

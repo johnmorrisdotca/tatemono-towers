@@ -4,6 +4,7 @@ import { eiffel } from "./landmarks/eiffel.ts";
 import { liberty } from "./landmarks/liberty.ts";
 import { person } from "./landmarks/person.ts";
 import { tenStorey } from "./landmarks/tenstorey.ts";
+import { tokyoSkytree } from "./landmarks/tokyo-skytree.ts";
 import type { Mesh } from "./mesh.ts";
 import { type Angle, drawMesh, type Drawing, type Placing, type ViewName, VIEWS } from "./svg.ts";
 import type { Detail, Landmark } from "./types.ts";
@@ -24,7 +25,7 @@ export { type Angle, drawMesh, type Drawing, type Placing, type ViewName, VIEWS 
  * for (const one of LANDMARKS) console.log(one.id, one.height);
  * ```
  */
-export const LANDMARKS: readonly Landmark[] = [tenStorey, liberty, eiffel, burjKhalifa, cnTower].sort((a, b) => a.height - b.height);
+export const LANDMARKS: readonly Landmark[] = [tenStorey, liberty, eiffel, burjKhalifa, cnTower, tokyoSkytree].sort((a, b) => a.height - b.height);
 
 /**
  * A 1.8 m person to stand beside them for scale: not a landmark, but built and drawn the same way.

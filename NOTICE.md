@@ -22,6 +22,10 @@ The code and the shapes of this package are under the MIT licence (see LICENSE).
 
 **CNタワー。** 輪郭は、Astronaut作の[高さの比較図](https://commons.wikimedia.org/wiki/File:BurjKhalifaHeight.svg)（CC BY-SA 3.0）と、Taxiarchos228撮影の[写真](https://commons.wikimedia.org/wiki/File:Toronto_-_ON_-_CN_Tower.jpg)（Free Art License）をなぞりました。支えとエレベーターは、同じ写真をもとに作りました。展望台、白い輪と支柱、屋根の上の小屋、アンテナの段は、Maksim Sokolov撮影の[写真](https://commons.wikimedia.org/wiki/File:The_main_pod_of_the_CN_Tower.jpg)（CC BY-SA 4.0）と、Taxiarchos228撮影の[写真](https://commons.wikimedia.org/wiki/File:Toronto_-_ON_-_CN_Tower_-_upper_part.jpg)（Free Art License）をなぞりました。高さは[ウィキペディア英語版](https://en.wikipedia.org/wiki/CN_Tower)の数字です。
 
+**Tokyo Skytree.** The outline, the lattice, the antenna sections and their heights are traced from [Tokyo Skytree 2014 Ⅲ](https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_2014_%E2%85%A2.jpg) by Kakidai (CC BY-SA 3.0). The two observation decks, the antenna platforms and the joints of the steel are traced from [Tokyo Skytree (1).JPG](https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_%281%29.JPG) by Alexey laa (CC BY-SA 3.0). The change of the plan from a triangle to a circle and the core inside are our own modelling. Heights: [Wikipedia](https://en.wikipedia.org/wiki/Tokyo_Skytree).
+
+**東京スカイツリー。** 輪郭、鉄骨の組み方、アンテナの段とその高さは、Kakidai撮影の[写真](https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_2014_%E2%85%A2.jpg)（CC BY-SA 3.0）をなぞりました。2つの展望台、アンテナの足場、鉄骨のつなぎ目は、Alexey laa撮影の[写真](https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_%281%29.JPG)（CC BY-SA 3.0）をなぞりました。平面が三角形から円に変わる形と、中の芯の部分は独自に作りました。高さは[ウィキペディア英語版](https://en.wikipedia.org/wiki/Tokyo_Skytree)の数字です。
+
 **Ten-storey building and the person.** Our own designs.
 
 **10階建てのビルと人。** 独自のデザインです。
