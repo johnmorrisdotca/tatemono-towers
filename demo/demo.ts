@@ -52,7 +52,7 @@ function facts(): void {
     ["heightLabel", metres(official)],
     ...(tip ? ([["tipLabel", tip]] as [Word, string][]) : []),
     ["place", one.place[lang]],
-    ...(one.year ? ([["finished", String(one.year)]] as [Word, string][]) : []),
+    ...(one.year ? ([["finished", one.year < 0 ? word("beforeYears").replace("{year}", String(-one.year)) : String(one.year)]] as [Word, string][]) : []),
     ["licence", one.shape.licence[lang]],
     ["credit", one.shape.credit[lang]],
     ["basedOn", one.shape.basedOn[lang]],

@@ -85,6 +85,13 @@ export const MATERIALS = {
   slateIron: of("#596170", 0.55, 0.3),
   clockBlue: of("#152a63", 0.5, 0.1),
   opal: of("#c2ccd4", 0.35),
+  pyramid: of("#c6a474", 0.95),
+  pyramidDark: of("#aa895c", 0.95),
+  pyramidPale: of("#cdb188", 0.9),
+  pyramidShadow: of("#64533c", 1),
+  pyramidSlope: of("#c6a474", 0.95),
+  pyramidSlopeDark: of("#aa895c", 0.95),
+  casing: of("#cbbc9c", 0.6),
   enamelGreen: of("#2f6b4c", 0.45, 0.1),
   // the two colours of a tower painted for aircraft to see
   towerOrange: of("#f4500c", 0.55, 0.05),
