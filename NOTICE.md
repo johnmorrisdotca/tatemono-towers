@@ -18,6 +18,10 @@ The code and the shapes of this package are under the MIT licence (see LICENSE).
 
 **ブルジュ・ハリファ。** 段の形は、Astronaut作の[高さの比較図](https://commons.wikimedia.org/wiki/File:BurjKhalifaHeight.svg)（CC BY-SA 3.0）をなぞりました。輪郭は、Essam2K6撮影の[写真](https://commons.wikimedia.org/wiki/File:Dubai_Skyline,_Dubai.jpg)（CC BY-SA 4.0）に重ねて確かめました。翼の平面、外壁、設備階は独自に作りました。高さは[CTBUH](https://www.skyscrapercenter.com/building/burj-khalifa/3)の数字です。
 
+**CN Tower.** The outline is traced from [BurjKhalifaHeight.svg](https://commons.wikimedia.org/wiki/File:BurjKhalifaHeight.svg), a height diagram by Astronaut (CC BY-SA 3.0) that includes the tower, and from [Toronto - ON - CN Tower.jpg](https://commons.wikimedia.org/wiki/File:Toronto_-_ON_-_CN_Tower.jpg) by Taxiarchos228 (Free Art License). The legs, lift shafts, pods and antenna are our own modelling from the same photograph. Heights: [Wikipedia](https://en.wikipedia.org/wiki/CN_Tower).
+
+**CNタワー。** 輪郭は、Astronaut作の[高さの比較図](https://commons.wikimedia.org/wiki/File:BurjKhalifaHeight.svg)（CC BY-SA 3.0）と、Taxiarchos228撮影の[写真](https://commons.wikimedia.org/wiki/File:Toronto_-_ON_-_CN_Tower.jpg)（Free Art License）をなぞりました。支え、エレベーター、展望台、アンテナは、同じ写真をもとに独自に作りました。高さは[ウィキペディア英語版](https://en.wikipedia.org/wiki/CN_Tower)の数字です。
+
 **Ten-storey building and the person.** Our own designs.
 
 **10階建てのビルと人。** 独自のデザインです。
