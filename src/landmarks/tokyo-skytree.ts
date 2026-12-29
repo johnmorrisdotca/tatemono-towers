@@ -200,14 +200,14 @@ function build(detail: Detail): Mesh {
 export const tokyoSkytree: Landmark = {
   id: "tokyo-skytree",
   name: { en: "Tokyo Skytree", ja: "東京スカイツリー" },
-  place: { en: "Sumida, Tokyo, Japan", ja: "日本、東京都墨田区" },
+  place: { en: "Sumida, Tokyo, Japan", ja: "日本・東京都墨田区" },
   year: 2012,
   height: 634,
   heights: { architectural: 634, roof: 495 },
   heightSource: { en: "Tokyo Skytree's official site: 634 m in all; Wikipedia: the roof at 495.2 m", ja: "東京スカイツリー公式サイト：全高634m。屋根495.2mはウィキペディア英語版の記事「Tokyo Skytree」" },
   shape: {
-    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージで作成（MITライセンス）" },
-    credit: { en: "Photographs by Kakidai and Alexey laa (CC BY-SA 3.0), Wikimedia Commons", ja: "写真：Kakidai、Alexey laa（CC BY-SA 3.0、ウィキメディア・コモンズ）" },
+    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
+    credit: { en: "Photographs by Kakidai and Alexey laa (CC BY-SA 3.0), Wikimedia Commons", ja: "写真（ウィキメディア・コモンズ）：Kakidai、Alexey laa（CC BY-SA 3.0）" },
     basedOn: { en: "The outline, lattice, decks and antennas from photographs", ja: "輪郭、骨組み、展望台、アンテナは写真" },
   },
   tags: ["tower", "lattice", "tokyo"],

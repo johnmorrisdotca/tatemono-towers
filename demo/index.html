@@ -12,25 +12,45 @@
       <!--family:tabs-->
       <!--tab:browse-->
       <h2 class="fam-sr" data-say="choose">Choose a landmark</h2>
-      <div class="cards" id="cards" role="group" data-say-label="choose">{{CARDS}}</div>
-      <div class="chosen">
-        <section class="fam-panel turntable" aria-labelledby="model-h">
-          <h3 id="model-h" data-say="model">3D model</h3>
-          <canvas id="scene" class="sky" tabindex="0" role="img"></canvas>
-          <p id="no3d" hidden data-say="no3d">This browser cannot show 3D. The drawing still works.</p>
-          <kazoku-view-controls id="turn" for="scene" tilt="-8" tilt-max="60" zoom-min="0.6" zoom-max="12" layout="compact" zooming="focus"></kazoku-view-controls>
-          <p class="fam-fine" data-say="turnHint">Drag to turn it. Pinch or scroll to zoom.</p>
+      <div class="browse">
+        <section class="fam-panel stage" aria-labelledby="facts-name">
+          <div class="views">
+            <div class="fam-seg" id="shows" role="group" data-say-label="show"><button type="button" data-value="model" aria-pressed="true" data-say="model">3D</button><button type="button" data-value="drawing" aria-pressed="false" data-say="drawing">Drawing</button></div>
+            <div class="view" id="view-model">
+              <canvas id="scene" class="sky" tabindex="0" role="img"></canvas>
+              <p id="no3d" hidden data-say="no3d">This browser cannot show 3D. The drawing still works.</p>
+            </div>
+            <div class="view" id="view-drawing" hidden><div class="sheet sky" id="picture"></div></div>
+          </div>
+          <div class="caption">
+            <h3 id="facts-name">Eiffel Tower</h3>
+            <p id="summary"></p>
+            <p id="tip" hidden></p>
+          </div>
+          <div class="tools" id="tools-model">
+            <kazoku-view-controls id="turn" for="scene" tilt="0" tilt-max="60" zoom-min="0.6" zoom-max="12" layout="compact" zooming="focus"></kazoku-view-controls>
+            <p class="fam-fine" data-say="turnHint">Drag to turn it. Pinch or scroll to zoom.</p>
+          </div>
+          <div class="tools" id="tools-drawing" hidden>
+            <div class="fam-seg" id="sides" role="group" data-say-label="side">{{SIDES}}</div>
+            <div class="fam-actions"><button type="button" class="fam-button" id="save" data-say="saveSvg">Save SVG</button></div>
+          </div>
         </section>
-        <section class="fam-panel" aria-labelledby="drawing-h">
-          <h3 id="drawing-h" data-say="drawing">Drawing</h3>
-          <div class="fam-seg" id="sides" role="group" data-say-label="side">{{SIDES}}</div>
-          <div class="sheet sky" id="picture"></div>
-          <div class="fam-actions"><button type="button" class="fam-button" id="save" data-say="saveSvg">Save SVG</button></div>
-        </section>
+        <aside class="fam-panel chooser" aria-labelledby="choose-h">
+          <h3 class="fam-sr" id="choose-h" data-say="choose">Choose a landmark</h3>
+          <kazoku-search-box id="find" per-group="6" preview="off"></kazoku-search-box>
+          <kazoku-choice-buttons id="kind" no-label label="Kind">
+            <option value="all" data-label-ja="すべて">All</option>
+            <option value="towers" data-label-ja="塔">Towers</option>
+            <option value="skyscrapers" data-label-ja="超高層ビル">Skyscrapers</option>
+            <option value="monuments" data-label-ja="モニュメント">Monuments</option>
+          </kazoku-choice-buttons>
+          <div class="cards" id="cards" role="group" data-say-label="choose">{{CARDS}}</div>
+        </aside>
       </div>
       <div class="chosen">
-        <section class="fam-panel" aria-labelledby="facts-name">
-          <h3 id="facts-name">Eiffel Tower</h3>
+        <section class="fam-panel" aria-labelledby="details-h">
+          <h3 id="details-h" data-say="details">Details</h3>
           <dl class="facts" id="facts"></dl>
         </section>
         <section class="fam-panel" aria-labelledby="code-h">
@@ -45,8 +65,12 @@
         <span class="fam-label" data-say="fit">Show up to</span>
         <div class="fam-seg" id="fit" role="group" data-say-label="fit">{{FITS}}</div>
       </div>
-      <div class="sheet sky lineup" id="to-scale"></div>
-      <ul class="names" id="to-scale-names"></ul>
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a region that scrolls has to be reachable from the keyboard -->
+      <div class="lineup-scroll" id="lineup-scroll" tabindex="0" role="region" data-say-label="lineupTab">
+        <div class="sheet sky lineup" id="to-scale"></div>
+        <ul class="names" id="to-scale-names"></ul>
+      </div>
+      <p class="fam-fine" id="sideways" hidden data-say="sideways">Scroll sideways to see them all.</p>
       <p class="fam-fine" id="left-out" hidden data-say="leftOut">Taller ones are left out, so the small ones can be seen.</p>
       <!--tab:sources-->
       <p data-say="sourcesLede">What each shape is made from, and where each height comes from.</p>

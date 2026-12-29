@@ -6,3 +6,4 @@ coverage/
 site/
 .usage/
 .docs-examples/
+test-results/

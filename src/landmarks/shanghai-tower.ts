@@ -253,19 +253,19 @@ function podium(out: Builder, detail: Detail): void {
 
 export const shanghaiTower: Landmark = {
   id: "shanghai-tower",
-  name: { en: "Shanghai Tower", ja: "上海中心大厦" },
+  name: { en: "Shanghai Tower", ja: "上海タワー" },
   place: { en: "Shanghai, China", ja: "中国・上海" },
   year: 2015,
   height: 632,
   heights: { architectural: 632, floor: 583.4 },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 632 m to the tip, highest floor 583.4 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで632m、最上階583.4m" },
   shape: {
-    licence: { en: "Made for this package (MIT), traced from the architect's paper and photographs", ja: "設計者の論文と写真をなぞって、このパッケージで作成（MITライセンス）" },
+    licence: { en: "Made for this package (MIT), traced from the architect's paper and photographs", ja: "設計者の論文と写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from Gensler's paper on the façade and photographs by Stefan Fussan (CC BY-SA 3.0), Ermell (CC0) and Supanut Arunoprayote (CC BY 4.0), Wikimedia Commons; no image is included",
-      ja: "Genslerの外装に関する論文と、Stefan Fussan（CC BY-SA 3.0）、Ermell（CC0）、Supanut Arunoprayote（CC BY 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません",
+      ja: "Genslerの外装に関する論文をもとに、Stefan Fussan（CC BY-SA 3.0）、Ermell（CC0）、Supanut Arunoprayote（CC BY 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません",
     },
-    basedOn: { en: "The published plan, turn and taper, with the zone levels from the published elevation, scaled to the published heights", ja: "公表されている平面形・ねじれ・先細りと、公表されている立面図の階の区切りを使い、公表されている高さに合わせた" },
+    basedOn: { en: "The published plan, turn and taper, with the zone levels from the published elevation, scaled to the published heights", ja: "公表されている平面形・ねじれ・先細りと、公表されている立面図の階の区切りを使い、公表されている高さに合わせています" },
   },
   tags: ["skyscraper", "glass", "twisted", "asia"],
   build,

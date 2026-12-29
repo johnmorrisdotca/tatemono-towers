@@ -268,9 +268,9 @@ export const cantonTower: Landmark = {
   heights: { architectural: 604, floor: 448.8 },
   heightSource: { en: "CTBUH: 604 m to the tip, highest floor 448.8 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで604m、最上階448.8m" },
   shape: {
-    licence: { en: "Made for this package (MIT), traced from the engineers' paper and photographs", ja: "技術者の論文と写真をなぞって、このパッケージで作成（MITライセンス）" },
-    credit: { en: "Traced from the structural paper by Xia and others and photographs by Nissangeniss (CC BY-SA 4.0), S5A-0043 (CC BY 4.0) and xiquinhosilva (CC BY 2.0), Wikimedia Commons; no image is included", ja: "Xiaらの構造に関する論文と、Nissangeniss（CC BY-SA 4.0）、S5A-0043（CC BY 4.0）、xiquinhosilva（CC BY 2.0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません" },
-    basedOn: { en: "The published ovals, twist, columns, sloping rings and core; floor stacks, roof and mast from photographs, scaled to the published heights", ja: "公表されている楕円、ねじれ、柱、傾いた環、中央の塔を使い、階の重なり、屋上、アンテナは写真から取り、公表されている高さに合わせた" },
+    licence: { en: "Made for this package (MIT), traced from the engineers' paper and photographs", ja: "技術者の論文と写真をもとに、このパッケージ用に作成（MITライセンス）" },
+    credit: { en: "Traced from the structural paper by Xia and others and photographs by Nissangeniss (CC BY-SA 4.0), S5A-0043 (CC BY 4.0) and xiquinhosilva (CC BY 2.0), Wikimedia Commons; no image is included", ja: "Xiaらの構造に関する論文をもとに、Nissangeniss（CC BY-SA 4.0）、S5A-0043（CC BY 4.0）、xiquinhosilva（CC BY 2.0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません" },
+    basedOn: { en: "The published ovals, twist, columns, sloping rings and core; floor stacks, roof and mast from photographs, scaled to the published heights", ja: "楕円、ねじれ、柱、傾いた輪、中央の塔は公表されている形を使い、階の重なり、屋上、アンテナは写真から取って、公表されている高さに合わせています" },
   },
   tags: ["tower", "lattice", "asia"],
   build,

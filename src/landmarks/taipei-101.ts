@@ -259,9 +259,9 @@ export const taipei101: Landmark = {
   heights: { architectural: 508, floor: 438 },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 508 m to the tip, highest floor 438 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで508m、最上階438m" },
   shape: {
-    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージで作成（MITライセンス）" },
+    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: { en: "Traced from photographs by AngMoKio and CEphoto, Uwe Aranas (CC BY-SA 3.0) and Sinsyuan (CC BY-SA 4.0), Wikimedia Commons; no image is included", ja: "AngMoKio、CEphoto, Uwe Aranas（CC BY-SA 3.0）、Sinsyuan（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません" },
-    basedOn: { en: "The outline, levels and ornaments from photographs, scaled to the published heights", ja: "形・階の高さ・装飾は写真から取り、公表されている高さに合わせた" },
+    basedOn: { en: "The outline, levels and ornaments from photographs, scaled to the published heights", ja: "輪郭、階の高さ、装飾は写真から取り、公表されている高さに合わせています" },
   },
   tags: ["skyscraper", "glass", "asia"],
   build,

@@ -13,10 +13,7 @@ describe("the family standard", () => {
     expect(createHash("sha256").update(readFileSync("scripts/check-standard.mjs")).digest("hex")).toBe(RECORDED.sha256);
   });
 
-  // Kazoku UI's own list does not name this package yet. When a release does, this fails: take scripts/family.ts away then.
-  it("has every item but the one that waits for Kazoku UI to list it", () => {
-    const problems = standardProblems(".") as string[];
-    expect(problems.filter((problem) => !problem.startsWith("family-files"))).toEqual([]);
-    expect(problems).toHaveLength(1);
+  it("has every item", () => {
+    expect(standardProblems(".")).toEqual([]);
   });
 });
