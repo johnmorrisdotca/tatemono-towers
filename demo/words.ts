@@ -6,9 +6,9 @@ export const TEXTS = {
   en: {
     name: "Tatemono Towers",
     what: "Real towers and buildings, to scale",
-    description: "The Eiffel Tower, the Statue of Liberty and a ten-storey building in metres, as 3D models and to-scale drawings you can put in your own page.",
+    description: "Burj Khalifa, Tokyo Skytree, the Eiffel Tower and more in metres, as 3D models and to-scale drawings you can put in your own page.",
   },
-  ja: { name: "建物 Tatemono Towers", what: "実物の塔や建物を、同じ縮尺で", description: "エッフェル塔、自由の女神像、10階建てのビルを、メートル単位の3Dモデルと縮尺どおりの図にしました。自分のページにも置けます。" },
+  ja: { name: "建物 Tatemono Towers", what: "実物の塔や建物を、同じ縮尺で", description: "ブルジュ・ハリファ、東京スカイツリー、エッフェル塔などを、メートル単位の3Dモデルと縮尺どおりの図にしました。自分のページにも置けます。" },
 };
 
 export const WORDS = {
