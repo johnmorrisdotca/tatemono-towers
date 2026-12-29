@@ -212,7 +212,7 @@ export const cnTower: Landmark = {
   year: 1976,
   height: 553.3,
   heights: { architectural: 553.3, roof: 457.2 },
-  heightSource: { en: "Wikipedia, CN Tower: 553.3 m in all, the roof at 457.2 m", ja: "ウィキペディア英語版の記事「CN Tower」：全高553.3m、屋根457.2m" },
+  heightSource: { en: "The CN Tower's own site: 553.33 m in all; Wikipedia: the roof at 457.2 m", ja: "CNタワー公式サイト：全高553.33m。屋根457.2mはウィキペディア英語版の記事「CN Tower」" },
   shape: {
     licence: { en: "Made for this package (MIT), traced from a diagram and photographs", ja: "図と写真をなぞって、このパッケージで作成（MITライセンス）" },
     credit: { en: "Height diagram by Astronaut (CC BY-SA 3.0); photographs by Taxiarchos228 (Free Art License) and Maksim Sokolov (CC BY-SA 4.0)", ja: "高さの比較図：Astronaut（CC BY-SA 3.0）、写真：Taxiarchos228（Free Art License）、Maksim Sokolov（CC BY-SA 4.0）" },

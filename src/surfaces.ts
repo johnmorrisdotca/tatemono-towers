@@ -62,7 +62,8 @@ const METAL: Surface = {
   rough: "roughnessFactor = clamp(roughnessFactor + (fine(vec3(vAt.x * 0.9, vAt.y * 0.12, vAt.z * 0.9)) - 0.5) * 0.22, 0.05, 1.0);",
 };
 
-const GLASS: Surface = {
+/** A pane of glass, with so many of its rooms showing a blind, and how bright that blind is. */
+const glass = (share: number, blind: number): Surface => ({
   // no two panes of a real wall lie quite flat together, so each takes a slightly different piece of the sky; where a pane is only a pixel or two
   // across, they lie flat, or the wall would turn to speckle
   lean: `if (vPane.x >= 0.0) {
@@ -77,10 +78,11 @@ const GLASS: Surface = {
   float far = clamp((max(fwidth(vPane.x), fwidth(vPane.y)) - 0.04) * 12.0, 0.0, 1.0);
   vec3 room = vec3(0.010, 0.012, 0.016) * mix(0.6 + 0.8 * hashAt(vCorner * 0.61), 1.0, far);
   room = mix(room, vec3(0.055, 0.050, 0.040), mix(smoothstep(0.80, 0.86, vPane.y), 0.17, far));
-  if (lot < 0.16) room = mix(room, vec3(0.11, 0.105, 0.095), mix(step(1.0 - lot * 5.0, vPane.y), lot * 5.0, far));
+  if (lot < ${share}) room = mix(room, vec3(${blind}, ${blind * 0.95}, ${blind * 0.86}), mix(step(1.0 - lot * 5.0, vPane.y), lot * 5.0, far));
   totalEmissiveRadiance += room;
 } else totalEmissiveRadiance += vec3(0.012, 0.013, 0.016);`,
-};
+});
+const GLASS = glass(0.16, 0.11);
 
 const SURFACES: Readonly<Record<string, Surface>> = {
   copper: PATINA,
@@ -96,6 +98,7 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   glassGreen: GLASS,
   glassBronze: GLASS,
   glassAmber: GLASS,
+  glassDeck: glass(0.04, 0.05),
 };
 
 /** Gives a material the detail its name calls for, if any. */
