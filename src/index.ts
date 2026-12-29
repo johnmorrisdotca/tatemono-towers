@@ -12,21 +12,63 @@ export { SHOWN_NAME } from "./name.ts";
 export type { Detail, Landmark, Words } from "./types.ts";
 export { type Angle, drawMesh, type Drawing, type Placing, type ViewName, VIEWS };
 
-/** Every landmark, shortest first. */
+/**
+ * Every landmark, shortest first.
+ *
+ * @example
+ * ```ts
+ * import { LANDMARKS } from "@johnmorrisdotca/tatemono-towers";
+ *
+ * for (const one of LANDMARKS) console.log(one.id, one.height);
+ * ```
+ */
 export const LANDMARKS: readonly Landmark[] = [tenStorey, liberty, eiffel];
 
-/** A 1.8 m person to stand beside them for scale: not a landmark, but built and drawn the same way. */
+/**
+ * A 1.8 m person to stand beside them for scale: not a landmark, but built and drawn the same way.
+ *
+ * @example
+ * ```ts
+ * import { PERSON, svgGroupOf } from "@johnmorrisdotca/tatemono-towers";
+ *
+ * console.log(svgGroupOf(PERSON.id, { x: 10, y: 100, unit: 20 }).height);
+ * ```
+ */
 export const PERSON: Landmark = person;
 
 const meshes = new Map<string, Mesh>();
 
+/**
+ * The landmark with this id, or the person. An id that is not known throws.
+ *
+ * @param id - `ten-storey-building`, `statue-of-liberty`, `eiffel-tower` or `person`.
+ * @returns Its record.
+ * @example
+ * ```ts
+ * import { landmarkOf } from "@johnmorrisdotca/tatemono-towers";
+ *
+ * console.log(landmarkOf("eiffel-tower").name.ja);
+ * ```
+ */
 export function landmarkOf(id: string): Landmark {
   const found = [person, ...LANDMARKS].find((one) => one.id === id);
   if (!found) throw new Error(`no landmark "${id}"`);
   return found;
 }
 
-/** The triangles of a landmark, built once and kept. Metres, y up, the ground at 0, the front towards +z. */
+/**
+ * The triangles of a landmark, built once and kept. Metres, y up, the ground at 0, the front towards +z.
+ *
+ * @param id - A landmark's id.
+ * @param detail - `full` unless you ask for `light`.
+ * @returns The mesh. It is shared: do not change it.
+ * @example
+ * ```ts
+ * import { meshOf } from "@johnmorrisdotca/tatemono-towers";
+ *
+ * console.log(meshOf("statue-of-liberty", "light").groups.length);
+ * ```
+ */
 export function meshOf(id: string, detail: Detail = "full"): Mesh {
   const key = `${id}:${detail}`;
   let mesh = meshes.get(key);
@@ -37,19 +79,55 @@ export function meshOf(id: string, detail: Detail = "full"): Mesh {
   return mesh;
 }
 
-/** How a landmark is to be drawn: a place and a scale, and optionally the side seen and the detail. */
+/**
+ * How a landmark is to be drawn: a place and a scale, and optionally the side seen and the detail.
+ *
+ * @example
+ * ```ts
+ * import { type DrawOptions, svgGroupOf } from "@johnmorrisdotca/tatemono-towers";
+ *
+ * const options: DrawOptions = { x: 100, y: 400, unit: 1, detail: "light" };
+ * console.log(svgGroupOf("eiffel-tower", options).height);
+ * ```
+ */
 export interface DrawOptions extends Placing {
   /** Left out: `full` once the thing stands over 700 pixels high, `light` below that. */
   detail?: Detail;
 }
 
-/** A landmark as an SVG `<g>`, standing on the point given, at the scale given: to put into a drawing of your own, such as a line-up to scale. */
+/**
+ * A landmark as an SVG `<g>`, standing on the point given, at the scale given: to put into a drawing of your own, such as a line-up to scale.
+ *
+ * @param id - A landmark's id.
+ * @param options - The point, the pixels for a metre, the side and the detail.
+ * @returns The group and how far it reaches.
+ * @example
+ * ```ts
+ * import { svgGroupOf } from "@johnmorrisdotca/tatemono-towers";
+ *
+ * const tower = svgGroupOf("eiffel-tower", { x: 100, y: 340, unit: 1 });
+ * console.log(`<svg viewBox="0 0 200 340">${tower.svg}</svg>`.length);
+ * ```
+ */
 export function svgGroupOf(id: string, options: DrawOptions): Drawing {
   const detail = options.detail ?? (landmarkOf(id).height * options.unit > 700 ? "full" : "light");
   return drawMesh(meshOf(id, detail), options);
 }
 
-/** A landmark as a whole SVG picture of its own, `unit` pixels to a metre. */
+/**
+ * A landmark as a whole SVG picture of its own, `unit` pixels to a metre.
+ *
+ * @param id - A landmark's id.
+ * @param options - `unit` is the pixels for a metre; `view`, `detail` and `margin` are optional.
+ * @returns The picture, with its size in pixels.
+ * @example
+ * ```ts
+ * import { svgOf } from "@johnmorrisdotca/tatemono-towers";
+ *
+ * const picture = svgOf("statue-of-liberty", { unit: 4 });
+ * console.log(picture.width, picture.height);
+ * ```
+ */
 export function svgOf(id: string, options: { unit: number; view?: ViewName | Angle; detail?: Detail; margin?: number }): Drawing {
   const landmark = landmarkOf(id);
   const { margin = 4 } = options;

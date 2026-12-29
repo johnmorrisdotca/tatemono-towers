@@ -1,4 +1,14 @@
-/** One surface: its colour in sRGB and how it takes the light. */
+/**
+ * One surface: its colour in sRGB and how it takes the light.
+ *
+ * @example
+ * ```ts
+ * import { type Material, MATERIALS } from "@johnmorrisdotca/tatemono-towers";
+ *
+ * const copper: Material = MATERIALS.copper;
+ * console.log(copper.color);
+ * ```
+ */
 export interface Material {
   color: string;
   roughness: number;
@@ -7,6 +17,16 @@ export interface Material {
 
 const of = (color: string, roughness = 0.85, metalness = 0): Material => ({ color, roughness, metalness });
 
+/**
+ * Every surface the landmarks are painted with, by name.
+ *
+ * @example
+ * ```ts
+ * import { MATERIALS } from "@johnmorrisdotca/tatemono-towers";
+ *
+ * console.log(MATERIALS.iron.color);
+ * ```
+ */
 export const MATERIALS = {
   copper: of("#6fb3a0", 0.7, 0.05),
   copperDark: of("#3f7569", 0.65, 0.08),
@@ -37,4 +57,15 @@ export const MATERIALS = {
   person: of("#c9d2dc", 0.8),
 } as const satisfies Record<string, Material>;
 
+/**
+ * The name of one surface in `MATERIALS`.
+ *
+ * @example
+ * ```ts
+ * import { MATERIALS, type MaterialName } from "@johnmorrisdotca/tatemono-towers";
+ *
+ * const name: MaterialName = "granite";
+ * console.log(MATERIALS[name].roughness);
+ * ```
+ */
 export type MaterialName = keyof typeof MATERIALS;
