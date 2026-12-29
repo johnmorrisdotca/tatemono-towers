@@ -1,6 +1,6 @@
 # Open sources looked at
 
-A short look on 2026-12-29 for shapes this package could start from. The rule: only public domain, CC0 or CC BY (with credit). Nothing marked non-commercial, no-derivatives or share-alike, nothing without a licence, nothing from paid model shops or map tiles. No downloaded code was run.
+A short look on 2026-12-29 for model files and drawings the first three landmarks could start from. The rule for copying a file: only public domain, CC0 or CC BY (with credit). Nothing marked non-commercial, no-derivatives or share-alike, nothing without a licence, nothing from paid model shops or map tiles. No downloaded code was run.
 
 | Source | Licence | Used | Why |
 | --- | --- | --- | --- |
@@ -35,4 +35,4 @@ Their front pages (README) and file lists were read on 2026-12-29. Nothing was c
 - `watsonbkeel/forbidden-city-3d` generates halls in code with no outside models. Nothing in it applies to these three.
 
 
-Other photographs were looked at to judge how each thing looks. No shape, outline or measurement was taken from those, and no photograph is in the repository.
+The other towers are traced from photographs and published papers. [NOTICE.md](../NOTICE.md) names each one, with its licence and what was taken from it. No photograph is in the package.
