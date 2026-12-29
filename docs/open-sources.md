@@ -20,5 +20,6 @@ A short look on 2026-12-29 for shapes this package could start from. The rule: o
 | `louistrue/eiffel-tower-ifc` | MPL-2.0 | No | Not looked into; the book is the source |
 | `FoundryLG/project-eiffel` | Apache-2.0 | No | Not looked into; the book is the source |
 | `hec-ovi/glb-buildings-skill`, `achrefelouafi/ProceduralBuildingsThreeJS`, `watsonbkeel/forbidden-city-3d` | MIT | No | Not looked into; no code or shapes taken |
+| HAER NY-138 photographs 227 and 228 (the full-size copy of the face), on Wikimedia Commons | Public domain | Yes | Traced: the statue's face, front and profile |
 
-Photographs were looked at to judge how each thing looks. No shape, outline or measurement was taken from them, and none is in the repository.
+Other photographs were looked at to judge how each thing looks. No shape, outline or measurement was taken from those, and no photograph is in the repository.
