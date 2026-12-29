@@ -71,7 +71,8 @@ export const MATERIALS = {
   cladding: of("#a9b3ba", 0.5, 0.45),
   shaft: of("#c9ccce", 0.85, 0.05),
   glassDeck: of("#4a4a4c", 0.06, 0.9),
-  limestone: of("#d2c8b2", 0.9),
+  limestone: of("#bfb3ad", 0.9),
+  glassSmoke: of("#7c828a", 0.08, 0.85),
   red: of("#b4483a", 0.6),
   concreteWarm: of("#b0aa9c", 0.95),
 } as const satisfies Record<string, Material>;
