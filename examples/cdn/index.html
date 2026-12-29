@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Eiffel Tower from a CDN</title>
+  </head>
+  <body>
+    <div id="landmark"></div>
+    <script type="module">
+      import { svgOf } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/tatemono-towers/+esm";
+      document.getElementById("landmark").innerHTML = svgOf("eiffel-tower", { unit: 1 }).svg;
+    </script>
+  </body>
+</html>
