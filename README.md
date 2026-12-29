@@ -78,11 +78,15 @@ The package is not on npm yet. Both work from the first release.
 | `shanghai-tower` | 632 m | Shanghai Tower | 上海タワー |
 | `canton-tower` | 604 m | Canton Tower | 広州塔 |
 | `makkah-clock-royal-tower` | 601 m | Makkah Clock Royal Tower | マッカ・ロイヤル・クロックタワー |
+| `ping-an-finance-center` | 599.1 m | Ping An Finance Center | 平安国際金融センター |
+| `lotte-world-tower` | 554.5 m (tip 555.7 m) | Lotte World Tower | ロッテワールドタワー |
 | `cn-tower` | 553.3 m | CN Tower | CNタワー |
 | `one-world-trade-center` | 541.3 m (tip 546.2 m) | One World Trade Center | ワン・ワールドトレードセンター |
+| `ostankino-tower` | 540.1 m | Ostankino Tower | オスタンキノ・タワー |
 | `taipei-101` | 508 m | Taipei 101 | 台北101 |
 | `shanghai-world-financial-center` | 492 m (tip 494.3 m) | Shanghai World Financial Center | 上海環球金融中心 |
 | `oriental-pearl-tower` | 468 m | Oriental Pearl Tower | 東方明珠電視塔 |
+| `lakhta-center` | 462 m | Lakhta Center | ラフタ・センター |
 | `petronas-towers` | 451.9 m | Petronas Towers | ペトロナスツインタワー |
 | `willis-tower` | 442.1 m (tip 527 m) | Willis Tower | ウィリス・タワー |
 | `empire-state-building` | 381 m (tip 443.2 m) | Empire State Building | エンパイアステートビル |

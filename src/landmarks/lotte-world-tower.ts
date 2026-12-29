@@ -232,16 +232,16 @@ export const lotteWorldTower: Landmark = {
   year: 2017,
   height: 555.7,
   heights: { architectural: 554.5, floor: 497.6 },
-  heightSource: { en: "CTBUH, the council that keeps tall-building records: 555.7 m to the tip, architectural height 554.5 m, highest floor 497.6 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで555.7m、建築物の高さ554.5m、最上階497.6m" },
+  heightSource: { en: "CTBUH, the council that keeps tall-building records: 555.7 m to the tip, architectural height 554.5 m, highest floor 497.6 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで555.7m、建築上の高さ554.5m、最上階497.6m" },
   shape: {
-    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージで作成（MITライセンス）" },
+    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from photographs by mauveine.kim (CC0) and kallerna (CC BY-SA 4.0), Wikimedia Commons; no image is included",
       ja: "mauveine.kim（CC0）とkallerna（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません",
     },
     basedOn: {
       en: "The 70 m square plan and its parted corners as published, outline, plant floors and crown from photographs, scaled to the published heights",
-      ja: "公表されている70m四方の平面と切り欠いた角を使い、輪郭、設備階、最上部は写真から取り、公表されている高さに合わせた",
+      ja: "公表されている70m四方の平面と切り欠いた角を使い、輪郭、設備階、最上部は写真から取り、公表されている高さに合わせています",
     },
   },
   tags: ["skyscraper", "glass", "asia"],

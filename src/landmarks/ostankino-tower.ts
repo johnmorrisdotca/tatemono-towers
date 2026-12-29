@@ -328,14 +328,14 @@ export const ostankinoTower: Landmark = {
   heights: { architectural: TOP, floor: 337 },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 540 m; 540.1 m with the pole, observation deck about 337 m", ja: "高層ビル・都市居住協議会（CTBUH）：540m。ポールを含めて540.1m、展望台は約337m" },
   shape: {
-    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージで作成（MITライセンス）" },
+    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from photographs by Sergey Pesterev (CC BY-SA 4.0), Pantsyrev (CC BY 3.0) and Kemal Kozbaev (CC BY-SA 4.0), Wikimedia Commons; no image is included",
       ja: "Sergey Pesterev（CC BY-SA 4.0）、Pantsyrev（CC BY 3.0）、Kemal Kozbaev（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません",
     },
     basedOn: {
       en: "The 60 m base and its ten legs as published; outline, windows, balconies, pods and mast from photographs, scaled to the published height",
-      ja: "公表されている直径60mの基部と10本の脚を使い、輪郭、窓、張り出し、展望部、アンテナは写真から取り、公表されている高さに合わせた",
+      ja: "公表されている直径60mの基部と10本の脚を使い、輪郭、窓、張り出し、展望部、アンテナは写真から取り、公表されている高さに合わせています",
     },
   },
   tags: ["tower", "concrete", "europe"],

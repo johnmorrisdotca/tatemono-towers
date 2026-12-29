@@ -324,14 +324,14 @@ export const pingAnFinanceCenter: Landmark = {
   heights: { architectural: TOP, floor: 555.6 },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 599.1 m to the top, highest floor 555.6 m", ja: "高層ビル・都市居住協議会（CTBUH）：最上部まで599.1m、最上階555.6m" },
   shape: {
-    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージで作成（MITライセンス）" },
+    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from photographs by Dinkun Chen (CC BY-SA 4.0), Wikimedia Commons; no image is included",
       ja: "Dinkun Chen（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません",
     },
     basedOn: {
       en: "Outline, super columns, braces, plant floors and crown from photographs, corrected for the camera's tilt and scaled to the published heights",
-      ja: "輪郭、太い柱、筋交い、設備階、最上部は写真から取り、カメラの傾きを直して公表されている高さに合わせた",
+      ja: "輪郭、太い柱、筋交い、設備階、最上部は写真から取り、カメラの傾きを直して公表されている高さに合わせています",
     },
   },
   tags: ["skyscraper", "steel", "glass", "asia"],

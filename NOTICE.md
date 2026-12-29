@@ -4,6 +4,10 @@ The code and the shapes of this package are under the MIT licence (see LICENSE).
 
 このパッケージのコードと形は、MITライセンスです（LICENSE を見てください）。ほかのプロジェクトのモデル、メッシュ、画像、コードは入っていません。実在の建物は、写真や図面をなぞって作ります。なぞった元の資料は、作者とライセンスを付けて下に示します。元の写真や図面は、パッケージに入っていません。
 
+Heights marked CTBUH are from The Skyscraper Center, the database of the Council on Vertical Urbanism (formerly CTBUH, the Council on Tall Buildings and Urban Habitat; renamed in October 2025).
+
+CTBUHと記した高さは、データベース「The Skyscraper Center」の数字です。運営する団体は、2025年10月にCouncil on Vertical Urbanism（旧称CTBUH、高層ビル・都市居住協議会）に名前を変えました。
+
 ## What each shape is made from / それぞれの形のもと
 
 **Statue of Liberty.** The folds of the robe are our own curves, read by eye from the four elevations of the statue in the measured drawings of the Historic American Engineering Record, National Park Service, HAER NY-138 (public domain, a work of the United States government), as scanned on Wikimedia Commons. The pedestal and fort are sized from the same set. The face is traced from two photographs of the full-size copper copy of the face that French coppersmiths made, both by Jet Lowe for the same record and both public domain: [the straight front view, NY-138-227](https://commons.wikimedia.org/wiki/File:STRAIGHT_ELEVATION_OF_FACE,_BUILT_BY_FRENCH_COPPERSMITH_IN_FULFILLING_THEIR_MASTERY_OF_SMITHING._-_Statue_of_Liberty,_Liberty_Island,_Manhattan,_New_York,_New_York_County,_NY_HAER_NY,31-NEYO,89-227.tif) (outline, brows, lids, nostrils, lips and jaw) and [the profile, NY-138-228](https://commons.wikimedia.org/wiki/File:PROFILE_OF_THE_FACE,_IN_THE_MUSEUM._-_Statue_of_Liberty,_Liberty_Island,_Manhattan,_New_York,_New_York_County,_NY_HAER_NY,31-NEYO,89-228.tif). The depth between those lines is our own modelling, as are the rest of the head, the arms, hands, feet, torch, crown and tablet. No photograph is in the package. The heights (92.99 m from the ground, 46.05 m for the statue) are the National Park Service's.

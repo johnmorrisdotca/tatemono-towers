@@ -194,14 +194,14 @@ export const lakhtaCenter: Landmark = {
   heights: { architectural: TOP, floor: 357 },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 462 m to the tip, observation deck and highest floor 357 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで462m、展望台と最上階は357m" },
   shape: {
-    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージで作成（MITライセンス）" },
+    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from photographs by Florstein (Telegram: WikiPhoto.Space) and Ad Meskens (CC BY-SA 4.0), Wikimedia Commons; no image is included",
       ja: "Florstein（Telegram: WikiPhoto.Space）とAd Meskens（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません",
     },
     basedOn: {
       en: "The five wings and the quarter turn as published; outline, edges and spire from photographs, scaled to the published height",
-      ja: "公表されている5つの翼と90度のねじれを使い、輪郭、稜線、尖塔は写真から取り、公表されている高さに合わせた",
+      ja: "公表されている5つの翼と90度のねじれを使い、輪郭、稜線、尖塔は写真から取り、公表されている高さに合わせています",
     },
   },
   tags: ["skyscraper", "glass", "twisted", "europe"],
