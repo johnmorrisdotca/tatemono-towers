@@ -268,9 +268,9 @@ export const orientalPearlTower: Landmark = {
   heights: { architectural: 468, floor: 342 },
   heightSource: { en: "CTBUH: 468 m to the tip, highest floor 342 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで468m、最上階342m" },
   shape: {
-    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージで作成（MITライセンス）" },
+    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: { en: "Traced from photographs by Balon Greyjoy and Gary Todd (CC0), Jakub Hałun (CC BY-SA 3.0) and Tim Sheerman-Chase (CC BY 2.0), Wikimedia Commons; no image is included", ja: "Balon GreyjoyとGary Todd（CC0）、Jakub Hałun（CC BY-SA 3.0）、Tim Sheerman-Chase（CC BY 2.0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません" },
-    basedOn: { en: "Columns, legs, spheres, decks and mast from photographs, scaled to the published heights and sphere sizes", ja: "柱、脚、球体、展望台、アンテナは写真から取り、公表されている高さと球の大きさに合わせた" },
+    basedOn: { en: "Columns, legs, spheres, decks and mast from photographs, scaled to the published heights and sphere sizes", ja: "柱、脚、球体、展望台、アンテナは写真から取り、公表されている高さと球の大きさに合わせています" },
   },
   tags: ["tower", "spheres", "asia"],
   build,

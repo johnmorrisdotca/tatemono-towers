@@ -8,7 +8,7 @@ export const TEXTS = {
     what: "Real towers and buildings, to scale",
     description: "Burj Khalifa, Tokyo Skytree, the Eiffel Tower and more in metres, as 3D models and to-scale drawings you can put in your own page.",
   },
-  ja: { name: "建物 Tatemono Towers", what: "実物の塔や建物を、同じ縮尺で", description: "ブルジュ・ハリファ、東京スカイツリー、エッフェル塔などを、メートル単位の3Dモデルと縮尺どおりの図にしました。自分のページにも置けます。" },
+  ja: { name: "建物 Tatemono Towers", what: "実在の塔や建物を、同じ縮尺で", description: "ブルジュ・ハリファ、東京スカイツリー、エッフェル塔などを、メートル単位の3Dモデルと縮尺どおりの図にしました。自分のページにも置けます。" },
 };
 
 export const WORDS = {
@@ -63,7 +63,7 @@ export const WORDS = {
     preview: "Preview",
   },
   ja: {
-    pitch: "実物の塔や建物を、メートル単位の3Dモデルと縮尺どおりの図にしました。",
+    pitch: "実在の塔や建物を、メートル単位の3Dモデルと縮尺どおりの図にしました。",
     name: "「建物」は、家やビルなど、建てられた物のことです。",
     nameLink: "名前について",
     lineupTab: "並べて比べる",
@@ -87,10 +87,10 @@ export const WORDS = {
     finished: "完成",
     licence: "ライセンス",
     credit: "クレジット",
-    basedOn: "もとにしたもの",
+    basedOn: "形のもと",
     heightFrom: "高さの出典",
     lineupLede: "すべて同じ縮尺です。身長1.8mの人も並んでいます。",
-    fit: "表示する高さ",
+    fit: "表示する高さの上限",
     leftOut: "小さいものが見えるように、これより高いものは外しています。",
     sideways: "横にスクロールすると、ほかの建物も見られます。",
     show: "表示",
@@ -100,12 +100,12 @@ export const WORDS = {
     find: "塔や建物を検索",
     towers: "塔",
     skyscrapers: "超高層ビル",
-    monuments: "記念物",
+    monuments: "モニュメント",
     others: "見本",
     kind: "種類",
     person: "人",
     sourcesLede: "それぞれの形のもとになった資料と、高さの出典です。",
-    rule: "形はすべて、このパッケージで作りました。実物の写真や図面をなぞったものと、独自のデザインがあります。",
+    rule: "形はすべて、このパッケージのために作ったものです。実物の写真や図面をなぞったものと、独自のデザインがあります。",
     notice: "出典とライセンス",
     looked: "調べた公開資料",
     guides: "ガイド",
@@ -119,7 +119,7 @@ export type Word = keyof (typeof WORDS)["en"];
 
 export const CREDITS = {
   en: "Shapes made for this package: traced from pictures and drawings of the real buildings, or our own designs.",
-  ja: "形は、実物の建物の写真や図面をなぞったものと、独自のデザインです。",
+  ja: "形には、実物の建物の写真や図面をなぞったものと、独自のデザインがあります。",
 };
 
 export const VIEW_WORDS = [
