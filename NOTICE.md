@@ -26,6 +26,10 @@ The code and the shapes of this package are under the MIT licence (see LICENSE).
 
 **東京スカイツリー。** 輪郭、鉄骨の組み方、アンテナの段とその高さは、Kakidai撮影の[写真](https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_2014_%E2%85%A2.jpg)（CC BY-SA 3.0）をなぞりました。2つの展望台、アンテナの足場、鉄骨のつなぎ目は、Alexey laa撮影の[写真](https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_%281%29.JPG)（CC BY-SA 3.0）をなぞりました。平面が三角形から円に変わる形と、中の芯の部分は独自に作りました。高さは[ウィキペディア英語版](https://en.wikipedia.org/wiki/Tokyo_Skytree)の数字です。
 
+**Willis Tower.** The nine tubes and where each stops follow the published description ([Wikipedia](https://en.wikipedia.org/wiki/Willis_Tower)), which also gives the heights. The black plant floors, the columns, the antennas, the glass boxes on the 103rd floor and the foot are traced from [this photograph](https://commons.wikimedia.org/wiki/File:Sears_Tower,_Wacker_Drive_and_Jackson_Boulevard,_Chicago,_IL_-_54189600901.jpg) by w_lemay (CC BY-SA 2.0), [Willis Tower (Chicago) 30.05.2015](https://commons.wikimedia.org/wiki/File:Willis_Tower_%28Chicago%29_30.05.2015.JPG) by Potro (CC BY-SA 4.0) and [the view from the John Hancock Center](https://commons.wikimedia.org/wiki/File:Chicago_-_View_of_Sears_Tower_Willis_Tower_from_John_Hancock_Center-B.jpg) by Harshil Shah, retouched by JonnyNord (CC BY-SA 2.0). The podium is much simpler than the real one.
+
+**ウィリス・タワー。** 9本の筒の並びと、それぞれが止まる高さは、公開されている説明（[ウィキペディア英語版](https://en.wikipedia.org/wiki/Willis_Tower)）によります。高さの数字も同じ記事のものです。黒い設備階、柱、アンテナ、103階のガラスの箱、足もとは、w_lemay撮影の[写真](https://commons.wikimedia.org/wiki/File:Sears_Tower,_Wacker_Drive_and_Jackson_Boulevard,_Chicago,_IL_-_54189600901.jpg)（CC BY-SA 2.0）、Potro撮影の[写真](https://commons.wikimedia.org/wiki/File:Willis_Tower_%28Chicago%29_30.05.2015.JPG)（CC BY-SA 4.0）、Harshil Shah撮影（JonnyNordが修整）の[写真](https://commons.wikimedia.org/wiki/File:Chicago_-_View_of_Sears_Tower_Willis_Tower_from_John_Hancock_Center-B.jpg)（CC BY-SA 2.0）をなぞりました。低層の建物は、実物よりずっと簡単にしています。
+
 **Ten-storey building and the person.** Our own designs.
 
 **10階建てのビルと人。** 独自のデザインです。
