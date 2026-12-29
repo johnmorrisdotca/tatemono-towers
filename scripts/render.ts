@@ -88,7 +88,8 @@ window.shoot = (shot) => {
     camera.position.copy(centre).addScaledVector(toward, far);
   }
   if (shot.from) {
-    camera = new THREE.PerspectiveCamera(shot.fov ?? 30, aspect, 1, 20000);
+    // the near plane follows how far off the camera stands, so that faces a little apart do not flicker through each other
+    camera = new THREE.PerspectiveCamera(shot.fov ?? 30, aspect, Math.max(1, centre.distanceTo(new THREE.Vector3(...shot.from)) / 40), 20000);
     camera.position.set(...shot.from);
   }
   camera.lookAt(centre);
