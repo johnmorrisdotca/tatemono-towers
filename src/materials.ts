@@ -32,6 +32,7 @@ export const MATERIALS = {
   copperDark: of("#538f7b", 0.65, 0.08),
   letter: of("#457868", 0.65, 0.08),
   gilt: of("#f0bd45", 0.35, 0.4),
+  giltOld: of("#b59249", 0.42, 0.45),
   granite: of("#bdad9c"),
   graniteRough: of("#a89887", 0.95),
   graniteDark: of("#6d6156"),
@@ -83,7 +84,7 @@ export const MATERIALS = {
   anstonShade: of("#96794f", 0.9),
   slateIron: of("#596170", 0.55, 0.3),
   clockBlue: of("#152a63", 0.5, 0.1),
-  opal: of("#e8eae6", 0.35),
+  opal: of("#c2ccd4", 0.35),
   enamelGreen: of("#2f6b4c", 0.45, 0.1),
   // the two colours of a tower painted for aircraft to see
   towerOrange: of("#f4500c", 0.55, 0.05),
