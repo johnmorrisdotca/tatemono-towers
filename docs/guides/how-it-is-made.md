@@ -2,7 +2,7 @@
 title: How the shapes are made
 section: explanation
 order: 3
-description: One description gives the 3D model and the drawing, and every shape comes from a source that anyone may use.
+description: One description gives the 3D model and the drawing, and every shape says what it was traced from.
 ---
 
 ## One description, two outputs
