@@ -79,8 +79,11 @@ export const MATERIALS = {
   glassSmoke: of("#7c828a", 0.08, 0.85),
   red: of("#b4483a", 0.6),
   concreteWarm: of("#b0aa9c", 0.95),
-  stoneTan: of("#c2a78a", 0.85),
-  stoneBrown: of("#8a6a5f", 0.7, 0.05),
+  stoneTan: of("#a9876b", 0.85),
+  stoneBrown: of("#7a5148", 0.7, 0.05),
+  bandStone: of("#533a39", 0.75),
+  enamelNavy: of("#18244a", 0.45, 0.05),
+  ivory: of("#e6dcb6", 0.55),
   glassRuby: of("#a23862", 0.08, 0.7),
   // the light forms: flat colours, matched to what the full faces look like from far off
   farBronze: of("#4a4540", 0.8),
@@ -100,7 +103,8 @@ export const MATERIALS = {
   farNavy: of("#26477b", 0.8),
   farNavyLine: of("#405f96", 0.8),
   farStone: of("#cbb29a", 0.85),
-  farBrown: of("#96796a", 0.8),
+  farBrown: of("#82594f", 0.8),
+  farSandstone: of("#a98d75", 0.85),
   farJade: of("#6f948f", 0.8),
   farRuby: of("#a2506f", 0.8),
 } as const satisfies Record<string, Material>;
