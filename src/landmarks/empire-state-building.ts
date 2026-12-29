@@ -3,7 +3,7 @@
 // The massing and its levels are traced from the architects' isometric drawing, the windows and the mast from photographs (NOTICE.md).
 // Looking at the front (the south face, on 33rd Street), Fifth Avenue is to the right.
 import { Builder, type Mesh } from "../mesh.ts";
-import { mast, roundLattice } from "../parts/facade.ts";
+import { mast, roundLattice, striped } from "../parts/facade.ts";
 import type { Detail, Landmark } from "../types.ts";
 import { hash, type Vec3 } from "../vec.ts";
 
@@ -44,11 +44,13 @@ function windows(out: Builder, face: Face, detail: Detail, seed: number, crown =
   const high = (to - from) / floors;
   for (let g = 0; g < groups; g++) {
     const left = start + g * (pair + gap);
+    if (!full) {
+      // far off, a pair of strips reads as one, dotted by its windows and the metal under them
+      const quad = (s0: number, s1: number): [Vec3, Vec3, Vec3, Vec3] => [on(s0, from, 0.3), on(s1, from, 0.3), on(s1, to, 0.3), on(s0, to, 0.3)];
+      striped(out, quad(left + 0.25, left + pair - 0.25), { glass: "farWindow", line: "farSlateLine", share: 0.4 }, Math.max(1, Math.round((to - from) / (FLOOR * 2.4))));
+      continue;
+    }
     for (const s of [left, left + strip + mullion]) {
-      if (!full) {
-        out.pane("glassSmoke", on(s, from, 0.3), step(strip), [0, to - from, 0]);
-        continue;
-      }
       for (let f = 0; f < floors; f++) {
         const y = from + f * high;
         out.pane("glassSmoke", on(s, y + high * 0.42, 0.06), step(strip), [0, high * 0.58, 0], 0.82 + 0.3 * hash(seed + g, f, Math.round(s)));
@@ -75,7 +77,7 @@ function windows(out: Builder, face: Face, detail: Detail, seed: number, crown =
 
 /** A block of wall from x0 to x1 and z0 to z1 between two heights, its roof and coping, and the windows on all four sides. */
 function block(out: Builder, x0: number, x1: number, z0: number, z1: number, from: number, to: number, detail: Detail, seed: number, sides = "fblr", crown = false): void {
-  out.box("limestone", [x0, from, z0], [x1, to, z1], 1, "-y +y");
+  out.box(detail === "full" ? "limestone" : "farLimestone", [x0, from, z0], [x1, to, z1], 1, "-y +y");
   out.quad("roof", [x0, to - 0.02, z1], [x1, to - 0.02, z1], [x1, to - 0.02, z0], [x0, to - 0.02, z0]);
   const faces: Readonly<Record<string, Face>> = {
     f: { at: [x0, 0, z1], along: [1, 0, 0], wide: x1 - x0, from, to: to - 1.2, out: [0, 0, 1] },
