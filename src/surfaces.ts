@@ -117,6 +117,21 @@ const MARBLE: Surface = {
 }`,
 };
 
+// dressed marble in level courses two feet high, block beside block, no two quite the same tone
+const ASHLAR: Surface = {
+  colour: `{
+  float course = vAt.y / 0.61;
+  float along = (vAt.x + vAt.z) / 1.5 + hashAt(vec3(floor(course), 3.0, 9.0)) * 3.0;
+  float foot = fwidth(course);
+  float near = min(1.0, 0.45 / max(foot, 0.001));
+  float block = hashAt(vec3(floor(course), floor(along), 8.0)) - 0.5;
+  float joint = max((1.0 - smoothstep(0.0, max(0.07, foot), 0.5 - abs(fract(course) - 0.5))) * min(1.0, 0.1 / max(foot, 0.001)),
+                    (1.0 - smoothstep(0.0, max(0.03, fwidth(along)), 0.5 - abs(fract(along) - 0.5))) * min(1.0, 0.05 / max(fwidth(along), 0.001)));
+  float stain = smoothstep(0.5, 0.85, fine(vec3(vAt.x * 0.5, vAt.y * 0.04, vAt.z * 0.5)));
+  diffuseColor.rgb *= 1.0 + block * 0.19 * near + (fine(vAt * 0.17) - 0.5) * 0.1 - joint * 0.2 - stain * 0.07;
+}`,
+};
+
 /** A pane of glass, with so many of its rooms showing a blind, and how bright that blind is. */
 const glass = (share: number, blind: number): Surface => ({
   // no two panes of a real wall lie quite flat together, so each takes a slightly different piece of the sky; where a pane is only a pixel or two
@@ -150,6 +165,8 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   marble: MARBLE,
   marbleShade: MARBLE,
   marbleColumn: MARBLE,
+  obelisk: ASHLAR,
+  obeliskLower: ASHLAR,
   copper: PATINA,
   copperDark: PATINA,
   letter: PATINA,
