@@ -74,7 +74,7 @@ export function curtainWall(out: Builder, wall: Wall): void {
 					// a line that hardly stands out is a strip, not a box
 					const lift = scale(faceOut, band.depth);
 					const rise: Vec3 = [0, band.height, 0];
-					const a = sub(add(corner(t, 0), lift), scale(rise, 0.5));
+					const a = sub(add(corner(t, 0), lift), scale(rise, from === 0 && f === 0 ? 0 : 0.5));
 					out.pane(band.material, a, sub(corner(t, 1), corner(t, 0)), rise);
 					continue;
 				}
