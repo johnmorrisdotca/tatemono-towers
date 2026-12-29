@@ -1,5 +1,5 @@
 // The Washington Monument: a marble shaft 55 ft 1 1/2 in square at the foot and 34 ft 5 1/2 in square 500 ft up (the National Park Service's figures), under a
-// pyramid 55 ft high; the marble changes shade where building stopped, about 152 ft up. The courses, the pyramid's windows and red lamps, the glass screening
+// pyramid 55 ft high; the marble changes shade where building stopped, about 152 ft up, with a few darker courses just above (measured from the photographs). The courses, the pyramid's windows and red lamps, the glass screening
 // room at the east door and the ring of fifty flags are traced from photographs on Wikimedia Commons (Greyfiveys, "Washington Monument 2022"; Iswzo,
 // "Washington Monument in 2017, NW side"). The east face, with the door, is towards +z.
 import type { MaterialName } from "../materials.ts";
@@ -9,8 +9,8 @@ import { hash, type Vec3 } from "../vec.ts";
 import { turned } from "./masonry.ts";
 
 const HEIGHT = 169.046;
-/** The top of the shaft, and the height at which the marble changes. */
-const [SHOULDER, CHANGE] = [152.29, 46.3];
+/** The top of the shaft, the height at which the marble changes, and the top of the darker courses just above the change. */
+const [SHOULDER, CHANGE, BAND] = [152.29, 46.3, 51.5];
 /** Half the width of the shaft at the ground and at its top. */
 const [FOOT, NECK] = [8.4, 5.25];
 /** The height of one course of marble. */
@@ -39,8 +39,8 @@ function patch(d: Draw, side: number, material: MaterialName, u: number, y: numb
 function shaft(d: Draw): void {
   const step = d.full ? COURSE : 7;
   for (let side = 0; side < 4; side++) {
-    for (const [from, to, material] of [[0, CHANGE, "obeliskLower"], [CHANGE, SHOULDER, "obelisk"]] as const) {
-      const rows = Math.round((to - from) / step);
+    for (const [from, to, material] of [[0, CHANGE, "obeliskLower"], [CHANGE, BAND, "obeliskBand"], [BAND, SHOULDER, "obelisk"]] as const) {
+      const rows = Math.max(1, Math.round((to - from) / step));
       for (let i = 0; i < rows; i++) strip(d, side, material, from + ((to - from) * i) / rows, from + ((to - from) * (i + 1)) / rows, 0.975 + 0.05 * hash(i, side, from));
     }
     const slabs = d.full ? 13 : 2;
