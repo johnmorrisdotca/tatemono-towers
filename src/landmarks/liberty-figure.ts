@@ -6,6 +6,7 @@ import type { Builder } from "../mesh.ts";
 import type { Detail } from "../types.ts";
 import { add, cross, dot, scale, sub, unit, type Vec3 } from "../vec.ts";
 import { at, band, LIFT, patina, robe, sleeves } from "./liberty-drapery.ts";
+import { FACE_X, face, facePlanes, faceWidth } from "./liberty-face.ts";
 import { ball, cut, egg, type Field, join, type Knot, rod, type Skin, skinField } from "./liberty-sculpt.ts";
 
 export { LIFT };
@@ -22,37 +23,7 @@ function put(out: Builder, skin: Skin, material: MaterialName = "copper"): void 
   for (const i of skin.indices) group.indices.push(base + i);
 }
 
-/** The middle of the face, a little to the viewer's right of the pedestal's middle. */
-const FACE_X = 0.41;
-
 // Everything paired is described once, at `au`, the distance from the middle of the face.
-/** A smooth rod through a few knots. */
-function curve(knots: readonly Knot[], pieces = 4): Field {
-  const last = knots.length - 1;
-  const p = (i: number): Knot => knots[Math.max(0, Math.min(last, i))]!;
-  return rod(
-    Array.from({ length: last * pieces + 1 }, (_, n) => {
-      const i = Math.min(last - 1, Math.floor(n / pieces));
-      const f = n / pieces - i;
-      return p(i).map((b, k) => {
-        const [a, c, d] = [p(i - 1)[k]!, p(i + 1)[k]!, p(i + 2)[k]!];
-        return 0.5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f * f + (3 * b - 3 * c + d - a) * f * f * f);
-      }) as unknown as Knot;
-    }),
-    0.35,
-  );
-}
-
-// level brows, a heavy upper lid and a lighter lower one, round an open eye with no pupil
-const BROW = curve([[0.1, 75.08, 3.14, 0.09], [0.36, 75.12, 3.2, 0.095], [0.68, 75.11, 3.15, 0.09], [0.96, 75.04, 2.98, 0.075], [1.1, 74.94, 2.82, 0.06]]);
-const UPPER_LID = curve([[0.22, 74.66, 3.04, 0.05], [0.37, 74.81, 3.12, 0.078], [0.57, 74.865, 3.145, 0.085], [0.77, 74.82, 3.1, 0.078], [0.93, 74.69, 2.98, 0.05]]);
-const LOWER_LID = curve([[0.22, 74.66, 3.04, 0.045], [0.39, 74.575, 3.095, 0.05], [0.57, 74.55, 3.115, 0.052], [0.76, 74.58, 3.07, 0.05], [0.93, 74.69, 2.98, 0.045]]);
-// straight from the brow to the tip
-const NOSE = rod([[0, 75.12, 3.12, 0.12], [0, 74.6, 3.33, 0.13], [0, 74.08, 3.52, 0.165]]);
-const UPPER_LIP = curve([[0, 73.45, 3.3, 0.105], [0.14, 73.475, 3.3, 0.11], [0.3, 73.43, 3.22, 0.09], [0.47, 73.35, 3.08, 0.04]], 10);
-const LOWER_LIP = curve([[0, 73.262, 3.27, 0.122], [0.16, 73.265, 3.25, 0.115], [0.32, 73.3, 3.17, 0.082], [0.47, 73.345, 3.07, 0.035]], 10);
-/** The height of the line between the lips: level, the corners a little down. */
-const lipLine = (au: number): number => 73.368 + 0.012 * Math.exp(-(((au - 0.13) / 0.1) ** 2)) - 0.04 * (au / 0.47) ** 2;
 const NECK = rod([[0, 70.0, 0.9, 1.35], [0, 71.5, 1.3, 1.04], [0, 72.6, 1.6, 0.95], [0, 73.6, 1.8, 0.95]]);
 const LOCK = rod([[1.05, 73.9, 0.95, 0.34], [1.27, 72.6, 1.0, 0.37], [1.38, 71.6, 1.3, 0.33], [1.68, 70.7, 1.75, 0.27], [2.0, 69.9, 2.1, 0.13]]);
 
@@ -66,6 +37,8 @@ function hairAt(au: number, h: number, z: number): number {
   // open for the face, and for the neck below the jaw
   d = cut(d, Math.max(h - hairline(au), au - 1.24, 1.55 - z), 0.14);
   d = cut(d, Math.max(h - 73.5, au - 1.15, 0.25 - z), 0.12);
+  // filled out to the foot of the crown
+  d = join(d, egg(au, h, z, 0, 75.8, 1.2, 1.78, 0.48, 1.7), 0.25);
   return join(d, egg(au, h, z, 0, 73.95, -0.22, 0.98, 0.86, 0.8), 0.14);
 }
 
@@ -84,18 +57,8 @@ const headField = (full: boolean): Field => (x, h, z) => {
   d = join(d, ball(au, h, z, 0.6, 74.0, 2.58, 0.5), 0.45);
   d = join(d, egg(u, h, z, 0, 75.45, 2.45, 1.08, 0.62, 0.73), 0.3);
   d = join(d, NECK(u, h, z), 0.18);
-  if (full && z > 2.0 && h > 72.6 && h < 75.7 && au < 1.55) {
-    d = join(d, BROW(au, h, z), 0.26);
-    // a socket under each brow, the ball of the eye in it, and the two lids lying on the ball
-    d = cut(d, egg(au, h, z, 0.57, 74.73, 3.36, 0.47, 0.28, 0.36), 0.16);
-    d = join(d, egg(au, h, z, 0.57, 74.71, 2.72, 0.42, 0.3, 0.43), 0.05);
-    d = join(d, UPPER_LID(au, h, z), 0.055);
-    d = join(d, LOWER_LID(au, h, z), 0.055);
-    d = join(d, NOSE(au, h, z), 0.13);
-    d = join(d, join(ball(u, h, z, 0, 74.06, 3.5, 0.18), ball(au, h, z, 0.17, 74.0, 3.33, 0.12), 0.18), 0.08);
-    // full lips, closed: they meet in a soft crease
-    d = join(d, join(UPPER_LIP(au, h, z), LOWER_LIP(au, h, z), 0.07), 0.1);
-  }
+  // close up, the face has a surface of its own: the head stays behind it
+  if (full && z > 1.4 && h > 72.6 && h < 75.8 && au < 1.3) d = cut(d, Math.max(facePlanes(au, h) - 0.24 - z, au - faceWidth(h) - 0.12, 72.7 - h, h - 75.7), 0.12);
   let hair = hairAt(au, h, z);
   if (full && hair < 0.4) hair += waves(au, h, z);
   d = join(d, hair, 0.07);
@@ -104,25 +67,42 @@ const headField = (full: boolean): Field => (x, h, z) => {
   return d;
 };
 
-/** The lids' edges, the line of the lips, the brows and the hollows of the hair are a little darker, fading at their edges. */
-function facePaint([x, h, z]: Vec3): number {
+/** The hollows between the waves of hair are a little darker. */
+function hairPaint([x, h, z]: Vec3): number {
   const au = Math.abs(x - FACE_X);
-  const near = (d: number, wide: number): number => Math.max(0, Math.min(1, 1 - d / wide));
-  if (hairAt(au, h, z) < 0.09) return 0.99 - 0.12 * Math.max(0, -waves(au, h, z) / 0.052);
-  if (z < 2.6) return 1;
-  const eye = au > 0.24 && au < 0.91;
-  // under the upper lid a shadow, above the lower one a finer one
-  const lids = eye ? 0.26 * (h < 74.86 ? near(Math.abs(UPPER_LID(au, h, z) - 0.015), 0.045) : 0) + 0.12 * (h > 74.55 ? near(Math.abs(LOWER_LID(au, h, z) - 0.01), 0.035) : 0) : 0;
-  const mouth = au < 0.47 ? 0.3 * near(Math.abs(h - lipLine(au)), 0.045) * near(au - 0.4, 0.07) : 0;
-  const lips = 0.07 * near(Math.min(UPPER_LIP(au, h, z), LOWER_LIP(au, h, z)), 0.04);
-  const brows = 0.1 * near(BROW(au, h, z), 0.08) * near(75.1 - h, 0.1);
-  const nostrils = 0.2 * near(Math.hypot(au - 0.12, h - 73.9, z - 3.42) - 0.05, 0.07);
-  return 1 - lids - mouth - lips - brows - nostrils;
+  return hairAt(au, h, z) < 0.09 ? 0.99 - 0.12 * Math.max(0, -waves(au, h, z) / 0.052) : 1;
 }
 
+/** The thick roll of combed hair round the forehead and down past each temple, [distance from the middle, height]. */
+const ROLL: readonly (readonly [number, number])[] = [[0.02, 75.76], [0.34, 75.76], [0.68, 75.62], [0.98, 75.36], [1.18, 75.02], [1.27, 74.62], [1.27, 74.22], [1.22, 73.9]];
+
 function head(out: Builder, full: boolean): void {
-  const face = { min: [FACE_X - 1.22, 72.75, 2.4], max: [FACE_X + 1.22, 75.95, 3.9], cell: 0.033 } as const;
-  put(out, skinField(headField(full), [-2.1, 69.4, -1.25], [2.95, 77.55, 4.0], full ? 0.062 : 0.46, full ? facePaint : undefined, full ? 38000 : 230, full ? { ...face, min: [...face.min], max: [...face.max] } : undefined));
+  put(out, skinField(headField(full), [-2.1, 69.4, -1.25], [2.95, 77.55, 4.0], full ? 0.072 : 0.46, full ? hairPaint : undefined, full ? 17000 : 230));
+  if (!full) return;
+  face(out);
+  // one roll from temple to temple, over the forehead
+  const half = Array.from({ length: 29 }, (_, i): [number, number] => {
+    const k = Math.min(ROLL.length - 2, Math.floor(i / 4));
+    const f = i / 4 - k;
+    return [ROLL[k]![0] + (ROLL[k + 1]![0] - ROLL[k]![0]) * f, ROLL[k]![1] + (ROLL[k + 1]![1] - ROLL[k]![1]) * f];
+  });
+  const line = [...half.slice(1).map(([au, h]): [number, number] => [-au, h]).reverse(), ...half].map(([u, h]) => at(FACE_X + u, h, facePlanes(Math.abs(u), h) - 0.04));
+  band(out, line, (v) => 0.12 + 0.24 * Math.min(v, 1 - v), 14, 0.09);
+  // the edge of the dress round the neck
+  // a flat hem: [how far out from the neck, how far down]
+  const hem = (
+    [
+      [-0.1, 0.04],
+      [0.05, 0],
+      [0.14, -0.2],
+    ] as const
+  ).map(([wider, drop]) =>
+    Array.from({ length: 49 }, (_, i): Vec3 => {
+      const a = (i / 48) * Math.PI * 2;
+      return at(FACE_X + (1.1 + wider) * Math.sin(a), 71.95 - 0.5 * Math.max(0, Math.cos(a)) ** 2 + drop, 1.3 + (1.12 + wider) * Math.cos(a));
+    }),
+  );
+  out.skin("copper", hem, { closed: false, flip: true, shade: (row) => (row === 2 ? 0.9 : 1) });
 }
 
 /** A hand: a palm spreading from the wrist to four knuckles, and fingers and thumb of their own, each with its joints. */
@@ -163,7 +143,7 @@ function rightArm(out: Builder, full: boolean): void {
   });
   const thumb = [round(168, 82.0, 0.82, 0.34), round(-150, 82.75, 0.9, 0.3), round(-118, 83.3, 0.82, 0.23), round(-84, 83.65, 0.74, 0.17)];
   const grasp = hand([-4.5, 81.45, 5.95, 0.46], fingers, thumb, full);
-  put(out, skinField((x, h, z) => (h > 80.2 ? join(arm(x, h, z), grasp(x, h, z), 0.2) : arm(x, h, z)), [-6.4, 71.0, 0.5], [-3.0, 84.2, 8.2], full ? 0.085 : 0.5, undefined, full ? 8500 : 120));
+  put(out, skinField((x, h, z) => (h > 80.2 ? join(arm(x, h, z), grasp(x, h, z), 0.2) : arm(x, h, z)), [-6.4, 71.0, 0.5], [-3.0, 84.2, 8.2], full ? 0.085 : 0.5, undefined, full ? 6500 : 120));
 }
 
 const TABLET: Vec3 = [7.55, 64.35, 1.0];
@@ -188,7 +168,7 @@ function leftArm(out: Builder, full: boolean): void {
   const wrist = knot(w - 0.6, -2.15, -t - 0.55, 0.44);
   const forearm = rod([[5.3, 63.0, -1.55, 0.86], [6.1, 62.6, -1.05, 0.79], [7.2, 62.2, -0.15, 0.55], [wrist[0], wrist[1], wrist[2], 0.43]]);
   const grasp = hand(wrist, fingers, thumb, full);
-  put(out, skinField((x, h, z) => join(forearm(x, h, z), grasp(x, h, z), 0.16), [4.2, 60.4, -2.6], [10.4, 65.8, 3.6], full ? 0.08 : 0.5, undefined, full ? 6500 : 90));
+  put(out, skinField((x, h, z) => join(forearm(x, h, z), grasp(x, h, z), 0.16), [4.2, 60.4, -2.6], [10.4, 65.8, 3.6], full ? 0.08 : 0.5, undefined, full ? 4800 : 90));
 }
 
 /** The left foot forward in its sandal, and the sole and heel of the right, raised behind as she steps out of the broken chain. */
@@ -212,7 +192,7 @@ function feet(out: Builder): void {
     }),
     [[1.75, 43.64, 3.7, 0.46], [1.86, 43.6, 5.2, 0.6], [1.95, 43.6, 6.38, 0.42]],
   );
-  put(out, skinField(left, [0.7, 43.3, 2.5], [3.2, 46.5, 6.9], 0.085, undefined, 3500));
+  put(out, skinField(left, [0.7, 43.3, 2.5], [3.2, 46.5, 6.9], 0.085, undefined, 2600));
   const right = foot(
     [[-3.0, 46.1, -4.1, 0.7], [-3.35, 45.55, -5.0, 0.56], [-3.75, 44.7, -4.75, 0.5], [-4.05, 44.05, -4.2, 0.46]],
     [0, 1, 2, 3, 4].map((i): Knot[] => {
@@ -222,7 +202,7 @@ function feet(out: Builder): void {
     }),
     [[-3.15, 45.3, -5.7, 0.5], [-3.55, 44.55, -5.3, 0.56], [-4.0, 43.75, -4.35, 0.66], [-4.05, 43.62, -3.1, 0.48]],
   );
-  put(out, skinField(right, [-5.6, 43.2, -6.6], [-1.6, 47.1, -2.4], 0.085, undefined, 4500));
+  put(out, skinField(right, [-5.6, 43.2, -6.6], [-1.6, 47.1, -2.4], 0.085, undefined, 3200));
   // the sandal's straps, lying close over the instep, and the thong between the toes
   const strap = (points: readonly Vec3[]): void => band(out, points.map(([x, h, z]) => at(x, h, z)), () => 0.07, 6);
   const arc = (x: number, h: number, z: number, wide: number, high: number): Vec3[] => Array.from({ length: 15 }, (_, i) => [x - wide * Math.cos((i / 14) * Math.PI), h + high * Math.sin((i / 14) * Math.PI) ** 0.65, z]);

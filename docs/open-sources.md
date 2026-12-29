@@ -22,6 +22,7 @@ A short look on 2026-12-29 for shapes this package could start from. The rule: o
 | `hec-ovi/glb-buildings-skill` | MIT | Ideas only | See below |
 | `achrefelouafi/ProceduralBuildingsThreeJS` | MIT | Ideas only | See below |
 | `watsonbkeel/forbidden-city-3d` | MIT | Ideas only | See below |
+| HAER NY-138 photographs 227 and 228 (the full-size copy of the face), on Wikimedia Commons | Public domain | Yes | Traced: the statue's face, front and profile |
 
 ## The five repositories
 
@@ -33,4 +34,5 @@ Their front pages (README) and file lists were read on 2026-12-29. Nothing was c
 - `achrefelouafi/ProceduralBuildingsThreeJS` repeats facade modules along each wall. Our ten-storey building repeats bays the same plain way.
 - `watsonbkeel/forbidden-city-3d` generates halls in code with no outside models. Nothing in it applies to these three.
 
-Photographs were looked at to judge how each thing looks. No shape, outline or measurement was taken from them, and none is in the repository.
+
+Other photographs were looked at to judge how each thing looks. No shape, outline or measurement was taken from those, and no photograph is in the repository.

@@ -381,7 +381,7 @@ function dress(out: Builder, full: boolean): void {
   const count = full ? 38 : 7;
   const widths = Array.from({ length: count }, (_, k) => 0.65 + 0.7 * hash(k, 3));
   const whole = widths.reduce((a, b) => a + b, 0);
-  const across = full ? [0, 0.08, 0.24, 0.5, 0.76, 0.92] : [0, 0.5];
+  const across = full ? [0, 0.1, 0.34, 0.66, 0.9] : [0, 0.5];
   const columns: { t: number; k: number; s: number; wide: number }[] = [];
   let from = 0;
   widths.forEach((w, k) => {
@@ -389,7 +389,7 @@ function dress(out: Builder, full: boolean): void {
     for (const s of across) columns.push({ t: from + wide * s, k, s, wide });
     from += wide;
   });
-  const steps = full ? 46 : 4;
+  const steps = full ? 30 : 4;
   const depth = (h: number): number => (h < 55 ? 0.62 - 0.25 * clamp((h - 44) / 11) : h < 68 ? 0.37 - 0.12 * clamp((h - 55) / 13) : 0.25 - 0.21 * clamp((h - 68) / 3.6));
   const points: [number, number, number, number][][] = [];
   for (let r = 0; r <= steps; r++) {
