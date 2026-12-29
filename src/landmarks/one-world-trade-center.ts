@@ -120,18 +120,18 @@ function base(out: Builder, full: boolean): void {
       continue;
     }
     for (let s = -9; s <= 9; s += 3) out.stick("aluminium", on(s, 0, 0.15), on(s, 15, 0.15), 0.18, 0.3, n);
-    const cols = 48;
+    const cols = 72;
     for (let c = 0; c < cols; c++) {
-      const s = -HALF + 0.25 + (c * (HALF * 2 - 0.5)) / cols;
+      const s = -HALF + 0.3 + (c * (HALF * 2 - 0.6)) / cols;
       for (let row = 0; row < 13; row++) {
         const y = 1.2 + row * 4.25;
         if (Math.abs(s) < 10.5 && y < 16) continue;
-        // each fin stands out by its own amount, so the wall glitters unevenly
-        const lean = (hash(i * 11 + 3, c, row) - 0.5) * 0.7;
-        out.pane((c + row) % 3 === 0 ? "glassSilver" : "steel", on(s, y, 0.45 - lean / 2), add(scale(h, 0.78), scale(n, lean)), [0, 3.9, 0], 0.55 + 0.35 * hash(i + 71, c, row));
+        // fine glass fins, all but alike: each is turned a hair from the next, so the wall shimmers
+        const lean = (hash(i * 11 + 3, c, row) - 0.5) * 0.08;
+        out.pane("glassSilver", on(s, y, 0.4 - lean / 2), add(scale(h, 0.6), scale(n, 0.14 + lean)), [0, 4.05, 0], 0.92 + 0.12 * hash(i + 71, c, row));
       }
     }
-    for (let row = 0; row <= 13; row++) out.stick("aluminium", on(-HALF, 1 + row * 4.25, 0.12), on(HALF, 1 + row * 4.25, 0.12), 0.2, 0.2);
+    for (let row = 0; row <= 13; row++) out.stick("aluminium", on(-HALF, 1 + row * 4.25, 0.12), on(HALF, 1 + row * 4.25, 0.12), 0.12, 0.12);
   }
 }
 

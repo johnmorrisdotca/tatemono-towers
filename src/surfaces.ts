@@ -70,7 +70,7 @@ const glass = (share: number, blind: number): Surface => ({
   float near = 1.0 - smoothstep(0.035, 0.11, max(fwidth(vPane.x), fwidth(vPane.y)));
   vec3 upward = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
   vec3 across = normalize(cross(upward, normal) + vec3(1e-5));
-  normal = normalize(normal + (across * (hashAt(vCorner * 0.53 + 11.0) - 0.5) + upward * (hashAt(vCorner * 0.47 + 23.0) - 0.5)) * 0.013 * near);
+  normal = normalize(normal + (across * (hashAt(vCorner * 0.53 + 11.0) - 0.5) + upward * (hashAt(vCorner * 0.47 + 23.0) - 0.5)) * 0.008 * near);
 }`,
   glow: `if (vPane.x >= 0.0) {
   // the room behind: dark, the ceiling at the head of each floor, and here and there a blind let down
