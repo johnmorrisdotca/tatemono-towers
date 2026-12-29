@@ -42,8 +42,8 @@ export function curtainWall(out: Builder, wall: Wall): void {
 	const low = outward(wall.plan);
 	const high = wall.top ? outward(wall.top) : low;
 	const floors = Math.max(1, Math.round((to - from) / wall.floor));
-	const step = full ? 1 : Math.max(1, Math.round(floors / Math.max(1, Math.round((to - from) / 40))));
-	const lines = full ? 1 : Math.max(1, Math.round(16 / wall.floor));
+	const step = full ? 1 : Math.max(1, Math.round(floors / Math.max(1, Math.round((to - from) / 55))));
+	const lines = full ? 1 : Math.max(1, Math.round(90 / wall.floor));
 	for (let edge = 0; edge < low.length; edge++) {
 		if (wall.skip?.(edge)) continue;
 		const next = (edge + 1) % low.length;
@@ -52,7 +52,8 @@ export function curtainWall(out: Builder, wall: Wall): void {
 		const a1: Vec3 = [high[edge]![0], to, high[edge]![1]];
 		const b1: Vec3 = [high[next]![0], to, high[next]![1]];
 		const long = Math.max(Math.hypot(b0[0] - a0[0], b0[2] - a0[2]), Math.hypot(b1[0] - a1[0], b1[2] - a1[2]));
-		if (long < 0.05) continue;
+		// a sliver of a side is not seen from far off
+		if (long < (full ? 0.05 : 5)) continue;
 		const bays = full ? Math.max(1, Math.round(long / wall.bay)) : 1;
 		const corner = (t: number, u: number): Vec3 => between(between(a0, a1, t), between(b0, b1, t), u);
 		const faceOut = unit(cross(sub(b0, a0), sub(a1, a0)));
@@ -74,7 +75,9 @@ export function curtainWall(out: Builder, wall: Wall): void {
 			// across the face, so that a rib's depth always stands out of it
 			out.stick(kind.material, add(corner(0, u), lift), add(corner(1, u), lift), kind.width, kind.depth, faceOut);
 		};
-		if (mullion) for (let j = 0; j <= (full ? bays : 1); j += full ? (mullion.every ?? 1) : 1) rib(j / bays, mullion);
+		if (mullion && full) for (let j = 0; j <= bays; j += mullion.every ?? 1) rib(j / bays, mullion);
+		// far off, one rib at a corner keeps the edge
+		else if (mullion) rib(0, mullion);
 		if (fin && full) for (let j = fin.every / 2; j < bays; j += fin.every) rib(j / bays, fin);
 	}
 }
@@ -101,13 +104,14 @@ export function louvres(
 		const far = Math.hypot(x - cx, z - cz) || 1;
 		return [x - ((x - cx) / far) * recess, z - ((z - cz) / far) * recess] as const;
 	});
-	out.prism(materials.back, inner, from, to, { top: false });
-	const blades = detail === "full" ? Math.max(3, Math.round((to - from) / 0.9)) : 2;
+	out.prism(materials.back, detail === "full" ? inner : round, from, to, { top: false });
+	if (detail !== "full") return;
+	const blades = Math.max(3, Math.round((to - from) / 0.9));
 	for (let k = 0; k <= blades; k++) {
 		const y = from + ((to - from) * k) / blades;
 		for (let i = 0; i < round.length; i++) {
 			const [a, b] = [round[i]!, round[(i + 1) % round.length]!];
-			out.stick(materials.blade, [a[0], y, a[1]], [b[0], y, b[1]], detail === "full" ? 0.16 : 0.6, 0.3);
+			out.stick(materials.blade, [a[0], y, a[1]], [b[0], y, b[1]], 0.16, 0.3);
 		}
 	}
 }

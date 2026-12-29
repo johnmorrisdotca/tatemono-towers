@@ -49,6 +49,8 @@ export interface Landmark {
   /** Metres from the ground to its highest point. */
   height: number;
   heightSource: Words;
+  /** A tall building's other heights in metres, where they differ from the tip: to its architectural top, to its roof, to its highest floor. */
+  heights?: { architectural?: number; roof?: number; floor?: number };
   /** What its shape is made from, and on what terms. */
   shape: { licence: Words; credit: Words; basedOn: Words };
   tags: string[];
