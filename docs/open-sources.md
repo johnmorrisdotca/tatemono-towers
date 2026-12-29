@@ -14,8 +14,20 @@ A short look on 2026-12-29 for shapes this package could start from. The rule: o
 | Poly by Google, Statue of Liberty | CC BY 3.0 | No | Toy-like, not recognisably close up |
 | Sketchfab scans of Liberty replicas | CC BY | No | A download needs an account |
 | USGS lidar of the Statue of Liberty | Public domain | No | The measured drawings were enough |
-| `louistrue/eiffel-tower-ifc` | MPL-2.0 | No | Not looked into; the book is the source |
-| `FoundryLG/project-eiffel` | Apache-2.0 | No | Not looked into; the book is the source |
-| `hec-ovi/glb-buildings-skill`, `achrefelouafi/ProceduralBuildingsThreeJS`, `watsonbkeel/forbidden-city-3d` | MIT | No | Not looked into; no code or shapes taken |
+| `louistrue/eiffel-tower-ifc` | MPL-2.0 | Ideas only | See below |
+| `FoundryLG/project-eiffel` | Apache-2.0, with a separate licence for its content | Ideas only | See below |
+| `hec-ovi/glb-buildings-skill` | MIT | Ideas only | See below |
+| `achrefelouafi/ProceduralBuildingsThreeJS` | MIT | Ideas only | See below |
+| `watsonbkeel/forbidden-city-3d` | MIT | Ideas only | See below |
+
+## The five repositories
+
+Their front pages (README) and file lists were read on 2026-12-29. Nothing was cloned or run, and no code, geometry, picture or number was taken from them.
+
+- `louistrue/eiffel-tower-ifc` builds the tower from a published panel sequence and the 1900 plates, and checks its model for parts that touch nothing. That check is an idea for a later test.
+- `FoundryLG/project-eiffel` is a schematic three.js tower in sections, each with its plates and a citation. Citing the plate for each part is worth keeping.
+- `hec-ovi/glb-buildings-skill` describes a building as a list of floor bands. That suits later buildings.
+- `achrefelouafi/ProceduralBuildingsThreeJS` repeats facade modules along each wall. Our ten-storey building repeats bays the same plain way.
+- `watsonbkeel/forbidden-city-3d` generates halls in code with no outside models. Nothing in it applies to these three.
 
 Photographs were looked at to judge how each thing looks. No shape, outline or measurement was taken from them, and none is in the repository.
