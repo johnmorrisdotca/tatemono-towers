@@ -1,0 +1,55 @@
+{
+  "name": "@johnmorrisdotca/tatemono-towers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tatemono Towers 建物 — real towers, monuments and buildings in metres: one description gives a 3D mesh and a to-scale SVG drawing.",
+  "author": "John Morris",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./three": {
+      "types": "./dist/three.d.ts",
+      "import": "./dist/three.js"
+    }
+  },
+  "files": [
+    "dist",
+    "NOTICE.md",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "lint": "biome lint .",
+    "typecheck": "tsc -p tsconfig.check.json",
+    "test": "vitest run",
+    "check": "pnpm lint && pnpm typecheck && pnpm build && pnpm test",
+    "demo": "pnpm build && node scripts/serve.mjs 6600",
+    "pictures": "pnpm build && node scripts/pictures.mjs"
+  },
+  "peerDependencies": {
+    "three": ">=0.160.0"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@playwright/test": "1.63.0",
+    "@types/three": "^0.188.0",
+    "three": "^0.188.0",
+    "typescript": "^5.9.3",
+    "vitest": "5.1.2"
+  },
+  "packageManager": "pnpm@10.34.10"
+}
