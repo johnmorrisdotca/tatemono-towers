@@ -173,9 +173,15 @@ export const liberty: Landmark = {
   height: 92.99,
   heightSource: { en: "National Park Service, Statue Statistics: 92.99 m from the ground to the tip of the torch", ja: "アメリカ国立公園局の資料:地面からたいまつの先まで92.99m" },
   shape: {
-    licence: { en: "Drawn for this package (MIT) from public domain measured drawings", ja: "パブリックドメインの実測図をもとに、このパッケージで作成(MITライセンス)" },
-    credit: { en: "Historic American Engineering Record, National Park Service, HAER NY-138", ja: "アメリカ国立公園局の歴史的工学記録(HAER NY-138)" },
-    basedOn: { en: "Measured elevations of the statue, pedestal and fort", ja: "像、台座、砦の実測立面図" },
+    licence: { en: "Drawn for this package (MIT) from public domain measured drawings and photographs", ja: "パブリックドメインの実測図と写真をもとに、このパッケージで作成(MITライセンス)" },
+    credit: {
+      en: "Historic American Engineering Record, National Park Service, HAER NY-138; face photographs by Jet Lowe",
+      ja: "アメリカ国立公園局の歴史的工学記録(HAER NY-138)。顔の写真はジェット・ロウ撮影",
+    },
+    basedOn: {
+      en: "Measured elevations of the statue, pedestal and fort; the face traced from HAER photographs NY-138-227 (front) and NY-138-228 (profile)",
+      ja: "像、台座、砦の実測立面図。顔はHAERの写真NY-138-227(正面)とNY-138-228(横顔)をなぞって作成",
+    },
   },
   tags: ["statue", "monument", "new-york"],
   build,
