@@ -1,11 +1,13 @@
 // Makkah Clock Royal Tower: a stone and glass shaft, the corbelled floors and dark gallery over it, four clock faces between corner turrets, the glass
 // jewel, the gilded spire and the crescent; round its foot the six lower towers of the complex, four of them under white tent roofs, on a base of arcades.
 // Levels, faces and ornaments are traced from photographs, the plan sizes from photographs checked against a map (NOTICE.md).
-// The lettering on the gallery and over the clocks and the emblem on the dials are left out: those panels are plain.
+// The lettering over the front and back clocks and on the front band is traced outline for outline from a photograph
+// (makkah-lettering.ts); the lettering over the side clocks, on their bands and on the turrets, and the emblem on the dials, are left out.
 import type { MaterialName } from "../materials.ts";
 import { Builder, type Mesh } from "../mesh.ts";
 import type { Detail, Landmark } from "../types.ts";
 import { add, hash, scale, type Vec3 } from "../vec.ts";
+import { TAKBIR, WAQF } from "./makkah-lettering.ts";
 
 type Point = readonly [number, number];
 
@@ -123,7 +125,7 @@ function glazing(out: Builder, side: Side, from: number, to: number, g: Glazing,
     for (const u of [0, 0.5, 1]) out.rib("aluminium", side.at(s0 + wide * u, from, 0.05), side.at(s0 + wide * u, to, 0.05), 0.22, 0.3, side.out);
   }
   if (detail !== "full") {
-    for (let y = from + 44; y < to - 8; y += 44) panel(out, "farStone", side, 0, side.wide, y, y + 3, 0.4);
+    for (let y = from + 44; y < to - 8; y += 44) panel(out, "farSandstone", side, 0, side.wide, y, y + 3, 0.4);
     return;
   }
   // the piers stand proud of the glass
@@ -149,7 +151,7 @@ function lowerTower(out: Builder, k: number, detail: Detail): void {
   const full = detail === "full";
   const roof = top - (tents ? 19 : 5);
   const plan = cornered(x, z, w, d, 9);
-  block(out, full ? "stoneTan" : "farStone", plan, 0, roof, "roof");
+  block(out, full ? "stoneTan" : "farSandstone", plan, 0, roof, "roof");
   sidesOf(plan).forEach((side, i) => {
     if (!full && side.wide < 16) return;
     glazing(out, side, 4, roof - 22, { corner: side.wide < 16 ? 1.2 : 3.2, pier: 1.9, bay: full ? 5.2 : 11, floor: 3.9, seed: 500 + k * 20 + i }, detail);
@@ -180,7 +182,7 @@ function lowerTower(out: Builder, k: number, detail: Detail): void {
   });
   if (!tents) {
     const upper = cornered(x, z, w - 9, d - 9, 7);
-    block(out, full ? "stoneTan" : "farStone", upper, roof, top, "roof");
+    block(out, full ? "stoneTan" : "farSandstone", upper, roof, top, "roof");
     return;
   }
   // the crown of glass blades leaning out, and the white tents behind it
@@ -209,7 +211,7 @@ function lowerTower(out: Builder, k: number, detail: Detail): void {
 /** The base: arcades along the front, its wings reaching forward under the front towers, and the dark stone gateway in the middle. */
 function base(out: Builder, detail: Detail): void {
   const full = detail === "full";
-  const stone: MaterialName = full ? "stoneTan" : "farStone";
+  const stone: MaterialName = full ? "stoneTan" : "farSandstone";
   const parts: readonly { plan: readonly Point[]; top: number }[] = [
     { plan: [[-36, 165], [36, 165], [36, 20], [-36, 20]], top: 72 },
     { plan: [[36, 167], [97, 195], [97, 60], [36, 60]], top: 84 },
@@ -268,7 +270,7 @@ function base(out: Builder, detail: Detail): void {
 /** The clock tower up to the clocks: the shaft, the corbelled floors with their tall windows, the dark gallery and the little arcade over it. */
 function shaft(out: Builder, detail: Detail): void {
   const full = detail === "full";
-  const stone: MaterialName = full ? "stoneTan" : "farStone";
+  const stone: MaterialName = full ? "stoneTan" : "farSandstone";
   const brown: MaterialName = full ? "stoneBrown" : "farBrown";
   const plan = cornered(0, 0, 80, 48, 3);
   block(out, stone, plan, 0, 356, "roof");
@@ -304,7 +306,7 @@ function shaft(out: Builder, detail: Detail): void {
     for (let b = 0; b <= bays; b++) {
       const s = Math.min(side.wide - 0.9, Math.max(0.9, b * step));
       if (!full) {
-        panel(out, "farStone", side, s - 0.9, s + 0.9, 360, 403, 0.4);
+        panel(out, "farSandstone", side, s - 0.9, s + 0.9, 360, 403, 0.4);
         continue;
       }
       for (const [y0, y1, deep] of [
@@ -326,20 +328,22 @@ function shaft(out: Builder, detail: Detail): void {
   }
 
   // the gallery: a broad dark band, edged in gold, where the lettering runs
-  const band = cornered(0, 0, 82, 68, 8);
-  block(out, brown, band, 403, 416.5, full ? "stoneTan" : "farStone", true);
+  const band = cornered(0, 0, 82, 68, 5);
+  block(out, brown, band, 403, 416.5, full ? "stoneTan" : "farSandstone", true);
   for (const side of sidesOf(band)) {
     for (const y of [403.8, 415.6]) out.stick("gilt", side.at(0, y, 0.3), side.at(side.wide, y, 0.3), 0.6, full ? 0.8 : 1.4);
     if (side.wide < 20) {
       if (full) out.turned("gilt", [[0.1, 406], [3, 409.8], [0.1, 413.6]], side.at(side.wide / 2, 0, 0.1)[0], side.at(side.wide / 2, 0, 0.1)[2], 8);
       continue;
     }
-    panel(out, full ? "graniteDark" : "farBrown", side, 3, side.wide - 3, 406, 413.6, 0.25);
-    if (full) for (const s of [2.4, side.wide - 2.4]) out.stick("gilt", side.at(s, 405.5, 0.4), side.at(s, 414, 0.4), 0.5);
+    panel(out, full ? "bandStone" : "farBrown", side, 0.6, side.wide - 0.6, 404.2, 415.2, 0.25);
+    if (full) for (const s of [0.5, side.wide - 0.5]) out.stick("gilt", side.at(s, 404, 0.4), side.at(s, 415.4, 0.4), 0.5);
   }
+  // the words on the band are a sign that changes; the front shows those of the photograph they are traced from
+  if (full) lettering(out, "ivory", sidesOf(band)[0]!, WAQF, 0.45);
 
   const arcade = cornered(0, 0, 66, 58, 6);
-  block(out, brown, arcade, 416.5, 426, full ? "stoneTan" : "farStone");
+  block(out, brown, arcade, 416.5, 426, full ? "stoneTan" : "farSandstone");
   if (full)
     for (const side of sidesOf(arcade)) {
       const bays = Math.max(1, Math.round(side.wide / 4));
@@ -358,36 +362,93 @@ function shaft(out: Builder, detail: Detail): void {
   }
 }
 
-/** A clock face on one side of the tower: a gilded square, the white dial, twelve plain marks and the two hands. */
+/**
+ * Fills traced outlines on a face, cut into flat slices between their points: inside and outside turn and turn about,
+ * so the holes in the letters stay open. Outlines are centimetres across from the middle and up from 400 m.
+ */
+function lettering(out: Builder, material: MaterialName, side: Side, outlines: readonly (readonly number[])[], proud: number): void {
+  type Edge = readonly [number, number, number, number];
+  const edges: Edge[] = [];
+  for (const run of outlines)
+    for (let i = 0; i < run.length; i += 2) {
+      const [a, b, c, d] = [run[i]!, run[i + 1]!, run[(i + 2) % run.length]!, run[(i + 3) % run.length]!];
+      if (b !== d) edges.push(b < d ? [a, b, c, d] : [c, d, a, b]);
+    }
+  const across = ([a, b, c, d]: Edge, y: number): number => a + ((c - a) * (y - b)) / (d - b);
+  const piece = (left: Edge, right: Edge, y0: number, y1: number): void => {
+    const at = (edge: Edge, y: number): Vec3 => side.at(side.wide / 2 + across(edge, y) / 100, 400 + y / 100, proud);
+    out.quad(material, at(left, y0), at(right, y0), at(right, y1), at(left, y1));
+  };
+  const levels = [...new Set(edges.flatMap((edge) => [edge[1], edge[3]]))].sort((p, q) => p - q);
+  // a slice between the same two edges as the one below it makes one taller piece with it
+  let open = new Map<string, { left: Edge; right: Edge; from: number; to: number }>();
+  for (let i = 1; i < levels.length; i++) {
+    const [y0, y1] = [levels[i - 1]!, levels[i]!];
+    const over = edges.filter((edge) => edge[1] <= y0 && edge[3] >= y1).sort((p, q) => across(p, (y0 + y1) / 2) - across(q, (y0 + y1) / 2));
+    const now = new Map<string, { left: Edge; right: Edge; from: number; to: number }>();
+    for (let k = 0; k + 1 < over.length; k += 2) {
+      const [left, right] = [over[k]!, over[k + 1]!];
+      const key = `${left.join()} ${right.join()}`;
+      now.set(key, { left, right, from: open.get(key)?.from ?? y0, to: y1 });
+      open.delete(key);
+    }
+    for (const done of open.values()) piece(done.left, done.right, done.from, done.to);
+    open = now;
+  }
+  for (const done of open.values()) piece(done.left, done.right, done.from, done.to);
+}
+
+/** One of the two bars of an hour mark: how far to the side of the mark's own line, then how far out from the middle of the dial. */
+const BAR: readonly Point[] = [
+  [0.25, 16.6],
+  [1.2, 15.9],
+  [1.02, 15.7],
+  [1.02, 10.7],
+  [1.45, 10.4],
+  [1.18, 10.15],
+  [1.45, 9.7],
+  [0.25, 9.7],
+];
+
+/** A clock face on one side of the tower: a gilded square, the white dial in its ring of gilt teeth, twelve marks of two bars and the two hands. */
 function clock(out: Builder, side: Side, detail: Detail): void {
   const full = detail === "full";
   const mid = side.wide / 2;
   const [y0, y1] = [426, 469];
   const centre = (y0 + y1) / 2;
   panel(out, "gilt", side, mid - 21.5, mid + 21.5, y0, y1, 0.4, full ? 0.86 : 0.92);
-  const on = (angle: number, r: number, proud: number): Vec3 => side.at(mid + r * Math.sin(angle), centre + r * Math.cos(angle), proud);
+  /** A place on the dial, so far right and up of its middle. */
+  const put = (u: number, v: number, proud: number): Vec3 => side.at(mid + u, centre + v, proud);
+  const on = (angle: number, r: number, proud: number): Vec3 => put(r * Math.sin(angle), r * Math.cos(angle), proud);
   const around = full ? 48 : 12;
   const disc = (material: MaterialName, r: number, proud: number, shade = 1): void => {
     for (let i = 0; i < around; i++) out.tri(material, on(0, 0, proud), on(((i + 1) / around) * Math.PI * 2, r, proud), on((i / around) * Math.PI * 2, r, proud), shade);
   };
-  disc("blackMetal", 20.4, 0.55);
-  disc("white", 19.2, 0.75, 1.08);
+  disc("enamelNavy", 20.6, 0.55);
+  disc("white", 19.3, 0.75, 1.08);
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * Math.PI * 2;
-    if (full) out.stick("blackMetal", on(a, 12.6, 1), on(a, 17.6, 1), i % 3 === 0 ? 1.9 : 1.3, 0.3, side.out);
-    else out.rib("blackMetal", on(a, 12.6, 1), on(a, 17.6, 1), 1.6, 0.3, side.out);
+    if (!full) {
+      out.rib("enamelNavy", on(a, 10, 1), on(a, 16.4, 1), 1.6, 0.3, side.out);
+      continue;
+    }
+    for (const t of [1, -1]) {
+      const at = ([across, r]: Point): Vec3 => put(r * Math.sin(a) + t * across * Math.cos(a), r * Math.cos(a) - t * across * Math.sin(a), 1);
+      const ring = t > 0 ? [...BAR].reverse() : BAR;
+      for (const [k, p] of ring.entries()) out.tri("enamelNavy", at([0.65, 13]), at(p), at(ring[(k + 1) % ring.length]!));
+    }
   }
   // ten past ten
   const [hour, minute] = [((10 + 10 / 60) / 12) * Math.PI * 2, (10 / 60) * Math.PI * 2];
-  out.stick("blackMetal", on(hour + Math.PI, 3.5, 1.35), on(hour, 11.5, 1.35), 1.6, 0.4, side.out);
-  out.stick("blackMetal", on(minute + Math.PI, 4.5, 1.7), on(minute, 17, 1.7), 1.1, 0.4, side.out);
+  out.stick("enamelNavy", on(hour + Math.PI, 3.5, 1.35), on(hour, 11.5, 1.35), 1.6, 0.4, side.out);
+  out.stick("enamelNavy", on(minute + Math.PI, 4.5, 1.7), on(minute, 17, 1.7), 1.1, 0.4, side.out);
   if (!full) return;
   disc("gilt", 1.7, 1.95);
-  for (let i = 0; i < 48; i++) {
-    const a = (i / 48) * Math.PI * 2;
-    out.stick("gilt", on(a, 19.3, 1), on(a, 20.3, 1), 0.9, 0.5, side.out);
+  for (let i = 0; i < 60; i++) {
+    const a = (i / 60) * Math.PI * 2;
+    out.tri("gilt", on(a + Math.PI / 60, 20.6, 0.8), on(a - Math.PI / 60, 20.6, 0.8), on(a, 19.4, 0.8));
   }
-  for (let i = 0; i < 96; i++) out.stick("gilt", on((i / 96) * Math.PI * 2, 9.4, 0.9), on(((i + 1) / 96) * Math.PI * 2, 9.4, 0.9), 0.3, 0.2, side.out);
+  for (const r of [9.3, 20.7]) for (let i = 0; i < 96; i++) out.stick("gilt", on((i / 96) * Math.PI * 2, r, 0.9), on(((i + 1) / 96) * Math.PI * 2, r, 0.9), 0.3, 0.2, side.out);
   // the scrollwork in the corners of the square
   for (const [u, v] of [
     [-1, -1],
@@ -414,15 +475,20 @@ function clock(out: Builder, side: Side, detail: Detail): void {
 function gable(out: Builder, side: Side, detail: Detail): void {
   const mid = side.wide / 2;
   const half: readonly Point[] = [
-    [18.5, 469],
-    [18.5, 477],
-    [14, 478.5],
-    [11.5, 483],
-    [6.5, 485.5],
-    [4, 489],
-    [0, 492],
+    [19.6, 469],
+    [19.6, 477],
+    [17, 479],
+    [16, 482.5],
+    [13.5, 484.5],
+    [12.5, 487.5],
+    [10, 488.5],
+    [9, 491.5],
+    [7.9, 493.4],
+    [0, 495],
   ];
-  const edge: Point[] = [...half, ...half.slice(0, -1).reverse().map(([u, y]) => [-u, y] as const)];
+  // far off, every other step of the edge is enough
+  const steps = detail === "full" ? half : half.filter((_, i) => [0, 1, 3, 5, 8, 9].includes(i));
+  const edge: Point[] = [...steps, ...steps.slice(0, -1).reverse().map(([u, y]) => [-u, y] as const)];
   const at = ([u, y]: Point, proud: number): Vec3 => side.at(mid + u, y, proud);
   for (let i = 0; i + 1 < edge.length; i++) out.tri("white", at([0, 469], 0.5), at(edge[i]!, 0.5), at(edge[i + 1]!, 0.5), 1.04);
   for (let i = 0; i + 1 < edge.length; i++) {
@@ -436,11 +502,13 @@ function head(out: Builder, detail: Detail): void {
   const full = detail === "full";
   const brown: MaterialName = full ? "stoneBrown" : "farBrown";
   const box = cornered(0, 0, 63, 60, 0.1);
-  block(out, brown, box, 426, 469, full ? "stoneTan" : "farStone");
+  block(out, brown, box, 426, 469, full ? "stoneTan" : "farSandstone");
   const faces = sidesOf(box).filter((side) => side.wide > 20);
-  for (const side of faces) {
+  for (const [i, side] of faces.entries()) {
     clock(out, side, detail);
     gable(out, side, detail);
+    // "God is the greatest" stands over the front and back clocks only
+    if (full && i % 2 === 0) lettering(out, "enamelNavy", side, TAKBIR, 0.65);
     if (full) out.stick("gilt", side.at(0, 469.4, 0.4), side.at(side.wide, 469.4, 0.4), 0.9, 0.9);
   }
   for (const [x, z] of [
@@ -590,8 +658,8 @@ export const makkahClockRoyalTower: Landmark = {
       ja: "King Eliot（CC BY-SA 3.0と4.0）、Ahmadrizo、Aboluay（CC BY-SA 4.0）、jakman1（CC0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません",
     },
     basedOn: {
-      en: "Levels, faces and crown from photographs, scaled to the published heights and clock size; the lettering and the emblem on the dials are left out",
-      ja: "階の高さ、壁面、最上部は写真から取り、公表されている高さと時計の大きさに合わせた。文字と文字盤の紋章は省いた",
+      en: "Levels, faces and crown from photographs, scaled to the published heights and clock size; lettering traced from a photograph; the side faces' lettering and the emblem on the dials are left out",
+      ja: "階の高さ、壁面、最上部は写真から取り、公表されている高さと時計の大きさに合わせた。文字は写真からなぞった。側面の文字と文字盤の紋章は省いた",
     },
   },
   tags: ["skyscraper", "stone", "clock", "asia"],
