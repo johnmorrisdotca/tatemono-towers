@@ -453,12 +453,12 @@ export const elizabethTower: Landmark = {
   place: { en: "Palace of Westminster, London, United Kingdom", ja: "イギリス・ロンドンのウェストミンスター宮殿" },
   year: 1859,
   height: HEIGHT,
-  heightSource: { en: "English Wikipedia: 96 m (316 ft)", ja: "英語版ウィキペディア：96m（316フィート）" },
+  heightSource: { en: "English Wikipedia: 96 m (316 ft)", ja: "ウィキペディア英語版：96m（316フィート）" },
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from photographs by Peter Trimming (CC BY-SA 2.0), Julian Herzog (CC BY 4.0), Diego Delso (CC BY-SA 4.0), Radosław Botev (CC BY 3.0 pl) and Dave Bezaire (CC BY-SA 2.0), Wikimedia Commons; dial and plan sizes from English Wikipedia",
-      ja: "Peter Trimming（CC BY-SA 2.0）、Julian Herzog（CC BY 4.0）、Diego Delso（CC BY-SA 4.0）、Radosław Botev（CC BY 3.0 pl）、Dave Bezaire（CC BY-SA 2.0）の写真（ウィキメディア・コモンズ）をなぞって作成。文字盤と平面の寸法は英語版ウィキペディアによります",
+      ja: "Peter Trimming（CC BY-SA 2.0）、Julian Herzog（CC BY 4.0）、Diego Delso（CC BY-SA 4.0）、Radosław Botev（CC BY 3.0 pl）、Dave Bezaire（CC BY-SA 2.0）の写真（ウィキメディア・コモンズ）をなぞって作成。文字盤と平面の寸法はウィキペディア英語版によります",
     },
     basedOn: {
       en: "The stages and roofs as they look since the restoration; the dials 6.9 m across, 54.9 m up, on a tower 12 m square",

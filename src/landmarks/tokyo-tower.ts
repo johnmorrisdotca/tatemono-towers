@@ -441,7 +441,7 @@ export const tokyoTower: Landmark = {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from a photograph by Laitr Keiows (CC BY-SA 3.0), Wikimedia Commons; the 88 m between the feet from Japanese Wikipedia",
-      ja: "Laitr Keiowsの写真（CC BY-SA 3.0、ウィキメディア・コモンズ）をなぞって作成。脚の間隔88mは日本語版ウィキペディアによります",
+      ja: "Laitr Keiowsの写真（CC BY-SA 3.0、ウィキメディア・コモンズ）をなぞって作成。脚の間隔88mはウィキペディア日本語版によります",
     },
     basedOn: {
       en: "The outline, the floors of the lattice, the decks, the antenna drums, the dishes and the bands of paint, measured on the photograph",
