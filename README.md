@@ -2,7 +2,7 @@
 
 # Tatemono Towers <sub>建物</sub> — real towers and buildings, to scale
 
-**Real towers and buildings, to scale, in metres. / 実物の塔や建物を、メートル単位の同じ縮尺で。**
+**Real towers and buildings, to scale, in metres. / 実物の塔や建物を、同じ縮尺で。単位はメートルです。**
 
 The Eiffel Tower, the Statue of Liberty, a ten-storey building and a 1.8 m person. One description of each gives a 3D mesh and a to-scale SVG drawing, so the two always agree. No dependencies; `three` is needed only for the 3D entry.
 
@@ -24,7 +24,7 @@ The Eiffel Tower, the Statue of Liberty, a ten-storey building and a 1.8 m perso
 <em>On a phone, in the same order from top to bottom.</em>
 </p>
 
-## In 30 seconds / 30秒で
+## In 30 seconds / 30秒で始める
 
 ```sh
 npm install @johnmorrisdotca/tatemono-towers
@@ -51,14 +51,14 @@ In a page, without a build:
 
 The package is not on npm yet. Both work from the first release.
 
-このパッケージはまだ npm で公開していません。最初の公開から使えるようになります。
+このパッケージはまだ npm で公開していません。どちらの方法も、最初の公開から使えるようになります。
 
 ## Who it is for / こんな人に
 
-- **Comparing sizes** — a page that says something is "as tall as the Eiffel Tower" can show it, to scale. / **大きさを比べたい人**: 「エッフェル塔と同じ高さ」を、同じ縮尺の図で見せられます。
-- **Teachers** — a line-up with a person in it says more than a number. / **先生**: 人を並べた図は、数字よりも大きさが伝わります。
-- **three.js scenes** — landmarks in metres that stand on the ground at the right size. / **three.js で作る人**: 地面の上に正しい大きさで置けるモデルです。
-- **Games and maps** — small SVG drawings for a card or a marker. / **ゲームや地図を作る人**: カードや目印に使える小さなSVGの図です。
+- **Comparing sizes** — a page that says something is "as tall as the Eiffel Tower" can show it, to scale. / **大きさを比べたい人**：「エッフェル塔と同じ高さ」を、同じ縮尺の図で見せられます。
+- **Teachers** — a line-up with a person in it says more than a number. / **先生**：人を並べた図は、数字よりも大きさが伝わります。
+- **three.js scenes** — landmarks in metres that stand on the ground at the right size. / **three.js で作る人**：地面の上に正しい大きさで置けるモデルです。
+- **Games and maps** — small SVG drawings for a card or a marker. / **ゲームや地図を作る人**：カードや目印に使える小さなSVGの図です。
 
 ## Features / できること
 
@@ -139,7 +139,7 @@ writeFileSync("statue.svg", svgOf("statue-of-liberty", { unit: 4 }).svg);
 
 Vite and webpack need nothing special, and the types come with the package. There is no element or framework component: a drawing is a string that React, Vue, Svelte or Angular can show like any other markup.
 
-Vite や webpack では特別な設定はいりません。型はパッケージに入っています。要素やフレームワーク用の部品はありません。図は文字列なので、React、Vue、Svelte、Angular のどれでも表示できます。
+Vite や webpack では特別な設定はいりません。型はパッケージに入っています。カスタム要素やフレームワーク用の部品はありません。図は文字列なので、React、Vue、Svelte、Angular のどれでも表示できます。
 
 ### In three.js / three.js で使う
 
@@ -243,7 +243,7 @@ The [full reference](https://johnmorrisdotca.github.io/tatemono-towers/api.html)
 
 The colours are in `MATERIALS`, one for each surface. A drawing is filled paths with those colours, lit from over the viewer's left shoulder; there is no option to change them yet. The demo's sky is the page's own CSS, light or dark.
 
-色は素材ごとに `MATERIALS` にあります。図は、その色で塗ったパスで、見る人の左上からの光で描きます。色を変える設定は、まだありません。デモの空の色はページの CSS で、明るい表示と暗い表示があります。
+色は素材ごとに `MATERIALS` にあります。図は、その色で塗ったパスでできていて、見る人の左上から光が当たるように描いています。色を変える設定は、まだありません。デモの空の色はページの CSS で、明るい表示と暗い表示があります。
 
 ## Limits / できないこと
 
@@ -256,25 +256,25 @@ The colours are in `MATERIALS`, one for each surface. A drawing is filled paths 
 
 `svgOf` gives each picture `role="img"` and the landmark's English name as its label; set your own for another language. In the demo, every choice is a button that works from the keyboard, the 3D view takes the arrow keys, nothing moves unless asked, and each tab is checked at a phone's width. The 3D view itself says only the landmark's name to a screen reader.
 
-`svgOf` の図には `role="img"` と、英語の名前のラベルが付きます。ほかの言語にする場合は、自分で付けてください。デモでは、選ぶものはすべてキーボードで使えるボタンで、3Dの表示は矢印キーで動かせます。頼まないかぎり何も動きません。3Dの表示は、読み上げソフトには建物の名前だけを伝えます。
+`svgOf` の図には `role="img"` と、英語の名前のラベルが付きます。ほかの言語にする場合は、自分で付けてください。デモの選択肢はすべて、キーボードで操作できるボタンです。3Dの表示は矢印キーで動かせます。操作しないかぎり、何も動きません。どのタブも、スマートフォンの幅で確認しています。3Dの表示は、読み上げソフトには建物の名前だけを伝えます。
 
 ## Browser support / 対応ブラウザー
 
 Any current browser draws the SVG. The 3D view needs WebGL 2. Node 22 or later for scripts.
 
-SVG の図は、今のブラウザーならどれでも表示できます。3Dの表示には WebGL 2 が必要です。スクリプトで使う場合は Node 22 以上です。
+SVG の図は、最近のブラウザーならどれでも表示できます。3Dの表示には WebGL 2 が必要です。スクリプトで使う場合は Node 22 以上です。
 
 ## Languages / 言語
 
 Names, places and credits come in English and Japanese. The demo and the guides switch between the two; add `?lang=ja` to an address.
 
-名前、場所、クレジットは英語と日本語があります。デモとガイドは切り替えられます。アドレスに `?lang=ja` を付けてください。
+名前、場所、クレジットは英語と日本語があります。デモとガイドは切り替えられます。アドレスに `?lang=ja` を付けると、日本語で表示します。
 
-## Roadmap / 今後
+## Roadmap / 今後の予定
 
 More towers and buildings, each only from a source that anyone may use. No model with share-alike, non-commercial or missing terms.
 
-塔や建物を増やす予定です。だれでも使える資料からだけ作ります。継承（SA）や非営利の条件があるもの、ライセンスのないものは使いません。
+塔や建物を増やす予定です。だれでも使える資料だけをもとに作ります。継承（SA）や非営利の条件があるモデル、ライセンスが示されていないモデルは使いません。
 
 ## Architecture / 構成
 
@@ -294,7 +294,7 @@ The Eiffel Tower follows plate I of Gustave Eiffel's book of 1900, and the Statu
 
 エッフェル塔はギュスターヴ・エッフェルの1900年の本の図版Iに、自由の女神像は実測図 HAER NY-138 に合わせています。どちらもパブリックドメインです。ビルと人は独自のデザインです。くわしくは [NOTICE.md](NOTICE.md) を、ほかに調べた資料は [docs/open-sources.md](docs/open-sources.md)（英語）を見てください。
 
-### Used by / 使っているもの
+### Used by / 利用例
 
 Nothing yet. / まだありません。
 
@@ -456,13 +456,13 @@ pnpm pictures
 
 `pnpm check` runs lint, types, every example, the tests with their coverage floor, the guides and this README. `pnpm pictures` retakes the pictures above.
 
-`pnpm check` は、lint、型、すべての使用例、テストとカバレッジの下限、ガイド、この README を確かめます。`pnpm pictures` は上の画像を撮り直します。
+`pnpm check` は、lint、型チェック、すべての使用例、テストとカバレッジの下限、ガイド、この README を確かめます。`pnpm pictures` は上の画像を撮り直します。
 
 ## Contributing / 貢献
 
 Open an issue. A new landmark needs a source that anyone may use, named in its record and in NOTICE.md; [AGENTS.md](AGENTS.md) has the rules.
 
-問題や提案は issue へどうぞ。新しい建物には、だれでも使える資料が必要で、記録と NOTICE.md に書きます。決まりは [AGENTS.md](AGENTS.md)（英語）にあります。
+問題や提案は issue へどうぞ。新しい建物には、だれでも使える資料が必要です。その資料は、建物の記録と NOTICE.md に書いてください。決まりは [AGENTS.md](AGENTS.md)（英語）にあります。
 
 ## Changes / 変更履歴
 
