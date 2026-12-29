@@ -27,13 +27,13 @@ function build(detail: Detail): Mesh {
 
 export const person: Landmark = {
   id: "person",
-  name: { en: "A person, 1.8 m", ja: "人(1.8m)" },
+  name: { en: "A person, 1.8 m", ja: "人（1.8m）" },
   place: { en: "For scale", ja: "大きさの目安" },
   year: 0,
   height: 1.8,
-  heightSource: { en: "A round size", ja: "区切りのよい大きさ" },
+  heightSource: { en: "A round size", ja: "きりのよい数値" },
   shape: {
-    licence: { en: "Drawn for this package (MIT)", ja: "このパッケージで作成(MITライセンス)" },
+    licence: { en: "Drawn for this package (MIT)", ja: "このパッケージで作成（MITライセンス）" },
     credit: { en: "Our own design", ja: "独自のデザイン" },
     basedOn: { en: "A plain figure", ja: "簡単な人の形" },
   },
