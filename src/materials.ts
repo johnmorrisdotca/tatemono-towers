@@ -72,6 +72,8 @@ export const MATERIALS = {
   blueWhite: of("#dde5ee", 0.45, 0.15),
   cladding: of("#a9b3ba", 0.5, 0.45),
   shaft: of("#c9ccce", 0.85, 0.05),
+  glassPale: of("#93a19c", 0.05, 0.9),
+  glassDeep: of("#3d68a4", 0.02, 0.93),
   glassDeck: of("#4a4a4c", 0.06, 0.9),
   limestone: of("#bfb3ad", 0.9),
   glassSmoke: of("#7c828a", 0.08, 0.85),

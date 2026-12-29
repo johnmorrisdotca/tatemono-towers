@@ -132,7 +132,7 @@ function build(detail: Detail): Mesh {
     return round < CLIMB ? LOW + (top - LOW) * Math.sin((round / CLIMB) * (Math.PI / 2)) : top - 13 * ((round - CLIMB) / (1 - CLIMB)) ** 1.4;
   };
   // the two walls of the notch are the last two sides, down in shadow
-  const tone = (edge: number, f: number): number => (edge >= sides ? 0.78 : (0.94 + 0.1 * hash(470, 0, f)) * (0.98 + 0.04 * hash(472, edge, f)));
+  const tone = (edge: number, f: number): number => (edge >= sides ? 0.78 : (0.97 + 0.05 * hash(470, 0, f)) * (0.99 + 0.02 * hash(472, edge, f)));
 
   // the lobby, tall, and the floors of the nine zones up to the roof of the top one
   const levels = [0, 14, ...BANDS.flat(), ROOF];
@@ -143,7 +143,7 @@ function build(detail: Detail): Mesh {
     const plant = BANDS.some(([low, high]) => y0 >= low - 0.1 && y1 <= high + 0.1);
     for (let i = 0; i < count; i++) {
       const [a, b] = [points[i]!, points[(i + 1) % count]!];
-      pane(out, "glassSmoke", a, b, y0, y1, tone(i, f) * (plant ? 0.78 : 1));
+      pane(out, "glassPale", a, b, y0, y1, tone(i, f) * (plant ? 0.78 : 1));
       if (!full) continue;
       // each floor's panes lap the ones below: a thin bright line at its foot
       if (f > 0) pane(out, "aluminium", a, b, y0, y0 + 0.55, 0.95, 0.09);
@@ -176,7 +176,7 @@ function build(detail: Detail): Mesh {
       const [ta, tb] = [k / rows, (k + 1) / rows];
       const corner = (p: Spoke, top: number, t: number, proud: number): Vec3 => skin(p, ROOF + (top - ROOF) * t, proud);
       const face = [corner(a, ha, ta, 0), corner(b, hb, ta, 0), corner(b, hb, tb, 0), corner(a, ha, tb, 0)] as const;
-      out.quad("glassSmoke", face[0], face[1], face[2], face[3], tone(i, 200 + k));
+      out.quad("glassPale", face[0], face[1], face[2], face[3], tone(i, 200 + k));
       // and its back, seen over the edge from across
       const inner = [corner(a, ha, ta, -0.4), corner(b, hb, ta, -0.4), corner(b, hb, tb, -0.4), corner(a, ha, tb, -0.4)] as const;
       out.quad("frame", inner[1], inner[0], inner[3], inner[2]);
@@ -227,10 +227,10 @@ function podium(out: Builder, detail: Detail): void {
   for (let i = 0; i < parts; i++) {
     const [t0, t1] = [i / parts, (i + 1) / parts];
     out.quad("glassBlue", at(t0, far - 2, 0), at(t1, far - 2, 0), at(t1, far, 8), at(t0, far, 8));
-    out.quad("glassAmber", at(t0, far, 8), at(t1, far, 8), at(t1, far - 3, high(t1)), at(t0, far - 3, high(t0)), 0.98 + 0.04 * hash(471, i, 0));
+    out.quad("gilt", at(t0, far, 8), at(t1, far, 8), at(t1, far - 3, high(t1)), at(t0, far - 3, high(t0)), 0.78 + 0.05 * hash(471, i, 0));
     out.quad("white", at(t0, far - 3, high(t0)), at(t1, far - 3, high(t1)), at(t1, near, high(t1) - 2), at(t0, near, high(t0) - 2));
     out.quad("cladding", at(t1, near, 0), at(t0, near, 0), at(t0, near, high(t0) - 2), at(t1, near, high(t1) - 2));
-    if (detail === "full") out.stick("aluminium", at(t0, far + 0.1, 8), at(t0, far - 2.9, high(t0)), 0.3);
+    if (detail === "full") out.stick("gilt", at(t0, far + 0.1, 8), at(t0, far - 2.9, high(t0)), 0.3, 0.3, undefined, 0.6);
   }
   for (const [t, end] of [
     [0, 1],
