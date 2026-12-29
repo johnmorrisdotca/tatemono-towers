@@ -66,7 +66,7 @@ const GLASS: Surface = {
   // no two panes of a real wall lie quite flat together, so each takes a slightly different piece of the sky; where a pane is only a pixel or two
   // across, they lie flat, or the wall would turn to speckle
   lean: `if (vPane.x >= 0.0) {
-  float near = 1.0 - smoothstep(0.1, 0.34, max(fwidth(vPane.x), fwidth(vPane.y)));
+  float near = 1.0 - smoothstep(0.035, 0.11, max(fwidth(vPane.x), fwidth(vPane.y)));
   vec3 upward = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
   vec3 across = normalize(cross(upward, normal) + vec3(1e-5));
   normal = normalize(normal + (across * (hashAt(vCorner * 0.53 + 11.0) - 0.5) + upward * (hashAt(vCorner * 0.47 + 23.0) - 0.5)) * 0.013 * near);
@@ -74,7 +74,7 @@ const GLASS: Surface = {
   glow: `if (vPane.x >= 0.0) {
   // the room behind: dark, the ceiling at the head of each floor, and here and there a blind let down
   float lot = hashAt(vCorner * 0.37 + 5.0);
-  float far = clamp(max(fwidth(vPane.x), fwidth(vPane.y)) * 3.0 - 0.35, 0.0, 1.0);
+  float far = clamp((max(fwidth(vPane.x), fwidth(vPane.y)) - 0.04) * 12.0, 0.0, 1.0);
   vec3 room = vec3(0.010, 0.012, 0.016) * mix(0.6 + 0.8 * hashAt(vCorner * 0.61), 1.0, far);
   room = mix(room, vec3(0.055, 0.050, 0.040), mix(smoothstep(0.80, 0.86, vPane.y), 0.17, far));
   if (lot < 0.16) room = mix(room, vec3(0.11, 0.105, 0.095), mix(step(1.0 - lot * 5.0, vPane.y), lot * 5.0, far));

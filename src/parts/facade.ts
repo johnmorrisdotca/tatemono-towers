@@ -27,6 +27,8 @@ export interface Wall {
 	/** How much the panes differ in tone, and which lot of differences. */
 	vary?: number;
 	seed?: number;
+	/** How light each side stands, by its number in the plan: a side down in a hollow of the building sees less of the sky. */
+	tint?: (edge: number) => number;
 	detail: Detail;
 }
 
@@ -61,7 +63,7 @@ export function curtainWall(out: Builder, wall: Wall): void {
 			const [t0, t1] = [f / floors, Math.min(1, (f + step) / floors)];
 			for (let j = 0; j < bays; j++) {
 				const p = corner(t0, j / bays);
-				const tone = 1 - vary / 2 + vary * hash(seed + edge * 37, j, f);
+				const tone = (1 - vary / 2 + vary * hash(seed + edge * 37, j, f)) * (wall.tint?.(edge) ?? 1);
 				out.pane(glass, p, sub(corner(t0, (j + 1) / bays), p), sub(corner(t1, j / bays), p), tone);
 			}
 		}
