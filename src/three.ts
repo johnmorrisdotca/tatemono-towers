@@ -1,5 +1,5 @@
 // The landmarks as three.js objects. `three` is an optional peer: only this entry imports it.
-import { BufferAttribute, BufferGeometry, Group, Mesh as ThreeMesh, MeshStandardMaterial } from "three";
+import { BufferAttribute, BufferGeometry, DoubleSide, Group, Mesh as ThreeMesh, MeshStandardMaterial } from "three";
 import { meshOf } from "./index.ts";
 import { MATERIALS } from "./materials.ts";
 import type { Mesh } from "./mesh.ts";
@@ -18,7 +18,8 @@ export function groupOf(mesh: Mesh): Group {
     geometry.setAttribute("color", new BufferAttribute(colours, 3));
     geometry.setIndex(new BufferAttribute(new Uint32Array(part.indices), 1));
     const { color, roughness, metalness } = MATERIALS[part.material];
-    const child = new ThreeMesh(geometry, new MeshStandardMaterial({ color, roughness, metalness, vertexColors: true }));
+    // many walls and skins are single sheets: both sides must cast, or light leaks through them
+    const child = new ThreeMesh(geometry, new MeshStandardMaterial({ color, roughness, metalness, vertexColors: true, shadowSide: DoubleSide }));
     child.name = part.material;
     child.castShadow = true;
     child.receiveShadow = true;

@@ -10,15 +10,15 @@ export function stage(canvas, width, height) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.1;
   const scene = new THREE.Scene();
-  scene.add(new THREE.HemisphereLight("#cfe0ff", "#5a5248", 1.25));
-  const sun = new THREE.DirectionalLight("#fff1da", 2.6);
+  scene.add(new THREE.HemisphereLight("#e4ecfa", "#8c7d68", 2.3));
+  const sun = new THREE.DirectionalLight("#fff1da", 4.2);
   sun.castShadow = true;
   sun.shadow.mapSize.set(4096, 4096);
   sun.shadow.bias = -0.0003;
   scene.add(sun, sun.target);
-  const fill = new THREE.DirectionalLight("#9db8ff", 0.45);
+  const fill = new THREE.DirectionalLight("#c3d2f2", 0.8);
   scene.add(fill);
   return { renderer, scene, sun, fill };
 }

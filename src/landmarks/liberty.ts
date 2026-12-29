@@ -29,6 +29,7 @@ function fort(out: Builder, detail: Detail): void {
     const [p, q] = [wall[i]!, wall[(i + 1) % 22]!];
     face(out, "fort", [p[0] * 1.02, LIFT, p[1] * 1.02], [q[0] * 1.02, LIFT, q[1] * 1.02], [q[0], top - 0.6, q[1]], [p[0], top - 0.6, p[1]], full ? 9 : 0, 2);
     out.quad("granite", [p[0] * 1.012, top - 0.6, p[1] * 1.012], [q[0] * 1.012, top - 0.6, q[1] * 1.012], [q[0] * 1.012, top, q[1] * 1.012], [p[0] * 1.012, top, p[1] * 1.012]);
+    out.quad("granite", [p[0], top - 0.6, p[1]], [q[0], top - 0.6, q[1]], [q[0] * 1.012, top - 0.6, q[1] * 1.012], [p[0] * 1.012, top - 0.6, p[1] * 1.012]);
     // the walk on top of the walls, and the lawn inside them
     out.quad("paving", [p[0] * 1.012, top, p[1] * 1.012], [q[0] * 1.012, top, q[1] * 1.012], [q[0] * 0.84, top, q[1] * 0.84], [p[0] * 0.84, top, p[1] * 0.84]);
     out.tri("lawn", [0, top, 0], [p[0] * 0.84, top, p[1] * 0.84], [q[0] * 0.84, top, q[1] * 0.84]);
