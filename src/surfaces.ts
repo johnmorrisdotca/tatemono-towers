@@ -107,6 +107,7 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   glassPale: glass(0.03, 0.12),
   glassDeep: glass(0.03, 0.06),
   glassSmoke: glass(0.05, 0.07),
+  glassSlate: glass(0.001, 0.05),
 };
 
 /** Gives a material the detail its name calls for, if any. */
