@@ -92,7 +92,7 @@ export class Builder {
     ];
     for (let i = 0; i < 4; i++) {
       const [p, q] = [ring[i]!, ring[(i + 1) % 4]!];
-      this.quad(material, corner(a, p[0], p[1]), corner(a, q[0], q[1]), corner(b, q[0], q[1]), corner(b, p[0], p[1]), shade);
+      this.quad(material, corner(a, p[0], p[1]), corner(b, p[0], p[1]), corner(b, q[0], q[1]), corner(a, q[0], q[1]), shade);
     }
   }
 
