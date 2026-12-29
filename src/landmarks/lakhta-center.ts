@@ -37,7 +37,8 @@ const clamp = (value: number, low: number, high: number): number => Math.min(hig
 function fifth(y: number): readonly (readonly [number, number])[] {
   const floor = y / FLOOR;
   const lead = clamp(0.816 + 0.0055 * (floor - 19), 0.79, 1.18);
-  const tip = 1 / Math.max(1, lead);
+  // the farther of the two corners stands at the full reach, the change from one to the other rounded off
+  const tip = 2 / (1 + lead + Math.hypot(lead - 1, 0.12));
   const side = lead * tip;
   const inner = Math.min(0.75, side - 0.04);
   const step = -36 - clamp(0.6 + 0.19 * (floor - 19), 0.6, 8);
