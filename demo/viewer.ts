@@ -65,6 +65,8 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
   // the dark in corners is added when the picture has stood still a moment, and never where it would be slow
   const corners = quick(set.renderer) ? gaps(set.scene) : undefined;
   let still = 0;
+  // nothing is drawn while the picture is scrolled out of sight
+  let seen = true;
 
   // with a graphics chip the picture is drawn finer than it is shown, up to a limit, so that thin ribs and small panes stay calm as it turns; without one,
   // only once it has stood still
@@ -73,7 +75,7 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
   const draw = (): void => {
     waiting = false;
     const { clientWidth: width, clientHeight: height } = canvas;
-    if (!shown || !width || !height) return;
+    if (!seen || !shown || !width || !height) return;
     set.renderer.setPixelRatio(corners ? fineness(width, height) : Math.min(2, window.devicePixelRatio));
     set.renderer.setSize(width, height, false);
     const az = (-view.yaw * Math.PI) / 180;
@@ -129,9 +131,21 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
     requestAnimationFrame(draw);
   };
   new ResizeObserver(ask).observe(canvas);
+  new IntersectionObserver((entries) => {
+    seen = entries.at(-1)!.isIntersecting;
+    if (seen) ask();
+    else clearTimeout(still);
+  }).observe(canvas);
 
   const put = (next: Built): void => {
-    if (shown) set.scene.remove(shown.object);
+    // the one put away keeps its numbers and gives back its place on the graphics card
+    if (shown && shown !== next) {
+      set.scene.remove(shown.object);
+      shown.object.traverse((part) => {
+        if (part instanceof THREE.InstancedMesh) part.dispose();
+        if (part instanceof THREE.Mesh) part.geometry.dispose();
+      });
+    }
     shown = next;
     set.scene.add(next.object);
     ask();
