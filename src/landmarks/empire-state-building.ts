@@ -3,7 +3,7 @@
 // The massing and its levels are traced from the architects' isometric drawing, the windows and the mast from photographs (NOTICE.md).
 // Looking at the front (the south face, on 33rd Street), Fifth Avenue is to the right.
 import { Builder, type Mesh } from "../mesh.ts";
-import { mast } from "../parts/facade.ts";
+import { mast, roundLattice } from "../parts/facade.ts";
 import type { Detail, Landmark } from "../types.ts";
 import { hash, type Vec3 } from "../vec.ts";
 
@@ -46,17 +46,17 @@ function windows(out: Builder, face: Face, detail: Detail, seed: number, crown =
     const left = start + g * (pair + gap);
     for (const s of [left, left + strip + mullion]) {
       if (!full) {
-        out.pane("glassDeck", on(s, from, 0.3), step(strip), [0, to - from, 0]);
+        out.pane("glassSmoke", on(s, from, 0.3), step(strip), [0, to - from, 0]);
         continue;
       }
       for (let f = 0; f < floors; f++) {
         const y = from + f * high;
-        out.pane("glassDeck", on(s, y + high * 0.36, 0.06), step(strip), [0, high * 0.64, 0], 0.9 + 0.2 * hash(seed + g, f, Math.round(s)));
-        out.pane("aluminium", on(s, y, 0.09), step(strip), [0, high * 0.36, 0], 0.62);
+        out.pane("glassSmoke", on(s, y + high * 0.42, 0.06), step(strip), [0, high * 0.58, 0], 0.82 + 0.3 * hash(seed + g, f, Math.round(s)));
+        out.pane("antenna", on(s, y, 0.09), step(strip), [0, high * 0.42, 0], 0.8);
       }
     }
     if (!full) continue;
-    for (const s of [left, left + strip + mullion / 2, left + pair]) out.rib("steel", on(s, from, 0), on(s, to, 0), 0.13, 0.24, n);
+    for (const s of [left, left + strip + mullion / 2, left + pair]) out.rib("antenna", on(s, from, 0), on(s, to, 0), 0.22, 0.3, n);
     // the fan of metal that closes each pair of strips under the crown
     if (crown) for (let k = -2; k <= 2; k++) out.stick("aluminium", on(left + pair / 2, to - 0.3, 0.3), on(left + pair / 2 + k * 0.62, to + 2.4 - Math.abs(k) * 0.55, 0.3), 0.3, 0.3, n);
   }
@@ -153,17 +153,58 @@ function top(out: Builder, detail: Detail): void {
       const a = (i / 32) * Math.PI * 2;
       out.stick("frame", [5.45 * Math.sin(a), 369, 5.45 * Math.cos(a)], [5.45 * Math.sin(a), 373, 5.45 * Math.cos(a)], 0.14);
     }
-  // the antenna
-  mast(out, "louvre", [[1.9, 381], [1.7, 397], [1.0, 398], [0.9, 414], [0.55, 415], [0.45, 431], [0.2, 432], [0.12, 443.2]], 0, 0, detail, 10);
-  if (!full) return;
-  for (let y = 383; y < 430; y += 3.2) {
-    const r = y < 398 ? 3 : y < 415 ? 2.1 : 1.3;
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2 + y;
-      out.stick("frame", [0, y, 0], [r * Math.sin(a), y, r * Math.cos(a)], 0.12);
-      out.box("louvre", [r * Math.sin(a) - 0.18, y - 0.7, r * Math.cos(a) - 0.18], [r * Math.sin(a) + 0.18, y + 0.7, r * Math.cos(a) + 0.18]);
+  antenna(out, detail);
+}
+
+/**
+ * The broadcast antenna: a steel lattice in steps, thickest just above the dome, hung unevenly with panels and arms, under a thin needle. The steps and
+ * their widths are traced from photographs.
+ */
+function antenna(out: Builder, detail: Detail): void {
+  /** Foot, head and half-width of each stretch of the lattice. */
+  const steps = [
+    [381, 389, 1.7],
+    [389, 400, 2.3],
+    [400, 418, 1.25],
+    [418, 434, 0.75],
+  ] as const;
+  if (detail !== "full") {
+    for (const [y0, y1, r] of steps) out.turned("frame", [[r, y0], [r, y1]], 0, 0, 6);
+    mast(out, "louvre", [[0.35, 434], [0.12, 443.2]], 0, 0, detail);
+    return;
+  }
+  for (const [k, [y0, y1, r]] of steps.entries()) {
+    const bays = Math.round((y1 - y0) / (r * 1.3));
+    const levels = Array.from({ length: bays + 1 }, (_, i) => y0 + ((y1 - y0) * i) / bays);
+    roundLattice(out, "frame", { radius: () => r, levels, posts: 4, thick: () => 0.12 + r * 0.08, turn: Math.PI / 4 });
+    out.turned("louvre", [[r * 0.45, y0], [r * 0.45, y1]], 0, 0, 10);
+    // a platform at the head of each stretch
+    out.turned("frame", [[r * 0.5, y1], [r * 1.45, y1], [r * 1.45, y1 + 0.25], [r * 0.5, y1 + 0.3]], 0, 0, 12);
+    // panels and arms, no two bays alike
+    for (let y = y0 + 0.8; y < y1 - 0.8; y += 1.5) {
+      for (let side = 0; side < 4; side++) {
+        const seed = Math.round(y * 10);
+        if (hash(k + 3, seed, side) < 0.42) continue;
+        const a = (side / 4) * Math.PI * 2 + (hash(k + 11, seed, side) - 0.5) * 0.7;
+        const reach = r + 0.15 + hash(k + 19, seed, side) * 0.9;
+        const [cx, cz] = [reach * Math.sin(a), reach * Math.cos(a)];
+        const [wide, tall] = [0.14 + 0.2 * hash(k + 23, seed, side), 0.35 + 1.5 * hash(k + 29, seed, side) ** 2];
+        out.stick("frame", [0, y, 0], [cx, y, cz], 0.1);
+        out.box(hash(k + 31, seed, side) > 0.72 ? "white" : hash(k + 37, seed, side) > 0.5 ? "louvre" : "frame", [cx - wide, y - tall / 2, cz - wide], [cx + wide, y + tall / 2, cz + wide]);
+      }
     }
   }
+  // the long pale housings on the thick stretch
+  for (const [a, y0, y1] of [
+    [1.1, 390.2, 398.6],
+    [4.2, 391.5, 396],
+    [2.7, 402, 407],
+  ] as const) {
+    const r = y0 < 400 ? 2.75 : 1.65;
+    out.turned("white", [[0.34, y0], [0.34, y1], [0.05, y1 + 0.2]], r * Math.sin(a), r * Math.cos(a), 8);
+  }
+  mast(out, "louvre", [[0.45, 434], [0.3, 438], [0.16, 438.3], [0.1, 443.2]], 0, 0, detail, 8);
+  out.turned("frame", [[0.2, 435.5], [0.75, 435.8], [0.2, 436.1]], 0, 0, 8);
 }
 
 function build(detail: Detail): Mesh {
