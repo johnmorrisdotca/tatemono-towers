@@ -659,7 +659,7 @@ export const makkahClockRoyalTower: Landmark = {
     },
     basedOn: {
       en: "Levels, faces and crown from photographs, scaled to the published heights and clock size; lettering traced from a photograph; the side faces' lettering and the emblem on the dials are left out",
-      ja: "階の高さ、壁面、最上部は写真から取り、公表されている高さと時計の大きさに合わせています。文字は写真からなぞりました。側面の文字と文字盤の紋章は省いています",
+      ja: "階の高さ、壁面、最上部は写真から取り、公表されている高さと時計の大きさに合わせています。文字は写真をなぞりました。側面の文字と文字盤の紋章は省いています",
     },
   },
   tags: ["skyscraper", "stone", "clock", "asia"],

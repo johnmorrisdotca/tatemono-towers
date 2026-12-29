@@ -6,7 +6,7 @@
 - The Elizabeth Tower, which holds Big Ben, with its dials, carved stages, iron roofs and lantern.
 - Smaller SVG drawings, identical on screen: the common stroke width is written once.
 
-## [0.1.0] - not yet released
+## [0.1.0] - 2026-12-29
 
 - Burj Khalifa, Merdeka 118, Tokyo Skytree, Shanghai Tower, Canton Tower, Makkah Clock Royal Tower, the Ping An Finance Center, Lotte World Tower, CN Tower, One World Trade Center, the Ostankino Tower, the Guangzhou CTF Finance Centre, CITIC Tower, Taipei 101, the Shanghai World Financial Center, the Oriental Pearl Tower, the Lakhta Center, Petronas Towers, Willis Tower, Empire State Building, the Eiffel Tower, the Statue of Liberty and a ten-storey building, with a 1.8 m person for scale, as three.js meshes and to-scale SVG drawings.
 - A demo page: a large 3D model with a search and groups to choose from beside it, the drawing from five sides as a second view, a line-up of all of them to scale with the tallest first, and where each shape and height comes from. In English and Japanese, light and dark.

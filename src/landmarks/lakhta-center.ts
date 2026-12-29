@@ -206,7 +206,7 @@ export const lakhtaCenter: Landmark = {
     },
     basedOn: {
       en: "The five petals and their turn from the engineers' published paper; outline, steel lines and spire from photographs, scaled to the published height",
-      ja: "5つの翼とそのねじれは技術者が公表した論文をもとにし、輪郭、稜線、尖塔は写真から取り、公表されている高さに合わせています",
+      ja: "花びら形の5つの部分とそのねじれは技術者が公表した論文をもとにし、輪郭、鋼の稜線、尖塔は写真から取り、公表されている高さに合わせています",
     },
   },
   tags: ["skyscraper", "glass", "twisted", "europe"],

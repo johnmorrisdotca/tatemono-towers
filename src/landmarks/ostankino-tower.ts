@@ -335,7 +335,7 @@ export const ostankinoTower: Landmark = {
     },
     basedOn: {
       en: "The 60 m base and its ten legs as published; outline, windows, balconies, pods and mast from photographs, scaled to the published height",
-      ja: "公表されている直径60mの基部と10本の脚を使い、輪郭、窓、張り出し、展望部、アンテナは写真から取り、公表されている高さに合わせています",
+      ja: "直径60mの基部と10本の脚は公表されている数字を使い、輪郭、窓、バルコニー、展望部、アンテナは写真から取り、公表されている高さに合わせています",
     },
   },
   tags: ["tower", "concrete", "europe"],
