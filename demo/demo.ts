@@ -40,7 +40,7 @@ try {
 controls.addEventListener("kazoku-viewchange", (event) => turntable?.look((event as CustomEvent<View>).detail));
 const TURNS: Record<Side, number> = { front: 0, "three-quarter": -35, right: -90, back: 180, left: 90 };
 const turnTo = (side: Side): void => {
-  controls.set({ yaw: TURNS[side], tilt: -8, zoom: 1, panX: 0, panY: 0 });
+  controls.set({ yaw: TURNS[side], tilt: 0, zoom: 1, panX: 0, panY: 0 });
   turntable?.look(controls.state);
 };
 
@@ -96,12 +96,19 @@ const kinds = byId("kind") as HTMLElement & { value: string };
 const sift = (kind: string): void => {
   for (const card of cards) card.hidden = kind !== "all" && kindOf(LANDMARKS.find((one) => one.id === card.dataset.value)!) !== kind;
 };
+// the block's top edge always falls between two rows: near the end of the list, room is added below so that it still can
 const bringIntoView = (): void => {
   const card = cards.find((one) => one.dataset.value === id)!;
-  if (card.hidden) return;
-  const [top, bottom] = [card.offsetTop, card.offsetTop + card.offsetHeight];
-  if (top < grid.scrollTop || bottom > grid.scrollTop + grid.clientHeight) grid.scrollTop = top - (grid.clientHeight - card.offsetHeight) / 2;
+  if (card.hidden || !grid.clientHeight) return;
+  grid.style.paddingBottom = "";
+  const edge = cards.find((one) => !one.hidden)!.offsetTop;
+  const least = card.offsetTop + card.offsetHeight + edge - grid.clientHeight;
+  const top = least <= 0 ? 0 : cards.find((one) => !one.hidden && one.offsetTop - edge >= least)!.offsetTop - edge;
+  const room = grid.scrollHeight - grid.clientHeight;
+  if (top > room) grid.style.paddingBottom = `${edge + top - room}px`;
+  grid.scrollTop = top;
 };
+new ResizeObserver(bringIntoView).observe(grid);
 kinds.addEventListener("kazoku-choicechange", (event) => {
   sift((event as CustomEvent<{ value: string }>).detail.value);
   grid.scrollTop = 0;
@@ -200,9 +207,15 @@ function lineup(): void {
   // each has room for its whole name: when they no longer fit, the row scrolls sideways
   const [gap, narrowest] = room < 560 ? [4, 76] : [6, 80];
   // the names under the picture stay on the first screen where they can
-  const plot = Math.max(280, Math.min(520, innerHeight - (sheet.getBoundingClientRect().top + scrollY) - 100));
+  const plot = Math.max(260, Math.min(520, innerHeight - (sheet.getBoundingClientRect().top + scrollY) - 120));
   const unit = (plot - 40) / tallest;
   const slots = shown.map((one) => Math.ceil(Math.max(narrowest, widthOf(one) * unit)));
+  // when they do not all fit, the ones first seen share the room between them, so that no part of the next one's words shows at the edge
+  if (slots.reduce((sum, slot) => sum + slot, gap * (shown.length - 1)) > room) {
+    let [seen, taken] = [0, -gap];
+    while (taken + gap + slots[seen]! <= room) taken += gap + slots[seen++]!;
+    for (let i = 0; i < seen; i++) slots[i]! += Math.floor((room - taken) / seen) + (i < (room - taken) % seen ? 1 : 0);
+  }
   const wide = slots.reduce((sum, slot) => sum + slot, gap * (shown.length - 1));
   const total = Math.max(room, wide);
   const ground = plot - 6;
