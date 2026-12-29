@@ -30,6 +30,20 @@ describe.each(ALL)("$id", (landmark) => {
     expect(landmark.shape.licence).not.toBe("");
   });
 
+  it.each(["full", "light"] as const)("is one piece from the ground to the tip, with nothing floating (%s)", (detail) => {
+    const spans: [number, number][] = [];
+    for (const group of flatten(meshOf(landmark.id, detail)).groups)
+      for (let i = 0; i < group.indices.length; i += 3) {
+        const ys = [0, 1, 2].map((k) => group.positions[group.indices[i + k]! * 3 + 1]!);
+        spans.push([Math.min(...ys), Math.max(...ys)]);
+      }
+    let top = 0.3;
+    for (const [low, high] of spans.sort((a, b) => a[0] - b[0])) {
+      expect(low).toBeLessThanOrEqual(top + 0.3);
+      top = Math.max(top, high);
+    }
+  });
+
   it.each(["full", "light"] as const)("stands on the ground at its true height (%s)", (detail) => {
     const mesh = meshOf(landmark.id, detail);
     const { min, max } = boundsOf(mesh);
