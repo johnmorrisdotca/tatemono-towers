@@ -1,6 +1,7 @@
-// One landmark in 3D on a turntable. Nothing is drawn unless something changed, and each landmark is built once.
+// One landmark in 3D on a turntable. Nothing is drawn unless something changed, and each landmark is built once: the light mesh at once, the full one as soon
+// as the worker has it.
 import * as THREE from "three";
-import { boundsOf, meshOf } from "../src/index.ts";
+import { boundsOf, type Mesh, meshOf } from "../src/index.ts";
 import { groupOf } from "../src/three.ts";
 import { light, stage } from "./stage.ts";
 
@@ -20,11 +21,28 @@ export interface Viewer {
 
 const FOV = 30;
 
+interface Built {
+  object: THREE.Object3D;
+  centre: THREE.Vector3;
+  size: THREE.Vector3;
+  detail: "light" | "full";
+}
+
+function made(mesh: Mesh, detail: Built["detail"]): Built {
+  const { min, max } = boundsOf(mesh);
+  return {
+    object: groupOf(mesh),
+    centre: new THREE.Vector3((min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2),
+    size: new THREE.Vector3(max[0] - min[0], max[1] - min[1], max[2] - min[2]),
+    detail,
+  };
+}
+
 export function viewer(canvas: HTMLCanvasElement): Viewer {
   const set = stage(canvas, { shadows: 2048 });
   const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 10_000);
-  const built = new Map<string, { object: THREE.Object3D; centre: THREE.Vector3; size: THREE.Vector3 }>();
-  let shown: { object: THREE.Object3D; centre: THREE.Vector3; size: THREE.Vector3 } | undefined;
+  const built = new Map<string, Built>();
+  let shown: Built | undefined;
   let view: View = { yaw: 0, tilt: -8, zoom: 1, panX: 0, panY: 0 };
   let waiting = false;
 
@@ -51,6 +69,7 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
     camera.setViewOffset(width, height, -view.panX, -view.panY, width, height);
     light(set, centre, Math.max(size.x, size.y, size.z) * 0.6, az);
     set.renderer.render(set.scene, camera);
+    canvas.dataset.detail = shown.detail;
   };
   const ask = (): void => {
     if (waiting) return;
@@ -59,23 +78,30 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
   };
   new ResizeObserver(ask).observe(canvas);
 
+  const put = (next: Built): void => {
+    if (shown) set.scene.remove(shown.object);
+    shown = next;
+    set.scene.add(next.object);
+    ask();
+  };
+  const worker = new Worker(new URL("worker.js", document.baseURI), { type: "module" });
+  worker.onmessage = (event: MessageEvent<Mesh & { id: string }>): void => {
+    const old = built.get(event.data.id)!;
+    const next = made(event.data, "full");
+    built.set(event.data.id, next);
+    if (shown === old) put(next);
+  };
+
   return {
     show(id) {
       let next = built.get(id);
       if (!next) {
-        const mesh = meshOf(id, "full");
-        const { min, max } = boundsOf(mesh);
-        next = {
-          object: groupOf(mesh),
-          centre: new THREE.Vector3((min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2),
-          size: new THREE.Vector3(max[0] - min[0], max[1] - min[1], max[2] - min[2]),
-        };
+        next = made(meshOf(id, "light"), "light");
         built.set(id, next);
+        worker.postMessage(id);
       }
-      if (shown) set.scene.remove(shown.object);
-      shown = next;
-      set.scene.add(next.object);
-      ask();
+      delete canvas.dataset.detail;
+      put(next);
     },
     look(next) {
       view = next;

@@ -69,7 +69,7 @@ for (const one of LANDMARKS) {
 }
 writeFileSync(at("site/embed.html"), read("demo/embed.html").replace("<!--frame:credits-->", () => pageCreditsHtml(CREDITS, { embed: true, href: REPO })));
 
-await build({ entryPoints: [at("demo/demo.ts"), at("demo/embed.ts")], bundle: true, format: "esm", minify: true, outdir: at("site"), define: { __VERSION__: JSON.stringify(pkg.version) }, logLevel: "silent" });
+await build({ entryPoints: [at("demo/demo.ts"), at("demo/embed.ts"), at("demo/worker.ts")], bundle: true, format: "esm", minify: true, outdir: at("site"), define: { __VERSION__: JSON.stringify(pkg.version) }, logLevel: "silent" });
 await buildFamilyParts(at("site"), root);
 copyFamilyCss(at("site"));
 await buildDocsSite({ root, out: at("site"), log: () => {} });
