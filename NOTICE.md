@@ -38,6 +38,10 @@ The code and the shapes of this package are under the MIT licence (see LICENSE).
 
 **エンパイアステートビル。** 全体の形と段の高さは、設計事務所Shreve, Lamb & Harmonの[立体図](https://commons.wikimedia.org/wiki/File:Empire_State_Building_plan.jpg)（パブリックドメイン）をなぞりました。縦に並ぶ窓、頂部、マスト、アンテナは、[1930年代の空中写真](https://commons.wikimedia.org/wiki/File:NARA_Empire_State_Building.jpg)と、[Jiuguang Wang](https://commons.wikimedia.org/wiki/File:Empire_State_Building_from_the_Top_of_the_Rock.jpg)撮影、[Sam Valadi](https://commons.wikimedia.org/wiki/File:Empire_State_Building_%28aerial_view%29.jpg)撮影の写真（すべてパブリックドメイン）をなぞりました。高さは[CTBUH](https://www.skyscrapercenter.com/building/empire-state-building/261)の数字です。彫刻の飾りと入口は簡単にしています。
 
+**Taipei 101.** The outline, the levels of the eight segments, the coins, the ruyi ornaments, the upper tower and the pinnacle are traced from photographs by [AngMoKio](https://commons.wikimedia.org/wiki/File:Taipei_101_2009_amk-EditMylius.jpg) and [CEphoto, Uwe Aranas](https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Taipei-101-Tower-02.jpg) (CC BY-SA 3.0) and [Sinsyuan](https://commons.wikimedia.org/wiki/File:Taipei_101_from_Xiangshan_20260927_%28cropped%29.jpg) (CC BY-SA 4.0), scaled to the published heights. No part of those images is in the package. Heights: [CTBUH](https://www.skyscrapercenter.com/building/taipei-101/117). The mall beside the tower is left out.
+
+**台北101。** 全体の形、8段の節の高さ、古銭の飾り、如意の飾り、上の塔と尖塔は、[AngMoKio](https://commons.wikimedia.org/wiki/File:Taipei_101_2009_amk-EditMylius.jpg)撮影、[CEphoto, Uwe Aranas](https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Taipei-101-Tower-02.jpg)撮影（CC BY-SA 3.0）、[Sinsyuan](https://commons.wikimedia.org/wiki/File:Taipei_101_from_Xiangshan_20260927_%28cropped%29.jpg)撮影（CC BY-SA 4.0）の写真をなぞり、公表されている高さに合わせました。画像はこのパッケージに含まれません。高さは[CTBUH](https://www.skyscrapercenter.com/building/taipei-101/117)の数字です。塔の横の商業施設は省いています。
+
 **Ten-storey building and the person.** Our own designs.
 
 **10階建てのビルと人。** 独自のデザインです。

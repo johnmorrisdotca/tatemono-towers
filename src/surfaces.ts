@@ -101,6 +101,7 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   glassGreen: GLASS,
   glassBronze: GLASS,
   glassAmber: GLASS,
+  glassJade: GLASS,
   glassDeck: glass(0.04, 0.05),
   glassSmoke: glass(0.05, 0.07),
 };
