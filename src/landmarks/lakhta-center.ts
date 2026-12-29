@@ -1,12 +1,12 @@
-// Lakhta Center: a needle of blue glass on a five-pointed plan that turns a quarter as it climbs, its five wings parted by deep narrow slots, their edges
-// drawn in steel, and above the last floor an open spire of the same edges and hoops. Traced from photographs (NOTICE.md).
+// Lakhta Center: a needle of dark green-blue glass on a five-pointed plan that turns a quarter as it climbs, its five wings parted by shallow narrow slots,
+// their edges drawn in steel, and above the last floor a spire of the same glass barred with thin steel rungs. Traced from photographs (NOTICE.md).
 import { Builder, type Mesh } from "../mesh.ts";
 import type { MaterialName } from "../materials.ts";
 import type { Detail, Landmark } from "../types.ts";
 import { hash, type Vec3 } from "../vec.ts";
 
 const TOP = 462;
-/** Where the glass ends, one floor, and how far the plan has turned by the top, in radians. */
+/** Where the floors end, one floor, and how far the plan has turned by the top, in radians. */
 const [GLASS, FLOOR, TURN] = [390, 4.2, Math.PI / 2];
 
 /** How far the tip of each wing stands from the middle, going up. */
@@ -30,13 +30,13 @@ const REACH: readonly (readonly [number, number])[] = [
 
 /** One fifth of the plan: each place as a bearing from the wing's tip, in degrees, and a share of its reach. */
 const WING: readonly (readonly [number, number])[] = [
-  [-36, 0.72],
-  [-30, 0.93],
+  [-36, 0.89],
+  [-33.5, 0.945],
   [-16, 0.96],
   [0, 1],
   [16, 0.96],
-  [30, 0.93],
-  [36, 0.72],
+  [33.5, 0.945],
+  [36, 0.89],
 ];
 
 function reach(y: number): number {
@@ -86,23 +86,24 @@ function edge(out: Builder, wing: number, u: number, from: number, to: number, w
   }
 }
 
-/** Each wing ends its glass at its own height, a little apart from the next. */
+/** Each wing ends its floors at its own height, a little apart from the next. */
 const glassTop = (wing: number): number => GLASS - 9 + [9, 1, 14, 4, 11][wing]!;
 
 function glazing(out: Builder, wing: number): void {
   const top = glassTop(wing);
   const floors = levels(0.15, top, FLOOR);
+  const sheets = [...floors, ...levels(top, 452, 7).slice(1)];
   // the two faces of the wing and the two walls of its slots, each one smooth skin as the bent panes are
   for (const [from, to, tone] of [
     [1, 3, 1],
     [3, 5, 1],
-    [0, 1, 0.55],
-    [5, 6, 0.55],
+    [0, 1, 1.3],
+    [5, 6, 1.3],
   ] as const) {
     const across = Array.from({ length: (to - from) * 2 + 1 }, (_, i) => from + i / 2);
     out.skin(
-      "glassCobalt",
-      floors.map((y) => across.map((u) => place(wing, u, y))),
+      "glassTeal",
+      sheets.map((y) => across.map((u) => place(wing, u, y))),
       { closed: false, shade: (row, col) => tone * (0.97 + 0.06 * hash(61 + wing, col + from * 9, row)) },
     );
   }
@@ -116,23 +117,17 @@ function glazing(out: Builder, wing: number): void {
       const next = Math.min(top, from + rise, y + FLOOR * 2);
       for (let face = 0; face < 2; face++) {
         const u = (v: number): number => 1 + face * 2 + (2 * (v - from)) / rise;
-        out.rib("cladding", place(wing, u(y), y, 0.05), place(wing, u(next), next, 0.05), 0.14, 0.12, outward(wing, u(y), y));
+        out.rib("cladding", place(wing, u(y), y, 0.05), place(wing, u(next), next, 0.05), 0.12, 0.1, outward(wing, u(y), y));
       }
     }
 }
 
-/** The open spire over the glass: hoops of steel blades between the edges, with the sky between them. */
-function spire(out: Builder, wing: number, detail: Detail): void {
+/** The spire over the last floor: thin brown-grey rungs across the same glass. */
+function rungs(out: Builder, wing: number, detail: Detail): void {
   const full = detail === "full";
-  const from = glassTop(wing);
-  const hoops = levels(from, 452, full ? 2.6 : 16);
-  for (let i = 0; i + 1 < hoops.length; i++) {
-    const y = hoops[i]!;
-    const tall = (hoops[i + 1]! - y) * (full ? 0.5 : 0.62);
-    for (let k = 1; k < 5; k += full ? 1 : 2) pane(out, "steelShade", wing, k, k + (full ? 1 : 2), y, y + tall, 0.82);
-    for (const u of [0, 5]) if (full && i % 2 === 0) pane(out, "steelShade", wing, u, u + 1, y, y + tall, 0.7);
-  }
-  if (full) for (const u of [2, 4]) edge(out, wing, u, from, 452, 0.3, 0.3, 14);
+  const hoops = levels(glassTop(wing), 446, full ? 3.2 : 11);
+  for (const y of hoops)
+    for (let k = 0; k < 6; k += full ? 1 : 2) pane(out, "steelShade", wing, k, k + (full ? 1 : 2), y, y + (full ? 0.75 : 1.6), k === 0 || k === 5 ? 0.6 : 0.72, 0.08);
 }
 
 function build(detail: Detail): Mesh {
@@ -141,7 +136,7 @@ function build(detail: Detail): Mesh {
   for (let wing = 0; wing < 5; wing++) {
     if (full) glazing(out, wing);
     else {
-      const floors = levels(0, glassTop(wing), 44);
+      const floors = levels(0, 452, 41);
       for (let f = 0; f + 1 < floors.length; f++) {
         const [y0, y1] = [floors[f]!, floors[f + 1]!];
         const line = y0 + (y1 - y0) * 0.1;
@@ -150,28 +145,23 @@ function build(detail: Detail): Mesh {
           [3, 5],
         ] as const) {
           pane(out, "farSkyLine", wing, a, b, y0, line);
-          pane(out, "farCobalt", wing, a, b, line, y1);
+          pane(out, "farPetrol", wing, a, b, line, y1);
         }
-        for (const u of [0, 5]) pane(out, "farSlate", wing, u, u + 1, y0, y1);
+        for (const u of [0, 5]) pane(out, "farPetrol", wing, u, u + 1, y0, y1, 0.9);
       }
     }
-    spire(out, wing, detail);
+    rungs(out, wing, detail);
     // the edges of the wing: its tip and the two lips of its slots, on up to the point of the spire
     for (const [u, width] of [
-      [3, 0.9],
-      [1, 0.7],
-      [5, 0.7],
+      [3, 0.7],
+      [1, 0.45],
+      [5, 0.45],
     ] as const)
       edge(out, wing, u, 0.15, 452, full ? width : width * 1.2, full ? 0.7 : 0.5, full ? 9 : 40);
   }
-  // the deck over the last floor, and the point
-  for (let wing = 0; wing < 5; wing++) {
-    const y = glassTop(wing);
-    for (let u = 0; u < 6; u++) out.tri("roof", [0, y, 0], place(wing, u, y), place(wing, u + 1, y));
-    out.tri("roof", [0, y, 0], place(wing, 6, y), place((wing + 1) % 5, 0, y));
-  }
+  // the point
   out.turned(
-    "stainless",
+    "steelShade",
     [
       [reach(448), 448],
       [reach(455), 455],

@@ -89,7 +89,7 @@ export const MATERIALS = {
   glassRuby: of("#a23862", 0.08, 0.7),
   // even glass with no blind showing, for walls that read as one sheet
   glassSlate: of("#617188", 0.03, 0.92),
-  glassCobalt: of("#4a72a6", 0.025, 0.93),
+  glassTeal: of("#2b535e", 0.025, 0.93),
   glassPearl: of("#b6c5d4", 0.04, 0.9),
   // the light forms: flat colours, matched to what the full faces look like from far off
   farBronze: of("#4a4540", 0.8),
@@ -113,7 +113,7 @@ export const MATERIALS = {
   farSandstone: of("#a98d75", 0.85),
   farJade: of("#6f948f", 0.8),
   farRuby: of("#a2506f", 0.8),
-  farCobalt: of("#4c6690", 0.8),
+  farPetrol: of("#3a5965", 0.8),
   farPearl: of("#a3b5c8", 0.8),
   farPearlLine: of("#d3dce6", 0.8),
 } as const satisfies Record<string, Material>;
