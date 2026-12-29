@@ -272,9 +272,9 @@ Names, places and credits come in English and Japanese. The demo and the guides 
 
 ## Roadmap / 今後の予定
 
-More towers and buildings, each only from a source that anyone may use. No model with share-alike, non-commercial or missing terms.
+More towers and buildings. Real ones are traced from pictures and drawings of them. Nothing goes into the package that others could not reuse, and no company logos.
 
-塔や建物を増やす予定です。だれでも使える資料だけをもとに作ります。継承（SA）や非営利の条件があるモデル、ライセンスが示されていないモデルは使いません。
+塔や建物を増やす予定です。実在の建物は、写真や図面をなぞって作ります。ほかの人が再利用できないものや、会社のロゴは、パッケージに入れません。
 
 ## Architecture / 構成
 
@@ -462,9 +462,9 @@ pnpm pictures
 
 ## Contributing / 貢献
 
-Open an issue. A new landmark needs a source that anyone may use, named in its record and in NOTICE.md; [AGENTS.md](AGENTS.md) has the rules.
+Open an issue. A new landmark names what it was traced or copied from, in its record and in NOTICE.md; [AGENTS.md](AGENTS.md) has the rules.
 
-問題や提案は issue へどうぞ。新しい建物には、だれでも使える資料が必要です。その資料は、建物の記録と NOTICE.md に書いてください。決まりは [AGENTS.md](AGENTS.md)（英語）にあります。
+問題や提案は issue へどうぞ。新しい建物を作るときは、なぞった元やコピーした元を、建物の記録と NOTICE.md に書いてください。決まりは [AGENTS.md](AGENTS.md)（英語）にあります。
 
 ## Changes / 変更履歴
 

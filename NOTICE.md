@@ -1,8 +1,8 @@
 # Notice / 出典
 
-The code and the shapes of this package are under the MIT licence (see LICENSE). No model, mesh or code from another project is in it.
+The code and the shapes of this package are under the MIT licence (see LICENSE). No model, mesh, picture or code from another project is in it. Real buildings are traced from pictures and drawings of them, named below with their authors and licences; those pictures are not in the package.
 
-このパッケージのコードと形は、MITライセンスです（LICENSEを見てください）。ほかのプロジェクトのモデル、メッシュ、コードは入っていません。
+このパッケージのコードと形は、MITライセンスです（LICENSEを見てください）。ほかのプロジェクトのモデル、メッシュ、画像、コードは入っていません。実在の建物は、写真や図面をなぞって作ります。なぞった元は、作者とライセンスを付けて下に書きます。元の写真や図面は、パッケージに入っていません。
 
 ## What each shape is made from / それぞれの形のもと
 
