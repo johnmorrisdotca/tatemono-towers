@@ -2,6 +2,7 @@
 import { takePictures } from "./readme-pictures-lib.mjs";
 
 const drawn = async (page) => {
+  await page.waitForSelector('#scene[data-detail="full"]', { timeout: 60_000 });
   await page.waitForSelector("#picture svg path");
   await page.waitForSelector("#cards .thumb svg");
   await page.waitForTimeout(400);
