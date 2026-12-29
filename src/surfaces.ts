@@ -102,6 +102,21 @@ const STONE: Surface = {
 };
 const DUST: Surface = { colour: `{${BLOTCHED}\n}` };
 
+// white marble gone uneven: each block of its courses a touch warmer or greyer than the next, rain stains running down, and the joints between
+const MARBLE: Surface = {
+  colour: `{
+  // the courses lean with the tower they are laid in
+  float up = vAt.y * 0.9976 - vAt.x * 0.0692;
+  float course = up / 0.52;
+  float along = atan(vAt.x, vAt.z) * 9.0 + hashAt(vec3(floor(course), 2.0, 5.0));
+  float block = hashAt(vec3(floor(course), floor(along), 4.0)) - 0.5;
+  float foot = fwidth(course);
+  float joint = (1.0 - smoothstep(0.0, max(0.05, foot), abs(fract(course) - 0.5) * 2.0)) * min(1.0, 0.12 / max(foot, 0.001));
+  float stain = smoothstep(0.52, 0.85, fine(vec3(vAt.x * 1.1, vAt.y * 0.09, vAt.z * 1.1)));
+  diffuseColor.rgb *= 1.0 + block * 0.16 * min(1.0, 0.4 / max(foot, 0.001)) + (fine(vAt * 0.5) - 0.5) * 0.14 - joint * 0.12 - stain * 0.13;
+}`,
+};
+
 /** A pane of glass, with so many of its rooms showing a blind, and how bright that blind is. */
 const glass = (share: number, blind: number): Surface => ({
   // no two panes of a real wall lie quite flat together, so each takes a slightly different piece of the sky; where a pane is only a pixel or two
@@ -132,6 +147,9 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   pyramidPale: DUST,
   pyramidDust: DUST,
   pyramidJoint: DUST,
+  marble: MARBLE,
+  marbleShade: MARBLE,
+  marbleColumn: MARBLE,
   copper: PATINA,
   copperDark: PATINA,
   letter: PATINA,
