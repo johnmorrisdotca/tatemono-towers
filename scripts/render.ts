@@ -2,7 +2,8 @@
 import * as THREE from "three";
 import { boundsOf, meshOf } from "../src/index.ts";
 import { groupOf } from "../src/three.ts";
-import { light, reflect, sky, stage } from "../demo/stage.ts";
+import { gaps } from "../demo/gaps.ts";
+import { light, stage } from "../demo/stage.ts";
 
 interface Shot {
   name: string;
@@ -15,9 +16,16 @@ interface Shot {
   look?: [number, number, number];
   span?: number;
   perspective?: boolean;
+  /** Where the camera stands, and how wide it sees: to take a picture from where a photograph was taken. */
+  from?: [number, number, number];
+  fov?: number;
   shadow?: number;
   /** A daytime sky behind, in place of the night. */
   day?: boolean;
+  /** The sky behind, as CSS colours from the top down, to match a photograph's. */
+  behind?: [string, string];
+  /** Where the sun stands: turned from the camera, and raised, in degrees. */
+  sun?: [number, number];
 }
 
 declare global {
@@ -34,8 +42,9 @@ function landmark(id: string, detail: "light" | "full") {
 /** shot: { width, height, items:[{id, detail}], az, el, look:[x,y,z], span } - one orthographic or perspective picture. */
 window.shoot = (shot) => {
   const set = stage(document.getElementById("c") as HTMLCanvasElement, { keep: true });
-  set.renderer.setPixelRatio(1);
-  if (shot.day) set.renderer.domElement.style.background = "linear-gradient(#a9c6e6, #e8f0f7)";
+  // drawn twice as fine as it is shown, so that nothing finer than a pixel crawls or speckles
+  set.renderer.setPixelRatio(2);
+  if (shot.day || shot.behind) set.renderer.domElement.style.background = `linear-gradient(${(shot.behind ?? ["#7fa8dc", "#dde9f4"]).join(", ")})`;
   set.renderer.setSize(shot.width, shot.height, false);
   const things = shot.items.map((item) => ({ ...landmark(item.id, item.detail), item }));
   const gap = shot.gap ?? 8;
@@ -46,7 +55,6 @@ window.shoot = (shot) => {
   things.forEach((thing, i) => {
     thing.object.position.x = things.length > 1 ? x - thing.bounds.min[0] : 0;
     x += widths[i] + gap;
-    reflect(thing.object, sky());
     set.scene.add(thing.object);
     box.expandByObject(thing.object);
   });
@@ -79,8 +87,14 @@ window.shoot = (shot) => {
     camera = new THREE.OrthographicCamera(-half * aspect, half * aspect, half, -half, 0.1, far * 2);
     camera.position.copy(centre).addScaledVector(toward, far);
   }
+  if (shot.from) {
+    camera = new THREE.PerspectiveCamera(shot.fov ?? 30, aspect, 1, 20000);
+    camera.position.set(...shot.from);
+  }
   camera.lookAt(centre);
-  light(set, centre, shot.shadow ?? Math.max(half, radius * 0.4), az);
+  light(set, centre, shot.shadow ?? Math.max(half, radius * 0.4), shot.from ? Math.atan2(shot.from[0], shot.from[2]) : az, shot.sun ? (shot.sun[0] * Math.PI) / 180 : undefined, shot.sun ? (shot.sun[1] * Math.PI) / 180 : undefined);
   set.renderer.render(set.scene, camera!);
-  return { triangles: set.renderer.info.render.triangles, half, centre: centre.toArray() };
+  const triangles = set.renderer.info.render.triangles;
+  if (camera! instanceof THREE.PerspectiveCamera) gaps(set.scene).draw(set.renderer, camera, Math.max(2, half * 0.04));
+  return { triangles, half, centre: centre.toArray() };
 };

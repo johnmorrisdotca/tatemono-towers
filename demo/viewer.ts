@@ -3,7 +3,8 @@
 import * as THREE from "three";
 import { boundsOf, type Mesh, meshOf } from "../src/index.ts";
 import { groupOf } from "../src/three.ts";
-import { light, reflect, sky, stage } from "./stage.ts";
+import { gaps, quick } from "./gaps.ts";
+import { light, stage } from "./stage.ts";
 
 /** The view as `kazoku-view-controls` tells it: degrees turned and tipped, the zoom, and the move in pixels. */
 export interface View {
@@ -45,12 +46,17 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
   let shown: Built | undefined;
   let view: View = { yaw: 0, tilt: -8, zoom: 1, panX: 0, panY: 0 };
   let waiting = false;
+  // the dark in corners is added when the picture has stood still a moment, and never where it would be slow
+  const corners = quick(set.renderer) ? gaps(set.scene) : undefined;
+  let still = 0;
 
   const draw = (): void => {
     waiting = false;
     const { clientWidth: width, clientHeight: height } = canvas;
     if (!shown || !width || !height) return;
-    set.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
+    // with a graphics chip the picture is drawn finer than it is shown, up to a limit, so that thin ribs and small panes stay calm as it turns
+    const fine = corners ? Math.min(2 * window.devicePixelRatio, Math.sqrt(6e6 / (width * height))) : 0;
+    set.renderer.setPixelRatio(Math.max(Math.min(2, window.devicePixelRatio), fine));
     set.renderer.setSize(width, height, false);
     const az = (-view.yaw * Math.PI) / 180;
     // never from under the ground
@@ -70,6 +76,12 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
     light(set, centre, Math.max(size.x, size.y, size.z) * 0.6, az);
     set.renderer.render(set.scene, camera);
     canvas.dataset.detail = shown.detail;
+    clearTimeout(still);
+    if (corners && shown.detail === "full")
+      still = window.setTimeout(() => {
+        set.renderer.render(set.scene, camera);
+        corners.draw(set.renderer, camera, Math.max(2, half * 0.02));
+      }, 250);
   };
   const ask = (): void => {
     if (waiting) return;
@@ -78,9 +90,7 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
   };
   new ResizeObserver(ask).observe(canvas);
 
-  const above = sky();
   const put = (next: Built): void => {
-    reflect(next.object, above);
     if (shown) set.scene.remove(shown.object);
     shown = next;
     set.scene.add(next.object);

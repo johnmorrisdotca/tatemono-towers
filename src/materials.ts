@@ -56,17 +56,18 @@ export const MATERIALS = {
   leaf: of("#4f7a3c"),
   person: of("#c9d2dc", 0.8),
   // the faces of the tall towers
-  glassSilver: of("#8fa6ba", 0.08, 0.55),
-  glassBlue: of("#5f85a8", 0.08, 0.5),
-  glassGreen: of("#649490", 0.08, 0.45),
-  glassBronze: of("#3b3a38", 0.12, 0.5),
-  aluminium: of("#c3c9ce", 0.35, 0.65),
-  steel: of("#a7adb3", 0.3, 0.7),
-  blackMetal: of("#27292c", 0.45, 0.5),
-  white: of("#e6e9ec", 0.6, 0.1),
+  glassSilver: of("#a9c2da", 0.04, 0.95),
+  glassBlue: of("#7598b8", 0.05, 0.92),
+  glassGreen: of("#7ba8a0", 0.05, 0.92),
+  glassBronze: of("#4a4a4c", 0.06, 0.9),
+  aluminium: of("#cdd1d5", 0.32, 0.9),
+  steel: of("#c6c8ca", 0.26, 0.95),
+  blackMetal: of("#2c2f33", 0.4, 0.6),
+  louvre: of("#737981", 0.45, 0.75),
+  white: of("#e6e7e4", 0.55),
   limestone: of("#d2c8b2", 0.9),
   red: of("#b4483a", 0.6),
-  concreteWarm: of("#b2a896", 0.9),
+  concreteWarm: of("#b0aa9c", 0.95),
 } as const satisfies Record<string, Material>;
 
 /**
