@@ -43,6 +43,7 @@ pre code { font-size: inherit; background: none; padding: 0; }
 
 .sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
 .sources > .fam-panel { margin: 0; }
+.sources > .fam-panel, .sources dl { align-content: start; justify-content: flex-start; }
 .sources dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
 
 @media (max-width: 560px) {

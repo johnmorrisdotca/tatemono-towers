@@ -6,19 +6,15 @@ const drawn = async (page) => {
   await page.waitForSelector("#cards .thumb svg");
   await page.waitForTimeout(400);
 };
-const tab = (name) => async (page) => {
-  await page.click(`#tab-${name}`);
-  await page.waitForTimeout(400);
-};
 
 await takePictures({
   shots: [
     { subject: "hero", views: ["desk", "phone"], height: 1064, prepare: drawn },
-    { subject: "liberty", views: ["desk"], url: "/?lang=en&id=statue-of-liberty&view=three-quarter", prepare: drawn, target: ".chosen" },
-    { subject: "building", views: ["desk"], url: "/?lang=en&id=ten-storey-building&view=three-quarter", prepare: drawn, target: ".chosen" },
-    { subject: "line-up", views: ["desk", "phone"], url: "/?lang=en#lineup", ready: "#to-scale svg path", target: "#to-scale" },
-    { subject: "sources", views: ["desk"], url: "/?lang=en#sources", ready: "#source-cards article", target: "#source-cards" },
-    { subject: "embed", views: ["desk"], url: "/?lang=en#use", prepare: tab("use"), target: "#panel" },
+    { subject: "liberty", views: ["desk"], url: "/statue-of-liberty/?lang=en&view=three-quarter", prepare: drawn, target: ".chosen" },
+    { subject: "building", views: ["desk"], url: "/ten-storey-building/?lang=en&view=three-quarter", prepare: drawn, target: ".chosen" },
+    { subject: "line-up", views: ["desk", "phone"], url: "/line-up/?lang=en", ready: "#to-scale svg path", target: "#to-scale" },
+    { subject: "sources", views: ["desk"], url: "/sources/?lang=en", ready: "#source-cards article", target: "#source-cards" },
+    { subject: "embed", views: ["desk"], url: "/use/?lang=en", ready: "#panel svg", target: "#panel" },
   ],
-  thumbnail: { url: "/?lang=en&help=off#lineup", ready: "#to-scale svg path", target: "#to-scale", label: "Tatemono Towers 建物" },
+  thumbnail: { url: "/line-up/?lang=en&help=off", ready: "#to-scale svg path", target: "#to-scale", label: "Tatemono Towers 建物" },
 });
