@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.0] - not yet released
+
+- Smaller SVG drawings, identical on screen: the common stroke width is written once.
+
 ## [0.1.0] - not yet released
 
 - Burj Khalifa, Merdeka 118, Tokyo Skytree, Shanghai Tower, Canton Tower, Makkah Clock Royal Tower, the Ping An Finance Center, Lotte World Tower, CN Tower, One World Trade Center, the Ostankino Tower, the Guangzhou CTF Finance Centre, CITIC Tower, Taipei 101, the Shanghai World Financial Center, the Oriental Pearl Tower, the Lakhta Center, Petronas Towers, Willis Tower, Empire State Building, the Eiffel Tower, the Statue of Liberty and a ten-storey building, with a 1.8 m person for scale, as three.js meshes and to-scale SVG drawings.
