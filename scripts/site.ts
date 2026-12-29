@@ -3,7 +3,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join, resolve } from "node:path";
 import { buildDocsSite } from "@johnmorrisdotca/kazoku-ui/docs-site";
 import { buildFamilyParts, copyFamilyCss } from "@johnmorrisdotca/kazoku-ui/family-style";
-import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyMore, familyUnreviewed, withFamilyTabs } from "@johnmorrisdotca/kazoku-ui/family-template";
+import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyMore, familyTabPages, familyUnreviewed, withFamilyTabs } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
@@ -29,17 +29,20 @@ writeFileSync(at("site/card.svg"), `<svg xmlns="http://www.w3.org/2000/svg" view
 
 const cards = LANDMARKS.map((one) => `<button type="button" data-value="${one.id}" aria-pressed="false"><span class="thumb"></span><span class="card-name">${escaped(one.name.en)}</span><span class="card-height">${one.height} m</span></button>`).join("");
 const sides = VIEW_WORDS.map(([value, key]) => `<button type="button" data-value="${value}" aria-pressed="${value === "front"}" data-say="${key}">${WORDS.en[key as Word]}</button>`).join("");
-const fits = LANDMARKS.map((one, i) => `<button type="button" data-value="${one.id}" aria-pressed="${i === LANDMARKS.length - 1}">${one.height} m</button>`).join("");
+// round heights to show up to, only those that bring in something the one before left out
+const steps = [50, 100, 200, 400, 900].filter((step, i, all) => LANDMARKS.some((one) => one.height <= step && one.height > (all[i - 1] ?? 0)));
+const fits = steps.map((step, i) => `<button type="button" data-value="${step}" aria-pressed="${i === steps.length - 1}">${step} m</button>`).join("");
 const more = familyMore({ id: ID }).replace(/src="[^"]*\/tatemono-towers\.webp"/, 'src="card.svg"');
 
 const head = familyHead({ id: ID, title: `${TEXTS.en.name}: ${TEXTS.en.what}`, description: TEXTS.en.description });
 const page = withFamilyTabs(read("demo/index.html").replace("<!--tab:use-->", () => `<!--tab:more-->\n${more}\n<!--tab:use-->`), {
   id: ID,
   own: [
-    { id: "lineup", en: WORDS.en.lineupTab, ja: WORDS.ja.lineupTab },
+    { id: "line-up", en: WORDS.en.lineupTab, ja: WORDS.ja.lineupTab },
     { id: "sources", en: WORDS.en.sourcesTab, ja: WORDS.ja.sourcesTab },
   ],
   docs: "docs/index.html",
+  paths: true,
 })
   .replace("<!--family:head-->", () => `${head}\n    ${thumbnailHead(pkg)}`)
   .replace("<!--family:header-->", () => familyHeader({ id: ID, links: [{ href: "docs/", say: "guides", group: "resources" }], current: "index.html" }))
@@ -52,6 +55,18 @@ const page = withFamilyTabs(read("demo/index.html").replace("<!--tab:use-->", ()
   .replace("{{FITS}}", () => fits)
   .replaceAll("{{REPO}}", REPO);
 writeFileSync(at("site/index.html"), page);
+const publish = (path: string, html: string): void => {
+  mkdirSync(at("site", path), { recursive: true });
+  writeFileSync(at("site", path, "index.html"), html);
+};
+for (const { path, html } of familyTabPages(page)) publish(path, html);
+for (const one of LANDMARKS) {
+  const own = page
+    .replace('<base href="./" />', '<base href="../" />')
+    .replace("<title>", () => `<title>${escaped(one.name.en)} · `)
+    .replace(/<meta property="og:title" content="/, (start) => `${start}${escaped(one.name.en)} · `);
+  publish(one.id, own);
+}
 writeFileSync(at("site/embed.html"), read("demo/embed.html").replace("<!--frame:credits-->", () => pageCreditsHtml(CREDITS, { embed: true, href: REPO })));
 
 await build({ entryPoints: [at("demo/demo.ts"), at("demo/embed.ts")], bundle: true, format: "esm", minify: true, outdir: at("site"), define: { __VERSION__: JSON.stringify(pkg.version) }, logLevel: "silent" });

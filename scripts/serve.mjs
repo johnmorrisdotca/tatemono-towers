@@ -11,7 +11,15 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; ch
 export const server = createServer((request, response) => {
   const path = normalize(decodeURIComponent(new URL(request.url ?? "/", "http://x").pathname));
   let file = join(root, path);
-  if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
+  if (existsSync(file) && statSync(file).isDirectory()) {
+    // as GitHub Pages does: a folder's address ends in a slash, or the page's own links would be read from the wrong place
+    if (!path.endsWith("/")) {
+      const { search } = new URL(request.url ?? "/", "http://x");
+      response.writeHead(301, { location: `${path}/${search}` }).end();
+      return;
+    }
+    file = join(file, "index.html");
+  }
   if (!file.startsWith(root) || !existsSync(file)) {
     response.writeHead(404).end("not found");
     return;

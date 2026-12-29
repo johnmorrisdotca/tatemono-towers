@@ -12,7 +12,10 @@ const byId = <T extends HTMLElement = HTMLElement>(id: string): T => document.ge
 const element = <K extends keyof HTMLElementTagNameMap>(tag: K, properties: Partial<HTMLElementTagNameMap[K]> = {}): HTMLElementTagNameMap[K] => Object.assign(document.createElement(tag), properties);
 
 const ids = LANDMARKS.map((one) => one.id);
-let { id, view } = readChoice(location.search, ids);
+// A landmark has an address of its own, eiffel-tower/, and every page of the site can be opened under one.
+const inPath = (): string | undefined => location.pathname.split("/").findLast((part) => ids.includes(part));
+let { view } = readChoice(location.search, ids);
+let id = inPath() ?? readChoice("", ids).id;
 let lang: Language = "en";
 const word = (key: Word): string => WORDS[lang][key];
 const chosen = (): Landmark => LANDMARKS.find((one) => one.id === id)!;
@@ -68,12 +71,10 @@ function drawing(): void {
 }
 
 function keepAddress(): void {
-  const address = new URL(location.href);
-  for (const [key, value, start] of [
-    ["id", id, "eiffel-tower"],
-    ["view", view, "front"],
-  ] as const)
-    value === start ? address.searchParams.delete(key) : address.searchParams.set(key, value);
+  const address = new URL(`${id}/`, document.baseURI);
+  address.search = location.search;
+  if (view === "front") address.searchParams.delete("view");
+  else address.searchParams.set("view", view);
   history.replaceState(history.state, "", address);
 }
 
@@ -84,15 +85,24 @@ function choose(next: string): void {
   turntable?.show(id);
   drawing();
   facts();
-  keepAddress();
 }
 
 for (const card of document.querySelectorAll<HTMLButtonElement>("#cards button")) {
   const one = LANDMARKS.find((landmark) => landmark.id === card.dataset.value)!;
   card.querySelector(".thumb")!.innerHTML = svgOf(one.id, { unit: 96 / one.height, margin: 1 }).svg;
   card.querySelector(".thumb svg")!.setAttribute("aria-hidden", "true");
-  card.addEventListener("click", () => choose(one.id));
+  card.addEventListener("click", () => {
+    choose(one.id);
+    keepAddress();
+  });
 }
+document.addEventListener("family-tab", (event) => {
+  if ((event as CustomEvent<{ tab: string }>).detail.tab === "browse") keepAddress();
+});
+addEventListener("popstate", () => {
+  const there = inPath();
+  if (there && there !== id) choose(there);
+});
 for (const [value] of VIEW_WORDS)
   byId("sides")
     .querySelector(`[data-value="${value}"]`)!
@@ -111,7 +121,8 @@ byId("save").addEventListener("click", () => {
 
 // The line-up: everything up to the chosen height at one scale, beside a person.
 const everything = [PERSON, ...LANDMARKS];
-let upTo = LANDMARKS.at(-1)!.id;
+const fitButtons = [...document.querySelectorAll<HTMLButtonElement>("#fit button")];
+let upTo = Number(fitButtons.at(-1)!.dataset.value);
 const sheet = byId("to-scale");
 const widthOf = (one: Landmark): number => {
   const { min, max } = boundsOf(meshOf(one.id, "light"));
@@ -121,8 +132,8 @@ const widthOf = (one: Landmark): number => {
 function lineup(): void {
   const total = sheet.clientWidth;
   if (!total) return;
-  const tallest = LANDMARKS.find((one) => one.id === upTo)!.height;
-  const shown = everything.filter((one) => one.height <= tallest);
+  const shown = everything.filter((one) => one.height <= upTo);
+  const tallest = Math.max(...shown.map((one) => one.height));
   const gap = 8;
   const narrowest = Math.min(96, (total - gap * (shown.length - 1)) / shown.length);
   const plot = Math.min(520, Math.max(320, total * 0.62));
@@ -158,14 +169,11 @@ function lineup(): void {
     }),
   );
   byId("left-out").hidden = shown.length === everything.length;
-  for (const button of document.querySelectorAll<HTMLButtonElement>("#fit button")) {
-    button.setAttribute("aria-pressed", String(button.dataset.value === upTo));
-    button.textContent = `${LANDMARKS.find((one) => one.id === button.dataset.value)!.height} m`;
-  }
+  for (const button of fitButtons) button.setAttribute("aria-pressed", String(Number(button.dataset.value) === upTo));
 }
-for (const button of document.querySelectorAll<HTMLButtonElement>("#fit button"))
+for (const button of fitButtons)
   button.addEventListener("click", () => {
-    upTo = button.dataset.value!;
+    upTo = Number(button.dataset.value);
     lineup();
   });
 let laidOut = 0;
