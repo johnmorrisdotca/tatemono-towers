@@ -84,6 +84,8 @@ export const MATERIALS = {
   bandStone: of("#533a39", 0.75),
   enamelNavy: of("#18244a", 0.45, 0.05),
   ivory: of("#e6dcb6", 0.55),
+  steelWarm: of("#ded5ca", 0.45, 0.45),
+  steelShade: of("#a69d93", 0.55, 0.4),
   glassRuby: of("#a23862", 0.08, 0.7),
   // even glass with no blind showing, for walls that read as one sheet
   glassSlate: of("#617188", 0.03, 0.92),
