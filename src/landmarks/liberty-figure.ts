@@ -26,13 +26,33 @@ function put(out: Builder, skin: Skin, material: MaterialName = "copper"): void 
 const FACE_X = 0.41;
 
 // Everything paired is described once, at `au`, the distance from the middle of the face.
-const BROW = rod([[0.08, 75.02, 3.14, 0.085], [0.34, 75.08, 3.21, 0.09], [0.68, 75.09, 3.16, 0.085], [1.04, 74.95, 2.9, 0.07]]);
-const UPPER_LID = rod([[0.24, 74.72, 3.06, 0.07], [0.42, 74.8, 3.14, 0.085], [0.66, 74.81, 3.14, 0.085], [0.94, 74.72, 2.96, 0.065]]);
-const LOWER_LID = rod([[0.26, 74.65, 3.04, 0.06], [0.58, 74.57, 3.09, 0.07], [0.92, 74.67, 2.95, 0.055]]);
-const NOSE = rod([[0, 74.98, 3.14, 0.12], [0, 74.52, 3.3, 0.14], [0, 74.08, 3.54, 0.17]]);
-const UPPER_LIP = rod([[0, 73.46, 3.37, 0.085], [0.13, 73.5, 3.37, 0.09], [0.3, 73.44, 3.28, 0.08], [0.45, 73.35, 3.13, 0.06]]);
-const LOWER_LIP = rod([[0, 73.25, 3.31, 0.11], [0.22, 73.26, 3.27, 0.095], [0.42, 73.32, 3.14, 0.06]]);
-const MOUTH = rod([[0, 73.375, 3.47, 0.03], [0.22, 73.37, 3.42, 0.032], [0.48, 73.32, 3.21, 0.028]]);
+/** A smooth rod through a few knots. */
+function curve(knots: readonly Knot[], pieces = 4): Field {
+  const last = knots.length - 1;
+  const p = (i: number): Knot => knots[Math.max(0, Math.min(last, i))]!;
+  return rod(
+    Array.from({ length: last * pieces + 1 }, (_, n) => {
+      const i = Math.min(last - 1, Math.floor(n / pieces));
+      const f = n / pieces - i;
+      return p(i).map((b, k) => {
+        const [a, c, d] = [p(i - 1)[k]!, p(i + 1)[k]!, p(i + 2)[k]!];
+        return 0.5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f * f + (3 * b - 3 * c + d - a) * f * f * f);
+      }) as unknown as Knot;
+    }),
+    0.35,
+  );
+}
+
+// level brows, a heavy upper lid and a lighter lower one, round an open eye with no pupil
+const BROW = curve([[0.1, 75.08, 3.14, 0.09], [0.36, 75.12, 3.2, 0.095], [0.68, 75.11, 3.15, 0.09], [0.96, 75.04, 2.98, 0.075], [1.1, 74.94, 2.82, 0.06]]);
+const UPPER_LID = curve([[0.22, 74.66, 3.04, 0.05], [0.37, 74.81, 3.12, 0.078], [0.57, 74.865, 3.145, 0.085], [0.77, 74.82, 3.1, 0.078], [0.93, 74.69, 2.98, 0.05]]);
+const LOWER_LID = curve([[0.22, 74.66, 3.04, 0.045], [0.39, 74.575, 3.095, 0.05], [0.57, 74.55, 3.115, 0.052], [0.76, 74.58, 3.07, 0.05], [0.93, 74.69, 2.98, 0.045]]);
+// straight from the brow to the tip
+const NOSE = rod([[0, 75.12, 3.12, 0.12], [0, 74.6, 3.33, 0.13], [0, 74.08, 3.52, 0.165]]);
+const UPPER_LIP = curve([[0, 73.45, 3.3, 0.105], [0.14, 73.475, 3.3, 0.11], [0.3, 73.43, 3.22, 0.09], [0.47, 73.35, 3.08, 0.04]], 10);
+const LOWER_LIP = curve([[0, 73.262, 3.27, 0.122], [0.16, 73.265, 3.25, 0.115], [0.32, 73.3, 3.17, 0.082], [0.47, 73.345, 3.07, 0.035]], 10);
+/** The height of the line between the lips: level, the corners a little down. */
+const lipLine = (au: number): number => 73.368 + 0.012 * Math.exp(-(((au - 0.13) / 0.1) ** 2)) - 0.04 * (au / 0.47) ** 2;
 const NECK = rod([[0, 70.0, 0.9, 1.35], [0, 71.5, 1.3, 1.04], [0, 72.6, 1.6, 0.95], [0, 73.6, 1.8, 0.95]]);
 const LOCK = rod([[1.05, 73.9, 0.95, 0.34], [1.27, 72.6, 1.0, 0.37], [1.38, 71.6, 1.3, 0.33], [1.68, 70.7, 1.75, 0.27], [2.0, 69.9, 2.1, 0.13]]);
 
@@ -58,27 +78,23 @@ const headField = (full: boolean): Field => (x, h, z) => {
   // the skull, the face, the jaw and chin, the cheeks and forehead
   let d = egg(u, h, z, 0, 75.1, 1.35, 1.43, 1.95, 1.75);
   d = join(d, egg(u, h, z, 0, 74.15, 2.02, 1.24, 1.55, 1.27), 0.35);
-  // a firm jaw
-  d = join(d, ball(au, h, z, 0.56, 73.45, 2.45, 0.46), 0.3);
-  d = join(d, ball(u, h, z, 0, 73.0, 2.74, 0.42), 0.42);
-  d = join(d, ball(au, h, z, 0.62, 74.08, 2.6, 0.5), 0.3);
-  d = join(d, egg(u, h, z, 0, 75.45, 2.45, 1.08, 0.62, 0.73), 0.25);
+  // a firm jaw, a round chin and full cheeks, all run well together
+  d = join(d, ball(au, h, z, 0.54, 73.45, 2.43, 0.46), 0.45);
+  d = join(d, ball(u, h, z, 0, 73.02, 2.72, 0.42), 0.55);
+  d = join(d, ball(au, h, z, 0.6, 74.0, 2.58, 0.5), 0.45);
+  d = join(d, egg(u, h, z, 0, 75.45, 2.45, 1.08, 0.62, 0.73), 0.3);
   d = join(d, NECK(u, h, z), 0.18);
-  if (full && z > 2.2 && h > 72.7 && h < 75.6 && au < 1.5) {
-    d = join(d, BROW(au, h, z), 0.3);
-    // deep sockets under the brows, the eye in each, and its two lids
-    d = cut(d, egg(au, h, z, 0.58, 74.74, 3.36, 0.45, 0.25, 0.36), 0.14);
-    d = join(d, egg(au, h, z, 0.58, 74.71, 2.93, 0.37, 0.19, 0.24), 0.02);
-    d = join(d, join(UPPER_LID(au, h, z), LOWER_LID(au, h, z), 0.03), 0.06);
-    // a long straight nose
-    d = join(d, NOSE(au, h, z), 0.14);
-    d = join(d, join(ball(u, h, z, 0, 74.04, 3.49, 0.19), ball(au, h, z, 0.18, 74.0, 3.32, 0.12), 0.2), 0.08);
-    d = cut(d, ball(au, h, z, 0.13, 73.85, 3.5, 0.075), 0.03);
-    // full lips, closed
-    d = join(d, UPPER_LIP(au, h, z), 0.06);
-    d = join(d, LOWER_LIP(au, h, z), 0.07);
-    d = cut(d, MOUTH(au, h, z), 0.04);
-    d = cut(d, egg(u, h, z, 0, 73.04, 3.33, 0.42, 0.09, 0.14), 0.08);
+  if (full && z > 2.0 && h > 72.6 && h < 75.7 && au < 1.55) {
+    d = join(d, BROW(au, h, z), 0.26);
+    // a socket under each brow, the ball of the eye in it, and the two lids lying on the ball
+    d = cut(d, egg(au, h, z, 0.57, 74.73, 3.36, 0.47, 0.28, 0.36), 0.16);
+    d = join(d, egg(au, h, z, 0.57, 74.71, 2.72, 0.42, 0.3, 0.43), 0.05);
+    d = join(d, UPPER_LID(au, h, z), 0.055);
+    d = join(d, LOWER_LID(au, h, z), 0.055);
+    d = join(d, NOSE(au, h, z), 0.13);
+    d = join(d, join(ball(u, h, z, 0, 74.06, 3.5, 0.18), ball(au, h, z, 0.17, 74.0, 3.33, 0.12), 0.18), 0.08);
+    // full lips, closed: they meet in a soft crease
+    d = join(d, join(UPPER_LIP(au, h, z), LOWER_LIP(au, h, z), 0.07), 0.1);
   }
   let hair = hairAt(au, h, z);
   if (full && hair < 0.4) hair += waves(au, h, z);
@@ -88,17 +104,25 @@ const headField = (full: boolean): Field => (x, h, z) => {
   return d;
 };
 
-/** The pupils, the lips, the brows and the hollows of the hair are a little darker, fading at their edges. */
+/** The lids' edges, the line of the lips, the brows and the hollows of the hair are a little darker, fading at their edges. */
 function facePaint([x, h, z]: Vec3): number {
   const au = Math.abs(x - FACE_X);
   const near = (d: number, wide: number): number => Math.max(0, Math.min(1, 1 - d / wide));
   if (hairAt(au, h, z) < 0.09) return 0.99 - 0.12 * Math.max(0, -waves(au, h, z) / 0.052);
   if (z < 2.6) return 1;
-  return 1 - 0.24 * near(Math.hypot(au - 0.57, h - 74.71) - 0.06, 0.09) - 0.1 * near(BROW(au, h, z), 0.09) * near(75.0 - h, 0.1) - 0.3 * near(MOUTH(au, h, z), 0.07) - 0.08 * near(Math.min(UPPER_LIP(au, h, z), LOWER_LIP(au, h, z)), 0.05);
+  const eye = au > 0.24 && au < 0.91;
+  // under the upper lid a shadow, above the lower one a finer one
+  const lids = eye ? 0.26 * (h < 74.86 ? near(Math.abs(UPPER_LID(au, h, z) - 0.015), 0.045) : 0) + 0.12 * (h > 74.55 ? near(Math.abs(LOWER_LID(au, h, z) - 0.01), 0.035) : 0) : 0;
+  const mouth = au < 0.47 ? 0.3 * near(Math.abs(h - lipLine(au)), 0.045) * near(au - 0.4, 0.07) : 0;
+  const lips = 0.07 * near(Math.min(UPPER_LIP(au, h, z), LOWER_LIP(au, h, z)), 0.04);
+  const brows = 0.1 * near(BROW(au, h, z), 0.08) * near(75.1 - h, 0.1);
+  const nostrils = 0.2 * near(Math.hypot(au - 0.12, h - 73.9, z - 3.42) - 0.05, 0.07);
+  return 1 - lids - mouth - lips - brows - nostrils;
 }
 
 function head(out: Builder, full: boolean): void {
-  put(out, skinField(headField(full), [-2.1, 69.4, -1.25], [2.95, 77.55, 4.0], full ? 0.062 : 0.46, full ? facePaint : undefined, full ? 28000 : 230));
+  const face = { min: [FACE_X - 1.22, 72.75, 2.4], max: [FACE_X + 1.22, 75.95, 3.9], cell: 0.033 } as const;
+  put(out, skinField(headField(full), [-2.1, 69.4, -1.25], [2.95, 77.55, 4.0], full ? 0.062 : 0.46, full ? facePaint : undefined, full ? 38000 : 230, full ? { ...face, min: [...face.min], max: [...face.max] } : undefined));
 }
 
 /** A hand: a palm spreading from the wrist to four knuckles, and fingers and thumb of their own, each with its joints. */
