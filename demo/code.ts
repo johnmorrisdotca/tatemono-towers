@@ -1,5 +1,9 @@
 // What the embed panel writes, and what the embed page reads from its address.
+import type { Landmark } from "../src/index.ts";
 import { SITE } from "./words.ts";
+
+/** The height a landmark is known by: to its architectural top, where it has one. */
+export const officialHeight = (one: Landmark): number => one.heights?.architectural ?? one.height;
 
 export const VIEW_NAMES = ["front", "three-quarter", "right", "back", "left"] as const;
 export type Side = (typeof VIEW_NAMES)[number];
