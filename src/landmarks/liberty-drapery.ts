@@ -203,7 +203,7 @@ function sheet(out: Builder, full: boolean, { folds, off, amp, strength, crease 
           const high = up * (0.45 + 0.55 * Math.sqrt(Math.max(0, Math.sin(Math.PI * v))));
           const t = a[0]! + (b[0]! - a[0]!) * s;
           const h = a[1]! + (b[1]! - a[1]!) * s;
-          return [t, h, off + deep * high + (full ? crinkle(t, h) : 0), 1 - 0.3 * (1 - up) ** 2 * Math.min(1, deep / 0.2)];
+          return [t, h, off + deep * high + (full ? crinkle(t, h) : 0), 1 - 0.4 * (1 - up) ** 2 * Math.min(1, deep / 0.2)];
         }),
       );
     }
