@@ -5,5 +5,5 @@
 - **Shapes come only from public domain, CC0 or CC BY sources,** or from our own design. Name each in the landmark's `shape` and in `NOTICE.md`. Nothing share-alike, non-commercial, no-derivatives or unlicensed.
 - **One description, two outputs.** A landmark builds a mesh; the SVG drawing is made from that mesh. Never draw one by hand.
 - **Look at the pictures.** A landmark is done when it is recognised at 90 pixels high and holds up close. Passing tests is not the bar.
-- **`src/landmarks/liberty-data.ts` is generated** by `scripts/trace-liberty.mjs` from sheet 15 of HAER NY-138; change the script, not the file.
+- **The statue's folds are hand-read curves** in `src/landmarks/liberty-drapery.ts`, taken by eye from the four elevations on sheet 15 of HAER NY-138.
 - **The shown name** is in `src/name.ts` and `package.json`.
