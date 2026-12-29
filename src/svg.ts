@@ -1,6 +1,6 @@
 // The same triangles as the mesh, drawn flat from any side as SVG: an orthographic drawing to scale, the far faces first. Pure.
 import { type MaterialName, MATERIALS } from "./materials.ts";
-import type { Mesh } from "./mesh.ts";
+import { flatten, type Mesh } from "./mesh.ts";
 import { cross, dot, unit, type Vec3 } from "./vec.ts";
 
 /**
@@ -226,7 +226,7 @@ export function drawMesh(mesh: Mesh, placing: Placing): Drawing {
   // and two shades a step apart would not be told apart
   const step = placing.unit < 2 ? 10 : 5;
   let [minX, maxX, minY, maxY] = [Infinity, -Infinity, Infinity, -Infinity];
-  for (const group of mesh.groups) {
+  for (const group of flatten(mesh).groups) {
     const base = channels(MATERIALS[group.material].color);
     const count = group.positions.length / 3;
     const screen = new Float64Array(count * 2);

@@ -1,12 +1,25 @@
 // The landmarks as three.js objects. `three` is an optional peer: only this entry imports it.
-import { BufferAttribute, BufferGeometry, DoubleSide, Group, Mesh as ThreeMesh, MeshStandardMaterial } from "three";
+import { BufferAttribute, BufferGeometry, Color, DoubleSide, Group, InstancedMesh, Matrix4, Mesh as ThreeMesh, MeshStandardMaterial } from "three";
 import { meshOf } from "./index.ts";
 import { MATERIALS } from "./materials.ts";
 import type { Mesh } from "./mesh.ts";
 import type { Detail } from "./types.ts";
 
+function repeated(geometry: BufferGeometry, surface: MeshStandardMaterial, copies: ArrayLike<number>): InstancedMesh {
+  const count = copies.length / 13;
+  const child = new InstancedMesh(geometry, surface, count);
+  const place = new Matrix4();
+  const tint = new Color();
+  for (let i = 0; i < count; i++) {
+    const c = (k: number): number => copies[i * 13 + k]!;
+    child.setMatrixAt(i, place.set(c(0), c(3), c(6), c(9), c(1), c(4), c(7), c(10), c(2), c(5), c(8), c(11), 0, 0, 0, 1));
+    child.setColorAt(i, tint.setScalar(c(12) ** 2.2));
+  }
+  return child;
+}
+
 /**
- * A three.js group for a mesh: one child for each material, with shadows on. Its own geometries and materials, so it can be disposed of on its own.
+ * A three.js group for a mesh: one child for each material, and an `InstancedMesh` for each repeated part, with shadows on. Its own geometries and materials, so it can be disposed of on its own.
  *
  * @param mesh - The mesh to show.
  * @returns A group with one mesh for each material.
@@ -31,7 +44,8 @@ export function groupOf(mesh: Mesh): Group {
     geometry.setIndex(new BufferAttribute(new Uint32Array(part.indices), 1));
     const { color, roughness, metalness } = MATERIALS[part.material];
     // many walls and skins are single sheets: both sides must cast, or light leaks through them
-    const child = new ThreeMesh(geometry, new MeshStandardMaterial({ color, roughness, metalness, vertexColors: true, shadowSide: DoubleSide }));
+    const surface = new MeshStandardMaterial({ color, roughness, metalness, vertexColors: true, shadowSide: DoubleSide });
+    const child = part.copies ? repeated(geometry, surface, part.copies) : new ThreeMesh(geometry, surface);
     child.name = part.material;
     child.castShadow = true;
     child.receiveShadow = true;

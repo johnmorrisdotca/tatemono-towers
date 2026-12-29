@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { boundsOf, type Mesh, meshOf } from "../src/index.ts";
 import { groupOf } from "../src/three.ts";
-import { light, stage } from "./stage.ts";
+import { light, reflect, sky, stage } from "./stage.ts";
 
 /** The view as `kazoku-view-controls` tells it: degrees turned and tipped, the zoom, and the move in pixels. */
 export interface View {
@@ -78,7 +78,9 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
   };
   new ResizeObserver(ask).observe(canvas);
 
+  const above = sky();
   const put = (next: Built): void => {
+    reflect(next.object, above);
     if (shown) set.scene.remove(shown.object);
     shown = next;
     set.scene.add(next.object);

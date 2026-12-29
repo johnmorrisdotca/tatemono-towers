@@ -55,6 +55,17 @@ export const MATERIALS = {
   door: of("#7a5134", 0.6),
   leaf: of("#4f7a3c"),
   person: of("#c9d2dc", 0.8),
+  // the faces of the tall towers
+  glassSilver: of("#8fa6ba", 0.08, 0.55),
+  glassBlue: of("#5f85a8", 0.08, 0.5),
+  glassGreen: of("#649490", 0.08, 0.45),
+  glassBronze: of("#3b3a38", 0.12, 0.5),
+  aluminium: of("#c3c9ce", 0.35, 0.65),
+  steel: of("#a7adb3", 0.3, 0.7),
+  blackMetal: of("#27292c", 0.45, 0.5),
+  white: of("#e6e9ec", 0.6, 0.1),
+  limestone: of("#d2c8b2", 0.9),
+  red: of("#b4483a", 0.6),
 } as const satisfies Record<string, Material>;
 
 /**

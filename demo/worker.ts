@@ -8,6 +8,7 @@ self.onmessage = (event: MessageEvent<string>): void => {
     normals: new Float32Array(group.normals),
     shades: new Float32Array(group.shades),
     indices: new Uint32Array(group.indices),
+    ...(group.copies ? { copies: new Float32Array(group.copies) } : {}),
   }));
-  self.postMessage({ id: event.data, groups }, { transfer: groups.flatMap((group) => [group.positions.buffer, group.normals.buffer, group.shades.buffer, group.indices.buffer]) });
+  self.postMessage({ id: event.data, groups }, { transfer: groups.flatMap((group) => [group.positions.buffer, group.normals.buffer, group.shades.buffer, group.indices.buffer, ...("copies" in group ? [(group.copies as unknown as Float32Array).buffer] : [])]) });
 };
