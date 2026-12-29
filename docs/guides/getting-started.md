@@ -5,7 +5,7 @@ order: 1
 description: Draw the Eiffel Tower on a web page, then stand the others beside it at the same scale.
 ---
 
-Tatemono Towers holds the Eiffel Tower, the Statue of Liberty, a ten-storey building and a 1.8 m person, all in metres. Each gives a to-scale SVG drawing and, from the same triangles, a 3D model.
+Tatemono Towers holds real towers and buildings, from Burj Khalifa to the Eiffel Tower, with the Statue of Liberty, a ten-storey building and a 1.8 m person, all in metres. Each gives a to-scale SVG drawing and, from the same triangles, a 3D model.
 
 ## One drawing
 
@@ -30,8 +30,8 @@ import { LANDMARKS, PERSON, svgGroupOf } from "@johnmorrisdotca/tatemono-towers"
 let x = 20;
 let art = "";
 for (const one of [PERSON, ...LANDMARKS]) {
-  const drawing = svgGroupOf(one.id, { x: 0, y: 0, unit: 1 });
-  art += svgGroupOf(one.id, { x: x + drawing.left, y: 340, unit: 1 }).svg;
+  const drawing = svgGroupOf(one.id, { x: 0, y: 0, unit: 0.4 });
+  art += svgGroupOf(one.id, { x: x + drawing.left, y: 340, unit: 0.4 }).svg;
   x += drawing.width + 20;
 }
 console.log(`<svg viewBox="0 0 ${Math.ceil(x)} 350" xmlns="http://www.w3.org/2000/svg">${art}</svg>`.length);

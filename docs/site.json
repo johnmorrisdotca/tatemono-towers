@@ -9,11 +9,11 @@
   },
   "pitch": {
     "en": "Real towers and buildings in metres, as 3D models and to-scale drawings.",
-    "ja": "実物の塔や建物を、メートル単位の3Dモデルと縮尺どおりの図にしました。"
+    "ja": "実在の塔や建物を、メートル単位の3Dモデルと縮尺どおりの図にしました。"
   },
   "credits": {
     "en": "Shapes made for this package: traced from pictures and drawings of the real buildings, or our own designs.",
-    "ja": "形は、実物の建物の写真や図面をなぞったものと、独自のデザインです。",
+    "ja": "形には、実物の建物の写真や図面をなぞったものと、独自のデザインがあります。",
     "href": "https://github.com/johnmorrisdotca/tatemono-towers/blob/main/NOTICE.md"
   },
   "entries": {

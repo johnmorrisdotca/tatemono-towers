@@ -33,9 +33,9 @@ export const person: Landmark = {
   height: 1.8,
   heightSource: { en: "A round size", ja: "きりのよい数値" },
   shape: {
-    licence: { en: "Drawn for this package (MIT)", ja: "このパッケージで作成（MITライセンス）" },
+    licence: { en: "Drawn for this package (MIT)", ja: "このパッケージ用に作成（MITライセンス）" },
     credit: { en: "Our own design", ja: "独自のデザイン" },
-    basedOn: { en: "A plain figure", ja: "簡単な人の形" },
+    basedOn: { en: "A plain figure", ja: "簡略化した人の形" },
   },
   tags: ["scale"],
   build,

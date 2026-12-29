@@ -1,12 +1,12 @@
-<p align="center"><a href="https://johnmorrisdotca.github.io/tatemono-towers/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/thumbnail-dark.png"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/thumbnail.png" alt="A person, a ten-storey building, the Statue of Liberty and the Eiffel Tower, all drawn to one scale" width="1200"></picture></a></p>
+<p align="center"><a href="https://johnmorrisdotca.github.io/tatemono-towers/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/thumbnail-dark.png"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/thumbnail.png" alt="Towers and buildings drawn to one scale, Burj Khalifa first, with a person beside it" width="1200"></picture></a></p>
 
 # Tatemono Towers <sub>建物</sub> — real towers and buildings, to scale
 
-**Real towers and buildings, to scale, in metres. / 実物の塔や建物を、同じ縮尺で。単位はメートルです。**
+**Real towers and buildings, to scale, in metres. / 実在の塔や建物を、同じ縮尺で。単位はメートルです。**
 
-The Eiffel Tower, the Statue of Liberty, a ten-storey building and a 1.8 m person. One description of each gives a 3D mesh and a to-scale SVG drawing, so the two always agree. No dependencies; `three` is needed only for the 3D entry.
+Burj Khalifa, Merdeka 118, Tokyo Skytree, the CN Tower, the Eiffel Tower and more of the world's tallest, with the Statue of Liberty, a ten-storey building and a 1.8 m person for scale. One description of each gives a 3D mesh and a to-scale SVG drawing, so the two always agree. No dependencies; `three` is needed only for the 3D entry.
 
-エッフェル塔、自由の女神像、10階建てのビル、身長1.8mの人が入っています。一つの定義から3Dのメッシュと縮尺どおりのSVGの図ができるので、二つがずれることはありません。ほかのパッケージには依存しません。3Dを使うときだけ `three` が必要です。
+ブルジュ・ハリファ、ムルデカ118、東京スカイツリー、CNタワー、エッフェル塔など、世界の高い塔やビルを収録しています。大きさの目安として、自由の女神像、10階建てのビル、身長1.8mの人も入っています。どれも一つの定義から3Dのメッシュと縮尺どおりの SVG の図ができるので、二つがずれることはありません。ほかのパッケージには依存しません。3Dを使うときだけ `three` が必要です。
 
 [![CI](https://github.com/johnmorrisdotca/tatemono-towers/actions/workflows/ci.yml/badge.svg)](https://github.com/johnmorrisdotca/tatemono-towers/actions/workflows/ci.yml)
 [![licence](https://img.shields.io/badge/licence-MIT-2f5d4a)](LICENSE)
@@ -16,12 +16,12 @@ The Eiffel Tower, the Statue of Liberty, a ten-storey building and a 1.8 m perso
 [Play the demo →](https://johnmorrisdotca.github.io/tatemono-towers/) · [Documentation](https://johnmorrisdotca.github.io/tatemono-towers/docs/) · [Getting started](docs/guides/getting-started.md) · [API reference](https://johnmorrisdotca.github.io/tatemono-towers/api.html)
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/hero-desk-dark.webp"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/hero-desk-light.webp" alt="The demo on a desk: three landmarks to pick from, the Eiffel Tower in 3D and its drawing beside it" width="640"></picture>
-<em>On a desk: pick a landmark, turn it, choose the side of its drawing.</em>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/hero-desk-dark.webp"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/hero-desk-light.webp" alt="The demo on a desk: Burj Khalifa in 3D, with a search, groups and cards to choose a landmark beside it" width="640"></picture>
+<em>On a desk: choose a landmark, turn it, or see it as a drawing.</em>
 </p>
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/hero-phone-dark.webp"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/hero-phone-light.webp" alt="The demo on a phone, with the landmarks in a row above the 3D model of the Eiffel Tower" width="260"></picture>
-<em>On a phone, in the same order from top to bottom.</em>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/hero-phone-dark.webp"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/hero-phone-light.webp" alt="The demo on a phone, with Burj Khalifa in 3D and its height under it" width="260"></picture>
+<em>On a phone, the model comes first and the choices follow.</em>
 </p>
 
 ## In 30 seconds / 30秒で始める
@@ -51,47 +51,68 @@ In a page, without a build:
 
 The package is not on npm yet. Both work from the first release.
 
-このパッケージはまだ npm で公開していません。どちらの方法も、最初の公開から使えるようになります。
+このパッケージはまだ npm で公開していません。どちらの方法も、公開後に使えるようになります。
 
 ## Who it is for / こんな人に
 
-- **Comparing sizes** — a page that says something is "as tall as the Eiffel Tower" can show it, to scale. / **大きさを比べたい人**：「エッフェル塔と同じ高さ」を、同じ縮尺の図で見せられます。
+- **Comparing sizes** — a page that says something is "as tall as the Eiffel Tower" can show it, to scale. / **大きさを比べたい人**：「エッフェル塔と同じ高さ」という話を、縮尺どおりの図で見せられます。
 - **Teachers** — a line-up with a person in it says more than a number. / **先生**：人を並べた図は、数字よりも大きさが伝わります。
 - **three.js scenes** — landmarks in metres that stand on the ground at the right size. / **three.js で作る人**：地面の上に正しい大きさで置けるモデルです。
-- **Games and maps** — small SVG drawings for a card or a marker. / **ゲームや地図を作る人**：カードや目印に使える小さなSVGの図です。
+- **Games and maps** — small SVG drawings for a card or a marker. / **ゲームや地図を作る人**：カードや目印に使える小さな SVG の図です。
 
 ## Features / できること
 
 - Heights in metres, each with [its source](#where-it-comes-from-and-where-it-is-used--由来と使われている場所). / 高さはメートル単位で、それぞれ出典があります。
-- A to-scale [SVG drawing](#use-it-in-your-project--プロジェクトで使う) from five sides or any angle. / 5つの向き、または好きな角度の、縮尺どおりのSVGの図。
-- A [3D mesh](#in-threejs--threejs-で使う) for three.js, or the plain numbers for anything else. / three.js 用の3Dメッシュ。ほかで使うための座標もあります。
-- Two levels of detail, `light` for a line-up and `full` for a close look. / 並べる用の `light` と、近くで見る用の `full` の二段階。
+- A to-scale [SVG drawing](#use-it-in-your-project--プロジェクトで使う) from five sides or any angle. / 5つの向きや好きな角度から描ける、縮尺どおりの SVG の図。
+- A [3D mesh](#in-threejs--threejs-で使う) for three.js, or the plain numbers for anything else. / three.js 用の3Dメッシュ。ほかで使うための数値データもあります。
+- Two levels of detail, `light` for a line-up and `full` for a close look. / 細かさは2段階で、並べて見る用の `light` と、近くで見る用の `full` があります。
 - Names, places, licences and credits in English and Japanese. / 名前、場所、ライセンス、クレジットは英語と日本語の両方。
 
 ### What's in it / 入っているもの
 
 | id | Height / 高さ | English | 日本語 |
 | --- | --- | --- | --- |
-| `ten-storey-building` | 30 m | Ten-storey building | 10階建てのビル |
-| `statue-of-liberty` | 92.99 m | Statue of Liberty | 自由の女神像 |
+| `burj-khalifa` | 828 m (tip 829.8 m) | Burj Khalifa | ブルジュ・ハリファ |
+| `merdeka-118` | 678.9 m (tip 680.5 m) | Merdeka 118 | ムルデカ118 |
+| `tokyo-skytree` | 634 m | Tokyo Skytree | 東京スカイツリー |
+| `shanghai-tower` | 632 m | Shanghai Tower | 上海タワー |
+| `canton-tower` | 604 m | Canton Tower | 広州塔 |
+| `makkah-clock-royal-tower` | 601 m | Makkah Clock Royal Tower | マッカ・ロイヤル・クロックタワー |
+| `cn-tower` | 553.3 m | CN Tower | CNタワー |
+| `one-world-trade-center` | 541.3 m (tip 546.2 m) | One World Trade Center | ワン・ワールドトレードセンター |
+| `taipei-101` | 508 m | Taipei 101 | 台北101 |
+| `shanghai-world-financial-center` | 492 m (tip 494.3 m) | Shanghai World Financial Center | 上海環球金融中心 |
+| `oriental-pearl-tower` | 468 m | Oriental Pearl Tower | 東方明珠電視塔 |
+| `petronas-towers` | 451.9 m | Petronas Towers | ペトロナスツインタワー |
+| `willis-tower` | 442.1 m (tip 527 m) | Willis Tower | ウィリス・タワー |
+| `empire-state-building` | 381 m (tip 443.2 m) | Empire State Building | エンパイアステートビル |
 | `eiffel-tower` | 330 m | Eiffel Tower | エッフェル塔 |
+| `statue-of-liberty` | 92.99 m | Statue of Liberty | 自由の女神像 |
+| `ten-storey-building` | 30 m | Ten-storey building | 10階建てのビル |
 | `person` | 1.8 m | Person | 人 |
+
+A height is the official one. Where antennas reach higher, the tip is given too, and the model and drawing stand to the tip.
+
+高さは公式の数字です。アンテナがそれより高い場合は先端の高さ（tip）も書いています。モデルと図は先端までの高さです。
 
 <table>
 <tr>
-<td><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/liberty-desk-dark.webp"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/liberty-desk-light.webp" alt="The Statue of Liberty on its pedestal and star-shaped fort, in 3D and as a drawing" width="420"></picture><br><em>The Statue of Liberty, with pedestal and fort.</em></td>
-<td><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/building-desk-dark.webp"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/building-desk-light.webp" alt="A ten-storey apartment building with balconies, in 3D and as a drawing" width="420"></picture><br><em>A ten-storey building, for an everyday size.</em></td>
+<td><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/skytree-desk-dark.webp"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/skytree-desk-light.webp" alt="Tokyo Skytree in 3D, with its lattice and two observation decks" width="420"></picture><br><em>Tokyo Skytree, 634 m.</em></td>
+<td><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/makkah-desk-dark.webp"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/makkah-desk-light.webp" alt="The Makkah Clock Royal Tower in 3D, with its clock faces and the lower towers round it" width="420"></picture><br><em>Makkah Clock Royal Tower, 601 m.</em></td>
 </tr>
 <tr>
-<td><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/line-up-desk-dark.webp"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/line-up-desk-light.webp" alt="The line-up: a person, the building, the statue and the tower standing on one ground line" width="420"></picture><br><em>All at one scale, beside a person.</em></td>
-<td><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/sources-desk-dark.webp"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/sources-desk-light.webp" alt="The sources of each shape and height, listed under each landmark's name" width="420"></picture><br><em>What each shape and height comes from.</em></td>
+<td><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/petronas-desk-dark.webp"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/petronas-desk-light.webp" alt="The two Petronas Towers in 3D, joined by their bridge" width="420"></picture><br><em>Petronas Towers, 451.9 m.</em></td>
+<td><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/liberty-desk-dark.webp"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/liberty-desk-light.webp" alt="The Statue of Liberty on its pedestal and star-shaped fort, in 3D" width="420"></picture><br><em>The Statue of Liberty, with pedestal and fort.</em></td>
+</tr>
+<tr>
+<td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/line-up-desk-dark.webp"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/line-up-desk-light.webp" alt="The line-up: the tallest towers standing on one ground line, with a person beside the first" width="640"></picture><br><em>All at one scale, the tallest first, beside a person.</em></td>
 </tr>
 <tr>
 <td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/embed-desk-dark.webp"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/embed-desk-light.webp" alt="The panel that writes the code to put a landmark in your own page, with a preview" width="640"></picture><br><em>Pick a landmark and a size, and copy the code.</em></td>
 </tr>
 </table>
 
-Phone line-up / スマートフォンでの比較:
+Phone line-up / スマートフォンの「並べて比べる」画面:
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/line-up-phone-dark.webp"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/line-up-phone-light.webp" alt="The same line-up at the width of a phone screen" width="260"></picture>
@@ -139,7 +160,7 @@ writeFileSync("statue.svg", svgOf("statue-of-liberty", { unit: 4 }).svg);
 
 Vite and webpack need nothing special, and the types come with the package. There is no element or framework component: a drawing is a string that React, Vue, Svelte or Angular can show like any other markup.
 
-Vite や webpack では特別な設定はいりません。型はパッケージに入っています。カスタム要素やフレームワーク用の部品はありません。図は文字列なので、React、Vue、Svelte、Angular のどれでも表示できます。
+Vite や webpack では特別な設定はいりません。型定義もパッケージに入っています。カスタム要素やフレームワーク用の部品はありません。図は文字列なので、React、Vue、Svelte、Angular のどれでも表示できます。
 
 ### In three.js / three.js で使う
 
@@ -195,7 +216,7 @@ const picture = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 350">$
 console.log(picture.length > 0);
 ```
 
-### A person for scale / 大きさの目安の人
+### A person for scale / 大きさの目安になる人
 
 ```js
 import { PERSON, svgGroupOf } from "@johnmorrisdotca/tatemono-towers";
@@ -203,7 +224,7 @@ import { PERSON, svgGroupOf } from "@johnmorrisdotca/tatemono-towers";
 console.log(svgGroupOf(PERSON.id, { x: 10, y: 100, unit: 40 }).height); // about 72
 ```
 
-### Credits beside a drawing / 図のそばにクレジット
+### Credits beside a drawing / 図に添えるクレジット
 
 ```js
 import { landmarkOf } from "@johnmorrisdotca/tatemono-towers";
@@ -231,38 +252,38 @@ console.log(triangleCount(mesh), boundsOf(mesh).max[1]);
 
 | Call / 呼び出し | What it does / はたらき |
 | --- | --- |
-| `svgOf(id, options)` | A whole SVG picture / SVG の図を一枚 |
+| `svgOf(id, options)` | A whole SVG picture / SVG の図まるごと一枚 |
 | `svgGroupOf(id, options)` | A `<g>` placed in your drawing / 自分の図に置く `<g>` |
 | `meshOf(id, detail)` | The triangles / 三角形のデータ |
 | `objectOf(id, detail)` | A three.js group / three.js の Group |
 | `landmarkOf(id)` | The record: name, height, credits / 名前、高さ、クレジットの記録 |
 
-The [full reference](https://johnmorrisdotca.github.io/tatemono-towers/api.html) has every export. / [API の一覧](https://johnmorrisdotca.github.io/tatemono-towers/api.html)（英語）もあります。
+The [full reference](https://johnmorrisdotca.github.io/tatemono-towers/api.html) has every export. / すべてのエクスポートは [API の一覧](https://johnmorrisdotca.github.io/tatemono-towers/api.html)（英語）にあります。
 
 ## Theming / 見た目の調整
 
 The colours are in `MATERIALS`, one for each surface. A drawing is filled paths with those colours, lit from over the viewer's left shoulder; there is no option to change them yet. The demo's sky is the page's own CSS, light or dark.
 
-色は素材ごとに `MATERIALS` にあります。図は、その色で塗ったパスでできていて、見る人の左上から光が当たるように描いています。色を変える設定は、まだありません。デモの空の色はページの CSS で、明るい表示と暗い表示があります。
+色は素材ごとに `MATERIALS` で定義しています。図は、その色で塗ったパスでできていて、見る人の左上から光が当たるように描いています。色を変える設定は、まだありません。デモの空の色はページの CSS で決めていて、ライト表示とダーク表示があります。
 
 ## Limits / できないこと
 
-- Three landmarks so far. / 建物はまだ三つです。
+- Fine carving, most lettering, logos and the buildings around each one are simplified or left out. / 細かい彫刻、ほとんどの文字、ロゴ、周りの建物は、簡単にするか省いています。
 - The shapes are drawings for comparing and looking, not surveys. / 形は比べたり眺めたりするためのもので、測量図ではありません。
-- A full drawing of the statue or the tower is several megabytes; use `light` for anything small. / 像や塔の細かい図は数MBになります。小さく見せるときは `light` を使ってください。
-- The tower's night lighting is a protected work and is not modelled. / エッフェル塔の夜のライトアップは著作権で保護されているため、作っていません。
+- A drawing in `full` detail can be several megabytes. Left out, `detail` is `full` for a thing drawn over 700 pixels high and `light` below that; ask for `light` for anything small. / `full` の図は数MBになることがあります。`detail` を指定しないと、高さが700ピクセルを超えるときは `full`、それ以下は `light` になります。小さく見せるときは `light` を指定してください。
+- The tower's night lighting is a protected work and is not modelled. / エッフェル塔の夜のライトアップは著作権で保護されているため、再現していません。
 
 ## Accessibility / アクセシビリティ
 
 `svgOf` gives each picture `role="img"` and the landmark's English name as its label; set your own for another language. In the demo, every choice is a button that works from the keyboard, the 3D view takes the arrow keys, nothing moves unless asked, and each tab is checked at a phone's width. The 3D view itself says only the landmark's name to a screen reader.
 
-`svgOf` の図には `role="img"` と、英語の名前のラベルが付きます。ほかの言語にする場合は、自分で付けてください。デモの選択肢はすべて、キーボードで操作できるボタンです。3Dの表示は矢印キーで動かせます。操作しないかぎり、何も動きません。どのタブも、スマートフォンの幅で確認しています。3Dの表示は、読み上げソフトには建物の名前だけを伝えます。
+`svgOf` の図には `role="img"` と、英語の名前のラベルが付きます。ほかの言語にする場合は、自分で付けてください。デモの選択肢はすべて、キーボードで操作できるボタンです。3Dの表示は矢印キーで動かせます。操作しないかぎり、何も動きません。どのタブも、スマートフォンの幅で確認しています。3Dの表示は、スクリーンリーダーには建物の名前だけを伝えます。
 
 ## Browser support / 対応ブラウザー
 
 Any current browser draws the SVG. The 3D view needs WebGL 2. Node 22 or later for scripts.
 
-SVG の図は、最近のブラウザーならどれでも表示できます。3Dの表示には WebGL 2 が必要です。スクリプトで使う場合は Node 22 以上です。
+SVG の図は、最近のブラウザーならどれでも表示できます。3Dの表示には WebGL 2 が必要です。スクリプトで使う場合は Node 22 以上が必要です。
 
 ## Languages / 言語
 
@@ -292,9 +313,9 @@ More towers and buildings. Real ones are traced from pictures and drawings of th
 
 ## Where it comes from, and where it is used / 由来と使われている場所
 
-The Eiffel Tower follows plate I of Gustave Eiffel's book of 1900, and the Statue of Liberty the measured drawings HAER NY-138, both in the public domain. The building and the person are our own designs. [NOTICE.md](NOTICE.md) says it in full, and [docs/open-sources.md](docs/open-sources.md) says what else was looked at.
+The Eiffel Tower follows plate I of Gustave Eiffel's book of 1900, and the Statue of Liberty the measured drawings HAER NY-138, both in the public domain. The newer towers are traced from photographs, architects' drawings and engineers' papers, and their heights come mostly from the Council on Tall Buildings and Urban Habitat. No photograph or drawing is in the package. The ten-storey building and the person are our own designs. [NOTICE.md](NOTICE.md) names every source with its author and licence, and [docs/open-sources.md](docs/open-sources.md) says what else was looked at.
 
-エッフェル塔はギュスターヴ・エッフェルの1900年の本の図版Iに、自由の女神像は実測図 HAER NY-138 に合わせています。どちらもパブリックドメインです。ビルと人は独自のデザインです。くわしくは [NOTICE.md](NOTICE.md) を、ほかに調べた資料は [docs/open-sources.md](docs/open-sources.md)（英語）を見てください。
+エッフェル塔はギュスターヴ・エッフェルの1900年の本の図版Iに、自由の女神像は実測図 HAER NY-138 に合わせています。どちらもパブリックドメインです。そのほかの塔は、写真や設計図をなぞり、構造の論文ももとにして作りました。高さの多くは、高層建築の記録を管理する団体 CTBUH の数字です。写真や図面はパッケージに入っていません。10階建てのビルと人は独自のデザインです。出典は、作者とライセンスを付けてすべて [NOTICE.md](NOTICE.md) に書いています。ほかに調べた資料は [docs/open-sources.md](docs/open-sources.md)（英語）を見てください。
 
 ### Used by / 利用例
 
@@ -308,18 +329,30 @@ Each is at [github.com/johnmorrisdotca](https://github.com/johnmorrisdotca) or [
 
 Tatemono Towers は、同じサイトのために作られた小さなパッケージのファミリーの一つです。すべてのパッケージは[一覧ページ](https://johnmorrisdotca.github.io/)で見られます。どのパッケージも上の2つのアカウントのどちらかにあります。特に書かれていなければ、ライセンスは MIT です。
 
-**Space Program X**
+**Drawings / 図とイラスト**
 
-- [Chikyu Earth](https://github.com/johnmorrisdotca/chikyu-earth) (地球), [demo](https://johnmorrisdotca.github.io/chikyu-earth/): a line-drawn globe.
-  線画の地球儀。
-- [Hoshi Stars](https://github.com/johnmorrisdotca/hoshi-stars) (星), [demo](https://johnmorrisdotca.github.io/hoshi-stars/): stars, constellations and sky maps.
-  恒星、星座、星図。
-- [Tatemono Towers](https://github.com/johnmorrisdotca/tatemono-towers) (建物), [demo](https://johnmorrisdotca.github.io/tatemono-towers/): towers and buildings, to scale. Not on npm yet.
-  縮尺どおりの塔や建物。npm ではまだ公開していません。
-- [Uchusen Rockets](https://github.com/johnmorrisdotca/uchusen-rockets) (宇宙船), [demo](https://johnmorrisdotca.github.io/uchusen-rockets/): rocket drawings and 3D views.
-  ロケットの図と3D表示。
-- [Wakusei Planets](https://github.com/johnmorrisdotca/wakusei-planets) (惑星), [demo](https://johnmorrisdotca.github.io/wakusei-planets/): the Sun, planets and moons.
-  太陽、惑星、衛星。
+- [Chizu](https://github.com/johnmorrisdotca/chizu) (地図), [demo](https://johnmorrisdotca.github.io/chizu/): maps of the world and its regions.
+  世界と各地域の地図。
+- [Dougu Sports](https://github.com/johnmorrisdotca/dougu-sports) (道具), [demo](https://johnmorrisdotca.github.io/dougu-sports/): sports emblems and gear as SVG.
+  SVG のスポーツのエンブレムと用具。
+- [Fuda Cards](https://github.com/johnmorrisdotca/fuda-cards) (札), [demo](https://johnmorrisdotca.github.io/fuda-cards/): frames for collectible cards.
+  コレクション用のカード枠。
+- [Hako Devices](https://github.com/johnmorrisdotca/hako-devices) (箱), [demo](https://johnmorrisdotca.github.io/hako-devices/): computer, phone and console drawings.
+  コンピューター、携帯電話、ゲーム機の図。
+- [Hata](https://github.com/johnmorrisdotca/hata) (旗), [demo](https://johnmorrisdotca.github.io/hata/): flags as SVG.
+  SVG の旗。
+- [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) (家紋), [demo](https://johnmorrisdotca.github.io/kamon-crests/): Japanese family crests as SVG.
+  日本の家紋を SVG で。
+- [Koyomi Calendars](https://github.com/johnmorrisdotca/koyomi-calendars) (暦), [demo](https://johnmorrisdotca.github.io/koyomi-calendars/): calendar icons and calendars as SVG.
+  SVG のカレンダーアイコンと月間カレンダー。
+- [Kyogijo Stadiums](https://github.com/johnmorrisdotca/kyogijo-stadiums) (競技場), [demo](https://johnmorrisdotca.github.io/kyogijo-stadiums/): sports venues drawn to scale.
+  縮尺どおりに描いた競技場。
+- [Senshu Jerseys](https://github.com/johnmorrisdotca/senshu-jerseys) (選手), [demo](https://johnmorrisdotca.github.io/senshu-jerseys/): sports jerseys and kits as SVG.
+  SVG のスポーツ用ジャージとユニフォーム。
+- [Taisen Brackets](https://github.com/johnmorrisdotca/taisen-brackets) (対戦), [demo](https://johnmorrisdotca.github.io/taisen-brackets/): tournament brackets as SVG.
+  SVG のトーナメント表。
+- [Tatemono Towers](https://github.com/johnmorrisdotca/tatemono-towers) (建物), [demo](https://johnmorrisdotca.github.io/tatemono-towers/): towers and buildings drawn to scale. Not on npm yet.
+  縮尺どおりに描いた塔や建物。npm ではまだ公開していません。
 
 **Games / ゲーム**
 
@@ -361,29 +394,6 @@ Tatemono Towers は、同じサイトのために作られた小さなパッケ�
   トランプとソリティア。
 - [Tsunagi](https://github.com/johnmorrisdotca/tsunagi) (繋ぎ), [demo](https://johnmorrisdotca.github.io/tsunagi/): a connect-the-pairs puzzle.
   線をつなぐ論理パズル。
-
-**Drawings / 図とイラスト**
-
-- [Chizu](https://github.com/johnmorrisdotca/chizu) (地図), [demo](https://johnmorrisdotca.github.io/chizu/): maps of the world and its regions.
-  世界と各地域の地図。
-- [Dougu Sports](https://github.com/johnmorrisdotca/dougu-sports) (道具), [demo](https://johnmorrisdotca.github.io/dougu-sports/): sports emblems and gear as SVG.
-  SVG のスポーツのエンブレムと用具。
-- [Fuda Cards](https://github.com/johnmorrisdotca/fuda-cards) (札), [demo](https://johnmorrisdotca.github.io/fuda-cards/): frames for collectible cards.
-  コレクション用のカード枠。
-- [Hako Devices](https://github.com/johnmorrisdotca/hako-devices) (箱), [demo](https://johnmorrisdotca.github.io/hako-devices/): computer, phone and console drawings.
-  コンピューター、携帯電話、ゲーム機の図。
-- [Hata](https://github.com/johnmorrisdotca/hata) (旗), [demo](https://johnmorrisdotca.github.io/hata/): flags as SVG.
-  SVG の旗。
-- [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) (家紋), [demo](https://johnmorrisdotca.github.io/kamon-crests/): Japanese family crests as SVG.
-  日本の家紋を SVG で。
-- [Koyomi Calendars](https://github.com/johnmorrisdotca/koyomi-calendars) (暦), [demo](https://johnmorrisdotca.github.io/koyomi-calendars/): calendar icons and calendars as SVG.
-  SVG のカレンダーアイコンと月間カレンダー。
-- [Kyogijo Stadiums](https://github.com/johnmorrisdotca/kyogijo-stadiums) (競技場), [demo](https://johnmorrisdotca.github.io/kyogijo-stadiums/): sports venues drawn to scale.
-  縮尺どおりに描いた競技場。
-- [Senshu Jerseys](https://github.com/johnmorrisdotca/senshu-jerseys) (選手), [demo](https://johnmorrisdotca.github.io/senshu-jerseys/): sports jerseys and kits as SVG.
-  SVG のスポーツ用ジャージとユニフォーム。
-- [Taisen Brackets](https://github.com/johnmorrisdotca/taisen-brackets) (対戦), [demo](https://johnmorrisdotca.github.io/taisen-brackets/): tournament brackets as SVG.
-  SVG のトーナメント表。
 
 **Look-ups / 辞典・データ**
 
@@ -441,6 +451,17 @@ Tatemono Towers は、同じサイトのために作られた小さなパッケ�
 - [Moji Editor](https://github.com/johnmorrisdotca/moji-editor) (文字エディター), [demo](https://johnmorrisdotca.github.io/moji-editor/): an open-source glyph editor.
   フォントの字形を描くオープンソースのエディター。
 
+**Space Program X**
+
+- [Chikyu Earth](https://github.com/johnmorrisdotca/chikyu-earth) (地球), [demo](https://johnmorrisdotca.github.io/chikyu-earth/): a line-drawn globe.
+  線画の地球儀。
+- [Hoshi Stars](https://github.com/johnmorrisdotca/hoshi-stars) (星), [demo](https://johnmorrisdotca.github.io/hoshi-stars/): stars, constellations and sky maps.
+  恒星、星座、星図。
+- [Uchusen Rockets](https://github.com/johnmorrisdotca/uchusen-rockets) (宇宙船), [demo](https://johnmorrisdotca.github.io/uchusen-rockets/): rocket drawings and 3D views.
+  ロケットの図と3D表示。
+- [Wakusei Planets](https://github.com/johnmorrisdotca/wakusei-planets) (惑星), [demo](https://johnmorrisdotca.github.io/wakusei-planets/): the Sun, planets and moons.
+  太陽、惑星、衛星。
+
 
 **This package is Tatemono Towers.** All the demos share one header and footer and link to each other.
 
@@ -452,13 +473,14 @@ Tatemono Towers は、同じサイトのために作られた小さなパッケ�
 ```sh
 pnpm install
 pnpm check
+pnpm test:freeze
 pnpm site && node scripts/serve.mjs 6600
 pnpm pictures
 ```
 
-`pnpm check` runs lint, types, every example, the tests with their coverage floor, the guides and this README. `pnpm pictures` retakes the pictures above.
+`pnpm check` runs lint, types, every example, the tests with their coverage floor, the guides and this README. `pnpm test:freeze` checks that the 3D view draws nothing when nothing moves. `pnpm pictures` retakes the pictures above.
 
-`pnpm check` は、lint、型チェック、すべての使用例、テストとカバレッジの下限、ガイド、この README を確かめます。`pnpm pictures` は上の画像を撮り直します。
+`pnpm check` は、lint、型チェック、すべての使用例、テストとカバレッジの下限、ガイド、この README を確かめます。`pnpm test:freeze` は、何も動いていないときに3Dの表示が描き直されないことを確かめます。`pnpm pictures` は上の画像を撮り直します。
 
 ## Contributing / 貢献
 
@@ -470,7 +492,7 @@ Open an issue. A new landmark names what it was traced or copied from, in its re
 
 See [CHANGELOG.md](CHANGELOG.md). 0.1.0 is the first version, not yet released.
 
-[CHANGELOG.md](CHANGELOG.md) を見てください。0.1.0 は最初の版で、まだ公開していません。
+[CHANGELOG.md](CHANGELOG.md) を見てください。0.1.0 は最初のバージョンで、まだ公開していません。
 
 ## Licence / ライセンス
 

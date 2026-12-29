@@ -652,14 +652,14 @@ export const makkahClockRoyalTower: Landmark = {
   heights: { architectural: 601, floor: 494.4 },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 601 m to the tip, highest floor 494.4 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで601m、最上階494.4m" },
   shape: {
-    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージで作成（MITライセンス）" },
+    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from photographs by King Eliot (CC BY-SA 3.0 and 4.0), Ahmadrizo and Aboluay (CC BY-SA 4.0) and jakman1 (CC0), Wikimedia Commons; no image is included",
       ja: "King Eliot（CC BY-SA 3.0と4.0）、Ahmadrizo、Aboluay（CC BY-SA 4.0）、jakman1（CC0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません",
     },
     basedOn: {
       en: "Levels, faces and crown from photographs, scaled to the published heights and clock size; lettering traced from a photograph; the side faces' lettering and the emblem on the dials are left out",
-      ja: "階の高さ、壁面、最上部は写真から取り、公表されている高さと時計の大きさに合わせた。文字は写真からなぞった。側面の文字と文字盤の紋章は省いた",
+      ja: "階の高さ、壁面、最上部は写真から取り、公表されている高さと時計の大きさに合わせています。文字は写真からなぞりました。側面の文字と文字盤の紋章は省いています",
     },
   },
   tags: ["skyscraper", "stone", "clock", "asia"],
