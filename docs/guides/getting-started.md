@@ -46,5 +46,3 @@ console.log(`<svg viewBox="0 0 ${Math.ceil(x)} 350" xmlns="http://www.w3.org/200
   document.getElementById("landmark").innerHTML = svgOf("eiffel-tower", { unit: 1 }).svg;
 </script>
 ```
-
-The package is not on npm yet, so that address starts to work with the first release.

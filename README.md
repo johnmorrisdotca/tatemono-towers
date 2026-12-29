@@ -49,10 +49,6 @@ In a page, without a build:
 </script>
 ```
 
-The package is not on npm yet. Both work from the first release.
-
-このパッケージはまだ npm で公開していません。どちらの方法も、公開後に使えるようになります。
-
 ## Who it is for / こんな人に
 
 - **Comparing sizes** — a page that says something is "as tall as the Eiffel Tower" can show it, to scale. / **大きさを比べたい人**：「エッフェル塔と同じ高さ」という話を、縮尺どおりの図で見せられます。
@@ -496,9 +492,9 @@ Open an issue. A new landmark names what it was traced or copied from, in its re
 
 ## Changes / 変更履歴
 
-See [CHANGELOG.md](CHANGELOG.md). 0.1.0 is the first version, not yet released.
+See [CHANGELOG.md](CHANGELOG.md). 0.1.0 is the first version.
 
-[CHANGELOG.md](CHANGELOG.md) を見てください。0.1.0 は最初のバージョンで、まだ公開していません。
+[CHANGELOG.md](CHANGELOG.md) を見てください。0.1.0 が最初のバージョンです。
 
 ## Licence / ライセンス
 
