@@ -79,6 +79,9 @@ function bays(from: number, to: number, first: number, last: number): number[] {
   return out;
 }
 
+/** How high the concrete footing stands. */
+const FOOTING = 0.7;
+
 function build(detail: Detail): Mesh {
   const full = detail === "full";
   const out = new Builder();
@@ -86,9 +89,14 @@ function build(detail: Detail): Mesh {
   type Skin = "blueWhite" | "aluminium" | "steel" | "louvre" | "cladding" | "blackMetal";
   const round = (material: Skin, profile: readonly (readonly [number, number])[], segs = sides): void => out.turned(material, profile, 0, 0, segs);
 
+  // the footing the steel stands on, following the triangle of the foot
+  out.prism("concrete", Array.from({ length: full ? 36 : 9 }, (_, i) => {
+    const [px, , pz] = point(0, i / (full ? 36 : 9));
+    return [px * 1.04, pz * 1.04] as const;
+  }), 0, FOOTING + 0.1);
   // the lattice to the lower deck, and the three great legs at its corners
-  lattice(out, { at: point, levels: full ? bays(0, 334, 12.5, 7.4) : bays(0, 334, 100, 80), posts: full ? 24 : 6, width: (y) => (full ? lerp(1.9, 1.1, y / 334) : lerp(3.6, 2.4, y / 334)) }, full);
-  const legs = full ? bays(0, 334, 26, 22) : [0, 168, 334];
+  lattice(out, { at: point, levels: full ? bays(FOOTING, 334, 12.5, 7.4) : bays(FOOTING, 334, 100, 80), posts: full ? 24 : 6, width: (y) => (full ? lerp(1.9, 1.1, y / 334) : lerp(3.6, 2.4, y / 334)) }, full);
+  const legs = full ? bays(FOOTING, 334, 26, 22) : [FOOTING, 168, 334];
   for (let c = 0; c < 3; c++)
     for (let k = 0; k + 1 < legs.length; k++) {
       if (full) out.tube("blueWhite", point(legs[k]!, c / 3), point(legs[k + 1]!, c / 3), lerp(3.2, 1.7, legs[k]! / 334));
