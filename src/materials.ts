@@ -81,6 +81,7 @@ export const MATERIALS = {
   concreteWarm: of("#b0aa9c", 0.95),
   stoneTan: of("#c2a78a", 0.85),
   stoneBrown: of("#8a6a5f", 0.7, 0.05),
+  glassRuby: of("#a23862", 0.08, 0.7),
   // the light forms: flat colours, matched to what the full faces look like from far off
   farBronze: of("#4a4540", 0.8),
   farBronzeLine: of("#91867b", 0.8),
@@ -101,6 +102,7 @@ export const MATERIALS = {
   farStone: of("#cbb29a", 0.85),
   farBrown: of("#96796a", 0.8),
   farJade: of("#6f948f", 0.8),
+  farRuby: of("#a2506f", 0.8),
 } as const satisfies Record<string, Material>;
 
 /**
