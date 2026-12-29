@@ -42,6 +42,10 @@ The code and the shapes of this package are under the MIT licence (see LICENSE).
 
 **台北101。** 全体の形、8段の節の高さ、古銭の飾り、如意の飾り、上の塔と尖塔は、[AngMoKio](https://commons.wikimedia.org/wiki/File:Taipei_101_2009_amk-EditMylius.jpg)撮影、[CEphoto, Uwe Aranas](https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Taipei-101-Tower-02.jpg)撮影（CC BY-SA 3.0）、[Sinsyuan](https://commons.wikimedia.org/wiki/File:Taipei_101_from_Xiangshan_20260927_%28cropped%29.jpg)撮影（CC BY-SA 4.0）の写真をなぞり、公表されている高さに合わせました。画像はこのパッケージに含まれません。高さは[CTBUH](https://www.skyscrapercenter.com/building/taipei-101/117)の数字です。塔の横の商業施設は省いています。
 
+**Petronas Towers.** The outline, the levels of the setbacks, the pinnacles, the bridge and its legs are traced from a photograph by [James Kerwin](https://commons.wikimedia.org/wiki/File:The_Twins_SE_Asia_2019_%2849171985716%29_%28cropped%29_2.jpg) (CC BY 2.0), scaled to the published heights; no part of the image is in the package. The plan is the published eight-pointed star with a round bay in each notch. Heights: [CTBUH](https://www.skyscrapercenter.com/building/petronas-twin-tower-1/149). The mall at their feet is left out.
+
+**ペトロナスツインタワー。** 全体の形、段の高さ、尖塔、連絡橋とその支柱は、[James Kerwin](https://commons.wikimedia.org/wiki/File:The_Twins_SE_Asia_2019_%2849171985716%29_%28cropped%29_2.jpg)撮影の写真（CC BY 2.0）をなぞり、公表されている高さに合わせました。画像はこのパッケージに含まれません。平面は、公表されている八角の星形と、くぼみに入る半円の張り出しです。高さは[CTBUH](https://www.skyscrapercenter.com/building/petronas-twin-tower-1/149)の数字です。足元の商業施設は省いています。
+
 **Ten-storey building and the person.** Our own designs.
 
 **10階建てのビルと人。** 独自のデザインです。
