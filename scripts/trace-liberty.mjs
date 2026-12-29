@@ -162,25 +162,55 @@ const bitsOf = (name) => {
       }
     for (let x = first + 11; x < last - 10; x++) if (dark(view, x, y)) ink[y * CROP.width + x] = 1;
   }
-  // the sheet rules thin level lines across the figure; they are not folds
-  const level = [];
-  for (let y = 3; y < CROP.height - 3; y++) {
-    let x = 0;
-    while (x < CROP.width) {
-      if (!ink[y * CROP.width + x]) {
-        x++;
-        continue;
+  // the sheet rules level lines across the figure; they are not folds. A row inked most of the way across is one of them: it is replaced by what runs through it.
+  const ruled = new Set();
+  for (let y = 0; y < CROP.height; y++) {
+    let first = -1;
+    let last = -1;
+    let count = 0;
+    for (let x = 0; x < CROP.width; x++)
+      if (dark(view, x, y)) {
+        if (first < 0) first = x;
+        last = x;
+        count++;
       }
-      let end = x;
-      while (end < CROP.width && ink[y * CROP.width + end]) end++;
-      if (end - x > 55)
-        for (let i = x; i < end; i++) {
-          if (!ink[(y - 4) * CROP.width + i] || !ink[(y + 4) * CROP.width + i]) level.push(y * CROP.width + i);
-        }
-      x = end;
-    }
+    if (last - first > 120 && count > (last - first) * 0.6) for (let d = -3; d <= 3; d++) ruled.add(y + d);
   }
-  for (const i of level) ink[i] = 0;
+  for (const y of [...ruled].sort((a, b) => a - b)) {
+    let above = y;
+    let below = y;
+    while (ruled.has(above)) above--;
+    while (ruled.has(below)) below++;
+    for (let x = 0; x < CROP.width; x++) ink[y * CROP.width + x] = ink[above * CROP.width + x] && ink[below * CROP.width + x] ? 1 : 0;
+  }
+  // short strokes (hair-line hatching, lettering, toes) only roughen the cloth: keep the lines long enough to be folds
+  const seen = new Uint8Array(ink.length);
+  for (let start = 0; start < ink.length; start++) {
+    if (!ink[start] || seen[start]) continue;
+    const stack = [start];
+    const found = [];
+    seen[start] = 1;
+    let [x0, x1, y0, y1] = [CROP.width, 0, CROP.height, 0];
+    while (stack.length) {
+      const i = stack.pop();
+      found.push(i);
+      const x = i % CROP.width;
+      const y = (i / CROP.width) | 0;
+      x0 = Math.min(x0, x);
+      x1 = Math.max(x1, x);
+      y0 = Math.min(y0, y);
+      y1 = Math.max(y1, y);
+      for (let dy = -3; dy <= 3; dy++)
+        for (let dx = -3; dx <= 3; dx++) {
+          const j = i + dy * CROP.width + dx;
+          if (j >= 0 && j < ink.length && ink[j] && !seen[j]) {
+            seen[j] = 1;
+            stack.push(j);
+          }
+        }
+    }
+    if (Math.max(x1 - x0, y1 - y0) < 90) for (const i of found) ink[i] = 0;
+  }
   const packed = new Uint8Array(Math.ceil((MAP.cols * MAP.rows) / 8));
   for (let j = 0; j < MAP.rows; j++)
     for (let i = 0; i < MAP.cols; i++) {
