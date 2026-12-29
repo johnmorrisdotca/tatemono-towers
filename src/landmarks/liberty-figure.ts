@@ -10,7 +10,7 @@ import type { Detail } from "../types.ts";
 export const LIFT = 92.99 - 88.42;
 const at = (x: number, h: number, z: number): Vec3 => [x, h + LIFT, z];
 
-const clamp = (v: number, a = 0, b = 1): number => (v < a ? a : v > b ? b : v);
+const clamp = (v: number, a = 0, b = 1): number => Math.min(b, Math.max(a, v));
 const smooth = (a: number, b: number, v: number): number => {
   const t = clamp((v - a) / (b - a));
   return t * t * (3 - 2 * t);
