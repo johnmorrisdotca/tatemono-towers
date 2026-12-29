@@ -1,13 +1,45 @@
 import type { Mesh } from "./mesh.ts";
 
-/** `light` for a line-up, where the thing is small on screen; `full` for a close look. */
+/**
+ * `light` for a line-up, where the thing is small on screen; `full` for a close look.
+ *
+ * @example
+ * ```ts
+ * import { type Detail, meshOf, triangleCount } from "@johnmorrisdotca/tatemono-towers";
+ *
+ * const detail: Detail = "light";
+ * console.log(triangleCount(meshOf("eiffel-tower", detail)));
+ * ```
+ */
 export type Detail = "light" | "full";
 
+/**
+ * A line of text in English and in Japanese.
+ *
+ * @example
+ * ```ts
+ * import { LANDMARKS, type Words } from "@johnmorrisdotca/tatemono-towers";
+ *
+ * const name: Words = LANDMARKS[2]!.name;
+ * console.log(name.en, name.ja);
+ * ```
+ */
 export interface Words {
   en: string;
   ja: string;
 }
 
+/**
+ * One thing that can be built: what it is, how tall, what its shape is made from and on what terms.
+ *
+ * @example
+ * ```ts
+ * import { type Landmark, LANDMARKS } from "@johnmorrisdotca/tatemono-towers";
+ *
+ * const tallest: Landmark = LANDMARKS.at(-1)!;
+ * console.log(tallest.id, tallest.height, tallest.shape.credit.en);
+ * ```
+ */
 export interface Landmark {
   id: string;
   name: Words;

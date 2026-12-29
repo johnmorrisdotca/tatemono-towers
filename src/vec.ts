@@ -1,3 +1,14 @@
+/**
+ * A point or a direction in metres: x to the right, y up, z towards the viewer.
+ *
+ * @example
+ * ```ts
+ * import { type Vec3 } from "@johnmorrisdotca/tatemono-towers";
+ *
+ * const top: Vec3 = [0, 330, 0];
+ * console.log(top[1]);
+ * ```
+ */
 export type Vec3 = [number, number, number];
 
 export const add = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];

@@ -4,7 +4,17 @@ import { add, cross, dot, scale, sub, unit, type Vec3 } from "./vec.ts";
 
 export type { Vec3 };
 
-/** The triangles of one material. `shades` multiplies the material's colour at each vertex: 1 leaves it, less darkens it (stone to stone, a fold's hollow). */
+/**
+ * The triangles of one material. `shades` multiplies the material's colour at each vertex: 1 leaves it, less darkens it.
+ *
+ * @example
+ * ```ts
+ * import { type Group, meshOf } from "@johnmorrisdotca/tatemono-towers";
+ *
+ * const groups: Group[] = meshOf("ten-storey-building", "light").groups;
+ * console.log(groups.map((group) => group.material));
+ * ```
+ */
 export interface Group {
   material: MaterialName;
   positions: number[];
@@ -13,6 +23,17 @@ export interface Group {
   indices: number[];
 }
 
+/**
+ * A whole thing: one group of triangles for each material. Metres, y up, the ground at 0, the front towards +z.
+ *
+ * @example
+ * ```ts
+ * import { type Mesh, meshOf } from "@johnmorrisdotca/tatemono-towers";
+ *
+ * const mesh: Mesh = meshOf("eiffel-tower", "light");
+ * console.log(mesh.groups.length);
+ * ```
+ */
 export interface Mesh {
   groups: Group[];
 }
@@ -165,7 +186,19 @@ export class Builder {
   }
 }
 
-/** The smallest box that holds a mesh. */
+/**
+ * The smallest box that holds a mesh.
+ *
+ * @param mesh - The mesh to measure.
+ * @returns The lowest and the highest corner, in metres.
+ * @example
+ * ```ts
+ * import { boundsOf, meshOf } from "@johnmorrisdotca/tatemono-towers";
+ *
+ * const { min, max } = boundsOf(meshOf("eiffel-tower", "light"));
+ * console.log(max[1] - min[1]);
+ * ```
+ */
 export function boundsOf(mesh: Mesh): { min: Vec3; max: Vec3 } {
   const min: Vec3 = [Infinity, Infinity, Infinity];
   const max: Vec3 = [-Infinity, -Infinity, -Infinity];
@@ -179,4 +212,16 @@ export function boundsOf(mesh: Mesh): { min: Vec3; max: Vec3 } {
   return { min, max };
 }
 
+/**
+ * How many triangles a mesh has.
+ *
+ * @param mesh - The mesh to count.
+ * @returns The number of triangles.
+ * @example
+ * ```ts
+ * import { meshOf, triangleCount } from "@johnmorrisdotca/tatemono-towers";
+ *
+ * console.log(triangleCount(meshOf("eiffel-tower", "light")));
+ * ```
+ */
 export const triangleCount = (mesh: Mesh): number => mesh.groups.reduce((sum, group) => sum + group.indices.length / 3, 0);
