@@ -354,10 +354,10 @@ export const eiffel: Landmark = {
   place: { en: "Champ de Mars, Paris, France", ja: "フランス、パリのシャン・ド・マルス公園" },
   year: 1889,
   height: 330,
-  heightSource: { en: "The tower's operator: 330 m to the tip since the antenna of March 2022", ja: "塔の運営会社の発表:2022年3月のアンテナ設置後、先端まで330m" },
+  heightSource: { en: "The tower's operator: 330 m to the tip since the antenna of March 2022", ja: "塔の運営会社の発表：2022年3月のアンテナ設置後、先端まで330m" },
   shape: {
-    licence: { en: "Drawn for this package (MIT) from a public domain book", ja: "パブリックドメインの本をもとに、このパッケージで作成(MITライセンス)" },
-    credit: { en: "Gustave Eiffel, La tour de trois cents mètres (1900), ETH-Bibliothek", ja: "ギュスターヴ・エッフェル『300メートルの塔』(1900年)、チューリッヒ工科大学図書館" },
+    licence: { en: "Drawn for this package (MIT) from a public domain book", ja: "パブリックドメインの本をもとに、このパッケージで作成（MITライセンス）" },
+    credit: { en: "Gustave Eiffel, La tour de trois cents mètres (1900), ETH-Bibliothek", ja: "ギュスターヴ・エッフェル『300メートルの塔』（1900年）、チューリッヒ工科大学図書館" },
     basedOn: { en: "The panel diagram and elevation on plate I", ja: "図版Iの立面図と骨組図" },
   },
   tags: ["tower", "lattice", "paris"],

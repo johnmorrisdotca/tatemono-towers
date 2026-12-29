@@ -141,14 +141,14 @@ function build(detail: Detail): Mesh {
 export const tenStorey: Landmark = {
   id: "ten-storey-building",
   name: { en: "Ten-storey building", ja: "10階建てのビル" },
-  place: { en: "An example, not a real place", ja: "見本(実在の場所ではありません)" },
+  place: { en: "An example, not a real place", ja: "見本（実在の場所ではありません）" },
   year: 0,
   height: 30,
-  heightSource: { en: "A round size: ten storeys, 30 m", ja: "区切りのよい大きさ:10階建てで30m" },
+  heightSource: { en: "A round size: ten storeys, 30 m", ja: "きりのよい数値：10階建てで30m" },
   shape: {
-    licence: { en: "Drawn for this package (MIT)", ja: "このパッケージで作成(MITライセンス)" },
+    licence: { en: "Drawn for this package (MIT)", ja: "このパッケージで作成（MITライセンス）" },
     credit: { en: "Our own design", ja: "独自のデザイン" },
-    basedOn: { en: "The shape of a common Japanese apartment block, not any real one", ja: "日本でよく見るマンションの形(実在の建物ではありません)" },
+    basedOn: { en: "The shape of a common Japanese apartment block, not any real one", ja: "日本でよく見るマンションの形（実在の建物ではありません）" },
   },
   tags: ["building", "scale"],
   build,
