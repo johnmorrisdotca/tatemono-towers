@@ -87,7 +87,7 @@ function bay(out: Builder, face: number): void {
   for (let f = 0; f + 1 < floors.length; f++) {
     const [y0, y1] = [floors[f]!, floors[f + 1]!];
     const plant = PLANT.some(([a, b]) => (y0 + y1) / 2 >= a && (y0 + y1) / 2 <= b);
-    for (let k = 0; k < BAYS; k++) wall(out, face, plant ? "louvre" : "glassSlate", edge(k), edge(k + 1), y0, y1, 0.99 + 0.02 * hash(41 + face, k, f));
+    for (let k = 0; k < BAYS; k++) wall(out, face, plant ? "louvre" : "glassSilver", edge(k), edge(k + 1), y0, y1, 0.99 + 0.02 * hash(41 + face, k, f));
     const line: Edge = (y) => [-at(y).inner, at(y).wide + 0.07];
     const end: Edge = (y) => [at(y).inner, at(y).wide + 0.07];
     wall(out, face, "frame", line, end, y0, y0 + 0.22);
@@ -141,13 +141,13 @@ function corners(out: Builder, face: number): void {
     for (let f = 0; f + 1 < floors.length; f++) {
       const [y0, y1] = [floors[f]!, floors[f + 1]!];
       // the glass nearest the column turns darker high up, where it folds back
-      const dark = y0 > 440 ? 0.6 : 0.86;
+      const dark = y0 > 440 ? 0.66 : 0.92;
       for (const [from, to, shade] of [
         [0, 0.45, dark],
-        [0.45, 1, 0.86],
+        [0.45, 1, 0.92],
       ] as const) {
         const [left, right] = side > 0 ? [zone(side, from), zone(side, to)] : [zone(side, to), zone(side, from)];
-        wall(out, face, "glassSlate", left, right, y0, y1, shade + 0.02 * hash(43 + face, side + f, f));
+        wall(out, face, "glassSilver", left, right, y0, y1, shade + 0.02 * hash(43 + face, side + f, f));
       }
       const [left, right] = side > 0 ? [zone(side, 0), zone(side, 1)] : [zone(side, 1), zone(side, 0)];
       wall(out, face, "frame", (y) => [left(y)[0], left(y)[1] + 0.06], (y) => [right(y)[0], right(y)[1] + 0.06], y0, y0 + 0.3);
@@ -207,7 +207,7 @@ function crown(out: Builder): void {
       const bayRight: Edge = (y) => [at(y).inner, at(y).wide];
       // the bay carries on up to the rim, with one more louvred floor
       if (!open) {
-        wall(out, face, y0 === 579.5 ? "louvre" : "glassSlate", bayLeft, bayRight, y0, y1);
+        wall(out, face, y0 === 579.5 ? "louvre" : "glassSilver", bayLeft, bayRight, y0, y1);
         wall(out, face, "frame", (y) => [bayLeft(y)[0], bayLeft(y)[1] + 0.07], (y) => [bayRight(y)[0], bayRight(y)[1] + 0.07], y0, y0 + 0.22);
         for (let k = 1; k < 9; k++) {
           const post = (y: number): Vec3 => place(face, at(y).inner * ((2 * k) / 9 - 1), y, at(y).wide);
@@ -216,7 +216,7 @@ function crown(out: Builder): void {
       }
       // the sloping shoulder round to the next face
       const corner: Edge = (y) => [at(y).wide, at(y).outer];
-      wall(out, face, open ? "stainless" : "glassSlate", right, corner, y0, y1, 0.85);
+      wall(out, face, open ? "stainless" : "glassSilver", right, corner, y0, y1, 0.85);
       // the inside of the rim, seen over the far wall
       if (open) wall(out, face, "cladding", (y) => [right(y)[0], right(y)[1] - 0.6], (y) => [left(y)[0], left(y)[1] - 0.6], y0, y1, 0.6);
     }
@@ -270,7 +270,7 @@ function far(out: Builder): void {
         striped(
           out,
           [place(face, a, y0, low.wide - set), place(face, b, y0, low.wide - set), place(face, c, y1, high.wide - set), place(face, d, y1, high.wide - set)],
-          { glass: "farSlate", line: "farSlateLine", share: 0.25 },
+          { glass: "farSilver", line: "farSilverLine", share: 0.25 },
           columns ? 0 : Math.round((y1 - y0) / 35),
           columns,
           shade,
