@@ -40,6 +40,7 @@ function build(detail: Detail): Mesh {
       floor: FLOOR,
       bay: 2.7,
       glass: "glassSilver",
+      far: { glass: "farSlate", line: "farSlateLine", columns: 5, share: 0.3 },
       // the polished fins are what one sees; the floor lines are fine joints behind them
       mullion: { material: "aluminium", width: 0.1, depth: 0.18 },
       fin: { material: "steel", width: 0.3, depth: 0.55, every: 1 },

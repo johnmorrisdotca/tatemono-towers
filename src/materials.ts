@@ -79,6 +79,23 @@ export const MATERIALS = {
   glassSmoke: of("#7c828a", 0.08, 0.85),
   red: of("#b4483a", 0.6),
   concreteWarm: of("#b0aa9c", 0.95),
+  // the light forms: flat colours, matched to what the full faces look like from far off
+  farBronze: of("#4a4540", 0.8),
+  farBronzeLine: of("#91867b", 0.8),
+  farLimestone: of("#d7ccc6", 0.9),
+  farWindow: of("#7c7f88", 0.8),
+  farSky: of("#7f98c1", 0.8),
+  farSkyLine: of("#8ea7d0", 0.8),
+  farSlate: of("#697283", 0.8),
+  farSlateLine: of("#a5acb9", 0.8),
+  farSilver: of("#666e7f", 0.8),
+  farSilverLine: of("#a2a7b3", 0.8),
+  farTeal: of("#42595f", 0.8),
+  farTealLine: of("#7a8f96", 0.8),
+  farSage: of("#7f8e95", 0.8),
+  farSageLine: of("#98a4a9", 0.8),
+  farNavy: of("#26477b", 0.8),
+  farNavyLine: of("#405f96", 0.8),
 } as const satisfies Record<string, Material>;
 
 /**
