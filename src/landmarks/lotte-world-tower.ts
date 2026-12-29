@@ -241,7 +241,7 @@ export const lotteWorldTower: Landmark = {
     },
     basedOn: {
       en: "The 70 m square plan and its parted corners as published, outline, plant floors and crown from photographs, scaled to the published heights",
-      ja: "公表されている70m四方の平面と切り欠いた角を使い、輪郭、設備階、最上部は写真から取り、公表されている高さに合わせています",
+      ja: "70m四方の平面と切り欠いた角は公表されている形を使い、輪郭、設備階、最上部は写真から取り、公表されている高さに合わせています",
     },
   },
   tags: ["skyscraper", "glass", "asia"],
