@@ -4,6 +4,7 @@ import { Builder, type Mesh } from "../mesh.ts";
 import { curtainWall, mast } from "../parts/facade.ts";
 import { outward, type Point, ring, turned } from "../parts/plan.ts";
 import type { Detail, Landmark } from "../types.ts";
+import { add, scale, type Vec3 } from "../vec.ts";
 
 /** How far a leg reaches from the middle, and how thick it is at its end, going up: [height, reach, thickness]. */
 const LEGS: readonly (readonly [number, number, number])[] = [
@@ -24,10 +25,33 @@ const CORE: readonly (readonly [number, number])[] = [
   [327, 7.4],
 ];
 
+/** A smooth curve through the measured rows, `parts` steps to each: a concrete leg has no kinks in it. */
+function eased(rows: readonly (readonly [number, number, number])[], parts: number): [number, number, number][] {
+  const out: [number, number, number][] = [];
+  const at = (i: number): readonly [number, number, number] => rows[Math.max(0, Math.min(rows.length - 1, i))]!;
+  for (let i = 0; i + 1 < rows.length; i++)
+    for (let n = 0; n < parts; n++) {
+      const t = n / parts;
+      const [y0, y1] = [at(i)[0], at(i + 1)[0]];
+      const y = y0 + (y1 - y0) * t;
+      // the slope at each end, from the rows on either side, never overshooting
+      const value = (k: 1 | 2): number => {
+        const [a, b] = [at(i)[k], at(i + 1)[k]];
+        const slope = (j: number): number => (at(j + 1)[k] - at(j - 1)[k]) / (at(j + 1)[0] - at(j - 1)[0]);
+        const [m0, m1] = [slope(i), slope(i + 1)];
+        const span = y1 - y0;
+        return (2 * t ** 3 - 3 * t ** 2 + 1) * a + (t ** 3 - 2 * t ** 2 + t) * span * m0 + (-2 * t ** 3 + 3 * t ** 2) * b + (t ** 3 - t ** 2) * span * m1;
+      };
+      out.push([y, value(1), value(2)]);
+    }
+  out.push([...at(rows.length - 1)] as [number, number, number]);
+  return out;
+}
+
 function build(detail: Detail): Mesh {
   const full = detail === "full";
   const out = new Builder();
-  const legs = full ? LEGS : [LEGS[0]!, LEGS[2]!, LEGS[4]!, LEGS[6]!];
+  const legs = full ? eased(LEGS, 4) : [LEGS[0]!, LEGS[2]!, LEGS[4]!, LEGS[6]!];
   for (let k = 0; k < 3; k++) {
     const angle = (Math.PI / 3) * (2 * k + 1);
     // a leg: from the core out to a flat end, narrowing as it rises
@@ -72,56 +96,109 @@ function build(detail: Detail): Mesh {
     for (let k = 0; k < 3; k++) {
       const a = (Math.PI * 2 * k) / 3;
       const at = (r: number, y: number, side: number): [number, number, number] => [Math.sin(a) * r * 0.92 + Math.cos(a) * side, y, Math.cos(a) * r * 0.92 - Math.sin(a) * side];
-      out.quad("glassBronze", at(r0, y0, -1.3), at(r0, y0, 1.3), at(r1, y1, 1.3), at(r1, y1, -1.3));
+      out.quad("glassBlue", at(r0, y0, -1.3), at(r0, y0, 1.3), at(r1, y1, 1.3), at(r1, y1, -1.3));
       if (!full) continue;
       for (const side of [-1.4, 1.4]) out.stick("blackMetal", at(r0 + 0.3, y0, side), at(r1 + 0.3, y1, side), 0.25);
-      for (let y = y0 + 4; y < y1; y += 4.5) {
+      for (let y = y0 + 4; y < y1; y += 2.3) {
         const r = r0 + ((r1 - r0) * (y - y0)) / (y1 - y0) + 0.3;
-        out.stick("aluminium", at(r, y, -1.3), at(r, y, 1.3), 0.18);
+        out.stick("aluminium", at(r, y, -1.3), at(r, y, 1.3), 0.16);
       }
     }
   }
 
-  const sides = full ? 48 : 12;
-  const round = (material: "concreteWarm" | "white" | "blackMetal" | "aluminium" | "red", profile: readonly (readonly [number, number])[]): void => out.turned(material, profile, 0, 0, sides);
-  const glazing = (radius: number, from: number, to: number, seed: number): void => {
-    curtainWall(out, { plan: ring(full ? 48 : 12, radius), from, to, floor: to - from, bay: 2.4, glass: "glassBronze", mullion: { material: "blackMetal", width: 0.14, depth: 0.15 }, seed, detail });
+  const sides = full ? 96 : 12;
+  type Skin = "concreteWarm" | "white" | "blackMetal" | "aluminium" | "louvre" | "red" | "steel";
+  const round = (material: Skin, profile: readonly (readonly [number, number])[]): void => out.turned(material, profile, 0, 0, sides);
+  const way = (a: number, r: number, y: number): Vec3 => [r * Math.sin(a), y, r * Math.cos(a)];
+  /** A ribbed band: the metal skin, and the ribs that stand on it. */
+  const ribbed = (from: number, to: number, r0: number, r1: number, count: number, material: Skin = "aluminium"): void => {
+    round(material, [[r0, from], [r1, to]]);
+    if (!full) return;
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * Math.PI * 2;
+      out.rib(material, way(a, r0, from), way(a, r1, to), 0.22, 0.16, way(a, 1, 0));
+    }
   };
-  // the main pod: the white radome ring, the two glazed floors between white rims, the dark roof and the drum on top with its red line
-  round("concreteWarm", [[7.6, 320], [10, 326], [15, 328]]);
-  round("white", [[15, 328], [17.6, 328.6], [19.3, 329.9], [20.3, 331.8], [20.6, 334.4], [20.4, 337], [19.5, 339.3], [17.8, 341], [15.5, 342]]);
-  round("blackMetal", [[15.5, 342], [18.6, 343.5]]);
-  round("white", [[18.6, 343.5], [21, 344], [21, 345.2], [19.6, 345.6]]);
-  glazing(19.8, 345.6, 348.6, 3);
-  round("white", [[19.8, 348.6], [21.4, 349], [21.4, 350.6], [20, 351]]);
-  glazing(20.4, 351, 354, 5);
-  round("white", [[20.4, 354], [21.4, 354.6], [21.4, 355.8], [19.4, 356.5]]);
-  round("blackMetal", [[19.4, 356.5], [16.6, 361]]);
-  round("white", [[16.6, 361], [16.6, 363]]);
-  round("red", [[16.65, 363], [16.65, 364.2]]);
-  round("white", [[16.6, 364.2], [16.4, 368], [8, 369], [5.6, 369.5]]);
+  const glazing = (radius: number, from: number, to: number, seed: number): void => {
+    curtainWall(out, { plan: ring(full ? 96 : 12, radius), from, to, floor: to - from, bay: 1.5, glass: "glassBronze", mullion: { material: "blackMetal", width: 0.12, depth: 0.14 }, seed, detail });
+  };
+
+  // under the pod the shaft goes on up into the ring, braced out to it
+  const spokes = full ? 9 : 3;
+  for (let i = 0; i < spokes; i++) {
+    const a = ((i + 0.5) / spokes) * Math.PI * 2;
+    out.stick("concreteWarm", way(a, 7, 324), way(a, 15.6, 336.5), 1, 1.6);
+  }
+  round("concreteWarm", [[7.4, 327], [7.4, 338]]);
+  out.skin("louvre", [337.6, 330.6].map((y) => Array.from({ length: sides }, (_, c) => way((c / sides) * Math.PI * 2, 15.5, y))));
+  round("louvre", [[7.4, 337.5], [15.6, 337.6]]);
+  // the white radome, a fat ring of one smooth skin
+  const tube: readonly (readonly [number, number])[] = [[15.5, 330.8], [16.6, 330.3], [17.8, 330.2], [19.1, 330.7], [20.2, 331.8], [20.7, 333.4], [20.6, 334.9], [20, 336.2], [18.9, 337.2], [17.4, 337.8], [15.5, 338]];
+  out.skin("white", tube.map(([r, y]) => Array.from({ length: sides }, (_, c) => way((c / sides) * Math.PI * 2, r, y))));
+  if (full) round("steel", [[15.3, 330.2], [16.6, 330.25]]);
+  // the open gallery over it, with its struts, under the concrete rim of the pod
+  round("louvre", [[18.2, 337.4], [18.2, 341.6]]);
+  const struts = full ? 24 : 6;
+  for (let i = 0; i < struts; i++) {
+    const a = (i / struts) * Math.PI * 2;
+    out.stick("concreteWarm", way(a, 18.9, 337.3), way(a, 21, 341.6), 0.55, 0.55);
+  }
+  if (full)
+    for (let i = 0; i < 160; i++) {
+      const a = (i / 160) * Math.PI * 2;
+      out.stick("aluminium", way(a, 18.35, 337.8), way(a, 18.35, 341.4), 0.09, 0.09);
+    }
+  round("concreteWarm", [[18.2, 341.4], [21.4, 341.7]]);
+  round("concreteWarm", [[21.4, 341.7], [21.5, 343]]);
+  // two glazed floors between ribbed metal bands
+  ribbed(343, 344.6, 21.5, 21.6, 150);
+  glazing(21.3, 344.6, 347.2, 3);
+  ribbed(347.2, 349.4, 21.6, 21.4, 150);
+  glazing(21, 349.4, 352.2, 5);
+  ribbed(352.2, 354.6, 21.3, 21, 150);
+  // the sloping roof, the drum with its red line, and its flat top
+  ribbed(354.6, 358, 20.4, 17, 130, "louvre");
+  round("red", [[17, 358], [17, 359.4]]);
+  ribbed(359.4, 366.4, 16.9, 16.6, 130);
+  round("aluminium", [[16.6, 366.4], [5.6, 367.2]]);
   if (full) {
+    round("blackMetal", [[17.2, 354.4], [21.4, 354.8]]);
+    // the rail that walkers round the edge are clipped to
     for (let i = 0; i < 48; i++) {
       const [a, b] = [(i / 48) * Math.PI * 2, ((i + 1) / 48) * Math.PI * 2];
-      out.stick("aluminium", [21.6 * Math.sin(a), 357, 21.6 * Math.cos(a)], [21.6 * Math.sin(b), 357, 21.6 * Math.cos(b)], 0.15);
-      out.stick("aluminium", [19.6 * Math.sin(a), 356.5, 19.6 * Math.cos(a)], [21.6 * Math.sin(a), 357, 21.6 * Math.cos(a)], 0.12);
+      out.stick("steel", way(a, 22.3, 357), way(b, 22.3, 357), 0.14);
+      out.stick("steel", way(a, 21.2, 354.6), way(a, 22.3, 357), 0.1);
     }
-    // the dish housings on the pod's roof
-    for (const a of [0.4, 2.1, 3.9, 5.3]) out.box("white", [6 * Math.sin(a) - 1.2, 369, 6 * Math.cos(a) - 1.2], [6 * Math.sin(a) + 1.2, 374, 6 * Math.cos(a) + 1.2]);
   }
-  // the upper shaft, the small pod, and the antenna with its red bands
-  round("concreteWarm", [[5.6, 369], [5.1, 439]]);
-  round("aluminium", [[5.1, 439], [7.4, 441.5]]);
-  glazing(7.4, 441.5, 444.5, 11);
-  round("white", [[7.4, 444.5], [7.8, 445.5], [4.6, 450]]);
-  mast(out, "white", [[4.1, 450], [4, 488], [3.1, 490.5], [3, 504], [1.9, 506.5], [1.8, 524], [1.4, 526], [1.3, 543]], 0, 0, detail);
+  // the ribbed equipment rooms clamped to the shaft over the roof
+  for (const a of [0.5, 2.6, 4.7]) {
+    const [u, v]: Vec3[] = [way(a, 1, 0), way(a + Math.PI / 2, 1, 0)];
+    const corner = add(add(scale(u!, 4), scale(v!, -2.6)), [0, 370.5, 0]);
+    out.block("aluminium", corner, scale(u!, 4), [0, 6.5, 0], scale(v!, 5.2));
+    if (full) for (let k = 0; k <= 8; k++) out.stick("aluminium", add(corner, add(scale(u!, 4.05), scale(v!, (k / 8) * 5.2))), add(corner, add(scale(u!, 4.05), add(scale(v!, (k / 8) * 5.2), [0, 6.5, 0]))), 0.14, 0.14);
+  }
+  // the upper shaft, six-sided like the one below, and the small pod
+  const low = ring(6, 5.7, 0);
+  const high = ring(6, 5.2, 0);
+  low.forEach(([x, z], c) => {
+    const d = (c + 1) % 6;
+    out.quad("concreteWarm", [x, 367, z], [low[d]![0], 367, low[d]![1]], [high[d]![0], 440, high[d]![1]], [high[c]![0], 440, high[c]![1]]);
+  });
+  round("concreteWarm", [[5.2, 439], [7.4, 442]]);
+  glazing(7.5, 442, 445, 11);
+  ribbed(445, 446.2, 7.9, 7.9, 60, "white");
+  ribbed(446.2, 449.6, 7.6, 4.6, 40, "white");
+  // the antenna: four white lengths, each thinner, with red and black rings where they join, and a red tip
+  mast(out, "white", [[4.5, 449.6], [4.4, 494], [3.2, 495.5], [3.15, 510.5], [1.7, 512], [1.65, 529], [1.4, 530.5], [1.35, 545]], 0, 0, detail, 24);
   for (const [radius, y] of [
-    [4.05, 486],
-    [3.05, 503],
-    [1.85, 522.5],
-  ] as const)
-    round("red", [[radius, y], [radius, y + 2.4]]);
-  mast(out, "red", [[0.9, 543], [0.8, 551], [0.2, 553.3]], 0, 0, detail);
+    [4.45, 493.4],
+    [3.25, 509.8],
+    [1.75, 528.4],
+  ] as const) {
+    round("red", [[radius, y], [radius, y + 1.8]]);
+    round("blackMetal", [[radius + 0.15, y + 1.8], [radius + 0.15, y + 2.4]]);
+  }
+  mast(out, "red", [[1, 545], [0.9, 552], [0.2, 553.3]], 0, 0, detail);
   // the low base building round the foot
   out.prism("concreteWarm", ring(6, 30, Math.PI / 6), 0, 9);
   if (full) curtainWall(out, { plan: ring(6, 30.4, Math.PI / 6), from: 1, to: 7.5, floor: 6.5, bay: 3, glass: "glassBlue", mullion: { material: "aluminium", width: 0.2, depth: 0.3 }, seed: 13, detail });
@@ -138,7 +215,7 @@ export const cnTower: Landmark = {
   heightSource: { en: "Wikipedia, CN Tower: 553.3 m in all, the roof at 457.2 m", ja: "ウィキペディア英語版の記事「CN Tower」：全高553.3m、屋根457.2m" },
   shape: {
     licence: { en: "Made for this package (MIT), traced from a diagram and photographs", ja: "図と写真をなぞって、このパッケージで作成（MITライセンス）" },
-    credit: { en: "Height diagram by Astronaut (CC BY-SA 3.0) and a photograph by Taxiarchos228 (Free Art License), Wikimedia Commons", ja: "高さの比較図：Astronaut（CC BY-SA 3.0）、写真：Taxiarchos228（Free Art License）。いずれもウィキメディア・コモンズ" },
+    credit: { en: "Height diagram by Astronaut (CC BY-SA 3.0); photographs by Taxiarchos228 (Free Art License) and Maksim Sokolov (CC BY-SA 4.0)", ja: "高さの比較図：Astronaut（CC BY-SA 3.0）、写真：Taxiarchos228（Free Art License）、Maksim Sokolov（CC BY-SA 4.0）" },
     basedOn: { en: "The outline from the diagram, the legs, lifts and pods from photographs", ja: "輪郭は比較図、支え・エレベーター・展望台は写真" },
   },
   tags: ["tower", "observation", "toronto"],
