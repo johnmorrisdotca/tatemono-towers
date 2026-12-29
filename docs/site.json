@@ -12,8 +12,8 @@
     "ja": "実物の塔や建物を、メートル単位の3Dモデルと縮尺どおりの図にしました。"
   },
   "credits": {
-    "en": "Shapes drawn for this package from public domain sources and our own designs.",
-    "ja": "形は、パブリックドメインの資料と独自のデザインから作成しました。",
+    "en": "Shapes made for this package: traced from pictures and drawings of the real buildings, or our own designs.",
+    "ja": "形は、実物の建物の写真や図面をなぞったものと、独自のデザインです。",
     "href": "https://github.com/johnmorrisdotca/tatemono-towers/blob/main/NOTICE.md"
   },
   "entries": {

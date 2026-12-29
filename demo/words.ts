@@ -44,7 +44,7 @@ export const WORDS = {
     leftOut: "Taller ones are left out, so the small ones can be seen.",
     person: "Person",
     sourcesLede: "What each shape is made from, and where each height comes from.",
-    rule: "Every shape is our own work, drawn from public domain sources or our own design.",
+    rule: "Every shape was made for this package: traced from pictures and drawings of the real thing, or our own design.",
     notice: "Notice and licence",
     looked: "Open sources looked at",
     guides: "Guides",
@@ -83,7 +83,7 @@ export const WORDS = {
     leftOut: "小さいものが見えるように、これより高いものは外しています。",
     person: "人",
     sourcesLede: "それぞれの形のもとになった資料と、高さの出典です。",
-    rule: "形はすべて、パブリックドメインの資料か独自のデザインから、このパッケージで作りました。",
+    rule: "形はすべて、このパッケージで作りました。実物の写真や図面をなぞったものと、独自のデザインがあります。",
     notice: "出典とライセンス",
     looked: "調べた公開資料",
     guides: "ガイド",
@@ -96,8 +96,8 @@ export type Language = keyof typeof WORDS;
 export type Word = keyof (typeof WORDS)["en"];
 
 export const CREDITS = {
-  en: "Shapes drawn for this package from public domain sources (HAER NY-138; Eiffel, 1900) and our own designs.",
-  ja: "形は、パブリックドメインの資料（HAER NY-138と、エッフェルが1900年に出した本）と独自のデザインから作成しました。",
+  en: "Shapes made for this package: traced from pictures and drawings of the real buildings, or our own designs.",
+  ja: "形は、実物の建物の写真や図面をなぞったものと、独自のデザインです。",
 };
 
 export const VIEW_WORDS = [
