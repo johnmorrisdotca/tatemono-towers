@@ -282,6 +282,8 @@ More towers and buildings, each only from a source that anyone may use. No model
 
 `src/landmarks/` に建物ごとのファイルがあり、`src/mesh.ts` で三角形を組み立てます。`src/svg.ts` はそれを平らに描き、`src/three.ts` は three.js に渡します。`demo/` はページで、`scripts/` がそれを作ります。
 
+<a name="the-name"></a>
+
 ## The name / 名前
 
 建物 (*tatemono*) is Japanese for a building.
