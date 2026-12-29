@@ -71,6 +71,37 @@ const METAL: Surface = {
   rough: "roughnessFactor = clamp(roughnessFactor + (fine(vec3(vAt.x * 0.9, vAt.y * 0.12, vAt.z * 0.9)) - 0.5) * 0.22, 0.05, 1.0);",
 };
 
+// weathered building stone: its colour drifting over many stones in patches and streaks, gritty close to, and each block worn at the edges, pale
+// and dusty along its top where it has rounded off, dark in the joint along its foot
+const WORN = `
+  float ragged = fine(vAt * 1.7 + 11.0) - 0.5;
+  float crown = smoothstep(0.58, 0.8, vPane.y + ragged * 0.45);
+  float joint = 1.0 - smoothstep(0.02, 0.2, vPane.y + ragged * 0.22);
+  float side = min(vPane.x, 1.0 - vPane.x);
+  float chip = 1.0 - smoothstep(0.1, 0.34, length(vec2(side * 2.2, min(vPane.y, 1.0 - vPane.y))) + ragged * 0.55);
+  float edge = 1.0 - smoothstep(0.0, 0.09, side + ragged * 0.14);
+  // a block only a pixel or two high shows none of this
+  float near = 1.0 - smoothstep(0.3, 0.8, fwidth(vPane.y));`;
+const BLOTCHED = `
+  float patches = fine(vAt * 0.06) - 0.5;
+  float drift = fine(vAt * 0.017 + 7.0) - 0.5;
+  float streak = smoothstep(0.5, 0.82, fine(vec3(vAt.x * 0.3, vAt.y * 0.028, vAt.z * 0.3)));
+  diffuseColor.rgb *= 1.0 + patches * 0.24 + drift * 0.18 - streak * 0.14 + (fine(vAt * 2.8) - 0.5) * 0.3 + (fine(vAt * 0.9 + 3.0) - 0.5) * 0.2;
+  diffuseColor.rgb *= mix(vec3(1.0), vec3(0.88, 0.89, 0.94), smoothstep(0.46, 0.74, fine(vAt * 0.028 + 19.0)));`;
+const STONE: Surface = {
+  colour: `{${BLOTCHED}
+  if (vPane.x >= 0.0) {${WORN}
+    diffuseColor.rgb *= mix(vec3(1.0), vec3(1.26, 1.23, 1.17), crown * near);
+    diffuseColor.rgb *= 1.0 - (joint * 0.38 + max(chip * 0.2, edge * 0.18)) * near;
+  }
+}`,
+  // the worn top turns up to the sky, and takes the sun as a ledge does
+  lean: `if (vPane.x >= 0.0) {${WORN}
+  normal = normalize(normal + normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz) * (crown * 0.9 - joint * 0.35) * near);
+}`,
+};
+const DUST: Surface = { colour: `{${BLOTCHED}\n}` };
+
 /** A pane of glass, with so many of its rooms showing a blind, and how bright that blind is. */
 const glass = (share: number, blind: number): Surface => ({
   // no two panes of a real wall lie quite flat together, so each takes a slightly different piece of the sky; where a pane is only a pixel or two
@@ -96,6 +127,11 @@ const glass = (share: number, blind: number): Surface => ({
 const GLASS = glass(0.16, 0.11);
 
 const SURFACES: Readonly<Record<string, Surface>> = {
+  pyramid: STONE,
+  pyramidDark: STONE,
+  pyramidPale: DUST,
+  pyramidDust: DUST,
+  pyramidJoint: DUST,
   copper: PATINA,
   copperDark: PATINA,
   letter: PATINA,

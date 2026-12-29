@@ -58,7 +58,7 @@ const niche = (above: number): number => (above < 0 || above > 8.4 ? 0 : above <
 function hole(y0: number, y1: number): Span | undefined {
   const mid = (y0 + y1) / 2;
   const w = niche(mid - DOOR.y);
-  return w > 0 ? [DOOR.u - w * (0.88 + 0.24 * hash(mid, 3, 1)), DOOR.u + w * (0.96 + 0.24 * hash(mid, 5, 2))] : undefined;
+  return w > 0 ? [DOOR.u - w * (0.76 + 0.46 * hash(mid, 3, 1)), DOOR.u + w * (0.82 + 0.5 * hash(mid, 5, 2))] : undefined;
 }
 
 /** The mouth of the forced entrance, course by course. */
@@ -93,19 +93,18 @@ const without = (span: Span, holes: readonly Span[]): Span[] =>
     [span],
   );
 
-/** A face of a stone on one of the four sides, from its corners on the front: u along the side, then height and depth. */
-function face(d: Draw, side: number, material: MaterialName, u0: number, u1: number, y0: number, y1: number, z0: number, z1: number, shade: number): void {
+/** A face of a stone on one of the four sides, from its corners on the front: u along the side, then height and depth; `skew` moves its corners. */
+function face(d: Draw, side: number, material: MaterialName, u0: number, u1: number, y0: number, y1: number, z0: number, z1: number, shade: number, skew: readonly [rise: number, out: number, lean: number] = [0, 0, 0]): void {
   const o = turned([u0, y0, z0], side);
-  const x = turned([u1 - u0, 0, 0], side);
-  const up = turned([0, y1 - y0, z1 - z0], side);
+  const x = turned([u1 - u0, skew[0], skew[1]], side);
+  const up = turned([skew[2], y1 - y0, z1 - z0], side);
   d.out.pane(material, o, x, up, shade);
 }
 
-/** How pale or dark the stone is about a place: patches some tens of metres across, and each stone its own. */
+/** How pale or dark one stone is: its neighbours are nearly the same, and the patches and streaks over many of them are in the surface itself. */
 function stone(side: number, u: number, y: number, k: number): [MaterialName, number] {
-  const patch = hash(Math.floor((u + 9 * Math.sin(y / 7)) / 17), Math.floor(y / 11), side);
-  const own = hash(k, Math.round(y * 10), side + 4);
-  return [patch * 0.35 + own * 0.65 > 0.56 ? "pyramidDark" : "pyramid", 0.86 + 0.24 * hash(k, side, Math.round(y * 7))];
+  const patch = hash(Math.floor((u + 11 * Math.sin(y / 9)) / 26), Math.floor((y + 4 * Math.sin(u / 13)) / 17), side);
+  return [patch > 0.74 ? "pyramidDark" : "pyramid", 0.95 + 0.1 * hash(k, side, Math.round(y * 7))];
 }
 
 /** Small, each step leans all the way back to the next, so that the whole reads as one slope and not as a stair. */
@@ -121,13 +120,13 @@ function course(d: Draw, side: number, row: number, y0: number, y1: number): voi
   const h0 = half(y0);
   const h = d.full ? half((y0 + y1) / 2) : h0;
   // small, every other step is a little darker, which is all that is seen of the courses
-  const band = d.full ? 0.9 + 0.18 * hash(row, 41, 3) : row % 10 === 0 ? 1 : 0.93;
+  const band = d.full ? 0.94 + 0.12 * hash(row, 41, 3) : row % 10 === 0 ? 1 : 0.93;
   const back = half(y1) - 0.45;
   const holes = gaps(side, y0, y1);
   // the dark behind the joints and the ledge the course leaves: neither shows when small
   for (const [a, b] of d.full ? without([-h + 0.5, h - 0.5], holes) : []) {
-    face(d, side, "pyramidShadow", a, b, y0, y1, h - 0.5, h - 0.5, 1);
-    face(d, side, "pyramid", a, b, y1, y1, h - 0.15, back, 0.98);
+    face(d, side, "pyramidJoint", a, b, y0, y1, h - 0.5, h - 0.5, 1);
+    face(d, side, "pyramidDust", a, b, y1, y1, h - 0.15, back, 0.98);
   }
   const usual = d.full ? 1.2 + 1.3 * Math.max(0, 1 - row / 60) : 9;
   let u = -h;
@@ -138,13 +137,18 @@ function course(d: Draw, side: number, row: number, y0: number, y1: number): voi
     const corner = u <= -h + 0.01 || end >= h - 0.01;
     // the corners have weathered furthest, and here and there a stone has gone
     const worn = hash(row + 17, k, side);
-    const set = corner ? 0.1 + (row < 40 ? 1.5 : 0.9) * worn * worn : worn > 0.99 && row > 3 ? 0.4 : 0.28 * worn * worn;
+    const set = corner ? 0.1 + (row < 40 ? 1.5 : 0.9) * worn * worn : 0.5 * worn * worn * worn;
+    // a few stones are gone altogether, more of them higher up
+    const gone = d.full && !corner && row > 3 && hash(row + 29, k, side) < 0.004 + 0.022 * (row / COURSES.length);
     // weathered stones lean back to the sky at different angles
     const lean = 0.04 + 0.45 * hash(row, k + 31, side) ** 2;
-    const short = d.full ? (hash(row + 5, k, side + 9) > 0.7 ? 0.16 * (y1 - y0) * hash(k, row, side) : 0.02) : 0;
+    const short = d.full ? (hash(row + 5, k, side + 9) > 0.55 ? 0.24 * (y1 - y0) * hash(k, row, side) : 0.02) : 0;
+    const moved = (n: number): number => hash(row + 61, k + n, side) - 0.5;
+    // the first course sits on the ground and the last is the top: their edges stay level
+    const skew = [row === 0 || row === COURSES.length - 1 ? 0 : moved(1) * 0.08, moved(2) * 0.16, moved(3) * 0.2] as const;
     const [material, shade] = stone(side, u, y0, k);
-    for (const [a, b] of without([u + (d.full ? 0.035 : 0), end - (d.full ? 0.035 : 0)], holes)) {
-      if (d.full) face(d, side, material, a, b, y0, y1 - short, Math.min(h, h0) - set, Math.min(h, h0) - set - lean, shade * band);
+    for (const [a, b] of gone ? [] : without([u + (d.full ? 0.02 + 0.07 * hash(row, k, 88) : 0), end - (d.full ? 0.02 + 0.07 * hash(row, k, 89) : 0)], holes)) {
+      if (d.full) face(d, side, material, a, b, y0, y1 - short, Math.min(h, h0) - set, Math.min(h, h0) - set - lean, shade * band, skew);
       else sloped(d, side, material === "pyramid" ? "pyramidSlope" : "pyramidSlopeDark", [a, b], [y0, y1], shade * band);
     }
     u = end;
@@ -191,6 +195,38 @@ function slab(d: Draw, corners: readonly Span[], at: (y: number) => number, shad
   for (let i = 0; i < 4; i++) d.out.quad("pyramidPale", rear[i]!, rear[(i + 1) % 4]!, front[(i + 1) % 4]!, front[i]!, shade * 0.8);
 }
 
+/** A broken lump of stone, no two of its corners square. */
+function rock(d: Draw, at: Vec3, wide: number, high: number, deep: number, seed: number): void {
+  const corner = (i: number): Vec3 => [
+    at[0] + ((i & 1 ? 0.5 : -0.5) + 0.12 * (hash(seed, i, 1) - 0.5)) * wide,
+    at[1] + ((i & 2 ? 0.5 : -0.5) + 0.12 * (hash(seed, i, 2) - 0.5)) * high,
+    at[2] + ((i & 4 ? 0.5 : -0.5) + 0.12 * (hash(seed, i, 3) - 0.5)) * deep,
+  ];
+  const c = [0, 1, 2, 3, 4, 5, 6, 7].map(corner);
+  const shade = 0.93 + 0.14 * hash(seed, 9, 9);
+  // front, top and the two sides: the rest is against the wall
+  for (const [i, j, k, l] of [[4, 5, 7, 6], [6, 7, 3, 2], [0, 4, 6, 2], [5, 1, 3, 7]] as const) d.out.quad("pyramid", c[i]!, c[j]!, c[k]!, c[l]!, shade);
+}
+
+/** The torn edges of the hole, heaped with what is left of the courses that were cut through. */
+function rubble(d: Draw, rows: readonly (readonly [y0: number, y1: number, span: Span])[]): void {
+  rows.forEach(([y0, y1, [a, b]], row) => {
+    for (let n = 0; n < 4; n++) {
+      const [r, s, t] = [hash(row, n, 71), hash(row, n, 72), hash(row, n, 73)];
+      const u = (n % 2 ? b : a) + (n % 2 ? -1 : 1) * (r - 0.6) * 0.9;
+      const y = y0 + s * (y1 - y0);
+      rock(d, [u, y, half(y) - 1 - t], 0.8 + 1.3 * s, 0.6 + 0.7 * t, 1.4 + r, row * 13 + n);
+    }
+  });
+  // and over its head
+  const [, top, [a, b]] = rows[rows.length - 1]!;
+  for (let n = 0; n < 12; n++) {
+    const [r, s] = [hash(n, 5, 81), hash(n, 5, 82)];
+    const y = top + 1.4 * s;
+    rock(d, [a - 1 + (b - a + 2) * ((n + r) / 12), y, half(y) - 0.4 - 0.4 * r], 0.9 + r, 0.5 + 0.4 * s, 0.9, 500 + n);
+  }
+}
+
 /** The original entrance: the hole in the face, the gabled stones and the dark way in beneath them. */
 function door(d: Draw, run: number): void {
   const rows = through(hole, run);
@@ -209,6 +245,7 @@ function door(d: Draw, run: number): void {
       u += wide;
     }
   }
+  if (d.full) rubble(d, rows);
   const at = (y: number): number => wall(DOOR.y + y) + 0.75;
   slab(d, [[-1.3, 0], [0, 1.3], [0, 3.6], [-2.4, 1.9]], at, 0.86);
   slab(d, [[0, 1.3], [1.4, 0], [2.7, 1.75], [0, 3.6]], at, 0.8);
