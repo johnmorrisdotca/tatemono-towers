@@ -190,8 +190,11 @@ function paint(faces: Face[]): string {
     run.d += `${run.d ? "m" : "M"}${written([x - run.from[0], y - run.from[1]])}l${written(steps)}z`;
     run.from = [x, y];
   }
-  // a hairline of its own colour closes the seams between neighbouring faces; each path names its colour once, and the group paints with it
-  return `<g transform="scale(.1)" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">${runs.map(({ fill, solid, d }) => `<path color="${fill}"${solid ? ' stroke-width="5"' : ""} d="${d}"/>`).join("")}</g>`;
+  // a hairline of its own colour closes the seams between neighbouring faces; each path names its colour once, and the group paints with it,
+  // at the width most of its paths share
+  const wide = runs.filter((run) => run.solid).length * 2 > runs.length;
+  const width = (solid: boolean): string => (solid ? "5" : "2.5");
+  return `<g transform="scale(.1)" fill="currentColor" stroke="currentColor" stroke-width="${width(wide)}" stroke-linejoin="round">${runs.map(({ fill, solid, d }) => `<path color="${fill}"${solid === wide ? "" : ` stroke-width="${width(solid)}"`} d="${d}"/>`).join("")}</g>`;
 }
 
 /** What lies flat on a face, lettering, glazing and doors, would sink into it when sorted by middles: it is sorted as if this many metres nearer. */
