@@ -15,30 +15,17 @@ const WINGS: readonly { toward: number; steps: readonly (readonly [number, numbe
 const PLANT: readonly (readonly [number, number])[] = [[66, 74], [157, 168], [283, 294], [417, 428], [515, 525]];
 const FLOOR = 3.65;
 
-/** One wing seen from above: straight flanks, a shallow step, and a rounded nose, pointing along +z before it is turned. */
+/** One wing seen from above: straight flanks, a shallow step, and a round nose, pointing along +z before it is turned. */
 function wing(length: number, half: number, full: boolean): Plan {
-  const nose = length - half * 0.75;
-  if (!full)
-    return outward([
-      [-half, 0],
-      [-half * 0.9, nose - 3],
-      [0, length],
-      [half * 0.9, nose - 3],
-      [half, 0],
-    ]);
-  return outward([
-    [-half, 0],
-    [-half, nose - 6],
-    [-half * 0.74, nose - 6],
-    [-half * 0.74, nose],
-    [-half * 0.45, length - half * 0.22],
-    [0, length],
-    [half * 0.45, length - half * 0.22],
-    [half * 0.74, nose],
-    [half * 0.74, nose - 6],
-    [half, nose - 6],
-    [half, 0],
-  ] as Point[]);
+  const bulb = half * 0.76;
+  const nose = length - bulb;
+  const arc = (from: number, to: number, steps: number): Point[] =>
+    Array.from({ length: steps + 1 }, (_, i): Point => {
+      const a = from + ((to - from) * i) / steps;
+      return [bulb * Math.sin(a), nose + bulb * Math.cos(a)];
+    });
+  if (!full) return outward([[-half, 0], [-half * 0.9, nose - 3], ...arc(-Math.PI / 3, Math.PI / 3, 2), [half * 0.9, nose - 3], [half, 0]]);
+  return outward([[-half, 0], [-half, nose - 6], [-bulb, nose - 6], ...arc(-Math.PI / 2, Math.PI / 2, 14), [bulb, nose - 6], [half, nose - 6], [half, 0]]);
 }
 
 function build(detail: Detail): Mesh {
@@ -53,8 +40,10 @@ function build(detail: Detail): Mesh {
       floor: FLOOR,
       bay: 2.7,
       glass: "glassSilver",
-      mullion: { material: "aluminium", width: 0.24, depth: 0.45 },
-      band: { material: "steel", height: 0.55, depth: 0.08 },
+      // the polished fins are what one sees; the floor lines are fine joints behind them
+      mullion: { material: "aluminium", width: 0.1, depth: 0.18 },
+      fin: { material: "steel", width: 0.22, depth: 0.55, every: 1 },
+      band: { material: "aluminium", height: 0.42, depth: 0.04 },
       seed,
       detail,
       ...(skip ? { skip } : {}),
@@ -66,7 +55,7 @@ function build(detail: Detail): Mesh {
     for (const [a, b] of PLANT) {
       if (b <= at || a >= to) continue;
       face(plan, at, Math.max(at, a), seed);
-      louvres(out, plan, Math.max(at, a), Math.min(to, b), detail, { back: "frame", blade: "aluminium" });
+      louvres(out, plan, Math.max(at, a), Math.min(to, b), detail, { back: "louvre", blade: "aluminium" }, 0.6, { material: "steel", width: 0.22, depth: 0.55, bay: 2.7 });
       at = Math.min(to, b);
     }
     face(plan, at, to, seed);
@@ -77,11 +66,17 @@ function build(detail: Detail): Mesh {
     steps.forEach(([to, length], i) => {
       const half = Math.max(8, 13.5 - i * 0.85);
       const plan = turned(wing(length, half, full), (toward * Math.PI) / 180);
-      // the ground floor is taller, glazed, and set in under the floors above
+      // the foot: two glazed terraces that reach out past the wing, under flat canopies
       if (from === 0) {
-        curtainWall(out, { plan: turned(wing(length - 1.6, half - 1.2, full), (toward * Math.PI) / 180), from: 0, to: 11, floor: 11, bay: 3, glass: "glassBlue", mullion: { material: "aluminium", width: 0.3, depth: 0.5 }, detail });
-        deck(out, "aluminium", turned(wing(length + 2.5, half + 2, full), (toward * Math.PI) / 180), 12.2, 1.2);
-        from = 12.2;
+        const foot = (more: number, wider: number): Plan => turned(wing(length + more, half + wider, full), (toward * Math.PI) / 180);
+        for (const [more, wider, low, high] of [
+          [15, 7, 0, 9],
+          [6, 3, 9, 17],
+        ] as const) {
+          curtainWall(out, { plan: foot(more, wider), from: low, to: high, floor: 4.3, bay: 3, glass: "glassBlue", mullion: { material: "aluminium", width: 0.2, depth: 0.35 }, band: { material: "white", height: 0.5, depth: 0.4 }, seed: 31 + w, detail });
+          deck(out, "aluminium", foot(more + 2.2, wider + 1.6), high + 0.8, 0.8);
+        }
+        from = 17.8;
       }
       storeys(plan, from, to, 10 * w + i);
       // the terrace on top of the step, with its parapet
@@ -95,6 +90,21 @@ function build(detail: Detail): Mesh {
     });
   });
 
+  // low buildings between the wings, and the entrance's curved canopy at the front
+  for (const [turn, far, wide, high] of [
+    [0, 50, 15, 13],
+    [120, 54, 17, 10],
+    [240, 54, 17, 10],
+  ] as const) {
+    const a = (turn * Math.PI) / 180;
+    const [x, z] = [Math.sin(a) * far, Math.cos(a) * far];
+    const plan = ring(full ? 24 : 6, wide, a, x, z);
+    curtainWall(out, { plan, from: 0, to: high, floor: 4.3, bay: 3, glass: "glassBlue", mullion: { material: "aluminium", width: 0.2, depth: 0.3 }, band: { material: "white", height: 0.6, depth: 0.5 }, seed: 40 + turn, detail });
+    deck(out, "white", ring(full ? 24 : 6, wide + 2.5, a, x, z), high + 0.8, 0.8);
+  }
+  deck(out, "aluminium", ring(full ? 24 : 6, 14, 0, 0, 72), 8, 0.6);
+  if (full) for (const x of [-9, -3, 3, 9]) out.stick("steel", [x, 0, 78], [x, 7.6, 78], 0.5);
+
   // the core: what is left when the wings have stopped, stepping in to the foot of the spire
   const tiers: readonly (readonly [number, number])[] = [
     [586, 17],
@@ -104,7 +114,7 @@ function build(detail: Detail): Mesh {
     [722, 6],
     [750, 4.3],
   ];
-  storeys(ring(6, 18, 0), 12.2, tiers[0]![0], 77);
+  storeys(ring(6, 18, 0), 17.8, tiers[0]![0], 77);
   for (let i = 1; i < tiers.length; i++) {
     const plan = ring(full ? 18 : 6, tiers[i]![1], i * 0.35);
     face(plan, tiers[i - 1]![0], tiers[i]![0], 90 + i);
@@ -125,7 +135,7 @@ export const burjKhalifa: Landmark = {
   heightSource: { en: "Council on Tall Buildings and Urban Habitat: 828 m to the architectural top, 829.8 m to the tip", ja: "高層ビル・都市居住協議会（CTBUH）：建築上の高さ828m、先端まで829.8m" },
   shape: {
     licence: { en: "Made for this package (MIT), traced from a diagram and photographs", ja: "図と写真をなぞって、このパッケージで作成（MITライセンス）" },
-    credit: { en: "Height diagram by Astronaut (CC BY-SA 3.0) and a photograph by Essam2K6 (CC BY-SA 4.0), Wikimedia Commons", ja: "高さの比較図：Astronaut（CC BY-SA 3.0）、写真：Essam2K6（CC BY-SA 4.0）。いずれもウィキメディア・コモンズ" },
+    credit: { en: "Height diagram by Astronaut (CC BY-SA 3.0); photographs by Essam2K6 (CC BY-SA 4.0), Vincent Eisfeld and Donaldytong (CC BY-SA 3.0)", ja: "高さの比較図：Astronaut（CC BY-SA 3.0）、写真：Essam2K6（CC BY-SA 4.0）、Vincent Eisfeld、Donaldytong（CC BY-SA 3.0）" },
     basedOn: { en: "The steps from the diagram, the facade from photographs", ja: "段の形は比較図、外壁は写真" },
   },
   tags: ["tower", "skyscraper", "dubai"],
