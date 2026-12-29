@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Tatemono Towers, one picture</title>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script>
+<style>html,body{margin:0;background:#070c17}canvas{display:block;background:linear-gradient(180deg,#0d1729,#070c17)}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+import * as THREE from "three";
+import { landmark, light, stage } from "./stage.js";
+
+/** shot: { width, height, items:[{id, detail}], az, el, look:[x,y,z], span } - one orthographic or perspective picture. */
+window.shoot = (shot) => {
+  const set = stage(document.getElementById("c"), shot.width, shot.height);
+  const things = shot.items.map((item) => ({ ...landmark(item.id, item.detail), item }));
+  const gap = shot.gap ?? 8;
+  const widths = things.map((t) => t.bounds.max[0] - t.bounds.min[0]);
+  const total = widths.reduce((a, b) => a + b, 0) + gap * (things.length - 1);
+  let x = -total / 2;
+  const box = new THREE.Box3();
+  things.forEach((thing, i) => {
+    thing.object.position.x = things.length > 1 ? x - thing.bounds.min[0] : 0;
+    x += widths[i] + gap;
+    set.scene.add(thing.object);
+    box.expandByObject(thing.object);
+  });
+  const centre = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  if (shot.look) centre.set(...shot.look);
+  const az = (shot.az ?? 0) * Math.PI / 180;
+  const el = (shot.el ?? 0) * Math.PI / 180;
+  const aspect = shot.width / shot.height;
+  const toward = new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
+  const right = new THREE.Vector3(Math.cos(az), 0, -Math.sin(az));
+  const up = new THREE.Vector3().crossVectors(toward, right);
+  // the span needed to hold every corner of the box
+  let halfW = 0;
+  let halfH = 0;
+  for (const cx of [box.min.x, box.max.x]) for (const cy of [box.min.y, box.max.y]) for (const cz of [box.min.z, box.max.z]) {
+    const p = new THREE.Vector3(cx, cy, cz).sub(centre);
+    halfW = Math.max(halfW, Math.abs(p.dot(right)));
+    halfH = Math.max(halfH, Math.abs(p.dot(up)));
+  }
+  const half = shot.span ? shot.span / 2 : Math.max(halfH, halfW / aspect) * 1.06;
+  const radius = Math.max(size.x, size.y, size.z);
+  const far = radius * 6 + 200;
+  let camera;
+  if (shot.perspective) {
+    const fov = 30;
+    camera = new THREE.PerspectiveCamera(fov, aspect, half / 20, far * 4);
+    camera.position.copy(centre).addScaledVector(toward, half / Math.tan((fov * Math.PI) / 360));
+  } else {
+    camera = new THREE.OrthographicCamera(-half * aspect, half * aspect, half, -half, 0.1, far * 2);
+    camera.position.copy(centre).addScaledVector(toward, far);
+  }
+  camera.lookAt(centre);
+  light(set, centre, shot.shadow ?? Math.max(half, radius * 0.4), az);
+  set.renderer.render(set.scene, camera);
+  return { triangles: set.renderer.info.render.triangles, half, centre: centre.toArray() };
+};
+window.ready = true;
+</script>
+</body>
+</html>
