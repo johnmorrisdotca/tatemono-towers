@@ -77,3 +77,9 @@ describe("the list", () => {
     expect(() => landmarkOf("leaning-tower")).toThrow("leaning-tower");
   });
 });
+
+describe("small drawings", () => {
+  it("draws the tower for a line-up 300 pixels high in under 170 kB", () => {
+    expect(svgOf("eiffel-tower", { unit: 300 / 330 }).svg.length).toBeLessThan(170_000);
+  });
+});
