@@ -9,9 +9,9 @@ import { build } from "esbuild";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 import { officialHeight } from "../demo/code.ts";
 import { CREDITS, REPO, TEXTS, VIEW_WORDS, WORDS, type Word } from "../demo/words.ts";
-import { LANDMARKS, PERSON, svgGroupOf } from "../dist/index.js";
-import { ID } from "./family.ts";
+import { LANDMARKS } from "../dist/index.js";
 
+const ID = "tatemono-towers";
 const root = resolve(import.meta.dirname, "..");
 const at = (...parts: string[]): string => join(root, ...parts);
 const read = (path: string): string => readFileSync(at(path), "utf8");
@@ -23,17 +23,12 @@ mkdirSync(at("site"), { recursive: true });
 for (const file of ["demo.css", "embed.css", "favicon.svg"]) cpSync(at("demo", file), at("site", file));
 publishThumbnails(root, at("site"));
 
-// The picture of this package on its own "more" tab: all of them to one scale, square, as the family's cards are.
-const places = [28, 58, 128, 250];
-const card = [PERSON, ...LANDMARKS].map((one, i) => svgGroupOf(one.id, { x: places[i]!, y: 296, unit: 0.82, detail: "light" }).svg).join("");
-writeFileSync(at("site/card.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320"><rect width="320" height="320" fill="#e8f0f7"/>${card}</svg>`);
-
 const cards = LANDMARKS.map((one) => `<button type="button" data-value="${one.id}" aria-pressed="false"><span class="thumb"></span><span class="card-name">${escaped(one.name.en)}</span><span class="card-height">${officialHeight(one)} m</span></button>`).join("");
 const sides = VIEW_WORDS.map(([value, key]) => `<button type="button" data-value="${value}" aria-pressed="${value === "front"}" data-say="${key}">${WORDS.en[key as Word]}</button>`).join("");
 // round heights to show up to, only those that bring in something the one before left out
 const steps = [50, 100, 200, 400, 900].filter((step, i, all) => LANDMARKS.some((one) => one.height <= step && one.height > (all[i - 1] ?? 0)));
 const fits = steps.map((step, i) => `<button type="button" data-value="${step}" aria-pressed="${i === steps.length - 1}">${step} m</button>`).join("");
-const more = familyMore({ id: ID }).replace(/src="[^"]*\/tatemono-towers\.webp"/, 'src="card.svg"');
+const more = familyMore({ id: ID });
 
 const head = familyHead({ id: ID, title: `${TEXTS.en.name}: ${TEXTS.en.what}`, description: TEXTS.en.description });
 const page = withFamilyTabs(read("demo/index.html").replace("<!--tab:use-->", () => `<!--tab:more-->\n${more}\n<!--tab:use-->`), {
