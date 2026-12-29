@@ -30,6 +30,7 @@ interface Surface {
   rough?: string;
   lean?: string;
   glow?: string;
+  last?: string;
 }
 
 const CONCRETE: Surface = {
@@ -81,6 +82,8 @@ const glass = (share: number, blind: number): Surface => ({
   if (lot < ${share}) room = mix(room, vec3(${blind}, ${blind * 0.95}, ${blind * 0.86}), mix(step(1.0 - lot * 5.0, vPane.y), lot * 5.0, far));
   totalEmissiveRadiance += room;
 } else totalEmissiveRadiance += vec3(0.012, 0.013, 0.016);`,
+  // seen almost edge on, glass would mirror the sky at its full strength and go white: held down, the clouds still show in it
+  last: "outgoingLight = mix(outgoingLight, outgoingLight * 0.85 / (1.0 + 1.1 * outgoingLight), smoothstep(0.35, 0.75, 1.0 - abs(dot(normal, normalize(vViewPosition)))));",
 });
 const GLASS = glass(0.16, 0.11);
 
@@ -113,6 +116,7 @@ export function dress(material: MeshStandardMaterial, name: string): void {
     if (surface.rough) fragment = fragment.replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\n${surface.rough}`);
     if (surface.lean) fragment = fragment.replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${surface.lean}`);
     if (surface.glow) fragment = fragment.replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\n${surface.glow}`);
+    if (surface.last) fragment = fragment.replace("#include <opaque_fragment>", `${surface.last}\n#include <opaque_fragment>`);
     shader.fragmentShader = fragment;
   };
   material.customProgramCacheKey = () => name;

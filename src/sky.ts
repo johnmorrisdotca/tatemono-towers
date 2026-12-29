@@ -23,12 +23,12 @@ function noise(x: number, y: number, wrap: number): number {
 
 /** Heaped cloud as a thickness at a bearing (a turn, 0 to 1) and a height above the level (degrees), in billows of every size. */
 function heaped(round: number, up: number): number {
-  const [x, y] = [round * 18, up / 10];
-  const [wx, wy] = [x + 0.4 * noise(x * 2, y * 2, 36), y + 0.4 * noise(x * 2 + 11, y * 2 + 5, 36)];
+  const [x, y] = [round * 30, up / 6.5];
+  const [wx, wy] = [x + 0.4 * noise(x * 2, y * 2, 60), y + 0.4 * noise(x * 2 + 11, y * 2 + 5, 60)];
   let sum = 0;
   let all = 0;
   for (let k = 0, size = 1, weight = 1; k < 6; k++, size *= 2, weight *= 0.55) {
-    sum += weight * noise(wx * size + 7 * k, wy * size + 3 * k, 18 * size);
+    sum += weight * noise(wx * size + 7 * k, wy * size + 3 * k, 30 * size);
     all += weight;
   }
   return sum / all;
@@ -57,20 +57,20 @@ export function sky(width: number, height: number, clouds: boolean): Float32Arra
       colour = [colour[0] * (1 + 0.45 * side), colour[1] * (1 + 0.45 * side), colour[2] * (1 + 0.45 * side)];
       if (clouds && up > 0) {
         const here = heaped(round, up);
-        const cover = smooth(0.495, 0.545, here) * smooth(0, 7, up);
+        const cover = smooth(0.505, 0.527, here) * smooth(0, 6, up);
         if (cover > 0) {
           // where the cloud thins upwards it is a lit top, and where it thickens upwards a shaded underside
-          const lit = Math.min(1, Math.max(0, 0.5 + (here - heaped(round, up + 3.2)) * 7 - (here - 0.56) * 1.2));
+          const lit = Math.min(1, Math.max(0, 0.5 + (here - heaped(round, up + 2.2)) * 8 - (here - 0.56) * 1.2));
           const white = 1 + 0.2 * side;
-          const cloud = mix([0.36, 0.43, 0.6], [1.35, 1.31, 1.25], lit);
+          const cloud = mix([0.46, 0.5, 0.68], [1.55, 1.52, 1.65], lit);
           colour = mix(colour, [cloud[0] * white, cloud[1] * white, cloud[2] * white], cover * 0.96);
         }
       }
       const away = Math.hypot(turn, up - 41);
-      const glow = Math.exp(-away / 16) * 2.2 + Math.exp(-away / 4) * 7;
+      const glow = Math.exp(-away / 14) * 0.7 + Math.exp(-away / 4) * 6;
       colour = [colour[0] + glow, colour[1] + glow * 0.92, colour[2] + glow * 0.75];
       // the far city, two rows of roofs, each paler than the one before it
-      const glare = Math.exp(-((turn / 7) ** 2)) * Math.exp(-(((up - 8) / 24) ** 2)) * 1.3;
+      const glare = Math.exp(-((turn / 3) ** 2)) * Math.exp(-(((up - 8) / 24) ** 2)) * 5;
       for (const [cells, top, veil, lot] of [
         [150, 7, 0.55, 11],
         [70, 4, 0.3, 23],
