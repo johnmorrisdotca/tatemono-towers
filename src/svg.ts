@@ -36,6 +36,8 @@ export interface Placing {
 
 /** Faces are sorted by their middles, which misleads for a wide one: none is drawn longer than this many metres on a side. */
 const PIECE = 1.2;
+/** Nor shorter than this many pixels as drawn. */
+const SHOWN = 8;
 /** Struts of one colour: their order among themselves hardly shows, so they are cut into far longer lengths and the drawing stays small. */
 const STRUTS: ReadonlySet<MaterialName> = new Set(["ironLow", "iron", "ironHigh", "rail"]);
 
@@ -81,6 +83,8 @@ export function drawMesh(mesh: Mesh, placing: Placing): Drawing {
   // the sun stays over the viewer's left shoulder
   const sun: Vec3 = [SUN[0] * right[0] + SUN[2] * Math.sin(az), SUN[1], SUN[0] * right[2] + SUN[2] * Math.cos(az)];
   const faces: Face[] = [];
+  // drawn small, a slip in the order is too small to see, and every cut costs bytes
+  const piece = Math.max(PIECE, SHOWN / placing.unit);
   let [minX, maxX, minY, maxY] = [Infinity, -Infinity, Infinity, -Infinity];
   for (const group of mesh.groups) {
     const base = channels(MATERIALS[group.material].color);
@@ -109,7 +113,7 @@ export function drawMesh(mesh: Mesh, placing: Placing): Drawing {
       const fill = `#${base.map((v) => Math.min(255, Math.round((v * lit) / 5) * 5).toString(16).padStart(2, "0")).join("")}`;
       const corner = (i: number): Corner => [screen[i * 2]!, screen[i * 2 + 1]!, depth[i]!, group.positions[i * 3]!, group.positions[i * 3 + 1]!, group.positions[i * 3 + 2]!];
       const [p, q, r] = [corner(a), corner(b), corner(c)];
-      cut(faces, fill, p, q, r, STRUTS.has(group.material) ? PIECE * 10 : PIECE);
+      cut(faces, fill, p, q, r, STRUTS.has(group.material) ? piece * 10 : piece);
     }
   }
   faces.sort((a, b) => a.depth - b.depth);
