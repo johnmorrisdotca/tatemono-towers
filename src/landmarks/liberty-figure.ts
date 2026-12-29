@@ -244,7 +244,11 @@ function crown(out: Builder, full: boolean): void {
   for (let i = 0; i < (full ? 25 : 0); i++) {
     const a = (8 * Math.PI) / 180 + ((164 * Math.PI) / 180) * (i / 24);
     const half = (2.1 * Math.PI) / 180;
-    out.quad("opening", spot(a + half, 2.13, -0.18), spot(a - half, 2.13, -0.18), spot(a - half, 2.075, 0.34), spot(a + half, 2.075, 0.34), 1.3);
+    // upright sides and a round head; the wall of the diadem leans in a little as it rises
+    const on = (side: number, rise: number): Vec3 => spot(a + side * half, 2.13 - (0.055 * (rise + 0.18)) / 0.52, rise);
+    const arch: Vec3[] = [on(1, -0.18), on(-1, -0.18)];
+    for (let k = 0; k <= 8; k++) arch.push(on(-Math.cos((Math.PI * k) / 8), 0.26 + 0.085 * Math.sin((Math.PI * k) / 8)));
+    for (let k = 1; k + 1 < arch.length; k++) out.tri("opening", arch[0]!, arch[k]!, arch[k + 1]!, 1.3);
   }
   // the seven rays
   for (let i = 0; i < 7; i++) {
