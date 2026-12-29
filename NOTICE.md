@@ -6,9 +6,9 @@ The code and the shapes of this package are under the MIT licence (see LICENSE).
 
 ## What each shape is made from / それぞれの形のもと
 
-**Statue of Liberty.** The outline of the robe and its fold lines are traced from the measured drawings of the Historic American Engineering Record, National Park Service, HAER NY-138 (public domain, a work of the United States government), as scanned on Wikimedia Commons. The pedestal and fort are sized from the same set. The head, arms, hands, torch, crown and tablet are our own modelling to those sizes. The heights (92.99 m from the ground, 46.05 m for the statue) are the National Park Service's.
+**Statue of Liberty.** The folds of the robe are our own curves, read by eye from the four elevations of the statue in the measured drawings of the Historic American Engineering Record, National Park Service, HAER NY-138 (public domain, a work of the United States government), as scanned on Wikimedia Commons. The pedestal and fort are sized from the same set. The head, arms, hands, feet, torch, crown and tablet are our own modelling to those sizes. The heights (92.99 m from the ground, 46.05 m for the statue) are the National Park Service's.
 
-**自由の女神像。** 衣の輪郭とひだの線は、アメリカ国立公園局の歴史的工学記録（HAER NY-138）の実測図（アメリカ政府の著作物で、パブリックドメイン）を、ウィキメディア・コモンズにある画像からなぞったものです。台座と砦の大きさも同じ図面によります。頭、腕、手、たいまつ、冠、銘板は、その寸法に合わせて独自に作りました。高さ（地面から92.99m、像は46.05m）は国立公園局の数字です。
+**自由の女神像。** 衣のひだは、アメリカ国立公園局の歴史的工学記録（HAER NY-138）の実測図にある、像を四方から見た図を目で読み取り、独自の曲線として作りました。図面はアメリカ政府の著作物で、パブリックドメインです（画像はウィキメディア・コモンズのものです）。台座と砦の大きさも同じ図面によります。頭、腕、手、足、たいまつ、冠、銘板は、その寸法に合わせて独自に作りました。高さ（地面から92.99m、像は46.05m）は国立公園局の数字です。
 
 **Eiffel Tower.** The panel heights and pillar widths are read from plate I of Gustave Eiffel, *La tour de trois cents mètres* (1900), scanned by ETH-Bibliothek, [doi.org/10.3931/e-rara-28271](https://doi.org/10.3931/e-rara-28271) (public domain). The antenna and the present paint are our own modelling. The tower's night lighting is a protected work and is not modelled.
 
