@@ -1,7 +1,7 @@
 // One landmark in 3D on a turntable. Nothing is drawn unless something changed, and each landmark is built once: the light mesh at once, the full one as soon
 // as the worker has it.
 import * as THREE from "three";
-import { boundsOf, type Mesh, meshOf } from "../src/index.ts";
+import { boundsOf, flatten, type Mesh, meshOf } from "../src/index.ts";
 import { groupOf, surroundings } from "../src/three.ts";
 import { gaps, quick } from "./gaps.ts";
 import { light, stage } from "./stage.ts";
@@ -24,25 +24,35 @@ const FOV = 30;
 // a person's eye, in metres, and the tilt at which the camera has left the street and looks at the middle of the thing
 const EYE = 2;
 // pixels kept clear above the thing, where the 3D and Drawing switch lies over the picture, and below it
-const HEAD = 54;
-const FOOT = 12;
+const HEAD = 46;
+const FOOT = 4;
+// the share of the picture's height a tall thing takes, and of its width a wide one
+const FILL = 0.88;
+// how many heights a thing is measured at to frame it
+const STEPS = 400;
 const RAISED = (25 * Math.PI) / 180;
 
 interface Built {
   object: THREE.Object3D;
   centre: THREE.Vector3;
   size: THREE.Vector3;
+  /** At each of `STEPS` heights, how far it reaches from the upright line through its middle; below 0 where nothing is. */
+  reach: number[];
   detail: "light" | "full";
 }
 
 function made(mesh: Mesh, detail: Built["detail"]): Built {
-  const { min, max } = boundsOf(mesh);
-  return {
-    object: groupOf(mesh),
-    centre: new THREE.Vector3((min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2),
-    size: new THREE.Vector3(max[0] - min[0], max[1] - min[1], max[2] - min[2]),
-    detail,
-  };
+  const flat = flatten(mesh);
+  const { min, max } = boundsOf(flat);
+  const centre = new THREE.Vector3((min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2);
+  const size = new THREE.Vector3(max[0] - min[0], max[1] - min[1], max[2] - min[2]);
+  const reach = new Array<number>(STEPS + 1).fill(-1);
+  for (const { positions } of flat.groups)
+    for (let i = 0; i < positions.length; i += 3) {
+      const at = Math.round(((positions[i + 1]! - min[1]) / size.y) * STEPS);
+      reach[at] = Math.max(reach[at]!, Math.hypot(positions[i]! - centre.x, positions[i + 2]! - centre.z));
+    }
+  return { object: groupOf(mesh), centre, size, reach, detail };
 }
 
 export function viewer(canvas: HTMLCanvasElement): Viewer {
@@ -75,7 +85,6 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
     const half = Math.max((size.y / 2) * (height / (height - HEAD - FOOT)), (across / 2 / (width / height)) * 1.08);
     const distance = half / Math.tan((FOV * Math.PI) / 360) + across / 2;
     camera.aspect = width / height;
-    camera.zoom = view.zoom;
     camera.near = Math.max(0.5, distance / 200);
     camera.far = distance * 4;
     // as a person in the street sees it: the camera is level at eye height and the lens is shifted up, so that walls stand upright and glass mirrors the
@@ -83,7 +92,22 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
     const aim = centre.clone().setY(EYE + (centre.y - EYE) * Math.min(1, el / RAISED));
     camera.position.copy(aim).add(new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(distance));
     camera.lookAt(aim);
-    const shift = (((centre.y - aim.y) * Math.cos(el)) / distance) * (height / 2 / Math.tan((FOV * Math.PI) / 360)) * view.zoom;
+    // what it covers, as tangents of the angle off the lens's axis, whichever side is turned to the camera
+    let [top, bottom, side] = [-Infinity, Infinity, 0];
+    shown.reach.forEach((out, i) => {
+      if (out < 0) return;
+      const up = centre.y + (i / STEPS - 0.5) * size.y - aim.y;
+      for (const near of [out, -out]) {
+        const tangent = (up * Math.cos(el) - near * Math.sin(el)) / (distance - near * Math.cos(el) - up * Math.sin(el));
+        top = Math.max(top, tangent);
+        bottom = Math.min(bottom, tangent);
+      }
+      side = Math.max(side, out / Math.sqrt((distance - up * Math.sin(el)) ** 2 - (out * Math.cos(el)) ** 2));
+    });
+    // pixels for each unit of tangent: the lens is chosen so the thing fills the picture and stays under the switch
+    const focal = Math.min(Math.min(FILL * height, height - HEAD - FOOT) / (top - bottom), (FILL * width) / (2 * side));
+    camera.zoom = (view.zoom * focal * Math.tan((FOV * Math.PI) / 360)) / (height / 2);
+    const shift = ((top + bottom) / 2) * focal * view.zoom;
     camera.setViewOffset(width, height, -view.panX, -view.panY - shift - (HEAD - FOOT) / 2, width, height);
     light(set, centre, Math.max(size.x, size.y, size.z) * 0.6, az);
     set.renderer.render(set.scene, camera);
