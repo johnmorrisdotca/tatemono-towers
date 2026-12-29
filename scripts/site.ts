@@ -7,6 +7,7 @@ import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyMore, fami
 import { pageCreditsHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
+import { officialHeight } from "../demo/code.ts";
 import { CREDITS, REPO, TEXTS, VIEW_WORDS, WORDS, type Word } from "../demo/words.ts";
 import { LANDMARKS, PERSON, svgGroupOf } from "../dist/index.js";
 import { ID } from "./family.ts";
@@ -27,7 +28,7 @@ const places = [28, 58, 128, 250];
 const card = [PERSON, ...LANDMARKS].map((one, i) => svgGroupOf(one.id, { x: places[i]!, y: 296, unit: 0.82, detail: "light" }).svg).join("");
 writeFileSync(at("site/card.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320"><rect width="320" height="320" fill="#e8f0f7"/>${card}</svg>`);
 
-const cards = LANDMARKS.map((one) => `<button type="button" data-value="${one.id}" aria-pressed="false"><span class="thumb"></span><span class="card-name">${escaped(one.name.en)}</span><span class="card-height">${one.height} m</span></button>`).join("");
+const cards = LANDMARKS.map((one) => `<button type="button" data-value="${one.id}" aria-pressed="false"><span class="thumb"></span><span class="card-name">${escaped(one.name.en)}</span><span class="card-height">${officialHeight(one)} m</span></button>`).join("");
 const sides = VIEW_WORDS.map(([value, key]) => `<button type="button" data-value="${value}" aria-pressed="${value === "front"}" data-say="${key}">${WORDS.en[key as Word]}</button>`).join("");
 // round heights to show up to, only those that bring in something the one before left out
 const steps = [50, 100, 200, 400, 900].filter((step, i, all) => LANDMARKS.some((one) => one.height <= step && one.height > (all[i - 1] ?? 0)));
