@@ -1,0 +1,252 @@
+[
+ {
+  "name": "liberty-front",
+  "width": 1200,
+  "height": 1500,
+  "items": [
+   {
+    "id": "statue-of-liberty",
+    "detail": "full"
+   }
+  ]
+ },
+ {
+  "name": "liberty-three-quarter",
+  "width": 1400,
+  "height": 1500,
+  "items": [
+   {
+    "id": "statue-of-liberty",
+    "detail": "full"
+   }
+  ],
+  "az": 35,
+  "el": 8,
+  "perspective": true
+ },
+ {
+  "name": "liberty-close-figure",
+  "width": 1200,
+  "height": 1600,
+  "items": [
+   {
+    "id": "statue-of-liberty",
+    "detail": "full"
+   }
+  ],
+  "az": 18,
+  "el": 0,
+  "perspective": true,
+  "look": [
+   0,
+   70.5,
+   0
+  ],
+  "span": 50
+ },
+ {
+  "name": "liberty-close-head",
+  "width": 1400,
+  "height": 1400,
+  "items": [
+   {
+    "id": "statue-of-liberty",
+    "detail": "full"
+   }
+  ],
+  "az": 22,
+  "el": -6,
+  "perspective": true,
+  "look": [
+   -1,
+   81,
+   2
+  ],
+  "span": 23
+ },
+ {
+  "name": "liberty-close-pedestal",
+  "width": 1400,
+  "height": 1200,
+  "items": [
+   {
+    "id": "statue-of-liberty",
+    "detail": "full"
+   }
+  ],
+  "az": 30,
+  "el": 10,
+  "perspective": true,
+  "look": [
+   0,
+   30,
+   6
+  ],
+  "span": 54
+ },
+ {
+  "name": "eiffel-front",
+  "width": 1100,
+  "height": 1600,
+  "items": [
+   {
+    "id": "eiffel-tower",
+    "detail": "full"
+   }
+  ]
+ },
+ {
+  "name": "eiffel-three-quarter",
+  "width": 1200,
+  "height": 1600,
+  "items": [
+   {
+    "id": "eiffel-tower",
+    "detail": "full"
+   }
+  ],
+  "az": 38,
+  "el": 8,
+  "perspective": true
+ },
+ {
+  "name": "eiffel-close-base",
+  "width": 1600,
+  "height": 1200,
+  "items": [
+   {
+    "id": "eiffel-tower",
+    "detail": "full"
+   }
+  ],
+  "az": 24,
+  "el": 6,
+  "perspective": true,
+  "look": [
+   0,
+   62,
+   30
+  ],
+  "span": 130
+ },
+ {
+  "name": "eiffel-close-top",
+  "width": 1200,
+  "height": 1400,
+  "items": [
+   {
+    "id": "eiffel-tower",
+    "detail": "full"
+   }
+  ],
+  "az": 30,
+  "el": 4,
+  "perspective": true,
+  "look": [
+   0,
+   296,
+   0
+  ],
+  "span": 78
+ },
+ {
+  "name": "building-front",
+  "width": 1100,
+  "height": 1400,
+  "items": [
+   {
+    "id": "ten-storey-building",
+    "detail": "full"
+   }
+  ]
+ },
+ {
+  "name": "building-three-quarter",
+  "width": 1300,
+  "height": 1400,
+  "items": [
+   {
+    "id": "ten-storey-building",
+    "detail": "full"
+   }
+  ],
+  "az": 35,
+  "el": 12,
+  "perspective": true
+ },
+ {
+  "name": "building-close",
+  "width": 1400,
+  "height": 1200,
+  "items": [
+   {
+    "id": "ten-storey-building",
+    "detail": "full"
+   }
+  ],
+  "az": 28,
+  "el": 10,
+  "perspective": true,
+  "look": [
+   1,
+   7,
+   5
+  ],
+  "span": 17
+ },
+ {
+  "name": "lineup",
+  "width": 2000,
+  "height": 1400,
+  "items": [
+   {
+    "id": "person",
+    "detail": "full"
+   },
+   {
+    "id": "ten-storey-building",
+    "detail": "full"
+   },
+   {
+    "id": "statue-of-liberty",
+    "detail": "full"
+   },
+   {
+    "id": "eiffel-tower",
+    "detail": "full"
+   }
+  ],
+  "gap": 14
+ },
+ {
+  "name": "lineup-small",
+  "width": 1000,
+  "height": 420,
+  "items": [
+   {
+    "id": "eiffel-tower",
+    "detail": "full"
+   },
+   {
+    "id": "statue-of-liberty",
+    "detail": "full"
+   },
+   {
+    "id": "ten-storey-building",
+    "detail": "full"
+   }
+  ],
+  "gap": 16
+ },
+ {
+  "name": "liberty-90px",
+  "width": 100,
+  "height": 96,
+  "items": [
+   {
+    "id": "statue-of-liberty",
+    "detail": "full"
+   }
+  ]
+ }
+]
