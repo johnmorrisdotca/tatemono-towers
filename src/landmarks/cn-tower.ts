@@ -120,7 +120,7 @@ function build(detail: Detail): Mesh {
     }
   };
   const glazing = (radius: number, from: number, to: number, seed: number): void => {
-    curtainWall(out, { plan: ring(full ? 96 : 12, radius), from, to, floor: to - from, bay: 1.5, glass: "glassBronze", mullion: { material: "blackMetal", width: 0.12, depth: 0.14 }, seed, detail });
+    curtainWall(out, { plan: ring(full ? 96 : radius < 10 ? 8 : 12, radius), from, to, floor: to - from, bay: 1.5, glass: "glassBronze", mullion: { material: "blackMetal", width: 0.12, depth: 0.14 }, seed, detail });
   };
 
   // under the pod the shaft goes on up into the ring, braced out to it

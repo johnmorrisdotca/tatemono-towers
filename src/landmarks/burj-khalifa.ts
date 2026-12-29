@@ -122,7 +122,8 @@ function build(detail: Detail): Mesh {
   ];
   storeys(ring(6, 18, 0), 17.8, tiers[0]![0], 77);
   for (let i = 1; i < tiers.length; i++) {
-    const plan = ring(full ? 18 : 6, tiers[i]![1], i * 0.35);
+    // far off a side under five metres is not drawn, so the narrowest tier takes fewer of them
+    const plan = ring(full ? 18 : tiers[i]![1] < 5 ? 4 : 6, tiers[i]![1], i * 0.35);
     face(plan, tiers[i - 1]![0], tiers[i]![0], 90 + i);
     deck(out, "steel", plan, tiers[i]![0] + 0.4, 0.8);
   }
