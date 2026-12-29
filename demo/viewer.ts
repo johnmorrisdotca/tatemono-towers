@@ -2,7 +2,7 @@
 // as the worker has it.
 import * as THREE from "three";
 import { boundsOf, type Mesh, meshOf } from "../src/index.ts";
-import { groupOf } from "../src/three.ts";
+import { groupOf, surroundings } from "../src/three.ts";
 import { gaps, quick } from "./gaps.ts";
 import { light, stage } from "./stage.ts";
 
@@ -40,7 +40,7 @@ function made(mesh: Mesh, detail: Built["detail"]): Built {
 }
 
 export function viewer(canvas: HTMLCanvasElement): Viewer {
-  const set = stage(canvas, { shadows: 2048 });
+  const set = stage(canvas, { shadows: 2048, plain: true });
   const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 10_000);
   const built = new Map<string, Built>();
   let shown: Built | undefined;
@@ -97,7 +97,12 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
     ask();
   };
   const worker = new Worker(new URL("worker.js", document.baseURI), { type: "module" });
-  worker.onmessage = (event: MessageEvent<Mesh & { id: string }>): void => {
+  worker.onmessage = (event: MessageEvent<(Mesh & { id: string }) | { radiance: Float32Array }>): void => {
+    if ("radiance" in event.data) {
+      set.scene.environment = surroundings({ radiance: event.data.radiance });
+      ask();
+      return;
+    }
     const old = built.get(event.data.id)!;
     const next = made(event.data, "full");
     built.set(event.data.id, next);

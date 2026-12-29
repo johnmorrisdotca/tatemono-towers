@@ -1,4 +1,5 @@
 // The stage both the page and the pictures use: one warm sun with shadows, high over the viewer's left shoulder, and the sky and city round about for the rest.
+// The page begins with a small cloudless sky and takes the cloudy one when it has been drawn.
 import * as THREE from "three";
 import { SUN_AZIMUTH, surroundings } from "../src/surroundings.ts";
 
@@ -8,14 +9,14 @@ export interface Stage {
   sun: THREE.DirectionalLight;
 }
 
-export function stage(canvas: HTMLCanvasElement, options: { keep?: boolean; shadows?: number } = {}): Stage {
+export function stage(canvas: HTMLCanvasElement, options: { keep?: boolean; shadows?: number; plain?: boolean } = {}): Stage {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: options.keep ?? false });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.95;
   const scene = new THREE.Scene();
-  scene.environment = surroundings();
+  scene.environment = surroundings({ plain: options.plain ?? false });
   scene.environmentIntensity = 1.05;
   const sun = new THREE.DirectionalLight("#ffe6c2", 3.4);
   sun.castShadow = true;
