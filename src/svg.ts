@@ -198,7 +198,7 @@ function paint(faces: Face[]): string {
 }
 
 /** What lies flat on a face, lettering, glazing and doors, would sink into it when sorted by middles: it is sorted as if this many metres nearer. */
-const INLAID: Partial<Record<MaterialName, number>> = { letter: 0.5, glass: 0.55, glassLit: 0.55, frame: 0.6, door: 0.55, opening: 0.4, tile: 0.35 };
+const INLAID: Partial<Record<MaterialName, number>> = { clockBlue: 0.6, opal: 0.3, letter: 0.5, glass: 0.55, glassLit: 0.55, frame: 0.6, door: 0.55, opening: 0.4, tile: 0.35 };
 
 /**
  * A mesh drawn flat at a place and a scale, the far faces first.
