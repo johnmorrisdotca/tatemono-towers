@@ -78,12 +78,18 @@ function skin(out: Builder): void {
         const [a, b, c, d] = [rows[f]![k]!, rows[f]![k + 1]!, rows[f + 1]![k + 1]!, rows[f + 1]![k]!];
         // the plant shows in a patch on each side of the slot, not all the way round
         const from = k < PARTS ? k : PARTS * 2 - 1 - k;
-        const material = plant && from >= 7 && from < 15 ? "louvre" : "glassPearl";
-        out.quad(material, up(a, y0), up(b, y0), up(c, y1), up(d, y1), 0.99 + 0.02 * hash(31 + half, k, f));
+        const louvred = plant && from >= 7 && from < 15;
+        out.quad("glassPearl", up(a, y0), up(b, y0), up(c, y1), up(d, y1), (louvred ? 0.9 : 0.99) + 0.02 * hash(31 + half, k, f));
         // the line of the floor, a narrow band just proud of the glass
         const way = facing(a, b);
         const proud = ([x, z]: Point, y: number): Vec3 => [x + way[0] * 0.08, y, z + way[2] * 0.08];
         out.quad("white", proud(a, y0), proud(b, y0), proud(b, y0 + 0.16), proud(a, y0 + 0.16));
+        // the louvres of a plant floor: thin slats in the wall's own colour
+        if (louvred)
+          for (let s = 1; s < 4; s++) {
+            const sill = y0 + ((y1 - y0) * s) / 4;
+            out.quad("cladding", proud(a, sill), proud(b, sill), proud(b, sill + 0.3), proud(a, sill + 0.3));
+          }
       }
     }
     // the uprights, in lengths of five floors so that they follow the curve

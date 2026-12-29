@@ -15,19 +15,19 @@ const [SET, PROUD, STRIP] = [1.8, 0.7, 5.2];
 
 /** Going up: the height, half the width, and the half widths to the outer and inner edges of the super columns. */
 const PROFILE: readonly (readonly [number, number, number, number])[] = [
-  [0, 42, 20.8, 15.8],
-  [60, 39.5, 20.6, 15.6],
-  [130, 37.7, 20.5, 15.6],
-  [200, 35.6, 20.4, 15.5],
-  [300, 35, 20.3, 15.4],
-  [420, 34.5, 20.2, 15.2],
-  [490, 32.5, 19, 14.2],
-  [520, 29.5, 18.2, 13.6],
-  [545, 27, 17.5, 13],
-  [SHOULDER, 23, 15.5, 11.5],
-  [585, 19.5, 14, 10.5],
-  [592, 16.5, 12.6, 9.5],
-  [TOP, 13, 7.5, 5.5],
+  [0, 42, 22.1, 15.8],
+  [60, 39.5, 21.9, 15.6],
+  [130, 37.7, 21.8, 15.6],
+  [200, 35.6, 21.7, 15.5],
+  [300, 35, 21.6, 15.4],
+  [420, 34.5, 21.5, 15.2],
+  [490, 32.5, 20.3, 14.2],
+  [520, 29.5, 19.5, 13.6],
+  [545, 27, 18.8, 13],
+  [SHOULDER, 23, 16.8, 11.5],
+  [585, 19.5, 14.8, 10.5],
+  [592, 16.5, 13.4, 9.5],
+  [TOP, 13, 7.9, 5.5],
 ];
 
 /** The louvred plant floors, from and to. */
@@ -96,7 +96,7 @@ function bay(out: Builder, face: number): void {
   for (let k = 1; k < BAYS; k++)
     for (let i = 0; i + 1 < lengths.length; i++) {
       const [y0, y1] = [lengths[i]!, lengths[i + 1]!];
-      out.rib("aluminium", place(face, edge(k)(y0)[0], y0, edge(k)(y0)[1]), place(face, edge(k)(y1)[0], y1, edge(k)(y1)[1]), 0.45, 0.55, outOf(face));
+      out.rib("steelWarm", place(face, edge(k)(y0)[0], y0, edge(k)(y0)[1]), place(face, edge(k)(y1)[0], y1, edge(k)(y1)[1]), 1, 0.55, outOf(face));
     }
 }
 
@@ -111,17 +111,17 @@ function columns(out: Builder, face: number): void {
     const [left, right] = side > 0 ? [inner, outer] : [outer, inner];
     for (let i = 0; i + 1 < heights.length; i++) {
       const [y0, y1] = [heights[i]!, heights[i + 1]!];
-      wall(out, face, "stainless", left, right, y0, y1);
+      wall(out, face, "steelWarm", left, right, y0, y1);
       if (side > 0) {
-        wall(out, face, "stainless", outer, back, y0, y1, 0.8);
-        wall(out, face, "stainless", root, inner, y0, y1, 0.8);
+        wall(out, face, "steelWarm", outer, back, y0, y1, 0.8);
+        wall(out, face, "steelWarm", root, inner, y0, y1, 0.8);
       } else {
-        wall(out, face, "stainless", back, outer, y0, y1, 0.8);
-        wall(out, face, "stainless", inner, root, y0, y1, 0.8);
+        wall(out, face, "steelWarm", back, outer, y0, y1, 0.8);
+        wall(out, face, "steelWarm", inner, root, y0, y1, 0.8);
       }
       for (const share of [0.3, 0.55, 0.8]) {
         const groove = (y: number): Vec3 => place(face, side * (at(y).inner + (at(y).outer - at(y).inner) * share), y, at(y).wide + PROUD);
-        out.rib("cladding", groove(y0), groove(y1), 0.22, 0.12, outOf(face));
+        out.rib("steelShade", groove(y0), groove(y1), 0.22, 0.12, outOf(face));
       }
     }
     for (let y = 36; y < SHOULDER; y += 39.2) wall(out, face, "frame", (v) => [left(v)[0], left(v)[1] + 0.06], (v) => [right(v)[0], right(v)[1] + 0.06], y, y + 0.35);
@@ -156,7 +156,7 @@ function corners(out: Builder, face: number): void {
       for (let i = 0; i + 1 < PROFILE.length && PROFILE[i]![0] < SHOULDER; i++) {
         const [y0, y1] = [PROFILE[i]![0], PROFILE[i + 1]![0]];
         const post = (y: number): Vec3 => place(face, zone(side, share)(y)[0], y, zone(side, share)(y)[1]);
-        out.rib("cladding", post(y0), post(y1), 0.16, 0.2, outOf(face));
+        out.rib("steelShade", post(y0), post(y1), 0.16, 0.2, outOf(face));
       }
     for (let j = 0; j + 1 < BRACE.length; j++) {
       const [[y0, s0], [y1, s1]] = [BRACE[j]!, BRACE[j + 1]!];
@@ -165,7 +165,7 @@ function corners(out: Builder, face: number): void {
         const [u, w] = zone(side, 0.04 + 0.92 * (s0 + (s1 - s0) * t))(y);
         return place(face, u, Math.max(0.8, y), w);
       };
-      for (let i = 0; i < 4; i++) out.rib("stainless", point(i / 4), point((i + 1) / 4), 1.1, 0.55, outOf(face));
+      for (let i = 0; i < 4; i++) out.rib("steelWarm", point(i / 4), point((i + 1) / 4), 1.1, 0.55, outOf(face));
     }
   }
   // the corner strip: from this face's zone round to the next one's
@@ -177,13 +177,13 @@ function corners(out: Builder, face: number): void {
   const slant: Vec3 = [(way[0] + next[0]) * Math.SQRT1_2, 0, (way[2] + next[2]) * Math.SQRT1_2];
   for (let i = 0; i + 1 < heights.length; i++) {
     const [y0, y1] = [heights[i]!, heights[i + 1]!];
-    wall(out, face, "stainless", near, beyond, y0, y1, 0.92);
+    wall(out, face, "steelWarm", near, beyond, y0, y1, 0.92);
     for (const t of [0.2, 0.4, 0.6, 0.8]) {
       const groove = (y: number): Vec3 => {
         const [[a, aw], [b, bw]] = [near(y), beyond(y)];
         return place(face, a + (b - a) * t, y, aw + (bw - aw) * t);
       };
-      out.rib("cladding", groove(y0), groove(y1), 0.2, 0.1, slant);
+      out.rib("steelShade", groove(y0), groove(y1), 0.2, 0.1, slant);
     }
   }
 }
@@ -202,7 +202,7 @@ function crown(out: Builder): void {
         const b: Edge = (y) => [side * at(y).outer, at(y).wide + (open ? 0 : PROUD)];
         return side > 0 ? [a, b] : [b, a];
       };
-      for (const side of [1, -1]) wall(out, face, "stainless", ...column(side), y0, y1);
+      for (const side of [1, -1]) wall(out, face, "steelWarm", ...column(side), y0, y1);
       const bayLeft: Edge = (y) => [-at(y).inner, at(y).wide];
       const bayRight: Edge = (y) => [at(y).inner, at(y).wide];
       // the bay carries on up to the rim, with one more louvred floor
@@ -211,24 +211,24 @@ function crown(out: Builder): void {
         wall(out, face, "frame", (y) => [bayLeft(y)[0], bayLeft(y)[1] + 0.07], (y) => [bayRight(y)[0], bayRight(y)[1] + 0.07], y0, y0 + 0.22);
         for (let k = 1; k < 9; k++) {
           const post = (y: number): Vec3 => place(face, at(y).inner * ((2 * k) / 9 - 1), y, at(y).wide);
-          out.rib("aluminium", post(y0), post(y1), 0.45, 0.55, outOf(face));
+          out.rib("steelWarm", post(y0), post(y1), 1, 0.55, outOf(face));
         }
       }
       // the sloping shoulder round to the next face
       const corner: Edge = (y) => [at(y).wide, at(y).outer];
-      wall(out, face, open ? "stainless" : "glassSilver", right, corner, y0, y1, 0.85);
+      wall(out, face, open ? "steelWarm" : "glassSilver", right, corner, y0, y1, 0.85);
       // the inside of the rim, seen over the far wall
-      if (open) wall(out, face, "cladding", (y) => [right(y)[0], right(y)[1] - 0.6], (y) => [left(y)[0], left(y)[1] - 0.6], y0, y1, 0.6);
+      if (open) wall(out, face, "steelShade", (y) => [right(y)[0], right(y)[1] - 0.6], (y) => [left(y)[0], left(y)[1] - 0.6], y0, y1, 0.6);
     }
     // the folded fins across the open rim
     const FINS = 9;
     for (let k = 0; k < FINS; k++) {
       const u = (at(594).inner * 2 * (k + 0.5)) / FINS - at(594).inner;
-      out.stick("stainless", place(face, u, 591.5, at(592).wide - 0.3), place(face, u, 596.5, at(596.5).wide - 0.9), 0.7);
+      out.stick("steelWarm", place(face, u, 591.5, at(592).wide - 0.3), place(face, u, 596.5, at(596.5).wide - 0.9), 0.7);
     }
-    out.rib("stainless", place(face, -at(592).outer, 592, at(592).wide), place(face, at(592).outer, 592, at(592).wide), 0.8, 0.4, outOf(face));
+    out.rib("steelWarm", place(face, -at(592).outer, 592, at(592).wide), place(face, at(592).outer, 592, at(592).wide), 0.8, 0.4, outOf(face));
     // the rim's top edge, kept just inside the height
-    out.rib("stainless", place(face, -at(598.6).outer, 598.6, at(598.6).wide), place(face, at(598.6).outer, 598.6, at(598.6).wide), 0.7, 0.3, outOf(face));
+    out.rib("steelWarm", place(face, -at(598.6).outer, 598.6, at(598.6).wide), place(face, at(598.6).outer, 598.6, at(598.6).wide), 0.7, 0.3, outOf(face));
   }
   // the roof inside, and the ledge where the set-back corners end
   for (const y of [SHOULDER, 591]) {
@@ -251,12 +251,12 @@ function foot(out: Builder, face: number): void {
   wall(out, face, "glassSmoke", left, right, 0, LOBBY);
   for (let k = 0; k <= 9; k++) {
     const u = (y: number): number => (at(y).inner * (2 * k - 9)) / 9;
-    out.stick("stainless", place(face, u(0), 0.03, at(0).wide), place(face, u(LOBBY), LOBBY, at(LOBBY).wide), 0.7);
+    out.stick("steelWarm", place(face, u(0), 0.03, at(0).wide), place(face, u(LOBBY), LOBBY, at(LOBBY).wide), 0.7);
   }
-  out.rib("stainless", place(face, left(LOBBY)[0], LOBBY, at(LOBBY).wide), place(face, right(LOBBY)[0], LOBBY, at(LOBBY).wide), 1.6, 1.2, outOf(face));
+  out.rib("steelWarm", place(face, left(LOBBY)[0], LOBBY, at(LOBBY).wide), place(face, right(LOBBY)[0], LOBBY, at(LOBBY).wide), 1.6, 1.2, outOf(face));
   const w = at(15).wide;
   const [a, b] = [place(face, -13, 14.6, w - 1.5), place(face, 13, 15.6, w + 6)];
-  out.box("stainless", [Math.min(a[0], b[0]), a[1], Math.min(a[2], b[2])], [Math.max(a[0], b[0]), b[1], Math.max(a[2], b[2])]);
+  out.box("steelWarm", [Math.min(a[0], b[0]), a[1], Math.min(a[2], b[2])], [Math.max(a[0], b[0]), b[1], Math.max(a[2], b[2])]);
 }
 
 /** The whole tower as flat stripes, for seeing from far off. */
@@ -270,12 +270,12 @@ function far(out: Builder): void {
         striped(
           out,
           [place(face, a, y0, low.wide - set), place(face, b, y0, low.wide - set), place(face, c, y1, high.wide - set), place(face, d, y1, high.wide - set)],
-          { glass: "farSilver", line: "farSilverLine", share: 0.25 },
+          { glass: "farSilver", line: "steelWarm", share: 0.3 },
           columns ? 0 : Math.round((y1 - y0) / 35),
           columns,
           shade,
         );
-      sheet(-low.inner, low.inner, high.inner, -high.inner, 0, 5, 1);
+      sheet(-low.inner, low.inner, high.inner, -high.inner, 0, 8, 1);
       for (const side of [1, -1]) {
         const flip = (p: number, q: number): [number, number] => (side > 0 ? [p, q] : [q, p]);
         const [a, b] = flip(side * low.outer, side * (low.wide - STRIP));
@@ -283,9 +283,9 @@ function far(out: Builder): void {
         sheet(a, b, c, d, SET, 0, 0.86);
         const [e, f] = flip(side * low.inner, side * low.outer);
         const [h, g] = flip(side * high.inner, side * high.outer);
-        out.quad("stainless", place(face, e, y0, low.wide + PROUD), place(face, f, y0, low.wide + PROUD), place(face, g, y1, high.wide + PROUD), place(face, h, y1, high.wide + PROUD));
+        out.quad("steelWarm", place(face, e, y0, low.wide + PROUD), place(face, f, y0, low.wide + PROUD), place(face, g, y1, high.wide + PROUD), place(face, h, y1, high.wide + PROUD));
       }
-      out.quad("stainless", place(face, low.wide - STRIP, y0, low.wide - SET), place(face, low.wide - SET, y0, low.wide - STRIP), place(face, high.wide - SET, y1, high.wide - STRIP), place(face, high.wide - STRIP, y1, high.wide - SET), 0.92);
+      out.quad("steelWarm", place(face, low.wide - STRIP, y0, low.wide - SET), place(face, low.wide - SET, y0, low.wide - STRIP), place(face, high.wide - SET, y1, high.wide - STRIP), place(face, high.wide - STRIP, y1, high.wide - SET), 0.92);
     }
     for (const [from, to] of PLANT.slice(1, -1))
       wall(out, face, "louvre", (y) => [-at(y).inner, at(y).wide + 0.3], (y) => [at(y).inner, at(y).wide + 0.3], from, to);
@@ -295,7 +295,7 @@ function far(out: Builder): void {
           const { wide, outer } = at(y);
           return place(face, side * (outer + (wide - STRIP - outer) * share), Math.max(0.8, y), wide - SET);
         };
-        out.rib("white", end(BRACE[j + 1]!), end(BRACE[Math.min(BRACE.length - 1, j + 2)]!), 1.2, 0.5, outOf(face));
+        out.rib("steelWarm", end(BRACE[j + 1]!), end(BRACE[Math.min(BRACE.length - 1, j + 2)]!), 1.2, 0.5, outOf(face));
       }
   }
 }
