@@ -35,6 +35,9 @@ void main() {
   vec3 n = normalize(cross(abs(r.z) < abs(l.z) ? r : l, abs(u.z) < abs(d.z) ? u : d));
   float wide = clamp(reach * focal / -p.z, 2.0, 120.0);
   float turn = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 6.2831853;
+  // seen from so far off that a metre is a pixel or two, the shading would be noise
+  float worth = smoothstep(2.0, 6.0, focal / -p.z);
+  if (worth <= 0.0) { gl_FragColor = vec4(1.0); return; }
   float hidden = 0.0;
   for (int i = 0; i < 24; i++) {
     float far = (float(i) + 0.5) / 24.0;
@@ -43,7 +46,7 @@ void main() {
     float len = length(v) + 1e-4;
     hidden += max(0.0, dot(n, v) / len - 0.12) * (1.0 - smoothstep(reach * 0.6, reach * 2.0, len));
   }
-  gl_FragColor = vec4(vec3(clamp(1.0 - hidden * 0.13, 0.35, 1.0)), 1.0);
+  gl_FragColor = vec4(vec3(mix(1.0, clamp(1.0 - hidden * 0.13, 0.35, 1.0), worth)), 1.0);
 }`;
 
 export function gaps(scene: THREE.Scene): Gaps {
@@ -71,11 +74,18 @@ export function gaps(scene: THREE.Scene): Gaps {
       target.setSize(size.x, size.y);
       const shadows = renderer.shadowMap.autoUpdate;
       renderer.shadowMap.autoUpdate = false;
+      // the ribs are left out: the shading is for the masses and the deep places, and ribs a pixel wide would speckle it
+      const ribs: THREE.Object3D[] = [];
+      scene.traverse((child) => {
+        if (child.userData.rib && child.visible) ribs.push(child);
+      });
+      for (const rib of ribs) rib.visible = false;
       scene.overrideMaterial = flat;
       renderer.setRenderTarget(target);
       renderer.render(scene, camera);
       renderer.setRenderTarget(null);
       scene.overrideMaterial = null;
+      for (const rib of ribs) rib.visible = true;
       const u = material.uniforms;
       u.back!.value.copy(camera.projectionMatrixInverse);
       u.size!.value.copy(size);

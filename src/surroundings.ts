@@ -39,7 +39,7 @@ export function surroundings(): DataTexture {
   if (made) return made;
   const [width, height] = [512, 256];
   const data = new Uint16Array(width * height * 4);
-  const haze: Colour = [0.92, 0.96, 1.02];
+  const haze: Colour = [0.62, 0.68, 0.78];
   for (let row = 0; row < height; row++) {
     // the first row of the data is the bottom of the sphere; the angle above the level, in degrees
     const up = ((row + 0.5) / height) * 180 - 90;
@@ -56,7 +56,7 @@ export function surroundings(): DataTexture {
       const glow = Math.exp(-away / 16) * 4 + Math.exp(-away / 4) * 9;
       colour = [colour[0] + glow, colour[1] + glow * 0.92, colour[2] + glow * 0.75];
       // the far city, two rows of roofs, each paler than the one before it
-      const glare = Math.exp(-((turn / 13) ** 2)) * Math.exp(-(((up - 8) / 24) ** 2)) * 4.5;
+      const glare = Math.exp(-((turn / 10) ** 2)) * Math.exp(-(((up - 8) / 24) ** 2)) * 9;
       for (const [cells, top, veil, lot] of [
         [150, 7, 0.55, 11],
         [70, 4, 0.3, 23],
@@ -75,6 +75,10 @@ export function surroundings(): DataTexture {
         colour = mix(colour, near, smooth(0, 14, -up));
       }
       colour = [colour[0] + glare, colour[1] + glare * 0.96, colour[2] + glare * 0.9];
+      // and the low sky is brighter one way than the next: what stripes a round steel face upright, as a real place does
+      const stripe = (noise(round * 22, 0.5, 22) - 0.5) * 1.8 + (noise(round * 61, 3.5, 61) - 0.5) * 0.5;
+      const low = 1 + stripe * smooth(-10, 0, up) * (1 - smooth(22, 42, up));
+      colour = [colour[0] * low, colour[1] * low, colour[2] * low];
       data.set([colour[0], colour[1], colour[2], 1].map((v) => DataUtils.toHalfFloat(v)), (row * width + col) * 4);
     }
   }

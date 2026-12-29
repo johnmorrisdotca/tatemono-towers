@@ -51,6 +51,8 @@ export function groupOf(mesh: Mesh): Group {
     dress(surface, part.material);
     const child = part.copies ? repeated(geometry, surface, part.copies) : new ThreeMesh(geometry, surface);
     child.name = part.material;
+    // a rib: a part repeated with three sides, too fine to shade its neighbours
+    child.userData.rib = Boolean(part.copies) && part.indices.length === 18;
     child.castShadow = true;
     child.receiveShadow = true;
     group.add(child);

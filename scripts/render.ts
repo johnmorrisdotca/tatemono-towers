@@ -95,6 +95,6 @@ window.shoot = (shot) => {
   light(set, centre, shot.shadow ?? Math.max(half, radius * 0.4), shot.from ? Math.atan2(shot.from[0], shot.from[2]) : az, shot.sun ? (shot.sun[0] * Math.PI) / 180 : undefined, shot.sun ? (shot.sun[1] * Math.PI) / 180 : undefined);
   set.renderer.render(set.scene, camera!);
   const triangles = set.renderer.info.render.triangles;
-  if (camera! instanceof THREE.PerspectiveCamera) gaps(set.scene).draw(set.renderer, camera, Math.max(2, half * 0.04));
+  if ((shot as { ao?: boolean }).ao !== false && camera! instanceof THREE.PerspectiveCamera) gaps(set.scene).draw(set.renderer, camera, Math.max(2, half * 0.04));
   return { triangles, half, centre: centre.toArray() };
 };

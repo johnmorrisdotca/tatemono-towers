@@ -43,8 +43,14 @@ function build(detail: Detail): Mesh {
       // the polished fins are what one sees; the floor lines are fine joints behind them
       mullion: { material: "aluminium", width: 0.1, depth: 0.18 },
       fin: { material: "steel", width: 0.22, depth: 0.55, every: 1 },
-      band: { material: "aluminium", height: 0.42, depth: 0.04 },
+      band: { material: "aluminium", height: 0.32, depth: 0.04 },
       seed,
+      // the flanks and the steps back stand in the shade of the wing beside them; the round nose stands clear
+      tint: (edge) => {
+        const [[x0, z0], [x1, z1]] = [plan[edge]!, plan[(edge + 1) % plan.length]!];
+        const long = Math.hypot(x1 - x0, z1 - z0);
+        return long > 5 ? 0.82 : 1;
+      },
       detail,
       ...(skip ? { skip } : {}),
     });
