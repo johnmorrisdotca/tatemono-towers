@@ -175,12 +175,12 @@ export const liberty: Landmark = {
   shape: {
     licence: { en: "Drawn for this package (MIT) from public domain measured drawings and photographs", ja: "パブリックドメインの実測図と写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
-      en: "Historic American Engineering Record, National Park Service, HAER NY-138; face photographs by Jet Lowe",
-      ja: "アメリカ国立公園局の歴史的工学記録（HAER NY-138）。顔の写真はジェット・ロウ撮影",
+      en: "Historic American Engineering Record, National Park Service, HAER NY-138; face photographs by Jet Lowe; a photograph by Ronile (CC0), Wikimedia Commons, for the crown and the copper",
+      ja: "アメリカ国立公園局の歴史的工学記録（HAER NY-138）。顔の写真はジェット・ロウ撮影、冠と銅の色はRonileの写真（CC0、ウィキメディア・コモンズ）",
     },
     basedOn: {
-      en: "Measured elevations of the statue, pedestal and fort; the face traced from HAER photographs NY-138-227 (front) and NY-138-228 (profile)",
-      ja: "像、台座、砦の実測立面図。顔はHAERの写真NY-138-227（正面）とNY-138-228（横顔）をなぞって作成",
+      en: "Measured elevations of the statue, pedestal and fort; the face traced from HAER photographs NY-138-227 (front) and NY-138-228 (profile); the crown windows and the weathered copper traced from a close photograph",
+      ja: "像、台座、砦の実測立面図。顔はHAERの写真NY-138-227（正面）とNY-138-228（横顔）をなぞって作成。冠の窓と緑青の様子は近くから撮った写真をなぞりました",
     },
   },
   tags: ["statue", "monument", "new-york"],

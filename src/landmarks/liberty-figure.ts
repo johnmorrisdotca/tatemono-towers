@@ -222,7 +222,7 @@ function chain(out: Builder): void {
   }
 }
 
-/** The diadem, tilted back on the head, its twenty-five windows and its seven rays. */
+/** The diadem, tilted back on the head, its twenty-five arched windows and its seven rays. */
 function crown(out: Builder, full: boolean): void {
   const tilt = (30 * Math.PI) / 180;
   const centre: Vec3 = [0.39, 75.92, 1.22];
@@ -240,22 +240,26 @@ function crown(out: Builder, full: boolean): void {
     : [[1.85, -0.45], [2.1, -0.4], [2.08, 0.6], [1.75, 0.55], [1.85, -0.45]];
   const rows = profile.map(([radius, rise]) => Array.from({ length: steps + 1 }, (_, i) => spot(from + ((to - from) * i) / steps, radius, rise)));
   out.skin("copper", rows, { closed: false, flip: true });
-  // the twenty-five windows round its front
+  // the twenty-five windows, each an arch in a raised frame with a bar across it
   for (let i = 0; i < (full ? 25 : 0); i++) {
-    const a = (8 * Math.PI) / 180 + ((164 * Math.PI) / 180) * (i / 24);
-    const half = (2.1 * Math.PI) / 180;
+    const a = ((-30 + 10 * i) * Math.PI) / 180;
+    const half = (4 * Math.PI) / 180;
     // upright sides and a round head; the wall of the diadem leans in a little as it rises
-    const on = (side: number, rise: number): Vec3 => spot(a + side * half, 2.13 - (0.055 * (rise + 0.18)) / 0.52, rise);
-    const arch: Vec3[] = [on(1, -0.18), on(-1, -0.18)];
-    for (let k = 0; k <= 8; k++) arch.push(on(-Math.cos((Math.PI * k) / 8), 0.26 + 0.085 * Math.sin((Math.PI * k) / 8)));
-    for (let k = 1; k + 1 < arch.length; k++) out.tri("opening", arch[0]!, arch[k]!, arch[k + 1]!, 1.3);
+    const on = (side: number, rise: number, proud: number): Vec3 => spot(a + side * half, 2.1 - 0.119 * (rise + 0.25) + proud, rise);
+    const arch = (wide: number, proud: number): Vec3[] => [on(wide, -0.22, proud), on(-wide, -0.22, proud), ...Array.from({ length: 9 }, (_, k) => on(-wide * Math.cos((Math.PI * k) / 8), 0.24 + 0.16 * Math.sin((Math.PI * k) / 8), proud))];
+    const pane = arch(1, 0.016);
+    for (let k = 1; k + 1 < pane.length; k++) out.tri("anodized", pane[0]!, pane[k]!, pane[k + 1]!);
+    const frame = arch(1.12, 0.045);
+    for (const [k, p] of frame.entries()) out.beam("copper", p, frame[(k + 1) % frame.length]!, 0.075);
+    out.beam("copperDark", on(1, 0.1, 0.035), on(-1, 0.1, 0.035), 0.035);
   }
   // the seven rays
   for (let i = 0; i < 7; i++) {
     const a = ((-6 + 32 * i) * Math.PI) / 180;
     const half = (8 * Math.PI) / 180;
-    const tip = spot(a, 4.95, 0.3);
-    const corners = [spot(a - half, 2.02, 0.08), spot(a, 2.1, -0.16), spot(a + half, 2.02, 0.08), spot(a, 2.0, 0.42)];
+    const tip = spot(a, 4.95, 0.66);
+    // rooted on the upper rim, clear of the windows
+    const corners = [spot(a - half, 2.02, 0.6), spot(a, 2.14, 0.47), spot(a + half, 2.02, 0.6), spot(a, 1.95, 0.74)];
     for (let c = 0; c < 4; c++) out.tri("copper", corners[c]!, tip, corners[(c + 1) % 4]!, c % 2 ? 1.06 : 0.86);
   }
 }

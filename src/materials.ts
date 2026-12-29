@@ -28,9 +28,9 @@ const of = (color: string, roughness = 0.85, metalness = 0): Material => ({ colo
  * ```
  */
 export const MATERIALS = {
-  copper: of("#6fb3a0", 0.7, 0.05),
-  copperDark: of("#3f7569", 0.65, 0.08),
-  letter: of("#35655a", 0.65, 0.08),
+  copper: of("#8fd0b6", 0.7, 0.05),
+  copperDark: of("#538f7b", 0.65, 0.08),
+  letter: of("#457868", 0.65, 0.08),
   gilt: of("#f0bd45", 0.35, 0.4),
   granite: of("#bdad9c"),
   graniteRough: of("#a89887", 0.95),
