@@ -189,7 +189,6 @@ byId("save").addEventListener("click", () => {
 });
 
 // The line-up: everything up to the chosen height at one scale, beside a person.
-const everything = [PERSON, ...LANDMARKS];
 const fitButtons = [...document.querySelectorAll<HTMLButtonElement>("#fit button")];
 let upTo = Number(fitButtons.at(-1)!.dataset.value);
 const sheet = byId("to-scale");
@@ -202,7 +201,9 @@ const widthOf = (one: Landmark): number => {
 function lineup(): void {
   const room = scroller.clientWidth;
   if (!room) return;
-  const shown = everything.filter((one) => one.height <= upTo);
+  // the tallest first, with the person beside it, down to the smallest
+  const shown = LANDMARKS.filter((one) => one.height <= upTo).sort((a, b) => officialHeight(b) - officialHeight(a));
+  shown.splice(1, 0, PERSON);
   const tallest = Math.max(...shown.map((one) => one.height));
   // each has room for its whole name: when they no longer fit, the row scrolls sideways
   const [gap, narrowest] = room < 560 ? [4, 76] : [6, 80];
@@ -210,11 +211,12 @@ function lineup(): void {
   const plot = Math.max(260, Math.min(520, innerHeight - (sheet.getBoundingClientRect().top + scrollY) - 120));
   const unit = (plot - 40) / tallest;
   const slots = shown.map((one) => Math.ceil(Math.max(narrowest, widthOf(one) * unit)));
-  // when they do not all fit, the ones first seen share the room between them, so that no part of the next one's words shows at the edge
+  // when they do not all fit, the ones first seen share the room so that the next one shows by half: a sign that there is more, never a stray letter
   if (slots.reduce((sum, slot) => sum + slot, gap * (shown.length - 1)) > room) {
-    let [seen, taken] = [0, -gap];
-    while (taken + gap + slots[seen]! <= room) taken += gap + slots[seen++]!;
-    for (let i = 0; i < seen; i++) slots[i]! += Math.floor((room - taken) / seen) + (i < (room - taken) % seen ? 1 : 0);
+    let [seen, taken] = [0, 0];
+    while (taken + slots[seen]! + gap + slots[seen + 1]! / 2 <= room) taken += slots[seen++]! + gap;
+    const spare = Math.floor(room - taken - slots[seen]! / 2);
+    for (let i = 0; i < seen; i++) slots[i]! += Math.floor(spare / seen) + (i < spare % seen ? 1 : 0);
   }
   const wide = slots.reduce((sum, slot) => sum + slot, gap * (shown.length - 1));
   const total = Math.max(room, wide);
@@ -245,7 +247,7 @@ function lineup(): void {
       return cell;
     }),
   );
-  byId("left-out").hidden = shown.length === everything.length;
+  byId("left-out").hidden = shown.length > LANDMARKS.length;
   byId("sideways").hidden = wide <= room;
   for (const button of fitButtons) button.setAttribute("aria-pressed", String(Number(button.dataset.value) === upTo));
 }
