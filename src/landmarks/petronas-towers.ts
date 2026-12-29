@@ -222,12 +222,12 @@ export const petronasTowers: Landmark = {
   heights: { architectural: 451.9, floor: 375 },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 451.9 m to the tip, highest floor 375 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで451.9m、最上階375m" },
   shape: {
-    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージで作成（MITライセンス）" },
+    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from photographs by James Kerwin (CC BY 2.0) and Alexander Vonbun (CC BY-SA 2.5), Wikimedia Commons; where the round towers stand checked against OpenStreetMap; no image or map data is included",
       ja: "James Kerwin（CC BY 2.0）とAlexander Vonbun（CC BY-SA 2.5）の写真（ウィキメディア・コモンズ）をなぞって作成。円形の塔の位置はOpenStreetMapで確認。画像や地図データは含まれません",
     },
-    basedOn: { en: "The outline and levels from the photographs, the star plan as it is published, scaled to the published heights", ja: "形と階の高さは写真、星形の平面は公表されている形を使い、公表されている高さに合わせた" },
+    basedOn: { en: "The outline and levels from the photographs, the star plan as it is published, scaled to the published heights", ja: "輪郭と階の高さは写真から取り、星形の平面は公表されている形を使って、公表されている高さに合わせています" },
   },
   tags: ["skyscraper", "steel", "glass", "twin", "asia"],
   build,

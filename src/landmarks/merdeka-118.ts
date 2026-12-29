@@ -236,14 +236,14 @@ export const merdeka118: Landmark = {
   year: 2023,
   height: TIP,
   heights: { architectural: 678.9, floor: ROOF },
-  heightSource: { en: "CTBUH, the council that keeps tall-building records: 680.5 m to the tip, architectural height 678.9 m, highest floor 502.8 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで680.5m、建築物の高さ678.9m、最上階502.8m" },
+  heightSource: { en: "CTBUH, the council that keeps tall-building records: 680.5 m to the tip, architectural height 678.9 m, highest floor 502.8 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで680.5m、建築上の高さ678.9m、最上階502.8m" },
   shape: {
-    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージで作成（MITライセンス）" },
+    licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from photographs by Ahmad Ali Karim (CC0) and Subhrajyoti07 (CC BY-SA 4.0), Wikimedia Commons; no image is included",
       ja: "Ahmad Ali Karim（CC0）とSubhrajyoti07（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません",
     },
-    basedOn: { en: "The facets, zone levels, crown and spire from photographs, scaled to the published heights", ja: "切子状の面、区画の高さ、最上部、尖塔は写真から取り、公表されている高さに合わせた" },
+    basedOn: { en: "The facets, zone levels, crown and spire from photographs, scaled to the published heights", ja: "切子状の面、区画の高さ、最上部、尖塔は写真から取り、公表されている高さに合わせています" },
   },
   tags: ["skyscraper", "glass", "asia"],
   build,

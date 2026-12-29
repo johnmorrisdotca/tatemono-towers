@@ -2,11 +2,11 @@
 
 # Tatemono Towers <sub>建物</sub> — real towers and buildings, to scale
 
-**Real towers and buildings, to scale, in metres. / 実物の塔や建物を、同じ縮尺で。単位はメートルです。**
+**Real towers and buildings, to scale, in metres. / 実在の塔や建物を、同じ縮尺で。単位はメートルです。**
 
 Burj Khalifa, Merdeka 118, Tokyo Skytree, the CN Tower, the Eiffel Tower and more of the world's tallest, with the Statue of Liberty, a ten-storey building and a 1.8 m person for scale. One description of each gives a 3D mesh and a to-scale SVG drawing, so the two always agree. No dependencies; `three` is needed only for the 3D entry.
 
-ブルジュ・ハリファ、ムルデカ118、東京スカイツリー、CNタワー、エッフェル塔などの世界の高い塔やビルに、大きさの目安として自由の女神像、10階建てのビル、身長1.8mの人が入っています。一つの定義から3Dのメッシュと縮尺どおりのSVGの図ができるので、二つがずれることはありません。ほかのパッケージには依存しません。3Dを使うときだけ `three` が必要です。
+ブルジュ・ハリファ、ムルデカ118、東京スカイツリー、CNタワー、エッフェル塔など、世界の高い塔やビルを収録しています。大きさの目安として、自由の女神像、10階建てのビル、身長1.8mの人も入っています。どれも一つの定義から3Dのメッシュと縮尺どおりの SVG の図ができるので、二つがずれることはありません。ほかのパッケージには依存しません。3Dを使うときだけ `three` が必要です。
 
 [![CI](https://github.com/johnmorrisdotca/tatemono-towers/actions/workflows/ci.yml/badge.svg)](https://github.com/johnmorrisdotca/tatemono-towers/actions/workflows/ci.yml)
 [![licence](https://img.shields.io/badge/licence-MIT-2f5d4a)](LICENSE)
@@ -51,21 +51,21 @@ In a page, without a build:
 
 The package is not on npm yet. Both work from the first release.
 
-このパッケージはまだ npm で公開していません。どちらの方法も、最初の公開から使えるようになります。
+このパッケージはまだ npm で公開していません。どちらの方法も、公開後に使えるようになります。
 
 ## Who it is for / こんな人に
 
-- **Comparing sizes** — a page that says something is "as tall as the Eiffel Tower" can show it, to scale. / **大きさを比べたい人**：「エッフェル塔と同じ高さ」を、同じ縮尺の図で見せられます。
+- **Comparing sizes** — a page that says something is "as tall as the Eiffel Tower" can show it, to scale. / **大きさを比べたい人**：「エッフェル塔と同じ高さ」という話を、縮尺どおりの図で見せられます。
 - **Teachers** — a line-up with a person in it says more than a number. / **先生**：人を並べた図は、数字よりも大きさが伝わります。
 - **three.js scenes** — landmarks in metres that stand on the ground at the right size. / **three.js で作る人**：地面の上に正しい大きさで置けるモデルです。
-- **Games and maps** — small SVG drawings for a card or a marker. / **ゲームや地図を作る人**：カードや目印に使える小さなSVGの図です。
+- **Games and maps** — small SVG drawings for a card or a marker. / **ゲームや地図を作る人**：カードや目印に使える小さな SVG の図です。
 
 ## Features / できること
 
 - Heights in metres, each with [its source](#where-it-comes-from-and-where-it-is-used--由来と使われている場所). / 高さはメートル単位で、それぞれ出典があります。
-- A to-scale [SVG drawing](#use-it-in-your-project--プロジェクトで使う) from five sides or any angle. / 5つの向き、または好きな角度の、縮尺どおりのSVGの図。
-- A [3D mesh](#in-threejs--threejs-で使う) for three.js, or the plain numbers for anything else. / three.js 用の3Dメッシュ。ほかで使うための座標もあります。
-- Two levels of detail, `light` for a line-up and `full` for a close look. / 並べる用の `light` と、近くで見る用の `full` の二段階。
+- A to-scale [SVG drawing](#use-it-in-your-project--プロジェクトで使う) from five sides or any angle. / 5つの向きや好きな角度から描ける、縮尺どおりの SVG の図。
+- A [3D mesh](#in-threejs--threejs-で使う) for three.js, or the plain numbers for anything else. / three.js 用の3Dメッシュ。ほかで使うための数値データもあります。
+- Two levels of detail, `light` for a line-up and `full` for a close look. / 細かさは2段階で、並べて見る用の `light` と、近くで見る用の `full` があります。
 - Names, places, licences and credits in English and Japanese. / 名前、場所、ライセンス、クレジットは英語と日本語の両方。
 
 ### What's in it / 入っているもの
@@ -75,7 +75,7 @@ The package is not on npm yet. Both work from the first release.
 | `burj-khalifa` | 828 m (tip 829.8 m) | Burj Khalifa | ブルジュ・ハリファ |
 | `merdeka-118` | 678.9 m (tip 680.5 m) | Merdeka 118 | ムルデカ118 |
 | `tokyo-skytree` | 634 m | Tokyo Skytree | 東京スカイツリー |
-| `shanghai-tower` | 632 m | Shanghai Tower | 上海中心大厦 |
+| `shanghai-tower` | 632 m | Shanghai Tower | 上海タワー |
 | `canton-tower` | 604 m | Canton Tower | 広州塔 |
 | `makkah-clock-royal-tower` | 601 m | Makkah Clock Royal Tower | マッカ・ロイヤル・クロックタワー |
 | `cn-tower` | 553.3 m | CN Tower | CNタワー |
@@ -112,7 +112,7 @@ A height is the official one. Where antennas reach higher, the tip is given too,
 </tr>
 </table>
 
-Phone line-up / スマートフォンでの比較:
+Phone line-up / スマートフォンの「並べて比べる」画面:
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/line-up-phone-dark.webp"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/line-up-phone-light.webp" alt="The same line-up at the width of a phone screen" width="260"></picture>
@@ -160,7 +160,7 @@ writeFileSync("statue.svg", svgOf("statue-of-liberty", { unit: 4 }).svg);
 
 Vite and webpack need nothing special, and the types come with the package. There is no element or framework component: a drawing is a string that React, Vue, Svelte or Angular can show like any other markup.
 
-Vite や webpack では特別な設定はいりません。型はパッケージに入っています。カスタム要素やフレームワーク用の部品はありません。図は文字列なので、React、Vue、Svelte、Angular のどれでも表示できます。
+Vite や webpack では特別な設定はいりません。型定義もパッケージに入っています。カスタム要素やフレームワーク用の部品はありません。図は文字列なので、React、Vue、Svelte、Angular のどれでも表示できます。
 
 ### In three.js / three.js で使う
 
@@ -216,7 +216,7 @@ const picture = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 350">$
 console.log(picture.length > 0);
 ```
 
-### A person for scale / 大きさの目安の人
+### A person for scale / 大きさの目安になる人
 
 ```js
 import { PERSON, svgGroupOf } from "@johnmorrisdotca/tatemono-towers";
@@ -224,7 +224,7 @@ import { PERSON, svgGroupOf } from "@johnmorrisdotca/tatemono-towers";
 console.log(svgGroupOf(PERSON.id, { x: 10, y: 100, unit: 40 }).height); // about 72
 ```
 
-### Credits beside a drawing / 図のそばにクレジット
+### Credits beside a drawing / 図に添えるクレジット
 
 ```js
 import { landmarkOf } from "@johnmorrisdotca/tatemono-towers";
@@ -252,38 +252,38 @@ console.log(triangleCount(mesh), boundsOf(mesh).max[1]);
 
 | Call / 呼び出し | What it does / はたらき |
 | --- | --- |
-| `svgOf(id, options)` | A whole SVG picture / SVG の図を一枚 |
+| `svgOf(id, options)` | A whole SVG picture / SVG の図まるごと一枚 |
 | `svgGroupOf(id, options)` | A `<g>` placed in your drawing / 自分の図に置く `<g>` |
 | `meshOf(id, detail)` | The triangles / 三角形のデータ |
 | `objectOf(id, detail)` | A three.js group / three.js の Group |
 | `landmarkOf(id)` | The record: name, height, credits / 名前、高さ、クレジットの記録 |
 
-The [full reference](https://johnmorrisdotca.github.io/tatemono-towers/api.html) has every export. / [API の一覧](https://johnmorrisdotca.github.io/tatemono-towers/api.html)（英語）もあります。
+The [full reference](https://johnmorrisdotca.github.io/tatemono-towers/api.html) has every export. / すべてのエクスポートは [API の一覧](https://johnmorrisdotca.github.io/tatemono-towers/api.html)（英語）にあります。
 
 ## Theming / 見た目の調整
 
 The colours are in `MATERIALS`, one for each surface. A drawing is filled paths with those colours, lit from over the viewer's left shoulder; there is no option to change them yet. The demo's sky is the page's own CSS, light or dark.
 
-色は素材ごとに `MATERIALS` にあります。図は、その色で塗ったパスでできていて、見る人の左上から光が当たるように描いています。色を変える設定は、まだありません。デモの空の色はページの CSS で、明るい表示と暗い表示があります。
+色は素材ごとに `MATERIALS` で定義しています。図は、その色で塗ったパスでできていて、見る人の左上から光が当たるように描いています。色を変える設定は、まだありません。デモの空の色はページの CSS で決めていて、ライト表示とダーク表示があります。
 
 ## Limits / できないこと
 
 - Fine carving, most lettering, logos and the buildings around each one are simplified or left out. / 細かい彫刻、ほとんどの文字、ロゴ、周りの建物は、簡単にするか省いています。
 - The shapes are drawings for comparing and looking, not surveys. / 形は比べたり眺めたりするためのもので、測量図ではありません。
-- A drawing in `full` detail can be several megabytes. Left out, `detail` is `full` for a thing drawn over 700 pixels high and `light` below that; ask for `light` for anything small. / `full` の図は数MBになることがあります。指定しないと、高さが700ピクセルを超えるときは `full`、それ以下は `light` になります。小さく見せるときは `light` を指定してください。
-- The tower's night lighting is a protected work and is not modelled. / エッフェル塔の夜のライトアップは著作権で保護されているため、作っていません。
+- A drawing in `full` detail can be several megabytes. Left out, `detail` is `full` for a thing drawn over 700 pixels high and `light` below that; ask for `light` for anything small. / `full` の図は数MBになることがあります。`detail` を指定しないと、高さが700ピクセルを超えるときは `full`、それ以下は `light` になります。小さく見せるときは `light` を指定してください。
+- The tower's night lighting is a protected work and is not modelled. / エッフェル塔の夜のライトアップは著作権で保護されているため、再現していません。
 
 ## Accessibility / アクセシビリティ
 
 `svgOf` gives each picture `role="img"` and the landmark's English name as its label; set your own for another language. In the demo, every choice is a button that works from the keyboard, the 3D view takes the arrow keys, nothing moves unless asked, and each tab is checked at a phone's width. The 3D view itself says only the landmark's name to a screen reader.
 
-`svgOf` の図には `role="img"` と、英語の名前のラベルが付きます。ほかの言語にする場合は、自分で付けてください。デモの選択肢はすべて、キーボードで操作できるボタンです。3Dの表示は矢印キーで動かせます。操作しないかぎり、何も動きません。どのタブも、スマートフォンの幅で確認しています。3Dの表示は、読み上げソフトには建物の名前だけを伝えます。
+`svgOf` の図には `role="img"` と、英語の名前のラベルが付きます。ほかの言語にする場合は、自分で付けてください。デモの選択肢はすべて、キーボードで操作できるボタンです。3Dの表示は矢印キーで動かせます。操作しないかぎり、何も動きません。どのタブも、スマートフォンの幅で確認しています。3Dの表示は、スクリーンリーダーには建物の名前だけを伝えます。
 
 ## Browser support / 対応ブラウザー
 
 Any current browser draws the SVG. The 3D view needs WebGL 2. Node 22 or later for scripts.
 
-SVG の図は、最近のブラウザーならどれでも表示できます。3Dの表示には WebGL 2 が必要です。スクリプトで使う場合は Node 22 以上です。
+SVG の図は、最近のブラウザーならどれでも表示できます。3Dの表示には WebGL 2 が必要です。スクリプトで使う場合は Node 22 以上が必要です。
 
 ## Languages / 言語
 
@@ -315,7 +315,7 @@ More towers and buildings. Real ones are traced from pictures and drawings of th
 
 The Eiffel Tower follows plate I of Gustave Eiffel's book of 1900, and the Statue of Liberty the measured drawings HAER NY-138, both in the public domain. The newer towers are traced from photographs, architects' drawings and engineers' papers, and their heights come mostly from the Council on Tall Buildings and Urban Habitat. No photograph or drawing is in the package. The ten-storey building and the person are our own designs. [NOTICE.md](NOTICE.md) names every source with its author and licence, and [docs/open-sources.md](docs/open-sources.md) says what else was looked at.
 
-エッフェル塔はギュスターヴ・エッフェルの1900年の本の図版Iに、自由の女神像は実測図 HAER NY-138 に合わせています。どちらもパブリックドメインです。そのほかの塔は、写真、設計図、構造の論文をなぞって作りました。高さの多くは、高層建築の記録を管理する団体 CTBUH の数字です。写真や図面はパッケージに入っていません。10階建てのビルと人は独自のデザインです。出典は、作者とライセンスを付けてすべて [NOTICE.md](NOTICE.md) に書いています。ほかに調べた資料は [docs/open-sources.md](docs/open-sources.md)（英語）を見てください。
+エッフェル塔はギュスターヴ・エッフェルの1900年の本の図版Iに、自由の女神像は実測図 HAER NY-138 に合わせています。どちらもパブリックドメインです。そのほかの塔は、写真や設計図をなぞり、構造の論文ももとにして作りました。高さの多くは、高層建築の記録を管理する団体 CTBUH の数字です。写真や図面はパッケージに入っていません。10階建てのビルと人は独自のデザインです。出典は、作者とライセンスを付けてすべて [NOTICE.md](NOTICE.md) に書いています。ほかに調べた資料は [docs/open-sources.md](docs/open-sources.md)（英語）を見てください。
 
 ### Used by / 利用例
 
@@ -492,7 +492,7 @@ Open an issue. A new landmark names what it was traced or copied from, in its re
 
 See [CHANGELOG.md](CHANGELOG.md). 0.1.0 is the first version, not yet released.
 
-[CHANGELOG.md](CHANGELOG.md) を見てください。0.1.0 は最初の版で、まだ公開していません。
+[CHANGELOG.md](CHANGELOG.md) を見てください。0.1.0 は最初のバージョンで、まだ公開していません。
 
 ## Licence / ライセンス
 

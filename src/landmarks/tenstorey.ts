@@ -146,7 +146,7 @@ export const tenStorey: Landmark = {
   height: 30,
   heightSource: { en: "A round size: ten storeys, 30 m", ja: "きりのよい数値：10階建てで30m" },
   shape: {
-    licence: { en: "Drawn for this package (MIT)", ja: "このパッケージで作成（MITライセンス）" },
+    licence: { en: "Drawn for this package (MIT)", ja: "このパッケージ用に作成（MITライセンス）" },
     credit: { en: "Our own design", ja: "独自のデザイン" },
     basedOn: { en: "The shape of a common Japanese apartment block, not any real one", ja: "日本でよく見るマンションの形（実在の建物ではありません）" },
   },
