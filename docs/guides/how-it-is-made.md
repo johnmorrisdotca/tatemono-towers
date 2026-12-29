@@ -15,9 +15,10 @@ A drawing has two levels of detail. `light` is for a line-up, where the thing is
 
 - The Eiffel Tower is built panel by panel from plate I of Gustave Eiffel's book of 1900, which is in the public domain.
 - The Statue of Liberty follows the measured drawings of the Historic American Engineering Record, HAER NY-138, a public domain work of the United States government.
+- The other towers are traced from photographs, architects' drawings and engineers' papers, and stand to their published heights. Fine carving, lettering and the buildings round each one are simplified or left out.
 - The ten-storey building and the person are our own designs.
 
-No model from another project is in the package. Each record carries its `licence`, `credit`, `basedOn` and `heightSource`, so you can show them beside a drawing.
+No model, photograph or drawing from another project is in the package. `NOTICE.md` names every source with its author and licence. Each record carries its `licence`, `credit`, `basedOn` and `heightSource`, so you can show them beside a drawing.
 
 ```js
 import { LANDMARKS } from "@johnmorrisdotca/tatemono-towers";

@@ -65,3 +65,27 @@ The code and the shapes of this package are under the MIT licence (see LICENSE).
 **Ten-storey building and the person.** Our own designs.
 
 **10階建てのビルと人。** 独自のデザインです。
+
+## Also looked at / ほかに参考にした写真
+
+These photographs, on Wikimedia Commons, were looked at to judge how each thing looks. Nothing was traced or measured from them.
+
+次の写真（ウィキメディア・コモンズ）は、見た目を確かめるために参考にしました。なぞったり、寸法を測ったりはしていません。
+
+- Burj Khalifa: [1](https://commons.wikimedia.org/wiki/File:Burj_dubai_aerial_closeup.jpg) by Aheilner (CC BY-SA 4.0)
+- CN Tower: [1](https://commons.wikimedia.org/wiki/File:CNTowerTop18.jpg) by Raysonho (CC0)
+- Makkah Clock Royal Tower: [1](https://commons.wikimedia.org/wiki/File:Abraj_Al_Bait_Tower_2017.jpg) by King Eliot (CC BY-SA 4.0); [2](https://commons.wikimedia.org/wiki/File:Clock_Tower_Makkah_in_morning.jpg) by King Eliot (CC BY-SA 4.0)
+- Merdeka 118: [1](https://commons.wikimedia.org/wiki/File:Merdeka_Tower_20241022_-_full_1.jpg) by Ahmad Ali Karim (CC0); [2](https://commons.wikimedia.org/wiki/File:Merdeka_Tower_20241022_-_full_3.jpg) by Ahmad Ali Karim (CC0); [3](https://commons.wikimedia.org/wiki/File:Merdeka_Tower_20241022_-_closeup_3.jpg) by Ahmad Ali Karim (CC0)
+- Petronas Towers: [1](https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers_%28Menara_Berkembar%29_from_Kuala_Lumpur_Tower_%28Menara_Kuala_Lumpur%29,_Kuala_Lumpur_00.jpg) by Fry72 (CC BY-SA 4.0); [2](https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers_%28Menara_Berkembar%29_from_Kuala_Lumpur_Tower_%28Menara_Kuala_Lumpur%29,_Kuala_Lumpur_04.jpg) by Fry72 (CC BY-SA 4.0); [3](https://commons.wikimedia.org/wiki/File:Suria_KLCC_2012.JPG) by Bjørn Christian Tørrissen (CC BY-SA 3.0); [4](https://commons.wikimedia.org/wiki/File:Petronas_Towers,_Kuala_Lumpur_%283323152170%29.jpg) by Andy Mitchell from Glasgow, UK (CC BY-SA 2.0)
+- Shanghai Tower: [1](https://commons.wikimedia.org/wiki/File:Shanghai_Tower_20251126.jpg) by Supanut Arunoprayote (CC BY 4.0)
+- Tokyo Skytree: [1](https://commons.wikimedia.org/wiki/File:Worm%27s-eye_view_of_Tokyo_Skytree_with_vertical_symmetry_impression,_a_sunny_day,_in_Japan.jpg) by Basile Morin (CC BY-SA 4.0)
+- One World Trade Center: [1](https://commons.wikimedia.org/wiki/File:One_World_Trade_Center_and_Lower_Manhattan_skyline_from_the_harbor,_New_York.jpg) by Christian David (CC BY-SA 4.0)
+
+- ブルジュ・ハリファ: [1](https://commons.wikimedia.org/wiki/File:Burj_dubai_aerial_closeup.jpg) Aheilner撮影（CC BY-SA 4.0）
+- CNタワー: [1](https://commons.wikimedia.org/wiki/File:CNTowerTop18.jpg) Raysonho撮影（CC0）
+- マッカ・ロイヤル・クロックタワー: [1](https://commons.wikimedia.org/wiki/File:Abraj_Al_Bait_Tower_2017.jpg) King Eliot撮影（CC BY-SA 4.0）、[2](https://commons.wikimedia.org/wiki/File:Clock_Tower_Makkah_in_morning.jpg) King Eliot撮影（CC BY-SA 4.0）
+- ムルデカ118: [1](https://commons.wikimedia.org/wiki/File:Merdeka_Tower_20241022_-_full_1.jpg) Ahmad Ali Karim撮影（CC0）、[2](https://commons.wikimedia.org/wiki/File:Merdeka_Tower_20241022_-_full_3.jpg) Ahmad Ali Karim撮影（CC0）、[3](https://commons.wikimedia.org/wiki/File:Merdeka_Tower_20241022_-_closeup_3.jpg) Ahmad Ali Karim撮影（CC0）
+- ペトロナスツインタワー: [1](https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers_%28Menara_Berkembar%29_from_Kuala_Lumpur_Tower_%28Menara_Kuala_Lumpur%29,_Kuala_Lumpur_00.jpg) Fry72撮影（CC BY-SA 4.0）、[2](https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers_%28Menara_Berkembar%29_from_Kuala_Lumpur_Tower_%28Menara_Kuala_Lumpur%29,_Kuala_Lumpur_04.jpg) Fry72撮影（CC BY-SA 4.0）、[3](https://commons.wikimedia.org/wiki/File:Suria_KLCC_2012.JPG) Bjørn Christian Tørrissen撮影（CC BY-SA 3.0）、[4](https://commons.wikimedia.org/wiki/File:Petronas_Towers,_Kuala_Lumpur_%283323152170%29.jpg) Andy Mitchell from Glasgow, UK撮影（CC BY-SA 2.0）
+- 上海中心大厦: [1](https://commons.wikimedia.org/wiki/File:Shanghai_Tower_20251126.jpg) Supanut Arunoprayote撮影（CC BY 4.0）
+- 東京スカイツリー: [1](https://commons.wikimedia.org/wiki/File:Worm%27s-eye_view_of_Tokyo_Skytree_with_vertical_symmetry_impression,_a_sunny_day,_in_Japan.jpg) Basile Morin撮影（CC BY-SA 4.0）
+- ワン・ワールドトレードセンター: [1](https://commons.wikimedia.org/wiki/File:One_World_Trade_Center_and_Lower_Manhattan_skyline_from_the_harbor,_New_York.jpg) Christian David撮影（CC BY-SA 4.0）
