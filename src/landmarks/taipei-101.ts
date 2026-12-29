@@ -216,18 +216,21 @@ function crown(out: Builder, detail: Detail): void {
   }
   out.turned("blackMetal", [[3, bowl], [3, bowl + 6]], 0, 0, full ? 20 : 6);
   // the pinnacle: a square shaft in metal panels, then discs round it
-  curtainWall(out, {
-    plan: rect(4.4, 4.4),
-    top: rect(2.6, 2.6),
-    from: bowl + 6,
-    to: 489,
-    floor: 1.6,
-    bay: 1.4,
-    glass: "antenna",
-    ...(full ? { band: { material: "frame" as const, height: 0.1, depth: 0.04 }, mullion: { material: "frame" as const, width: 0.08, depth: 0.05 } } : {}),
-    seed: 230,
-    detail,
-  });
+  if (!full) out.turned("antenna", [[3.1, bowl + 6], [1.85, 489]], 0, 0, 4);
+  else
+    curtainWall(out, {
+      plan: rect(4.4, 4.4),
+      top: rect(2.6, 2.6),
+      from: bowl + 6,
+      to: 489,
+      floor: 1.6,
+      bay: 1.4,
+      glass: "antenna",
+      band: { material: "frame", height: 0.1, depth: 0.04 },
+      mullion: { material: "frame", width: 0.08, depth: 0.05 },
+      seed: 230,
+      detail,
+    });
   out.turned("antenna", [[1.3, 489], [1.15, 505.6]], 0, 0, full ? 16 : 6);
   for (let i = 0; i < 9; i++) {
     const y = 489.2 + i * 1.8;
