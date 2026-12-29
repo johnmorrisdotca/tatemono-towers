@@ -1,2 +1,2 @@
-/** The name shown to readers. Kept in this one place so it can change in one step. */
-export const SHOWN_NAME = { en: "Tatemono Towers", ja: "建物タワーズ" } as const;
+/** The name shown to readers: Tatemono Towers, with 建物 (buildings) beside it. */
+export const SHOWN_NAME = { en: "Tatemono Towers", ja: "建物" } as const;

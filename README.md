@@ -1,4 +1,4 @@
-# Tatemono Towers / 建物タワーズ
+# Tatemono Towers 建物
 
 Real towers, monuments and buildings in metres. One description of each gives a 3D mesh and a to-scale SVG drawing, so the two always agree. No dependencies; `three` is needed only for the 3D entry.
 
