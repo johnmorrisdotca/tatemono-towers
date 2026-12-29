@@ -1,6 +1,6 @@
 // Petronas Towers: two towers on the plan of an eight-pointed star with a round bay in each notch, stepping in as they rise to a stainless pinnacle
-// with its ball and mast, a sunshade round every floor, and the two-storey bridge on its two slanting legs between them. The smaller round tower each
-// carries at its back is included. The outline and levels are traced from a photograph, scaled to the published heights (NOTICE.md).
+// with its ball and mast, a sunshade round every floor, and the two-storey bridge on its two slanting legs between them. The lower round tower behind
+// each, on the side away from the park, is included. The outline and levels are traced from a photograph, scaled to the published heights (NOTICE.md).
 import { Builder, type Mesh } from "../mesh.ts";
 import { curtainWall, deck } from "../parts/facade.ts";
 import { outward, type Plan, type Point, ring } from "../parts/plan.ts";
@@ -62,7 +62,7 @@ function shades(out: Builder, plan: Plan, from: number, to: number, floor: numbe
     const n = unit(cross(along, [0, 1, 0]));
     for (let f = 1; f <= floors; f++) {
       const y = from + ((to - from) * f) / floors - 0.5;
-      out.rib("steel", [a[0], y, a[1]], [b[0], y, b[1]], 0.85, 0.75, n);
+      out.rib("stainless", [a[0], y, a[1]], [b[0], y, b[1]], 0.95, 0.75, n);
     }
   }
 }
@@ -119,16 +119,44 @@ function tower(out: Builder, x: number, detail: Detail): void {
   out.turned("steel", [[1.3, 415], [2.5, 416], [2.9, 417.8], [2.5, 419.6], [1.3, 420.6]], x, 0, full ? 24 : 8);
   out.turned("steel", [[1.25, 420.6], [0.95, 428], [0.65, 436], [0.3, 444], [0.16, 451.9]], x, 0, full ? 12 : 5);
   if (full) out.turned("aluminium", [[0.3, 449.6], [0.75, 450.4], [0.3, 451.2]], x, 0, 12);
-  // the smaller round tower at the back, on the side away from the bridge
+  annex(out, x, detail);
+}
+
+/**
+ * The round tower of forty-four floors behind each tower, on the side away from the park, and the block that joins the two. It stands a little towards
+ * the other tower's side, its head ringed by a lip and a louvred drum.
+ */
+function annex(out: Builder, x: number, detail: Detail): void {
+  const full = detail === "full";
   const side = Math.sign(x);
-  const [bx, bz] = [x + side * 17, -24];
-  for (const [from, to, r] of [
-    [0, 172, 11.5],
-    [172, 180, 8.5],
-  ] as const) {
-    curtainWall(out, { plan: ring(full ? 24 : 8, r, 0, bx, bz), from, to, floor: FLOOR, bay: 3, glass: "glassSilver", band: { material: "steel", height: 0.9, depth: 0.12 }, seed: 330 + from, tint: () => 0.86, detail });
-    deck(out, "steel", ring(full ? 24 : 8, r, 0, bx, bz), to, 0.6);
-  }
+  const [bx, bz] = [x - side * 5, -43];
+  const around = full ? 24 : 8;
+  curtainWall(out, {
+    plan: ring(around, 11.5, 0, bx, bz),
+    from: 0,
+    to: 174,
+    floor: FLOOR,
+    bay: 3,
+    glass: "glassSilver",
+    band: { material: "stainless", height: 1.4, depth: 0.4 },
+    vary: 0.2,
+    seed: side > 0 ? 331 : 330,
+    tint: () => 0.86,
+    detail,
+  });
+  out.turned("stainless", [[11.3, 173], [12.5, 174.5], [12.5, 177], [11.3, 177.6]], bx, bz, around);
+  out.turned("louvre", [[10.2, 177], [10.2, 183.6]], bx, bz, around);
+  if (full) for (let y = 178.4; y < 183; y += 1.3) out.turned("stainless", [[10.2, y], [10.6, y + 0.2], [10.2, y + 0.4]], bx, bz, around);
+  out.turned("stainless", [[10.2, 183.6], [11, 184], [11, 185], [9.8, 185]], bx, bz, around);
+  deck(out, "roof", ring(around, 10, 0, bx, bz), 184.6, 0.6);
+  const link = outward([
+    [x - side * 9, -36],
+    [x + side * 4, -36],
+    [x + side * 4, -20],
+    [x - side * 9, -20],
+  ]);
+  curtainWall(out, { plan: link, from: 0, to: 170, floor: FLOOR, bay: 2.6, glass: "glassSilver", band: { material: "stainless", height: 1.1, depth: 0.2 }, vary: 0.2, seed: 334, tint: () => 0.8, detail });
+  deck(out, "steel", link, 170.6, 0.8);
 }
 
 /** The bridge at the forty-first and forty-second floors, and the two legs that carry its middle down to the towers. */
@@ -190,8 +218,11 @@ export const petronasTowers: Landmark = {
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 451.9 m to the tip, highest floor 375 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで451.9m、最上階375m" },
   shape: {
     licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージで作成（MITライセンス）" },
-    credit: { en: "Traced from a photograph by James Kerwin (CC BY 2.0), Wikimedia Commons; no image is included", ja: "James Kerwinの写真（CC BY 2.0、ウィキメディア・コモンズ）をなぞって作成。画像は含まれません" },
-    basedOn: { en: "The outline and levels from the photograph, the star plan as it is published, scaled to the published heights", ja: "形と階の高さは写真、星形の平面は公表されている形を使い、公表されている高さに合わせた" },
+    credit: {
+      en: "Traced from photographs by James Kerwin (CC BY 2.0) and Alexander Vonbun (CC BY-SA 2.5), Wikimedia Commons; where the round towers stand checked against OpenStreetMap; no image or map data is included",
+      ja: "James Kerwin（CC BY 2.0）とAlexander Vonbun（CC BY-SA 2.5）の写真（ウィキメディア・コモンズ）をなぞって作成。円形の塔の位置はOpenStreetMapで確認。画像や地図データは含まれません",
+    },
+    basedOn: { en: "The outline and levels from the photographs, the star plan as it is published, scaled to the published heights", ja: "形と階の高さは写真、星形の平面は公表されている形を使い、公表されている高さに合わせた" },
   },
   tags: ["skyscraper", "steel", "glass", "twin", "asia"],
   build,

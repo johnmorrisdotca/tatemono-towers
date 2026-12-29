@@ -95,6 +95,7 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   concreteWarm: CONCRETE,
   steel: METAL,
   aluminium: METAL,
+  stainless: METAL,
   louvre: METAL,
   glassSilver: GLASS,
   glassBlue: GLASS,

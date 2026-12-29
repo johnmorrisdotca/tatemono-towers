@@ -62,20 +62,20 @@ function disc(out: Builder, material: MaterialName, middle: Vec3, n: Vec3, radiu
 /** The curled ornament that hangs under the head of a segment, at the middle of a face: a cloud of three lobes, its curls, a stem and a knob. */
 function ruyi(out: Builder, k: number, y: number, far: number, size: number, full: boolean): void {
   const n = sides(k).out;
-  disc(out, "aluminium", on(k, 0, y, far + 0.5), n, size * 0.8, 0.5, full ? 16 : 6);
+  disc(out, "stainless", on(k, 0, y, far + 0.75), n, size * 0.85, 1.1, full ? 16 : 6);
   if (!full) return;
   for (const side of [-1, 1]) {
-    disc(out, "aluminium", on(k, side * size * 0.75, y - size * 0.3, far + 0.45), n, size * 0.6, 0.45, 12);
+    disc(out, "stainless", on(k, side * size * 0.82, y - size * 0.3, far + 0.7), n, size * 0.66, 1, 12);
     // the curl, wound inwards from the foot of the lobe
     const at = (i: number): Vec3 => {
       const a = -Math.PI / 2 + (i / 10) * Math.PI * 2.4;
-      const r = size * 0.45 * (1 - i / 16);
-      return on(k, side * (size * 0.75 + Math.cos(a) * r), y - size * 0.3 + Math.sin(a) * r, far + 0.72);
+      const r = size * 0.48 * (1 - i / 16);
+      return on(k, side * (size * 0.82 + Math.cos(a) * r), y - size * 0.3 + Math.sin(a) * r, far + 1.24);
     };
-    for (let i = 0; i < 10; i++) out.stick("louvre", at(i), at(i + 1), size * 0.12, 0.08);
+    for (let i = 0; i < 10; i++) out.stick("louvre", at(i), at(i + 1), size * 0.11, 0.1);
   }
-  out.stick("aluminium", on(k, 0, y - size * 0.6, far + 0.5), on(k, 0, y - size * 2.6, far + 0.5), size * 0.34, 0.5, sides(k).along);
-  disc(out, "aluminium", on(k, 0, y - size * 2.9, far + 0.55), n, size * 0.5, 0.55, 12);
+  out.stick("stainless", on(k, 0, y - size * 0.6, far + 0.8), on(k, 0, y - size * 2.5, far + 0.8), size * 0.5, 1, sides(k).along);
+  disc(out, "stainless", on(k, 0, y - size * 2.8, far + 0.85), n, size * 0.62, 1.2, 12);
 }
 
 /** One of the eight segments: leaning walls with a ledge at every floor, the upturned parapet and its ornaments. */
@@ -109,13 +109,13 @@ function segment(out: Builder, k: number, detail: Detail): void {
       out.stick("aluminium", on(f, face * (2 * u0 - 1), lift(u0), half + 0.25), on(f, face * (2 * u1 - 1), lift(u1), half + 0.25), 0.7, 1);
       if (full) out.quad("cladding", on(f, face * (2 * u0 - 1), y1 - 1.4, half + 0.1), on(f, face * (2 * u1 - 1), y1 - 1.4, half + 0.1), on(f, face * (2 * u1 - 1), lift(u1), half + 0.1), on(f, face * (2 * u0 - 1), lift(u0), half + 0.1));
     }
-    ruyi(out, f, y1 - 3, half - 0.2, 1.7, full);
+    ruyi(out, f, y1 - 3.4, half - 0.2, 2.4, full);
     if (!full) continue;
     // at each end of the face, a bracket curling out sideways
     for (const side of [-1, 1]) {
       const at = side * (face + 0.2);
-      out.stick("aluminium", on(f, at, y1 - 5, half - 0.6), on(f, at, y1 + 1, half + 0.9), 1, 0.9, sides(f).along);
-      disc(out, "aluminium", on(f, at, y1 - 3.6, half + 0.35), sides(f).along, 1.15, 0.8, 12);
+      out.stick("stainless", on(f, at, y1 - 6, half - 0.6), on(f, at, y1 + 1.2, half + 1.4), 1.6, 1.5, sides(f).along);
+      disc(out, "stainless", on(f, at, y1 - 4, half + 0.6), sides(f).along, 1.8, 1.4, 12);
     }
   }
 }
@@ -181,17 +181,17 @@ function crown(out: Builder, detail: Detail): void {
       bay: 1.5,
       glass: "glassJade",
       mullion: { material: "aluminium", width: 0.09, depth: 0.14 },
-      band: { material: "cladding", height: 0.6, depth: ledge },
+      band: { material: "cladding", height: 0.95, depth: ledge },
       seed,
       detail,
     });
     deck(out, "roof", notched(top - 0.2, side * 0.035), to, 0.4);
   };
-  wall(30, 30, TOP, TOP + 9, 0.7, 200);
-  wall(15, 19, TOP + 9, TOP + 37, 0.9, 210);
-  wall(19, 20.5, TOP + 37, TOP + 50, 1.7, 220);
+  wall(30, 30, TOP, TOP + 9, 1.1, 200);
+  wall(15, 19, TOP + 9, TOP + 37, 1.35, 210);
+  wall(19, 20.5, TOP + 37, TOP + 50, 2.2, 220);
   for (let f = 0; f < 4; f++) {
-    ruyi(out, f, TOP + 33, 9.3, 1.1, full);
+    ruyi(out, f, TOP + 33, 9.3, 1.4, full);
     if (!full) continue;
     for (const side of [-1, 1]) disc(out, "aluminium", on(f, side * 8.2, TOP + 33, 9.6), sides(f).along, 0.8, 0.6, 10);
     // the struts that brace the foot of the upper tower, the frames at the corners and the rails
