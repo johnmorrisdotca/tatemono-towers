@@ -1,4 +1,4 @@
-// Guangzhou CTF Finance Centre: a squared tower of white glazed terracotta uprights over blue glass, stepping back three times near the top under slanted
+// Guangzhou CTF Finance Centre: a squared tower of broad white glazed terracotta uprights over pale glass, reading almost white from far off, stepping back three times near the top under slanted
 // parapets, with rounded corners on the west and a thin slab that carries on to the tip. Traced from photographs (NOTICE.md).
 import { Builder, type Mesh } from "../mesh.ts";
 import { striped } from "../parts/facade.ts";
@@ -95,13 +95,13 @@ function skin(out: Builder): void {
     for (let k = 0; k + 1 < places.length; k++) {
       const [a, b] = [places[k]!, places[k + 1]!];
       const high = Math.max(run.head(a[0], a[1]), run.head(b[0], b[1]));
-      if (run.from === 0) panel(out, "glassSmoke", a, b, run.head, 0, LOBBY, 0, 0.9 + 0.12 * hash(41 + r, k, 0));
+      if (run.from === 0) panel(out, "glassPearl", a, b, run.head, 0, LOBBY, 0, 0.75 + 0.1 * hash(41 + r, k, 0));
       for (let f = run.from === 0 ? 0 : Math.floor(run.from / FLOOR); f * FLOOR < high; f++) {
         const [y0, y1] = [Math.max(run.from, run.from === 0 ? LOBBY : 0, f * FLOOR), (f + 1) * FLOOR];
         if (y1 - y0 < 0.3) continue;
         const sill = Math.min(y1, y0 + 1.1);
-        panel(out, "glassPearl", a, b, run.head, y0, sill, 0, 0.9);
-        panel(out, "glassBlue", a, b, run.head, sill, y1, 0, 0.96 + 0.08 * hash(47 + r, k, f));
+        panel(out, "blueWhite", a, b, run.head, y0, sill, 0, 1.04);
+        panel(out, "glassPearl", a, b, run.head, sill, y1, 0, 1.12 + 0.08 * hash(47 + r, k, f));
         panel(out, "steelShade", a, b, run.head, y0, y0 + 0.2, 0.05);
       }
     }
@@ -109,12 +109,12 @@ function skin(out: Builder): void {
     for (const [k, p] of places.entries()) {
       const way = facing(places[Math.max(0, k - 1)]!, places[Math.min(places.length - 1, k + 1)]!);
       const y0 = Math.max(run.from, run.from === 0 ? LOBBY : 0);
-      post(out, "white", p, y0, run.head(p[0], p[1]), 0.44, 0.65, way);
+      post(out, "blueWhite", p, y0, run.head(p[0], p[1]), 0.85, 0.65, way);
       // round a corner they stand twice as close, which is what turns it cream
       const next = places[k + 1];
       if (next && k > 0 && Math.abs(facing(places[k - 1]!, p)[0] - facing(p, next)[0]) + Math.abs(facing(places[k - 1]!, p)[2] - facing(p, next)[2]) > 0.05) {
         const half: Point = [(p[0] + next[0]) / 2, (p[1] + next[1]) / 2];
-        post(out, "white", half, y0, run.head(half[0], half[1]), 0.5, 0.5, facing(p, next));
+        post(out, "blueWhite", half, y0, run.head(half[0], half[1]), 0.6, 0.5, facing(p, next));
       }
       if (run.from === 0 && k % 4 === 0) post(out, "white", p, 0, LOBBY, 1.2, 0.9, way);
     }
@@ -155,8 +155,8 @@ function patches(out: Builder, detail: Detail): void {
       [[14, -33], [-13, -33]],
     ] as const) {
       const head: Head = () => TOP;
-      panel(out, "cladding", a, b, head, y, y + tall, 0.2);
-      if (detail === "full") for (let s = 1; s < tall; s += 1.1) panel(out, "louvre", a, b, head, y + s, y + s + 0.25, 0.26);
+      panel(out, "white", a, b, head, y, y + tall, 0.2, 1.1);
+      if (detail === "full") for (let s = 1; s < tall; s += 1.1) panel(out, "cladding", a, b, head, y + s, y + s + 0.2, 0.26);
     }
   out.box("white", [-20, LOBBY - 0.8, 32], [20, LOBBY + 0.4, 39]);
   for (const x of [-18, -6, 6, 18]) out.stick("stainless", [x, 0, 38], [x, LOBBY - 0.8, 38], 0.8);
@@ -172,10 +172,12 @@ function far(out: Builder): void {
       for (let y0 = run.from; y0 < Math.min(ha, hb) - 0.1; y0 += 90) {
         const last = y0 + 90 >= Math.min(ha, hb) - 0.1;
         const at = (p: Point, y: number): Vec3 => [p[0], y, p[1]];
-        striped(out, [at(a, y0), at(b, y0), at(b, last ? hb : y0 + 90), at(a, last ? ha : y0 + 90)], { glass: "farSky", line: "farSkyLine", share: 0.2 }, Math.max(1, Math.round(((last ? ha : y0 + 90) - y0) / 18)), 0, 0.92);
+        striped(out, [at(a, y0), at(b, y0), at(b, last ? hb : y0 + 90), at(a, last ? ha : y0 + 90)], { glass: "farPearl", line: "farPearlLine", share: 0.3 }, Math.max(1, Math.round(((last ? ha : y0 + 90) - y0) / 18)), 0, 1.04);
       }
-      post(out, "white", a, run.from, ha, 0.7, 0.5, facing(a, b));
-      if (k === places.length - 2) post(out, "white", b, run.from, hb, 0.7, 0.5, facing(a, b));
+      // one rib in the middle of each length, so that from far off it reads as white as the whole run of them
+      post(out, "blueWhite", [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], run.from, (ha + hb) / 2, 1.8, 0.5, facing(a, b));
+      post(out, "blueWhite", a, run.from, ha, 1.8, 0.5, facing(a, b));
+      if (k === places.length - 2) post(out, "blueWhite", b, run.from, hb, 1.8, 0.5, facing(a, b));
     }
   }
 }
