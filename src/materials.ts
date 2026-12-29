@@ -60,6 +60,7 @@ export const MATERIALS = {
   glassBlue: of("#7593b8", 0.02, 0.92),
   glassGreen: of("#7ba8a0", 0.05, 0.92),
   glassBronze: of("#4a4a4c", 0.06, 0.9),
+  glassJade: of("#62a39a", 0.03, 0.9),
   glassAmber: of("#a39787", 0.05, 0.95),
   aluminium: of("#cdd1d5", 0.32, 0.9),
   steel: of("#c6c8ca", 0.26, 0.95),
