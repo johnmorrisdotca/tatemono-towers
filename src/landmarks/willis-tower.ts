@@ -51,12 +51,14 @@ function face(out: Builder, plan: Plan, dx: number, dz: number, from: number, to
       vary: 0.12,
       seed,
       skip: (e) => e !== edge,
+      far: { glass: "farBronze", line: "farBronzeLine", rows: FLOOR * 2, share: 0.34 },
       detail,
     });
   };
   const plant = (low: number, high: number): void => {
     out.pane("anodized", along(0, low, 0.02), sub(along(1, low), along(0, low)), [0, high - low, 0]);
-    if (full) for (let y = low + 0.4; y < high; y += 0.8) out.rib("anodized", along(0, y, 0.05), along(1, y, 0.05), 0.22, 0.16, facing);
+    if (!full) return;
+    for (let y = low + 0.4; y < high; y += 0.8) out.rib("anodized", along(0, y, 0.05), along(1, y, 0.05), 0.22, 0.16, facing);
     for (const y of [low, high]) out.rib("anodized", along(0, y, 0.1), along(1, y, 0.1), 0.5, 0.25, facing);
   };
   let base = from;
@@ -73,9 +75,14 @@ function face(out: Builder, plan: Plan, dx: number, dz: number, from: number, to
   }
   storeys(base, to);
   const column = (u: number, width: number): void => out.rib("anodized", along(u, from), along(u, to), width, 0.34, facing);
-  column(0, full ? 0.8 : 1.3);
-  column(1, full ? 0.8 : 1.3);
-  if (full) for (let k = 1; k < 5; k++) column(k / 5, 0.36);
+  if (full) {
+    column(0, 0.8);
+    column(1, 0.8);
+    for (let k = 1; k < 5; k++) column(k / 5, 0.36);
+    return;
+  }
+  // far off, a flat dark strip at each corner of the tube
+  for (const u of [0, 1 - 1 / SIDE]) out.quad("anodized", along(u, from, 0.3), along(u + 1 / SIDE, from, 0.3), along(u + 1 / SIDE, to, 0.3), along(u, to, 0.3));
 }
 
 /** The roof of a tube: its deck, the parapet round it, and the plant standing on it. */

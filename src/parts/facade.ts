@@ -29,10 +29,39 @@ export interface Wall {
 	seed?: number;
 	/** How light each side stands, by its number in the plan: a side down in a hollow of the building sees less of the sky. */
 	tint?: (edge: number) => number;
+	/** The light form alone, as flat stripes: floor lines `rows` metres apart and ribs `columns` metres apart. */
+	far?: Far & { rows?: number; columns?: number };
 	detail: Detail;
 }
 
+/** How a wall looks from far off: two flat colours, the line taking `share` of each repeat. */
+export interface Far {
+	glass: MaterialName;
+	line: MaterialName;
+	share?: number;
+}
+
 const between = (a: Vec3, b: Vec3, t: number): Vec3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+
+/**
+ * A flat face, from its two corners at the foot to its two at the head, cut into so many floor lines and ribs that lie in it and never over it, so that a flat
+ * drawing sorts them without a slip.
+ */
+export function striped(out: Builder, [a, b, c, d]: readonly [Vec3, Vec3, Vec3, Vec3], far: Far, rows: number, columns = 0, shade = 1): void {
+	const { glass, line, share = 0.3 } = far;
+	const at = (u: number, v: number): Vec3 => between(between(a, b, u), between(d, c, u), v);
+	const piece = (material: MaterialName, u0: number, u1: number, v0: number, v1: number): void => out.quad(material, at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1), shade);
+	const [tall, wide] = [rows || 1, columns || 1];
+	for (let r = 0; r < tall; r++) {
+		const sill = rows ? (r + share) / tall : 0;
+		if (rows) piece(line, 0, 1, r / tall, sill);
+		for (let k = 0; k < wide; k++) {
+			const jamb = columns ? (k + 1 - share) / wide : 1;
+			piece(glass, k / wide, jamb, sill, (r + 1) / tall);
+			if (columns) piece(line, jamb, (k + 1) / wide, sill, (r + 1) / tall);
+		}
+	}
+}
 
 /**
  * Panes, ribs and floor lines over every side of an outline. In the light form the panes are a few tall sheets to each side and the floor lines one in many,
@@ -59,6 +88,12 @@ export function curtainWall(out: Builder, wall: Wall): void {
 		const bays = full ? Math.max(1, Math.round(long / wall.bay)) : 1;
 		const corner = (t: number, u: number): Vec3 => between(between(a0, a1, t), between(b0, b1, t), u);
 		const faceOut = unit(cross(sub(b0, a0), sub(a1, a0)));
+		if (!full && wall.far) {
+			const { rows, columns } = wall.far;
+			const count = (size: number, apart?: number): number => (apart ? Math.max(1, Math.round(size / apart)) : 0);
+			striped(out, [a0, b0, b1, a1], wall.far, count(to - from, rows), count(long, columns), wall.tint?.(edge) ?? 1);
+			continue;
+		}
 		for (let f = 0; f < floors; f += step) {
 			const [t0, t1] = [f / floors, Math.min(1, (f + step) / floors)];
 			for (let j = 0; j < bays; j++) {
