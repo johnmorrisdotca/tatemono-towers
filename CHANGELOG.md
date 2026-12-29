@@ -3,6 +3,7 @@
 ## [0.2.0] - not yet released
 
 - Tokyo Tower, with its lattice, two decks, antenna and bands of orange and white.
+- The Elizabeth Tower, which holds Big Ben, with its dials, carved stages, iron roofs and lantern.
 - Smaller SVG drawings, identical on screen: the common stroke width is written once.
 
 ## [0.1.0] - not yet released

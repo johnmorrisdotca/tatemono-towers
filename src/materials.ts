@@ -78,6 +78,13 @@ export const MATERIALS = {
   limestone: of("#bfb3ad", 0.9),
   glassSmoke: of("#7c828a", 0.08, 0.85),
   red: of("#b4483a", 0.6),
+  // the sandy limestone of the palace at Westminster, its iron roofs and its dials
+  anston: of("#c2a174", 0.88),
+  anstonShade: of("#96794f", 0.9),
+  slateIron: of("#596170", 0.55, 0.3),
+  clockBlue: of("#152a63", 0.5, 0.1),
+  opal: of("#e8eae6", 0.35),
+  enamelGreen: of("#2f6b4c", 0.45, 0.1),
   // the two colours of a tower painted for aircraft to see
   towerOrange: of("#f4500c", 0.55, 0.05),
   towerWhite: of("#e4e5e2", 0.5, 0.15),
