@@ -335,7 +335,7 @@ export const shanghaiWorldFinancialCenter: Landmark = {
   shape: {
     licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: { en: "Traced from photographs by Jakub Hałun and Bechology (CC BY 4.0) and Balon Greyjoy (CC0), Wikimedia Commons; no image is included", ja: "Jakub HałunとBechology（CC BY 4.0）、Balon Greyjoy（CC0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません" },
-    basedOn: { en: "The cut faces, opening, slits, roof and foot from photographs, scaled to the published heights", ja: "曲面の壁、開口部、細い溝、屋上、足元は写真から取り、公表されている高さに合わせています" },
+    basedOn: { en: "The cut faces, opening, slits, roof and foot from photographs, scaled to the published heights", ja: "削られた曲面、開口部、細いすき間、屋上、足元は写真から取り、公表されている高さに合わせています" },
   },
   tags: ["skyscraper", "glass", "asia"],
   build,
