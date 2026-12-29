@@ -1,25 +1,43 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="robots" content="noindex">
-<title>Tatemono Towers, one picture</title>
-<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script>
-<style>html,body{margin:0;background:#070c17}canvas{display:block;background:linear-gradient(180deg,#0d1729,#070c17)}</style>
-</head>
-<body>
-<canvas id="c"></canvas>
-<script type="module">
+// The page the close-up pictures are taken from: it is bundled and handed to the browser by scripts/shoot.ts.
 import * as THREE from "three";
-import { landmark, light, stage } from "./stage.js";
+import { boundsOf, meshOf } from "../src/index.ts";
+import { groupOf } from "../src/three.ts";
+import { light, stage } from "../demo/stage.ts";
+
+interface Shot {
+  name: string;
+  width: number;
+  height: number;
+  items: { id: string; detail: "light" | "full" }[];
+  gap?: number;
+  az?: number;
+  el?: number;
+  look?: [number, number, number];
+  span?: number;
+  perspective?: boolean;
+  shadow?: number;
+}
+
+declare global {
+  interface Window {
+    shoot: (shot: Shot) => { triangles: number; half: number; centre: number[] };
+  }
+}
+
+function landmark(id: string, detail: "light" | "full") {
+  const mesh = meshOf(id, detail);
+  return { object: groupOf(mesh), bounds: boundsOf(mesh) };
+}
 
 /** shot: { width, height, items:[{id, detail}], az, el, look:[x,y,z], span } - one orthographic or perspective picture. */
 window.shoot = (shot) => {
-  const set = stage(document.getElementById("c"), shot.width, shot.height);
+  const set = stage(document.getElementById("c") as HTMLCanvasElement, { keep: true });
+  set.renderer.setPixelRatio(1);
+  set.renderer.setSize(shot.width, shot.height, false);
   const things = shot.items.map((item) => ({ ...landmark(item.id, item.detail), item }));
   const gap = shot.gap ?? 8;
   const widths = things.map((t) => t.bounds.max[0] - t.bounds.min[0]);
-  const total = widths.reduce((a, b) => a + b, 0) + gap * (things.length - 1);
+  const total = widths.reduce((a: number, b: number) => a + b, 0) + gap * (things.length - 1);
   let x = -total / 2;
   const box = new THREE.Box3();
   things.forEach((thing, i) => {
@@ -30,7 +48,7 @@ window.shoot = (shot) => {
   });
   const centre = box.getCenter(new THREE.Vector3());
   const size = box.getSize(new THREE.Vector3());
-  if (shot.look) centre.set(...shot.look);
+  if (shot.look) centre.set(shot.look[0], shot.look[1], shot.look[2]);
   const az = (shot.az ?? 0) * Math.PI / 180;
   const el = (shot.el ?? 0) * Math.PI / 180;
   const aspect = shot.width / shot.height;
@@ -48,7 +66,7 @@ window.shoot = (shot) => {
   const half = shot.span ? shot.span / 2 : Math.max(halfH, halfW / aspect) * 1.06;
   const radius = Math.max(size.x, size.y, size.z);
   const far = radius * 6 + 200;
-  let camera;
+  let camera: THREE.Camera;
   if (shot.perspective) {
     const fov = 30;
     camera = new THREE.PerspectiveCamera(fov, aspect, half / 20, far * 4);
@@ -59,10 +77,6 @@ window.shoot = (shot) => {
   }
   camera.lookAt(centre);
   light(set, centre, shot.shadow ?? Math.max(half, radius * 0.4), az);
-  set.renderer.render(set.scene, camera);
+  set.renderer.render(set.scene, camera!);
   return { triangles: set.renderer.info.render.triangles, half, centre: centre.toArray() };
 };
-window.ready = true;
-</script>
-</body>
-</html>
