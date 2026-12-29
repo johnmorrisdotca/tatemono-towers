@@ -56,8 +56,8 @@ export const MATERIALS = {
   leaf: of("#4f7a3c"),
   person: of("#c9d2dc", 0.8),
   // the faces of the tall towers
-  glassSilver: of("#8aa2bc", 0.04, 0.95),
-  glassBlue: of("#7598b8", 0.05, 0.92),
+  glassSilver: of("#747e8c", 0.015, 0.95),
+  glassBlue: of("#7593b8", 0.02, 0.92),
   glassGreen: of("#7ba8a0", 0.05, 0.92),
   glassBronze: of("#4a4a4c", 0.06, 0.9),
   glassAmber: of("#a39787", 0.05, 0.95),

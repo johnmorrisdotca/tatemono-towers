@@ -42,7 +42,7 @@ function build(detail: Detail): Mesh {
       glass: "glassSilver",
       // the polished fins are what one sees; the floor lines are fine joints behind them
       mullion: { material: "aluminium", width: 0.1, depth: 0.18 },
-      fin: { material: "steel", width: 0.22, depth: 0.55, every: 1 },
+      fin: { material: "steel", width: 0.3, depth: 0.55, every: 1 },
       band: { material: "aluminium", height: 0.32, depth: 0.04 },
       seed,
       // the flanks and the steps back stand in the shade of the wing beside them; the round nose stands clear
@@ -61,7 +61,7 @@ function build(detail: Detail): Mesh {
     for (const [a, b] of PLANT) {
       if (b <= at || a >= to) continue;
       face(plan, at, Math.max(at, a), seed);
-      louvres(out, plan, Math.max(at, a), Math.min(to, b), detail, { back: "louvre", blade: "aluminium" }, 0.6, { material: "steel", width: 0.22, depth: 0.55, bay: 2.7 });
+      louvres(out, plan, Math.max(at, a), Math.min(to, b), detail, { back: "blackMetal", blade: "louvre" }, 0.6, { material: "louvre", width: 0.22, depth: 0.55, bay: 2.7 });
       at = Math.min(to, b);
     }
     face(plan, at, to, seed);
