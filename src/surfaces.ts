@@ -103,19 +103,22 @@ const STONE: Surface = {
 const DUST: Surface = { colour: `{${BLOTCHED}\n}` };
 
 // white marble gone uneven: each block of its courses a touch warmer or greyer than the next, rain stains running down, and the joints between
-const MARBLE: Surface = {
-  colour: `{
+const coursed = (joint: number, wide: number): string => `{
   // the courses lean with the tower they are laid in
   float up = vAt.y * 0.9976 - vAt.x * 0.0692;
   float course = up / 0.52;
   float along = atan(vAt.x, vAt.z) * 9.0 + hashAt(vec3(floor(course), 2.0, 5.0));
   float block = hashAt(vec3(floor(course), floor(along), 4.0)) - 0.5;
   float foot = fwidth(course);
-  float joint = (1.0 - smoothstep(0.0, max(0.05, foot), abs(fract(course) - 0.5) * 2.0)) * min(1.0, 0.12 / max(foot, 0.001));
+  float joint = (1.0 - smoothstep(0.0, max(${wide}, foot), abs(fract(course) - 0.5) * 2.0)) * min(1.0, 0.12 / max(foot, 0.001));
   float stain = smoothstep(0.52, 0.85, fine(vec3(vAt.x * 1.1, vAt.y * 0.09, vAt.z * 1.1)));
-  diffuseColor.rgb *= 1.0 + block * 0.16 * min(1.0, 0.4 / max(foot, 0.001)) + (fine(vAt * 0.5) - 0.5) * 0.14 - joint * 0.12 - stain * 0.13;
-}`,
-};
+  diffuseColor.rgb *= 1.0 + block * 0.16 * min(1.0, 0.4 / max(foot, 0.001)) + (fine(vAt * 0.5) - 0.5) * 0.14 - joint * ${joint} - stain * 0.13;
+}`;
+
+const MARBLE: Surface = { colour: coursed(0.12, 0.05) };
+
+// the wall in the back of an open gallery: its joints show clearly, and the pale floor throws light back up on it
+const GALLERY_WALL: Surface = { colour: coursed(0.45, 0.14), glow: `totalEmissiveRadiance += diffuseColor.rgb * vec3(0.36, 0.33, 0.28);` };
 
 // dressed marble in level courses two feet high, block beside block, no two quite the same tone
 const ASHLAR: Surface = {
@@ -165,7 +168,9 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   marble: MARBLE,
   marbleShade: MARBLE,
   marbleColumn: MARBLE,
+  marbleWall: GALLERY_WALL,
   obelisk: ASHLAR,
+  obeliskBand: ASHLAR,
   obeliskLower: ASHLAR,
   copper: PATINA,
   copperDark: PATINA,

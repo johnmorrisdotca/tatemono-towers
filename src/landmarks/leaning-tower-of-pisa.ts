@@ -160,7 +160,7 @@ function gallery(d: Draw, level: number): void {
   const [spring, top] = [y + 3.95, y + STOREY - 0.5];
   const turn = level % 2 ? Math.PI / bays : 0;
   // where no shadows are thrown, the drum is darkened by hand, or the arcade before it would not be seen
-  band(d, "marble", DRUM, y, DRUM, top, d.full ? 60 : 24, d.full ? 1.2 : 0.62);
+  band(d, "marbleWall", DRUM, y, DRUM, top, d.full ? 60 : 24, d.full ? 1.2 : 0.62);
   for (let k = 0; k < bays; k++) {
     const a = turn + (k / bays) * Math.PI * 2;
     const b = turn + ((k + 1) / bays) * Math.PI * 2;
