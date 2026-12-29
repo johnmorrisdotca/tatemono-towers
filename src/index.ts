@@ -11,6 +11,7 @@ import { empireStateBuilding } from "./landmarks/empire-state-building.ts";
 import { taipei101 } from "./landmarks/taipei-101.ts";
 import { petronasTowers } from "./landmarks/petronas-towers.ts";
 import { shanghaiTower } from "./landmarks/shanghai-tower.ts";
+import { merdeka118 } from "./landmarks/merdeka-118.ts";
 import type { Mesh } from "./mesh.ts";
 import { type Angle, drawMesh, type Drawing, type Placing, type ViewName, VIEWS } from "./svg.ts";
 import type { Detail, Landmark } from "./types.ts";
@@ -31,7 +32,7 @@ export { type Angle, drawMesh, type Drawing, type Placing, type ViewName, VIEWS 
  * for (const one of LANDMARKS) console.log(one.id, one.height);
  * ```
  */
-export const LANDMARKS: readonly Landmark[] = [tenStorey, liberty, eiffel, burjKhalifa, cnTower, tokyoSkytree, willisTower, oneWorldTradeCenter, empireStateBuilding, taipei101, petronasTowers, shanghaiTower].sort((a, b) => a.height - b.height);
+export const LANDMARKS: readonly Landmark[] = [tenStorey, liberty, eiffel, burjKhalifa, cnTower, tokyoSkytree, willisTower, oneWorldTradeCenter, empireStateBuilding, taipei101, petronasTowers, shanghaiTower, merdeka118].sort((a, b) => a.height - b.height);
 
 /**
  * A 1.8 m person to stand beside them for scale: not a landmark, but built and drawn the same way.

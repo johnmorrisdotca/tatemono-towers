@@ -50,6 +50,10 @@ The code and the shapes of this package are under the MIT licence (see LICENSE).
 
 **上海中心大厦。** 平面の形、120度のねじれ、55.86%までの先細り、区画の高さは、[設計者（Gensler）の外装に関する論文](https://www.gensler.com/uploads/document/242/file/Shanghai_Tower_Facade_Design_Process_11_10_2011.pdf)によります。論文からは何も写していません。切り込み、最上部、展望階の窓は、[Stefan Fussan](https://commons.wikimedia.org/wiki/File:Shanghai_-_Shanghai_Tower_-_0003.jpg)（CC BY-SA 3.0）、[Ermell](https://commons.wikimedia.org/wiki/File:Shanghai_Shanghai_Tower_5166304.jpg)（CC0）、[Supanut Arunoprayote](https://commons.wikimedia.org/wiki/File:Shanghai_Tower,_Shanghai_World_Financial_Center_and_Jin_Mao_Tower_20251126.jpg)（CC BY 4.0）の写真をなぞり、公表されている高さに合わせました。高さは[CTBUH](https://www.skyscrapercenter.com/building/shanghai-tower/56)の数字です。
 
+**Merdeka 118.** The facets, the zone levels with their rows of slots, the crown, the observation window, the spire and the roof over the entrance are traced from photographs by Ahmad Ali Karim ([whole](https://commons.wikimedia.org/wiki/File:Merdeka_Tower_20241022_-_full_2.jpg), [top](https://commons.wikimedia.org/wiki/File:Merdeka_Tower_20241022_-_top_1.jpg), CC0) and [Subhrajyoti07](https://commons.wikimedia.org/wiki/File:Merdeka_118_shot_from_Petaling_Street.jpg) (CC BY-SA 4.0), scaled to the published heights; no part of any image is in the package. The mall beside it is left out. Heights: [CTBUH](https://www.skyscrapercenter.com/building/merdeka-118/10115).
+
+**ムルデカ118。** 切子状の面、区画ごとの細長い開口の列、最上部、展望窓、尖塔、入口の屋根は、Ahmad Ali Karim撮影の写真（[全体](https://commons.wikimedia.org/wiki/File:Merdeka_Tower_20241022_-_full_2.jpg)、[最上部](https://commons.wikimedia.org/wiki/File:Merdeka_Tower_20241022_-_top_1.jpg)、CC0）と[Subhrajyoti07](https://commons.wikimedia.org/wiki/File:Merdeka_118_shot_from_Petaling_Street.jpg)撮影の写真（CC BY-SA 4.0）をなぞり、公表されている高さに合わせました。画像はこのパッケージに含まれません。隣の商業施設は省いています。高さは[CTBUH](https://www.skyscrapercenter.com/building/merdeka-118/10115)の数字です。
+
 **Ten-storey building and the person.** Our own designs.
 
 **10階建てのビルと人。** 独自のデザインです。
