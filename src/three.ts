@@ -3,7 +3,10 @@ import { BufferAttribute, BufferGeometry, Color, DoubleSide, Group, InstancedMes
 import { meshOf } from "./index.ts";
 import { MATERIALS } from "./materials.ts";
 import type { Mesh } from "./mesh.ts";
+import { dress } from "./surfaces.ts";
 import type { Detail } from "./types.ts";
+
+export { surroundings } from "./surroundings.ts";
 
 function repeated(geometry: BufferGeometry, surface: MeshStandardMaterial, copies: ArrayLike<number>): InstancedMesh {
   const count = copies.length / 13;
@@ -45,6 +48,7 @@ export function groupOf(mesh: Mesh): Group {
     const { color, roughness, metalness } = MATERIALS[part.material];
     // many walls and skins are single sheets: both sides must cast, or light leaks through them
     const surface = new MeshStandardMaterial({ color, roughness, metalness, vertexColors: true, shadowSide: DoubleSide });
+    dress(surface, part.material);
     const child = part.copies ? repeated(geometry, surface, part.copies) : new ThreeMesh(geometry, surface);
     child.name = part.material;
     child.castShadow = true;

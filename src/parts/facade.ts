@@ -2,7 +2,7 @@
 import type { MaterialName } from "../materials.ts";
 import type { Builder } from "../mesh.ts";
 import type { Detail } from "../types.ts";
-import { add, cross, hash, scale, sub, unit, type Vec3 } from "../vec.ts";
+import { add, cross, dot, hash, scale, sub, unit, type Vec3 } from "../vec.ts";
 import { outward, type Plan } from "./plan.ts";
 
 export interface Wall {
@@ -37,7 +37,7 @@ const between = (a: Vec3, b: Vec3, t: number): Vec3 => [a[0] + (b[0] - a[0]) * t
  * so that it reads the same from far off.
  */
 export function curtainWall(out: Builder, wall: Wall): void {
-	const { from, to, detail, glass, mullion, band, fin, vary = 0.22, seed = 1 } = wall;
+	const { from, to, detail, glass, mullion, band, fin, vary = 0.04, seed = 1 } = wall;
 	const full = detail === "full";
 	const low = outward(wall.plan);
 	const high = wall.top ? outward(wall.top) : low;
@@ -67,15 +67,23 @@ export function curtainWall(out: Builder, wall: Wall): void {
 		}
 		if (band)
 			for (let f = 0; f <= floors; f += lines) {
+				const t = f / floors;
+				if (band.depth < 0.15) {
+					// a line that hardly stands out is a strip, not a box
+					const lift = scale(faceOut, band.depth);
+					const rise: Vec3 = [0, band.height, 0];
+					const a = sub(add(corner(t, 0), lift), scale(rise, 0.5));
+					out.pane(band.material, a, sub(corner(t, 1), corner(t, 0)), rise);
+					continue;
+				}
 				const lift = scale(faceOut, band.depth / 2);
-				out.stick(band.material, add(corner(f / floors, 0), lift), add(corner(f / floors, 1), lift), band.height, band.depth);
+				out.stick(band.material, add(corner(t, 0), lift), add(corner(t, 1), lift), band.height, band.depth);
 			}
 		const rib = (u: number, kind: { material: MaterialName; width: number; depth: number }): void => {
-			const lift = scale(faceOut, kind.depth / 2);
-			// across the face, so that a rib's depth always stands out of it
-			out.stick(kind.material, add(corner(0, u), lift), add(corner(1, u), lift), kind.width, kind.depth, faceOut);
+			out.rib(kind.material, corner(0, u), corner(1, u), kind.width, kind.depth, faceOut);
 		};
-		if (mullion && full) for (let j = 0; j <= bays; j += mullion.every ?? 1) rib(j / bays, mullion);
+		// the rib at the far end of a side is the first of the next
+		if (mullion && full) for (let j = 0; j < bays; j += mullion.every ?? 1) rib(j / bays, mullion);
 		// far off, one rib at a corner keeps the edge
 		else if (mullion) rib(0, mullion);
 		if (fin && full) for (let j = fin.every / 2; j < bays; j += fin.every) rib(j / bays, fin);
@@ -95,7 +103,9 @@ export function louvres(
 	to: number,
 	detail: Detail,
 	materials: { back: MaterialName; blade: MaterialName },
-	recess = 0.6,
+	recess = 0.7,
+	/** Upright ribs carried across the blades, so many metres apart. */
+	ribs?: { material: MaterialName; width: number; depth: number; bay: number },
 ): void {
 	const round = outward(plan);
 	const cx = round.reduce((sum, p) => sum + p[0], 0) / round.length;
@@ -106,12 +116,24 @@ export function louvres(
 	});
 	out.prism(materials.back, detail === "full" ? inner : round, from, to, { top: false });
 	if (detail !== "full") return;
-	const blades = Math.max(3, Math.round((to - from) / 0.9));
+	const blades = Math.max(3, Math.round((to - from) / 1.1));
 	for (let k = 0; k <= blades; k++) {
 		const y = from + ((to - from) * k) / blades;
 		for (let i = 0; i < round.length; i++) {
 			const [a, b] = [round[i]!, round[(i + 1) % round.length]!];
-			out.stick(materials.blade, [a[0], y, a[1]], [b[0], y, b[1]], 0.16, 0.3);
+			out.stick(materials.blade, [a[0], y, a[1]], [b[0], y, b[1]], 0.6, 0.45);
+		}
+	}
+	if (!ribs) return;
+	for (let i = 0; i < round.length; i++) {
+		const [a, b] = [round[i]!, round[(i + 1) % round.length]!];
+		const long = Math.hypot(b[0] - a[0], b[1] - a[1]);
+		const bays = Math.max(1, Math.round(long / ribs.bay));
+		const faceOut = unit([b[1] - a[1], 0, a[0] - b[0]]);
+		const way: Vec3 = dot(faceOut, [a[0] - cx, 0, a[1] - cz]) < 0 ? scale(faceOut, -1) : faceOut;
+		for (let j = 0; j < bays; j++) {
+			const [x, z] = [a[0] + ((b[0] - a[0]) * j) / bays, a[1] + ((b[1] - a[1]) * j) / bays];
+			out.rib(ribs.material, [x, from, z], [x, to, z], ribs.width, ribs.depth, way);
 		}
 	}
 }

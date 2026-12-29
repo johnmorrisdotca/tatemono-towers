@@ -1,0 +1,114 @@
+// What a flat colour cannot say: the streaks and pour lines of concrete, the uneven shine of metal, and the dim rooms behind a pane of glass.
+import type { MeshStandardMaterial } from "three";
+
+const NOISE = `
+varying vec3 vAt;
+varying vec2 vPane;
+varying vec3 vCorner;
+float hashAt(vec3 p){ p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+float noiseAt(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hashAt(i), hashAt(i + vec3(1,0,0)), f.x), mix(hashAt(i + vec3(0,1,0)), hashAt(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(hashAt(i + vec3(0,0,1)), hashAt(i + vec3(1,0,1)), f.x), mix(hashAt(i + vec3(0,1,1)), hashAt(i + vec3(1,1,1)), f.x), f.y), f.z); }
+// noise that fades to its middle value where it would be finer than a pixel
+float fine(vec3 p){ return mix(noiseAt(p), 0.5, clamp(length(fwidth(p)) - 0.4, 0.0, 1.0)); }
+`;
+
+const PLACE = `#include <begin_vertex>
+{ vec4 at = vec4(transformed, 1.0);
+#ifdef USE_INSTANCING
+  at = instanceMatrix * at;
+  vCorner = instanceMatrix[3].xyz;
+  vPane = position.xy;
+#else
+  vCorner = vec3(0.0);
+  vPane = vec2(-1.0);
+#endif
+  vAt = (modelMatrix * at).xyz; }`;
+
+interface Surface {
+  colour?: string;
+  rough?: string;
+  lean?: string;
+  glow?: string;
+}
+
+const CONCRETE: Surface = {
+  colour: `{
+  float blot = fine(vAt * 0.11) - 0.5;
+  float grit = fine(vAt * 1.7) - 0.5;
+  // rain streaks run down it
+  float streak = smoothstep(0.52, 0.85, fine(vec3(vAt.x * 0.8, vAt.y * 0.025, vAt.z * 0.8)));
+  // and it was poured in lifts, which shows as a line at each
+  float foot = fwidth(vAt.y);
+  float line = (1.0 - smoothstep(0.0, max(0.12, foot * 1.2), abs(fract(vAt.y / 6.1 + 0.5) - 0.5) * 6.1)) * min(1.0, 0.5 / max(foot, 0.001));
+  float lift = hashAt(vec3(floor(vAt.y / 6.1), 3.0, 7.0)) - 0.5;
+  diffuseColor.rgb *= 1.0 + blot * 0.34 + grit * 0.22 + lift * 0.13 - streak * 0.22 - line * 0.28;
+}`,
+};
+
+// copper gone green: uneven, with faint runs where the rain goes, darker and paler
+const PATINA: Surface = {
+  colour: `{
+  float blot = fine(vAt * 0.35) - 0.5;
+  float run = smoothstep(0.55, 0.85, fine(vec3(vAt.x * 2.1, vAt.y * 0.11, vAt.z * 2.1)));
+  float pale = smoothstep(0.58, 0.88, fine(vec3(vAt.x * 1.2 + 9.0, vAt.y * 0.07, vAt.z * 1.2)));
+  diffuseColor.rgb *= 1.0 + blot * 0.2 - run * 0.2;
+  diffuseColor.rgb *= mix(vec3(1.0), vec3(1.2, 1.16, 1.12), pale * 0.7);
+}`,
+};
+
+const METAL: Surface = {
+  colour: "diffuseColor.rgb *= 0.95 + 0.1 * fine(vec3(vAt.x * 0.6, vAt.y * 0.09, vAt.z * 0.6));",
+  rough: "roughnessFactor = clamp(roughnessFactor + (fine(vec3(vAt.x * 0.9, vAt.y * 0.12, vAt.z * 0.9)) - 0.5) * 0.22, 0.05, 1.0);",
+};
+
+const GLASS: Surface = {
+  // no two panes of a real wall lie quite flat together, so each takes a slightly different piece of the sky; where a pane is only a pixel or two
+  // across, they lie flat, or the wall would turn to speckle
+  lean: `if (vPane.x >= 0.0) {
+  float near = 1.0 - smoothstep(0.1, 0.34, max(fwidth(vPane.x), fwidth(vPane.y)));
+  vec3 upward = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+  vec3 across = normalize(cross(upward, normal) + vec3(1e-5));
+  normal = normalize(normal + (across * (hashAt(vCorner * 0.53 + 11.0) - 0.5) + upward * (hashAt(vCorner * 0.47 + 23.0) - 0.5)) * 0.013 * near);
+}`,
+  glow: `if (vPane.x >= 0.0) {
+  // the room behind: dark, the ceiling at the head of each floor, and here and there a blind let down
+  float lot = hashAt(vCorner * 0.37 + 5.0);
+  float far = clamp(max(fwidth(vPane.x), fwidth(vPane.y)) * 3.0 - 0.35, 0.0, 1.0);
+  vec3 room = vec3(0.010, 0.012, 0.016) * mix(0.6 + 0.8 * hashAt(vCorner * 0.61), 1.0, far);
+  room = mix(room, vec3(0.055, 0.050, 0.040), mix(smoothstep(0.80, 0.86, vPane.y), 0.17, far));
+  if (lot < 0.16) room = mix(room, vec3(0.11, 0.105, 0.095), mix(step(1.0 - lot * 5.0, vPane.y), lot * 5.0, far));
+  totalEmissiveRadiance += room;
+} else totalEmissiveRadiance += vec3(0.012, 0.013, 0.016);`,
+};
+
+const SURFACES: Readonly<Record<string, Surface>> = {
+  copper: PATINA,
+  copperDark: PATINA,
+  letter: PATINA,
+  concrete: CONCRETE,
+  concreteWarm: CONCRETE,
+  steel: METAL,
+  aluminium: METAL,
+  louvre: METAL,
+  glassSilver: GLASS,
+  glassBlue: GLASS,
+  glassGreen: GLASS,
+  glassBronze: GLASS,
+};
+
+/** Gives a material the detail its name calls for, if any. */
+export function dress(material: MeshStandardMaterial, name: string): void {
+  const surface = SURFACES[name];
+  if (!surface) return;
+  material.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vAt;\nvarying vec2 vPane;\nvarying vec3 vCorner;").replace("#include <begin_vertex>", PLACE);
+    let fragment = shader.fragmentShader.replace("#include <common>", `#include <common>\n${NOISE}`);
+    if (surface.colour) fragment = fragment.replace("#include <color_fragment>", `#include <color_fragment>\n${surface.colour}`);
+    if (surface.rough) fragment = fragment.replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\n${surface.rough}`);
+    if (surface.lean) fragment = fragment.replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${surface.lean}`);
+    if (surface.glow) fragment = fragment.replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\n${surface.glow}`);
+    shader.fragmentShader = fragment;
+  };
+  material.customProgramCacheKey = () => name;
+}

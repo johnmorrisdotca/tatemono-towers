@@ -43,9 +43,16 @@ export interface Mesh {
   groups: Group[];
 }
 
-/** The two parts that are repeated: a box and a face, each one metre on a side with a corner at the origin. */
+/** The parts that are repeated: a box, a face, and a box with only the three sides that show on a wall (front and flanks), each one metre on a side with a corner at the origin. */
 const UNIT = {
   face: { faces: [[[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]]] },
+  bar: {
+    faces: [
+      [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]],
+      [[1, 0, 1], [1, 0, 0], [1, 1, 0], [1, 1, 1]],
+      [[0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0]],
+    ],
+  },
   box: {
     faces: [
       [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]],
@@ -90,6 +97,14 @@ export class Builder {
   /** A four-cornered face from a corner and two edges, seen from the side x × y points to, stored once and repeated. */
   pane(material: MaterialName, o: Vec3, x: Vec3, y: Vec3, shade = 1): void {
     this.copy("face", material, o, x, y, unit(cross(x, y)), shade);
+  }
+
+  /** A rib standing out of a wall from a to b: a box without its back and ends, its front turned the way `out` points. */
+  rib(material: MaterialName, a: Vec3, b: Vec3, width: number, depth: number, out: Vec3): void {
+    const along = sub(b, a);
+    const u = unit(cross(unit(along), out));
+    const v = unit(cross(u, unit(along)));
+    this.copy("bar", material, sub(a, scale(u, width / 2)), scale(u, width), along, scale(v, depth), 1);
   }
 
   /** A bar from a to b, `width` by `depth` across, as a repeated box: a mullion, a floor line, a member of a lattice. `side` sets which way the width lies. */
