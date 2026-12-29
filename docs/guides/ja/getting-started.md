@@ -5,7 +5,7 @@ order: 1
 description: エッフェル塔をウェブページに描き、ほかの建物を同じ縮尺で並べます。
 ---
 
-建物（Tatemono Towers）には、エッフェル塔、自由の女神像、10階建てのビル、身長1.8mの人が、メートル単位で入っています。それぞれ縮尺どおりのSVGの図になり、同じ三角形から3Dモデルも作れます。
+Tatemono Towers（建物）には、エッフェル塔、自由の女神像、10階建てのビル、身長1.8mの人が、メートル単位で入っています。それぞれ縮尺どおりのSVGの図になり、同じ三角形から3Dモデルも作れます。
 
 ## 図を一つ描く
 
@@ -22,7 +22,7 @@ console.log(picture.width, picture.height);
 
 ## 同じ縮尺で並べる
 
-`svgGroupOf` は、自分の図の決まった点に立つ `<g>` を返します。`x` は建物の中心、`y` は地面の位置です。
+`svgGroupOf` は、自分の図の指定した点に立つ `<g>` を返します。`x` は建物の中心、`y` は地面の位置です。
 
 ```js
 import { LANDMARKS, PERSON, svgGroupOf } from "@johnmorrisdotca/tatemono-towers";

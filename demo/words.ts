@@ -59,7 +59,7 @@ export const WORDS = {
     sourcesTab: "出典",
     choose: "建物を選ぶ",
     model: "3Dモデル",
-    turnHint: "ドラッグで回せます。ピンチやスクロールで拡大できます。",
+    turnHint: "ドラッグで回せます。ピンチやスクロールで拡大・縮小できます。",
     no3d: "このブラウザーでは3Dを表示できません。図は見られます。",
     drawing: "図",
     side: "向き",
@@ -76,7 +76,7 @@ export const WORDS = {
     finished: "完成",
     licence: "ライセンス",
     credit: "クレジット",
-    basedOn: "もとにした資料",
+    basedOn: "もとにしたもの",
     heightFrom: "高さの出典",
     lineupLede: "すべて同じ縮尺です。身長1.8mの人も並んでいます。",
     fit: "表示する高さ",
@@ -88,7 +88,7 @@ export const WORDS = {
     looked: "調べた公開資料",
     guides: "ガイド",
     useLede: "自分のページに建物の図を置けます。",
-    preview: "表示の例",
+    preview: "プレビュー",
   },
 };
 
@@ -97,7 +97,7 @@ export type Word = keyof (typeof WORDS)["en"];
 
 export const CREDITS = {
   en: "Shapes drawn for this package from public domain sources (HAER NY-138; Eiffel, 1900) and our own designs.",
-  ja: "形は、パブリックドメインの資料（HAER NY-138、エッフェル1900年）と独自のデザインから作成しました。",
+  ja: "形は、パブリックドメインの資料（HAER NY-138と、エッフェルが1900年に出した本）と独自のデザインから作成しました。",
 };
 
 export const VIEW_WORDS = [

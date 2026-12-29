@@ -39,7 +39,7 @@ console.log(tower.name, tower.children.length);
 
 ## iframe で出す
 
-埋め込みページは、建物を一つ描きます。`id` で建物、`view` で向き、`lang` で言葉（`en` か `ja`）を選びます。
+埋め込みページは、建物を一つ描きます。`id` で建物、`view` で向き、`lang` で言語（`en` か `ja`）を選びます。
 
 ```html
 <iframe src="https://johnmorrisdotca.github.io/tatemono-towers/embed.html?id=statue-of-liberty&view=three-quarter"
