@@ -107,20 +107,20 @@ vec4 noiseAt(vec2 p, float width) {
 }
 
 vec3 horizon(vec3 dir) {
-  float side = 0.5 + 0.5 * dot(dir.xz, sun.xz);
-  vec3 noon = mix(vec3(0.76, 0.89, 1.05), vec3(1.48, 1.40, 1.26), side * side);
-  vec3 sunset = mix(vec3(0.39, 0.30, 0.37), vec3(2.7, 1.24, 0.44), side * side);
-  vec3 town = vec3(0.044, 0.055, 0.096) + lamps * vec3(0.060, 0.027, 0.009);
+  float side = smoothstep(0.04, 0.98, dot(dir.xz, sun.xz));
+  vec3 noon = mix(vec3(0.28, 0.37, 0.52), vec3(0.54, 0.56, 0.61), side);
+  vec3 sunset = mix(vec3(0.29, 0.32, 0.43), vec3(1.52, 0.54, 0.24), side);
+  vec3 town = vec3(0.063, 0.103, 0.18) + lamps * vec3(0.085, 0.049, 0.022);
   vec3 sky = mix(town, mix(sunset, noon, daylight), twilight);
   return mix(sky, mix(town, vec3(0.58, 0.62, 0.68), 1.0 - night), deck);
 }
 
-vec3 cloudLight(float lit, float rim, float height) {
-  vec3 shade = mix(vec3(0.19, 0.12, 0.17), vec3(0.37, 0.48, 0.66), daylight);
-  vec3 edge = mix(vec3(1.06, 0.32, 0.17), vec3(1.62, 1.64, 1.68), daylight);
-  vec3 colour = mix(shade, edge, lit) + rim * mix(vec3(1.8, 0.74, 0.32), light * 1.5, daylight);
-  vec3 dark = vec3(0.016, 0.022, 0.042) + light * (0.046 * lit + 0.07 * rim);
-  dark += vec3(0.086, 0.032, 0.008) * (1.0 - height) * lamps;
+vec3 cloudLight(float lit, float rim, float lowGlow) {
+  vec3 shade = mix(vec3(0.084, 0.122, 0.21), vec3(0.30, 0.38, 0.53), daylight);
+  vec3 edge = mix(vec3(0.22, 0.25, 0.36), vec3(0.61, 0.70, 0.90), daylight);
+  vec3 colour = mix(shade, edge, lit) + rim * mix(vec3(0.94, 0.18, 0.035), light * 0.085, daylight);
+  vec3 dark = mix(vec3(0.043, 0.073, 0.132), vec3(0.076, 0.115, 0.19), lit);
+  dark += vec3(0.045, 0.019, 0.006) * lowGlow * lamps;
   return mix(dark, colour, twilight);
 }
 
@@ -132,6 +132,7 @@ vec4 mist(vec3 origin, vec3 dir, float reach, float pixel) {
   float stop = min(min(reach, 24000.0), max(ends.x, ends.y));
   if (stop <= start) return vec4(0.0);
   float bias = smoothstep(300.0, 2400.0, stop - start);
+  float glow = 1.0 - smoothstep(0.0, 0.15, abs(dir.y));
   float previous = start;
   vec4 sum = vec4(0.0);
   for (int i = 0; i < 8; i++) {
@@ -150,7 +151,7 @@ vec4 mist(vec3 origin, vec3 dir, float reach, float pixel) {
     float density = smoothstep(0.25, 0.58, n - 0.24 * pow(abs(h * 2.0 - 1.0), 3.0));
     float opacity = 1.0 - exp(-0.048 * stride * density);
     float lit = clamp(0.26 + 0.79 * h - 0.34 * n, 0.0, 1.0);
-    vec3 col = cloudLight(lit, 0.0, h);
+    vec3 col = cloudLight(lit, 0.0, (1.0 - h) * glow);
     sum += (1.0 - sum.a) * opacity * vec4(col, 1.0);
   }
   sum.rgb = mix(sum.rgb, horizon(dir) * sum.a, 1.0 - exp(-start * 0.00014));
@@ -166,51 +167,60 @@ vec3 vault(vec3 d, float pixel) {
   float y = max(d.y, 0.0);
   float facing = max(dot(d, sun), 0.0);
   float angle = length(d - sun);
-  vec3 blue = mix(vec3(0.086, 0.285, 0.69), vec3(0.022, 0.090, 0.31), sqrt(y));
-  blue *= 0.88 + 0.54 * facing * facing;
-  vec3 evening = mix(vec3(0.085, 0.165, 0.34), vec3(0.012, 0.037, 0.12), sqrt(y));
-  vec3 zenith = mix(vec3(0.004, 0.009, 0.026), mix(evening, blue, daylight), twilight);
-  vec3 sky = mix(zenith, horizon(d), exp(-y * (5.8 + warmth * 1.8)));
-  sky += warmth * vec3(0.58, 0.115, 0.038) * exp(-abs(y - 0.13) * 9.0) * (0.16 + facing * facing);
+  vec3 blue = mix(vec3(0.135, 0.225, 0.49), vec3(0.030, 0.108, 0.33), sqrt(y));
+  blue *= 1.0 + 0.26 * facing * facing;
+  vec3 evening = mix(vec3(0.086, 0.156, 0.31), vec3(0.014, 0.046, 0.14), sqrt(y));
+  vec3 midnight = mix(vec3(0.055, 0.105, 0.19), vec3(0.018, 0.042, 0.098), sqrt(y));
+  vec3 zenith = mix(midnight, mix(evening, blue, daylight), twilight);
+  vec3 sky = mix(zenith, horizon(d), exp(-y * mix(10.0, 24.0, daylight)));
+  float sunward = smoothstep(0.04, 0.98, dot(d.xz, sun.xz));
+  sky += warmth * sunward * vec3(0.54, 0.14, 0.04) * exp(-abs(y - 0.055) * 22.0);
   float radius = 0.0047;
   float edge = max(0.0002, pixel * 0.52);
-  float disk = 1.0 - smoothstep(radius - edge, radius + edge, angle);
-  float halo = 0.65 * exp(-angle * 4.7) + 4.0 * exp(-angle * 28.0);
-  sky += light * (halo + disk * 32.0) * disc * smoothstep(-0.009, 0.0, d.y);
+  float disk = (1.0 - smoothstep(radius - edge, radius + edge, angle)) * min(1.0, radius * radius / (edge * edge));
+  float halo = 0.24 * exp(-angle * 5.8) + 2.4 * exp(-angle * 28.0);
+  sky += light * (halo + disk * (reflection ? 8.0 : 32.0)) * disc * smoothstep(-0.009, 0.0, d.y);
 
-  vec2 q = 4.2 * d.xz / (0.52 + 0.85 * y);
-  float width = length(fwidth(q));
   if (broken || deck > 0.0) {
-    vec2 p = q + offset;
-    vec4 wind = noiseAt(p * 1.48, width * 1.48);
-    p += (wind.gb - 0.5) * 0.48;
-    vec2 toward = (sun.xz - d.xz * sun.y) * 0.15 - d.xz * 0.12;
+    // Compress the distant banks vertically, but keep the small billows round.
+    vec2 q = d.xz * (5.6 + 36.0 * exp(-3.6 * y));
+    vec2 detail = 68.0 * d.xz / (1.0 + y);
+    if (deck > 0.0) {
+      q = 4.2 * d.xz / (0.52 + 0.85 * y);
+      detail = q * 2.06;
+    }
+    float width = length(fwidth(q));
+    float scale = length(fwidth(detail));
+    float footprint = max(width, 0.5 * scale);
+    vec4 wind = noiseAt(q * 1.37 + offset, width * 1.37);
+    vec2 base = q + offset + (wind.gb - 0.5) * 0.54;
+    vec2 p = detail + offset * 2.4 + (wind.ar - 0.5) * 0.92;
+    vec2 tangent = sun.xz - d.xz * ((dot(d, sun) + sun.y) / (1.0 + y));
+    vec2 toward = tangent * 0.24 - d.xz * 0.14;
+    float mass = 0.42 * noiseAt(base, width).r;
+    float shadow = 0.42 * noiseAt(base + toward, width).r;
+    toward *= 1.65;
     const mat2 turn = mat2(1.68, 1.19, -1.19, 1.68);
-    float mass = 0.0;
-    float shadow = 0.0;
-    float weight = 0.46;
-    float scale = width;
-    for (int i = 0; i < 6; i++) {
+    float weight = 0.275;
+    for (int i = 0; i < 5; i++) {
       float a = noiseAt(p, scale).r;
       mass += weight * a;
-      if (i < 4) shadow += weight * noiseAt(p + toward, scale).r;
+      if (i < 3) shadow += weight * noiseAt(p + toward, scale).r;
       else shadow += weight * a;
       p = turn * p + vec2(23.4, 7.9);
       toward = turn * toward * 0.84;
       weight *= 0.55;
       scale *= 2.06;
     }
-    float feather = 0.046 + min(width, 0.14) * 0.32;
-    float cover = smoothstep(0.49 - feather, 0.49 + feather, mass);
-    float lit = clamp(0.43 + 4.9 * (mass - shadow) - 1.9 * (mass - 0.51) - 0.15 * y, 0.0, 1.0);
-    float rim = (1.0 - smoothstep(0.48, 0.60, shadow)) * (0.13 + pow(facing, 6.0));
-    vec3 cloud = cloudLight(lit, rim, lit);
-
-    vec2 silk = q * vec2(1.1, 4.6) + offset * 0.53 + wind.ar * 0.52;
-    float streak = noiseAt(silk, width * 4.6).g * 0.68 + noiseAt(silk * 3.1, width * 14.3).a * 0.32;
-    float veil = smoothstep(0.46, 0.85, streak) * 0.28;
-    sky = mix(sky, cloudLight(0.70, 0.0, 0.84), veil * smoothstep(0.0, 0.18, y));
-    sky = mix(sky, cloud, cover * (1.0 - exp(-y * 19.0)));
+    float threshold = 0.50 + 0.045 * (1.0 - twilight);
+    float feather = 0.022 + 0.14 * min(footprint, 0.85);
+    float cover = smoothstep(threshold - feather, threshold + feather, mass);
+    cover = mix(cover, 0.50 - 0.15 * (1.0 - twilight), smoothstep(0.55, 1.6, footprint));
+    float lit = smoothstep(-0.16, 0.16, mass - shadow + 0.066 - 0.55 * (mass - 0.5) - 0.05 * y);
+    float rim = (1.0 - smoothstep(0.43, 0.54, shadow)) * (1.0 - smoothstep(0.51, 0.64, mass));
+    rim *= mix(sunward * exp(-y * 5.0), 0.25 + 0.75 * facing, daylight);
+    vec3 cloud = cloudLight(lit, rim, (1.0 - lit) * exp(-y * 14.0));
+    sky = mix(sky, cloud, cover * smoothstep(0.0, 0.042, y));
     if (deck > 0.0) {
       float grey = (0.56 + 0.69 * sqrt(y)) * (1.15 - 0.30 * mass);
       vec3 roof = mix(cloudLight(0.12, 0.0, 0.12), vec3(0.94, 0.98, 1.04), daylight) * grey;
@@ -276,6 +286,7 @@ void main() {
       vec4 bank = mist(cameraPosition, d, 24000.0, pixel);
       colour = colour * (1.0 - bank.a) + bank.rgb;
     }
+    colour *= mix(vec3(1.0), vec3(0.67, 0.76, 0.90), daylight * (1.0 - deck));
     if (d.y < 0.24) colour = city(d, pixel, colour);
   }
   gl_FragColor = vec4(colour, 1.0);
@@ -453,7 +464,8 @@ export function createSky(renderer: WebGLRenderer, choice: SkyChoice = {}): Sky 
     HOUR.lamps.value = lamps === undefined ? 1 - smooth(-0.06, 0.045, elevation) : Number(lamps);
     HOUR.light.value.setRGB(1 - 0.58 * moon, 0.39 + 0.54 * day + 0.21 * moon, 0.145 + 0.67 * day + 0.855 * moon);
     sun.color.copy(HOUR.light.value);
-    sun.intensity = (3.45 * direct + 0.16 * moon * moon) * (overcast ? 0.035 : low ? 0.24 : weather === "clouds" ? 0.84 : 1);
+    const sunlight = 3.45 - 0.85 * day;
+    sun.intensity = (sunlight * direct + 0.16 * moon * moon) * (overcast ? 0.035 : low ? 0.24 : weather === "clouds" ? 0.84 : 1);
     aim(centre, radius);
     uniforms.daylight.value = day;
     uniforms.twilight.value = smooth(-0.206, -0.014, elevation);
