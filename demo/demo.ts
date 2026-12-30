@@ -65,12 +65,12 @@ function mood(): void {
   press("times", timeOf(hour));
   press("skies", weather);
   press("lamps", (asked.lamps ?? (hour >= 17.9 || hour < 6.5)) ? "on" : "off");
-  byId("alone").setAttribute("aria-pressed", String(asked.alone ?? false));
+  press("around", (asked.surroundings ?? true) ? "on" : "off");
   hourSlider.value = String(hour);
   const minutes = Math.round((hour % 1) * 60);
   byId("clock").textContent = `${Math.floor(hour) % 24}:${String(minutes).padStart(2, "0")}`;
   brightSlider.value = String(asked.brightness ?? 1);
-  turntable?.feel({ hour, lamps: asked.lamps, brightness: asked.brightness ?? 1, weather, alone: asked.alone });
+  turntable?.feel({ hour, lamps: asked.lamps, brightness: asked.brightness ?? 1, weather, surroundings: asked.surroundings ?? true });
 }
 const choice = (next: AddressMood): void => {
   asked = { ...asked, ...next };
@@ -90,7 +90,7 @@ onPress("times", (value) => {
 });
 onPress("skies", (value) => choice({ weather: value as NonNullable<AddressMood["weather"]> }));
 onPress("lamps", (value) => choice({ lamps: value === "on" }));
-byId("alone").addEventListener("click", () => choice({ alone: byId("alone").getAttribute("aria-pressed") !== "true" }));
+onPress("around", (value) => choice({ surroundings: value === "on" }));
 hourSlider.addEventListener("input", () => {
   delete asked.time;
   choice({ hour: Number(hourSlider.value) });

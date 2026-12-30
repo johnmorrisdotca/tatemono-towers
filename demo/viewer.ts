@@ -2,7 +2,7 @@
 // as the worker has it. Behind it is the sky asked for, photographed once that has arrived, and under it, unless it stands on its own, a square and a city.
 import * as THREE from "three";
 import { boundsOf, flatten, landmarkOf, type Mesh, meshOf } from "../src/index.ts";
-import { createPlace, createSky, groupOf, loadPhotoSky, type PhotoName, type PhotoSky, photoFor, type Place, type Weather } from "../src/three.ts";
+import { createPlace, createSky, groupOf, HOUR, loadPhotoSky, type PhotoName, type PhotoSky, photoFor, type Place, type Weather } from "../src/three.ts";
 import { gaps, quick } from "./gaps.ts";
 import { stage } from "./stage.ts";
 
@@ -22,8 +22,8 @@ export interface Mood {
   lamps: boolean | undefined;
   brightness: number;
   weather: Weather;
-  /** Without the square and the city. Unset, only towers and tall buildings get them. */
-  alone: boolean | undefined;
+  /** With what stands around it: a city, a square, sand, water. */
+  surroundings: boolean;
 }
 
 export interface Viewer {
@@ -34,9 +34,6 @@ export interface Viewer {
 
 // where the sun stands, turned from the front of the thing, in degrees
 const SUN = -43;
-// those that stand by the water
-const WATERSIDE = ["one-world-trade-center", "shanghai-tower", "international-commerce-centre", "cn-tower", "canton-tower", "statue-of-liberty", "golden-gate-bridge"];
-
 const FOV = 30;
 // a person's eye, in metres, and the tilt at which the camera has left the street and looks at the middle of the thing
 const EYE = 2;
@@ -76,7 +73,7 @@ function made(mesh: Mesh, detail: Built["detail"], id: string): Built {
 export function viewer(canvas: HTMLCanvasElement): Viewer {
   const set = stage(canvas, { shadows: 2048, plain: true });
   set.scene.remove(set.sun, set.sun.target);
-  let mood: Mood = { hour: 10, lamps: undefined, brightness: 1, weather: "clouds", alone: undefined };
+  let mood: Mood = { hour: 10, lamps: undefined, brightness: 1, weather: "clouds", surroundings: true };
   const sky = createSky(set.renderer, { sunAzimuth: SUN, weather: mood.weather, hour: mood.hour });
   set.scene.add(sky.dome, sky.sun, sky.sun.target);
   set.scene.environment = sky.environment;
@@ -93,6 +90,7 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
   // the dark in corners is added when the picture has stood still a moment, and never where it would be slow
   const corners = quick(set.renderer) ? gaps(set.scene) : undefined;
   let still = 0;
+  const stillness = window.matchMedia("(prefers-reduced-motion: reduce)");
   // nothing is drawn while the picture is scrolled out of sight
   let seen = true;
 
@@ -143,6 +141,8 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
     ground();
     place?.clearFor(camera.position);
     sky.aim(centre, Math.max(size.x, size.y, size.z) * 0.6);
+    // the warning lamps blink slowly while the picture is being drawn anyway, and burn steadily when it rests
+    HOUR.blink.value = stillness.matches || performance.now() % 2400 < 1700 ? 1 : 0;
     set.renderer.render(set.scene, camera);
     // low cloud hangs in front of the thing as well as behind it, so it cannot wait for the picture to stand still
     if (mood.weather === "low" && corners) sky.air(set.renderer, camera, corners.draw(set.renderer, camera, Math.max(2, half * 0.02)));
@@ -153,6 +153,7 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
       still = window.setTimeout(() => {
         set.renderer.setPixelRatio(fineness(width, height));
         set.renderer.setSize(width, height, false);
+        HOUR.blink.value = 1;
         set.renderer.render(set.scene, camera);
         if (corners) sky.air(set.renderer, camera, corners.draw(set.renderer, camera, Math.max(2, half * 0.02)));
         canvas.dataset.still = "";
@@ -179,15 +180,14 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
   };
   const ground = (): void => {
     const { id, size } = shown!;
-    const tags = landmarkOf(id).tags;
-    const wanted = !(mood.alone ?? !(tags.includes("skyscraper") || tags.includes("tower")));
+    const wanted = mood.surroundings;
     if (place && (!wanted || place.id !== id)) {
       set.scene.remove(place.object);
       place.dispose();
       place = undefined;
     }
     if (place || !wanted) return;
-    place = Object.assign(createPlace({ clear: Math.max(size.x, size.z) / 2, height: size.y, water: WATERSIDE.includes(id) }), { id });
+    place = Object.assign(createPlace({ clear: Math.max(size.x, size.z) / 2, height: size.y, surroundings: landmarkOf(id).setting?.surroundings ?? "city" }), { id });
     set.scene.add(place.object);
   };
   const ask = (): void => {

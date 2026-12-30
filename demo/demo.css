@@ -28,7 +28,13 @@
 .slide { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 150px; }
 .slide input { flex: 1; min-width: 0; }
 #clock { min-width: 3.2em; font-variant-numeric: tabular-nums; }
-#alone[aria-pressed="true"] { border-color: var(--on); box-shadow: inset 0 0 0 2px var(--on); }
+.light-pair { display: flex; align-items: center; gap: 10px; margin-left: 14px; }
+/* The sliders as the family draws them. */
+.light input[type="range"] { -webkit-appearance: none; appearance: none; height: 30px; margin: 0; background: transparent; cursor: pointer; }
+.light input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--rule); }
+.light input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--rule); }
+.light input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: var(--on); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--ink); }
+.light input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--on); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--ink); }
 .tools .fam-fine { margin: 0; }
 #sides { flex-wrap: wrap; align-self: flex-start; }
 
@@ -83,6 +89,7 @@ pre code { font-size: inherit; background: none; padding: 0; }
   .light { grid-template-columns: auto minmax(0, 1fr); }
   .light .named-by-choices { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .named-by-choices + .light-row { grid-column: 1 / -1; }
+  .light-pair { margin-left: 0; }
   #times, #skies { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
   #times button, #skies button { padding-inline: 2px; font-size: .8rem; line-height: 1.15; }
 }

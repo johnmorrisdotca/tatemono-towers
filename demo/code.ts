@@ -43,7 +43,7 @@ export interface AddressMood {
   lamps?: boolean;
   brightness?: number;
   weather?: (typeof WEATHER_NAMES)[number];
-  alone?: boolean;
+  surroundings?: boolean;
 }
 
 export function readMood(search: string): AddressMood {
@@ -63,8 +63,8 @@ export function readMood(search: string): AddressMood {
   if (lights === "on" || lights === "off") mood.lamps = lights === "on";
   const sky = query.get("sky") as (typeof WEATHER_NAMES)[number];
   if (WEATHER_NAMES.includes(sky)) mood.weather = sky;
-  const alone = query.get("alone");
-  if (alone === "1" || alone === "0") mood.alone = alone === "1";
+  const around = query.get("surroundings");
+  if (around === "on" || around === "off") mood.surroundings = around === "on";
   return mood;
 }
 
@@ -75,7 +75,7 @@ export function writeMood(query: URLSearchParams, mood: AddressMood): void {
     ["lights", mood.lamps === undefined ? undefined : mood.lamps ? "on" : "off"],
     ["brightness", mood.brightness === 1 ? undefined : mood.brightness],
     ["sky", mood.weather],
-    ["alone", mood.alone === undefined ? undefined : mood.alone ? "1" : "0"],
+    ["surroundings", mood.surroundings === undefined ? undefined : mood.surroundings ? "on" : "off"],
   ];
   for (const [key, value] of values)
     if (value === undefined) query.delete(key);
