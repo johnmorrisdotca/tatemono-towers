@@ -288,6 +288,18 @@ The place of each landmark (`at`) is from its page on [Wikipedia](https://www.wi
 
 **柳京ホテル。** [Timur at Danish Wikipedia](https://commons.wikimedia.org/wiki/File:Ryugyong_hotel_01.jpg)（パブリックドメイン）、[Joseph Ferris III](https://commons.wikimedia.org/wiki/File:Ryugyong_Hotel_-_August_27,_2011_(Cropped).jpg)（CC BY 2.0）、[John Pavelka from Austin, TX, USA](https://commons.wikimedia.org/wiki/File:Ryugyong_Hotel_-_29_april_2010.jpg)（CC BY 2.0）、[Mark Scott Johnson from Sydney, Australia](https://commons.wikimedia.org/wiki/File:2008_-_Top_of_the_Ryugyong_Hotel,_Pyongyang_(filter_enhanced).jpg)（CC BY 2.0）、[Martin Cígler](https://commons.wikimedia.org/wiki/File:Pr%C3%A1zdn%C3%A9_slnice_a_rozestav%C4%9Bn%C3%BD_hotel_Ryugyong_-_panoramio.jpg)（CC BY-SA 3.0）、[Laika ac from USA](https://commons.wikimedia.org/wiki/File:Laika_ac_Ryugyong_Hotel_(12144946124).jpg)（CC BY-SA 2.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Ryugyong_Hotel)によります。
 
+**Kuwait Towers.** Traced from photographs by [Mikael Lindmark](https://commons.wikimedia.org/wiki/File:Kuwait_towers.jpg) (CC BY-SA 2.5 se), [Evan Hemingway](https://commons.wikimedia.org/wiki/File:Aqua_Park_near_Kuwait_Towers.jpg) (CC BY-SA 4.0), [Los viajeros 77](https://commons.wikimedia.org/wiki/File:Kuwait_towers_observatory_1.jpg) (CC BY-SA 4.0), [Zairon](https://commons.wikimedia.org/wiki/File:Kuwait_City_Kuwait_Towers_Panoramic_View_1.jpg) (CC BY 4.0), [Ahmed Al Baqami](https://commons.wikimedia.org/wiki/File:Remote_view_of_night_in_Kuwait_City.jpg) (CC BY 2.0). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/Kuwait_Towers)'s. 
+
+**クウェート・タワー。** [Mikael Lindmark](https://commons.wikimedia.org/wiki/File:Kuwait_towers.jpg)（CC BY-SA 2.5 se）、[Evan Hemingway](https://commons.wikimedia.org/wiki/File:Aqua_Park_near_Kuwait_Towers.jpg)（CC BY-SA 4.0）、[Los viajeros 77](https://commons.wikimedia.org/wiki/File:Kuwait_towers_observatory_1.jpg)（CC BY-SA 4.0）、[Zairon](https://commons.wikimedia.org/wiki/File:Kuwait_City_Kuwait_Towers_Panoramic_View_1.jpg)（CC BY 4.0）、[Ahmed Al Baqami](https://commons.wikimedia.org/wiki/File:Remote_view_of_night_in_Kuwait_City.jpg)（CC BY 2.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Kuwait_Towers)によります。
+
+**Emerald City.** Our own model from written descriptions, not connected with or approved by the owners of the work.
+
+**エメラルドの都。** 文章による説明だけをもとに独自に作ったモデルです。作品の権利者とは関係がなく、承認も受けていません。
+
+**Tatlin's Tower.** Traced from photographs by [an unknown photographer](https://commons.wikimedia.org/wiki/File:Tatlin%27s_Tower_maket_1919_year.jpg) (Public domain), [TobyJ](https://commons.wikimedia.org/wiki/File:Model_of_Tatlin_Tower,_Royal_Academy,_London,_27_Feb_2012.jpg) (CC BY-SA 3.0). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/Tatlin's_Tower)'s. 
+
+**タトリンの塔。** [撮影者不明の写真](https://commons.wikimedia.org/wiki/File:Tatlin%27s_Tower_maket_1919_year.jpg)（パブリックドメイン）、[TobyJ](https://commons.wikimedia.org/wiki/File:Model_of_Tatlin_Tower,_Royal_Academy,_London,_27_Feb_2012.jpg)（CC BY-SA 3.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Tatlin's_Tower)によります。
+
 ## Also looked at / ほかに参考にした写真
 
 These photographs, on Wikimedia Commons, were looked at to judge how each thing looks. Nothing was traced or measured from them.

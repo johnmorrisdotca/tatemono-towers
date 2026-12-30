@@ -530,6 +530,13 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   ryugyongHotelBlue: GLASS,
   ryugyongHotelSky: GLASS,
   ryugyongHotelShade: GLASS,
+  tatlinsTowerGlass: GLASS,
+  tatlinsTowerSkyGlass: GLASS,
+  tatlinsTowerSmokeGlass: GLASS,
+  emeraldCityGlass: GLASS,
+  emeraldCitySkyGlass: GLASS,
+  kuwaitTowersGlass: GLASS,
+  kuwaitTowersSkyGlass: GLASS,
 };
 
 export function hasWindows(name: string): boolean {
