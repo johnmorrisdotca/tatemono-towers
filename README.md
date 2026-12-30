@@ -108,6 +108,7 @@ In a page, without a build:
 | `saint-basils-cathedral` | 65 m | Saint Basil's Cathedral | 聖ワシリイ大聖堂 |
 | `hagia-sophia` | 60 m | Hagia Sophia | アヤソフィア |
 | `leaning-tower-of-pisa` | 56.67 m | Leaning Tower of Pisa | ピサの斜塔 |
+| `parthenon` | 56 m | Parthenon | パルテノン神殿 |
 | `colosseum` | 48 m | Colosseum | コロッセオ |
 | `ten-storey-building` | 30 m | Ten-storey building | 10階建てのビル |
 | `el-castillo` | 30 m | El Castillo | エル・カスティーヨ |
