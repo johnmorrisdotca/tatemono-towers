@@ -217,5 +217,6 @@ export const guangzhouCtfFinanceCentre: Landmark = {
     },
   },
   tags: ["skyscraper", "glass", "asia"],
+  setting: { surroundings: "city", light: "crown", lamp: "#dfe8ff" },
   build,
 };

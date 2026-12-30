@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { Matrix4, Mesh, type MeshStandardMaterial, PerspectiveCamera, Scene, Texture, Vector3, type WebGLProgramParametersWithUniforms, type WebGLRenderer, InstancedMesh } from "three";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readMood, writeMood } from "../demo/code.ts";
-import { meshOf } from "../src/index.ts";
-import { createPlace, createSky, HOUR, HOURS, loadPhotoSky, NIGHT_LIGHTS, objectOf, PHOTO_SKIES, photoFor, readHdr, TIMES, warningLamps, WEATHERS } from "../src/three.ts";
+import { LANDMARKS, meshOf } from "../src/index.ts";
+import { createPlace, createSky, HOUR, HOURS, loadPhotoSky, objectOf, PHOTO_SKIES, photoFor, readHdr, TIMES, warningLamps, WEATHERS } from "../src/three.ts";
 
 // the two things of a sky that need a graphics chip stand in for themselves
 vi.mock("three", async (original) => {
@@ -125,16 +125,20 @@ describe("the place", () => {
 
 describe("after dark", () => {
   it("gives tall towers warning lamps, and the lit ones their crowns", () => {
-    for (const id of Object.keys(NIGHT_LIGHTS)) {
+    for (const id of ["one-world-trade-center", "shanghai-tower"]) {
       const lamps = warningLamps(meshOf(id, "full"), id)!;
       expect(lamps.geometry.getAttribute("position").count).toBeGreaterThan(0);
       expect(compiled(lamps.material as unknown as MeshStandardMaterial)).toContain("lampsOn");
       const crowned = objectOf(id, "light").children.filter((child) => child instanceof Mesh).map((child) => compiled((child as Mesh).material as MeshStandardMaterial));
       expect(crowned.every((shader) => shader.includes("crownFrom"))).toBe(true);
     }
+    // every landmark says what stands around it and how it is lit, and its materials build that way
+    for (const { id, setting } of LANDMARKS) {
+      expect(setting?.lamp, id).toMatch(/^#[0-9a-f]{6}$/);
+      for (const child of objectOf(id, "light").children) if (child instanceof Mesh) compiled(child.material as MeshStandardMaterial);
+    }
     expect(warningLamps(meshOf("ten-storey-building", "light"), "ten-storey-building")).toBeUndefined();
     expect(warningLamps(meshOf("golden-gate-bridge", "light"), "golden-gate-bridge")).toBeUndefined();
-    for (const id of ["merdeka-118", "space-needle", "great-pyramid"]) for (const child of objectOf(id, "light").children) if (child instanceof Mesh) compiled(child.material as MeshStandardMaterial);
   });
 });
 

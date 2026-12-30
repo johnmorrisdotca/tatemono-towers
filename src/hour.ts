@@ -24,4 +24,6 @@ export const HOUR = {
   night: { value: 0 },
   /** Whether the lamps are on: 0 off, 1 on. Lit rooms, crowns and warning lamps go by this, and may be on by day. */
   lamps: { value: 0 },
+  /** Whether warning lamps are in the lit half of their blink: 1 always, unless something that is drawing anyway says otherwise. */
+  blink: { value: 1 },
 };

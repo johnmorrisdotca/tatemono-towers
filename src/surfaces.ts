@@ -1,6 +1,7 @@
 // Weathering and joints on solid surfaces, and the reflection and rooms seen together in a sheet of glass.
-import { type MeshStandardMaterial, Vector3 } from "three";
+import { Color, type MeshStandardMaterial } from "three";
 import { HOUR } from "./hour.ts";
+import type { Setting } from "./types.ts";
 
 const VARYINGS = `
 varying vec3 vAt;
@@ -494,12 +495,35 @@ const CROWN = `
 {
   float storey = vAt.y / 4.2;
   float line = mix(smoothstep(0.12, 0.3, abs(fract(storey) - 0.5)), 0.6, clamp(fwidth(storey) * 3.0 - 0.3, 0.0, 1.0));
-  outgoingLight += glassLamps * crownColour * step(crownFrom, vAt.y) * (0.4 + line);
+  outgoingLight += lampsOn * crownColour * step(crownFrom, vAt.y) * (0.4 + line);
+}`;
+const OWN_UNIFORMS = "\nuniform float lampsOn;\nuniform float lampNight;\nuniform vec3 lampColour;\nuniform float lampReach;";
+
+// stone lit from below: brightest at its foot, still there at the top, weaker on what faces the sky, in the uneven pools lamps throw
+const FLOOD = `
+{
+  vec3 face = normalize(normal * mat3(viewMatrix));
+  float rise = 0.3 + 0.7 * exp(-max(vAt.y, 0.0) / lampReach);
+  float pools = 0.7 + 0.6 * fine(vAt * 0.09);
+  outgoingLight += lampsOn * smoothstep(0.2, 0.8, lampNight) * diffuseColor.rgb * lampColour * rise * pools * (1.0 - 0.7 * max(face.y, 0.0)) * 1.15;
 }`;
 
-/** Gives a material the detail its name calls for, if any. `top` is the height of the highest floor, in metres above the ground: glass higher than it has no rooms behind it. */
-export function dress(material: MeshStandardMaterial, name: string, top = 1e6, crown?: { from: number; colour: readonly [number, number, number] }): void {
-  const surface = SURFACES[name] ?? (name.startsWith("far") ? FAR : crown ? {} : undefined);
+// an open frame with lamps all through it glows of itself, whatever it is painted
+const LATTICE = `
+{
+  float depth = sqrt(dot(diffuseColor.rgb, vec3(0.21, 0.72, 0.07)));
+  float pools = 0.65 + 0.7 * fine(vAt * 0.12);
+  float rise = 0.72 + 0.28 * exp(-max(vAt.y, 0.0) / lampReach);
+  outgoingLight += lampsOn * smoothstep(0.2, 0.8, lampNight) * lampColour * (0.16 + 0.55 * depth) * rise * pools;
+}`;
+
+/**
+ * Gives a material the detail its name calls for, if any. `top` is the height of the highest floor, in metres above the ground: glass higher than it
+ * has no rooms behind it. `own` is how the landmark the material belongs to is lit after dark, and how tall it is.
+ */
+export function dress(material: MeshStandardMaterial, name: string, top = 1e6, own?: { setting: Setting; height: number }): void {
+  const light = own?.setting.light ?? "offices";
+  const surface = SURFACES[name] ?? (name.startsWith("far") ? FAR : light === "offices" ? undefined : {});
   if (!surface) return;
   material.onBeforeCompile = (shader) => {
     const base = surface.windows ? "flat varying vec3 vBase;" : "";
@@ -507,26 +531,40 @@ export function dress(material: MeshStandardMaterial, name: string, top = 1e6, c
     shader.vertexShader = shader.vertexShader.replace("#include <common>", `#include <common>\n${VARYINGS}${base}`).replace("#include <begin_vertex>", place);
     if (surface.windows) {
       shader.uniforms.glassNight = HOUR.night;
-      shader.uniforms.glassLamps = HOUR.lamps;
+      // nobody works late in a floodlit monument
+      shader.uniforms.glassLamps = light === "flood" ? { value: 0 } : HOUR.lamps;
       shader.uniforms.glassSun = HOUR.sun;
       shader.uniforms.glassLight = HOUR.light;
       shader.uniforms.glassTop = { value: top };
     }
     if (surface.lit) shader.uniforms.glassLamps = HOUR.lamps;
-    const own = !surface.windows && (surface.lit || crown) ? "uniform float glassLamps;" : "";
-    if (crown) {
-      shader.uniforms.glassLamps = HOUR.lamps;
-      shader.uniforms.crownFrom = { value: crown.from };
-      shader.uniforms.crownColour = { value: new Vector3(...crown.colour) };
+    let added = "";
+    let shine = surface.lit ? `\noutgoingLight += glassLamps * ${surface.lit};` : "";
+    if (own && light !== "offices") {
+      shader.uniforms.lampsOn = HOUR.lamps;
+      shader.uniforms.lampNight = HOUR.night;
+      const colour = new Color(own.setting.lamp);
+      if (light === "crown") {
+        shader.uniforms.crownFrom = { value: own.setting.from ?? own.height * 0.9 };
+        shader.uniforms.crownColour = { value: colour.multiplyScalar(0.38) };
+        added = "\nuniform float lampsOn;" + CROWN_UNIFORMS;
+        shine += CROWN;
+      } else {
+        shader.uniforms.lampColour = { value: colour };
+        shader.uniforms.lampReach = { value: Math.max(12, own.height * 0.4) };
+        added = OWN_UNIFORMS;
+        shine += light === "flood" ? FLOOD : LATTICE;
+      }
     }
-    let fragment = shader.fragmentShader.replace("#include <common>", `#include <common>\n${VARYINGS}${NOISE}${surface.windows ? WINDOWS : own}${crown ? CROWN_UNIFORMS : ""}`);
+    const lit = !surface.windows && surface.lit ? "uniform float glassLamps;" : "";
+    let fragment = shader.fragmentShader.replace("#include <common>", `#include <common>\n${VARYINGS}${NOISE}${surface.windows ? WINDOWS : lit}${added}`);
     if (surface.colour) fragment = fragment.replace("#include <color_fragment>", `#include <color_fragment>\n${surface.colour}`);
     if (surface.rough) fragment = fragment.replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\n${surface.rough}`);
     if (surface.lean) fragment = fragment.replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${surface.lean}`);
     if (surface.glow) fragment = fragment.replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\n${surface.glow}`);
-    const last = (surface.last ?? "") + (surface.lit ? `\noutgoingLight += glassLamps * ${surface.lit};` : "") + (crown ? CROWN : "");
+    const last = (surface.last ?? "") + shine;
     if (last) fragment = fragment.replace("#include <opaque_fragment>", `${last}\n#include <opaque_fragment>`);
     shader.fragmentShader = fragment;
   };
-  material.customProgramCacheKey = () => (crown ? `${name}+crown` : name);
+  material.customProgramCacheKey = () => (light === "offices" ? name : `${name}+${light}`);
 }

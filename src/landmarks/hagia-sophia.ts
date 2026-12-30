@@ -708,5 +708,6 @@ export const hagiaSophia: Landmark = {
     },
   },
   tags: ["monument", "mosque", "church", "turkey"],
+  setting: { surroundings: "plaza", light: "flood", lamp: "#ffb866" },
   build,
 };

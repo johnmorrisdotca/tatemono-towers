@@ -250,5 +250,6 @@ export const merdeka118: Landmark = {
     basedOn: { en: "The facets, zone levels, crown and spire from photographs, scaled to the published heights", ja: "切子状の面、区画の高さ、最上部、尖塔は写真から取り、公表されている高さに合わせています" },
   },
   tags: ["skyscraper", "glass", "asia"],
+  setting: { surroundings: "city", light: "offices", lamp: "#dfe8ff" },
   build,
 };

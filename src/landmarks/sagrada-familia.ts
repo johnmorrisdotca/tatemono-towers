@@ -939,5 +939,6 @@ export const sagradaFamilia: Landmark = {
     },
   },
   tags: ["monument", "church", "gaudi", "spain"],
+  setting: { surroundings: "city", light: "flood", lamp: "#ffb866" },
   build,
 };

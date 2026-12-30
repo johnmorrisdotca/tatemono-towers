@@ -961,5 +961,6 @@ export const colosseum: Landmark = {
     },
   },
   tags: ["monument", "arena", "roman", "italy"],
+  setting: { surroundings: "plaza", light: "flood", lamp: "#ffb866" },
   build,
 };
