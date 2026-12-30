@@ -313,7 +313,7 @@ export const wuhanGreenlandCenter: Landmark = {
     },
     basedOn: {
       en: "The outline, the three corner columns, the floor ledges, the open floors and the top from photographs, scaled to the published height and the mapped footprint; the foot is our reading, as no photograph used shows it clear of the trees",
-      ja: "輪郭、3本の角の柱、各階の張り出し、開放された階、最上部は写真から取り、公表されている高さと地図上の建物の大きさに合わせています。足元は、使った写真では木に隠れて見えないため、推定で作っています",
+      ja: "輪郭、3本の角の柱、各階の張り出し、壁のない階、最上部は写真から取り、公表されている高さと地図上の建物の大きさに合わせています。足元は、使った写真では木に隠れて見えないため、推定で作っています",
     },
   },
   tags: ["skyscraper", "glass", "asia"],

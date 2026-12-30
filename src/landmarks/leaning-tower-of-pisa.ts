@@ -286,7 +286,7 @@ export const leaningTowerOfPisa: Landmark = {
     },
     basedOn: {
       en: "The tower as it has stood since it was steadied: tipped 3.97 degrees, with its ground arcade, six galleries and bell chamber",
-      ja: "傾きを抑える工事の後の姿。3.97度傾き、1階の盲アーチ、6層の回廊、鐘楼を備えています",
+      ja: "傾きを抑える工事の後の姿。3.97度傾き、1階の飾りアーチ、6層の回廊、鐘楼を備えています",
     },
   },
   tags: ["tower", "pisa", "italy"],
