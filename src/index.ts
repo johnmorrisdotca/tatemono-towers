@@ -5,6 +5,7 @@ import { cnTower } from "./landmarks/cn-tower.ts";
 import { greatPyramid } from "./landmarks/great-pyramid.ts";
 import { leaningTowerOfPisa } from "./landmarks/leaning-tower-of-pisa.ts";
 import { washingtonMonument } from "./landmarks/washington-monument.ts";
+import { tianjinCtfFinanceCentre } from "./landmarks/tianjin-ctf-finance-centre.ts";
 import { eiffel } from "./landmarks/eiffel.ts";
 import { elizabethTower } from "./landmarks/elizabeth-tower.ts";
 import { guangzhouCtfFinanceCentre } from "./landmarks/guangzhou-ctf-finance-centre.ts";
@@ -47,7 +48,7 @@ export { type Angle, drawMesh, type Drawing, type Placing, type ViewName, VIEWS 
  * for (const one of LANDMARKS) console.log(one.id, one.height);
  * ```
  */
-export const LANDMARKS: readonly Landmark[] = [tenStorey, washingtonMonument, leaningTowerOfPisa, greatPyramid, liberty, elizabethTower, eiffel, tokyoTower, burjKhalifa, cnTower, tokyoSkytree, willisTower, oneWorldTradeCenter, empireStateBuilding, taipei101, petronasTowers, orientalPearlTower, shanghaiWorldFinancialCenter, makkahClockRoyalTower, cantonTower, shanghaiTower, merdeka118, lotteWorldTower, pingAnFinanceCenter, ostankinoTower, lakhtaCenter, citicTower, guangzhouCtfFinanceCentre].sort((a, b) => a.height - b.height);
+export const LANDMARKS: readonly Landmark[] = [tenStorey, tianjinCtfFinanceCentre, washingtonMonument, leaningTowerOfPisa, greatPyramid, liberty, elizabethTower, eiffel, tokyoTower, burjKhalifa, cnTower, tokyoSkytree, willisTower, oneWorldTradeCenter, empireStateBuilding, taipei101, petronasTowers, orientalPearlTower, shanghaiWorldFinancialCenter, makkahClockRoyalTower, cantonTower, shanghaiTower, merdeka118, lotteWorldTower, pingAnFinanceCenter, ostankinoTower, lakhtaCenter, citicTower, guangzhouCtfFinanceCentre].sort((a, b) => a.height - b.height);
 
 /**
  * A 1.8 m person to stand beside them for scale: not a landmark, but built and drawn the same way.
