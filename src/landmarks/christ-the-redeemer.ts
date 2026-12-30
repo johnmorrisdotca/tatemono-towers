@@ -63,15 +63,15 @@ function pedestal(out: Builder, full: boolean): void {
     const length = Math.hypot(bx - x, bz - z);
     const dx = (bx - x) / length;
     const dz = (bz - z) / length;
-    const count = i % 2 ? 3 : 7;
+    const count = i % 2 ? 2 : 4;
     const pitch = length / count;
-    for (let j = 0; j < 9; j++) {
+    for (let j = 0; j < 5; j++) {
       const shift = j % 2 ? 0.5 : 0;
       for (let k = 0; k < count + shift; k++) {
         const l = Math.max(0, (k - shift) * pitch) + 0.007;
         const r = Math.min(length, (k + 1 - shift) * pitch) - 0.007;
-        out.block(granite, [x + dx * l, 0.645 + j * 0.75, z + dz * l],
-          [dx * (r - l), 0, dz * (r - l)], [0, 0.737, 0], [-dz * 0.017, 0, dx * 0.017],
+        out.block(granite, [x + dx * l, 0.645 + j * 1.35, z + dz * l],
+          [dx * (r - l), 0, dz * (r - l)], [0, 1.338, 0], [-dz * 0.017, 0, dx * 0.017],
           0.99 + 0.034 * sin(24 * j + 13 * i + 4 * k));
       }
     }
@@ -127,7 +127,7 @@ function tunic(out: Builder, full: boolean): void {
 const fold = (d: number, w: number): number => 0.109 * bell(d - 1.24 * w, 1.68 * w) - 0.088 * bell(d, 0.68 * w);
 
 function mantle(out: Builder, full: boolean): void {
-  const n = full ? 160 : 20;
+  const n = full ? 180 : 20;
   const levels = full ? 60 : 4;
   const rows: Vec3[][] = [];
   const row = (t: number, over: number, lip: number, height?: number): Vec3[] => points(n, j => {
@@ -137,7 +137,7 @@ function mantle(out: Builder, full: boolean): void {
     const outer = -0.43 + 0.82 * d + 0.89 * d * d;
     const a = !full ? turn * j / n : j <= 36 ? mix(-PI / 2, inner, j / 36)
       : j <= 72 ? mix(inner, outer, (j - 36) / 36)
-      : j <= 108 ? mix(outer, PI / 2, (j - 72) / 36) : PI / 2 + PI * (j - 108) / 52;
+      : j <= 108 ? mix(outer, PI / 2, (j - 72) / 36) : PI / 2 + PI * (j - 108) / (n - 108);
     const bottom = hem(a);
     const arch = 1.28 * ease(0.48, -0.51, a) * ease(-1.49, -0.65, a);
     const front = 28 - 12 * d + (bottom - 16) * ease(0.44, 1, d)
@@ -157,10 +157,17 @@ function mantle(out: Builder, full: boolean): void {
         + tuck * (0.71 * fold(waist - 2.2, 0.34) + 0.53 * fold(waist - 1.4, 0.3)
           + 0.4 * fold(waist - 0.6, 0.29)) * ease(28, 27.5, y)
         + 0.079 * bell(x + 2.8, 0.48) * fall);
-      const back = x - 2.83 + 0.17 * (y - 19) + 0.013 * (y - 19) ** 2;
+      // Seen from behind, positive x is on the left. The folds spread as
+      // they cross the back from the high shoulder to the opposite hip.
+      const drop = 33.9 - y;
+      const spread = 0.67 + 0.064 * drop;
+      const sweep = x + 1.24 - 0.94 * drop + 0.023 * drop ** 2;
       const edge = y - bottom;
-      relief += b * (fold(edge - 0.94, 0.63) + 0.55 * fold(edge - 2.53, 0.81)
-        + fold(back, 0.86) * ease(19, 27, y) + fold(back + 1.28, 0.72) * ease(25, 30, y));
+      const band = 1.24 * fold(sweep, 0.45) + 1.16 * fold(sweep + spread, 0.44)
+        + 1.21 * fold(sweep + 2.08 * spread, 0.5) + 1.08 * fold(sweep + 3.34 * spread, 0.57)
+        + fold(sweep + 4.8 * spread, 0.64);
+      relief += b * (ease(0, 0.9, edge) * ease(18, 24, y) * (0.095 + band)
+        + 1.08 * fold(edge - 1.17, 0.56) + 0.68 * fold(edge - 2.87, 0.8));
       relief *= ease(34, 32, y);
     }
     const rim = 0.12 * ease(1.15, 0, y - bottom);
@@ -169,7 +176,7 @@ function mantle(out: Builder, full: boolean): void {
   rows.push(row(0, -0.63, 0.08), row(0, 0.02, 0));
   if (full) rows.push(row(0, 0.04, 0.08));
   for (let i = 1; i <= levels; i++) rows.push(row(i / levels, 0, 0));
-  const upper = full ? 20 : 5;
+  const upper = full ? 28 : 5;
   for (let i = 1; i <= upper; i++) rows.push(row(1, 0, 0, 28 + 6.52 * i / upper));
   out.skin(stone, rows);
   end(out, rows.at(-1)!, [0, 34.53, 0.12]);
@@ -212,29 +219,46 @@ function collar(out: Builder, full: boolean): void {
 }
 
 function stole(out: Builder, full: boolean): void {
-  const n = full ? 36 : 6;
-  const h = full ? 28 : 5;
+  const n = full ? 32 : 6;
+  const h = full ? 38 : 5;
   const rows: Vec3[][] = [];
   for (let i = 0; i <= h; i++) {
     const t = i / h;
     const front = points(n + 1, j => {
       const u = j / n;
-      const y = mix(17.08 - 0.31 * sin(PI * u) - 0.08 * sin(3 * PI * u), 34.37 - 0.86 * u, t);
-      const shoulder = ease(30, 34.4, y);
-      const x = 1.56 + 2.19 * u + 0.09 * sin(PI * t) - shoulder * (0.24 + 0.13 * u);
-      const z = 2.3 - 0.23 * u - 0.83 * u ** 3 - (1.51 - 0.49 * u) * shoulder
-        + 0.16 * bell(y - 28.5, 2.75) + 0.08 * cos(turn * (u - 0.22))
-        + 0.047 * bell(u - 0.12, 0.072) - 0.041 * bell(u - 0.052, 0.04) - 0.074 * bell(u - 0.72, 0.086);
-      return [x, y, z];
+      const bottom = 17.08 - 0.31 * sin(PI * u) - 0.08 * sin(3 * PI * u);
+      const y = mix(bottom, 34.32 - 0.82 * u, t);
+      const [width, depth, power, centre] = section(torso, y);
+      const shoulder = ease(30, 34.3, y);
+      const join = ease(0.92, 1, t);
+      const inner = 1.5 + 0.085 * sin(PI * t) - 0.32 * shoulder;
+      const s = mix(inner / width, 0.985, u);
+      const surface = centre + depth * (1 - s ** power) ** (1 / power);
+      const across = u + 0.044 * sin(5.1 * t + 2 * u) * sin(PI * u);
+      const flutes = 0.063 * cos(turn * (across - 0.27))
+        - 0.074 * bell(across - 0.19, 0.057) - 0.067 * bell(across - 0.69, 0.081)
+        + 0.043 * bell(across - 0.83, 0.084);
+      const roll = 0.085 * bell(u - 0.071, 0.058) - 0.108 * bell(u, 0.035);
+      const overlap = 0.325 * bell(y - 29.24, 1.95) * ease(0.66, 0, u);
+      const lift = 0.19 + flutes + roll + overlap;
+      const x = s * width + (0.105 - 0.23 * join) * u ** 3;
+      return [x, y, surface + mix(lift, -0.14, join)];
     });
-    const back = [...front].reverse().map(([x, y, z]): Vec3 => [x - 0.23, y + 0.04 - 0.48 * t ** 8, z - 1.16]);
-    rows.push([...front, ...back]);
+    const back = [...front].reverse().map(([x, y, z], j): Vec3 => {
+      const u = 1 - j / n;
+      return [x - 0.17 * u ** 2, y + 0.046 - 0.39 * t ** 8, z - 0.39 - 0.28 * bell(y - 29, 2)];
+    });
+    const [x, y, z] = front[0]!;
+    const inside = back[n]![2];
+    rows.push([...front, ...back, [x - 0.061, y, mix(inside, z, 0.6)], [x - 0.046, y, z - 0.045]]);
   }
   out.skin(stone, rows);
   for (const i of [0, h]) {
     const row = rows[i]!;
-    const back = row.slice(n + 1).reverse();
+    const back = row.slice(n + 1, 2 * n + 2).reverse();
     out.skin(stone, [row.slice(0, n + 1), back], { closed: false, flip: i === 0 });
+    out.skin(stone, [[back[0]!, row[0]!], [row[2 * n + 2]!, row[2 * n + 3]!]],
+      { closed: false, flip: i !== 0 });
   }
 }
 
@@ -290,7 +314,9 @@ function sleeve(out: Builder, side: number, full: boolean): void {
       const relief = full ? (fold(first - t, 0.052) * ease(1, 0.72, q)
         + 0.91 * fold(second - t, 0.059) * ease(0.88, 0.56, q)
         + 0.86 * fold(third - t, 0.066) * ease(0.72, 0.41, q)) * ease(1, 0.88, t) : 0;
-      return [side * r, y, z + scale * w * (deep * (1 + 0.17 * v) + relief)];
+      const rear = full && w < 0 ? 0.38 * relief + 0.115 * fold(first - t - 0.076, 0.046)
+        * ease(0.28, 0.68, q) : 0;
+      return [side * r, y, z + scale * w * (deep * (1 + 0.17 * v) + relief + rear)];
     });
   const rows = Array.from({ length: length + 1 }, (_, i) => ring(i, 1, 0));
   const flip = side < 0;
@@ -411,140 +437,189 @@ function heart(out: Builder): void {
   end(out, rows.at(-1)!, [0, 30.95, 1.92], true);
 }
 
-// At each height the jaw, temples and brow have separate front, side and rear depths.
+// Width and front, side and rear depths at finished heights above the ground.
 const skull: Sections = [
-  [33.1, 0.24, 1.39, 1.18, 0.99], [33.22, 0.45, 1.62, 1.05, 0.59],
-  [33.58, 0.67, 1.71, 0.82, 0.12], [34.02, 0.82, 1.73, 0.67, -0.28],
-  [34.52, 0.942, 1.8, 0.58, -0.53], [35.23, 1.07, 1.91, 0.54, -0.72],
-  [35.73, 1.147, 1.962, 0.57, -0.78], [36.22, 1.14, 1.981, 0.6, -0.73],
-  [36.61, 1.1, 1.91, 0.61, -0.59], [37.04, 0.96, 1.68, 0.61, -0.39],
-  [37.43, 0.68, 1.28, 0.59, -0.08], [37.62, 0.1, 0.69, 0.57, 0.45],
+  [34.31, 0.36, 1.57, 1.39, 1.04], [34.36, 0.425, 1.69, 1.21, 0.76],
+  [34.51, 0.523, 1.765, 0.96, 0.32], [34.82, 0.66, 1.796, 0.75, -0.19],
+  [35.12, 0.76, 1.83, 0.67, -0.46], [35.28, 0.87, 1.84, 0.61, -0.56],
+  [35.61, 0.964, 1.893, 0.57, -0.68], [35.9, 1, 1.921, 0.56, -0.73],
+  [36.22, 1.034, 1.96, 0.58, -0.72], [36.61, 1.03, 1.929, 0.6, -0.59],
+  [37.04, 0.9, 1.68, 0.61, -0.39], [37.43, 0.62, 1.28, 0.59, -0.08],
+  [37.62, 0.1, 0.69, 0.57, 0.45],
 ];
 
 const nose: Sections = [
-  [34.73, 0, 0.138, 0, 0], [34.79, 0.21, 0.162, 0.063, 0.048],
-  [34.9, 0.54, 0.181, 0.17, 0.072], [35, 0.515, 0.175, 0.135, 0.063],
-  [35.19, 0.399, 0.156, 0.027, 0.046], [35.54, 0.24, 0.132, 0, 0],
-  [35.79, 0.14, 0.165, 0, 0], [36.07, 0, 0.21, 0, 0],
+  [35.28, 0, 0.103, 0, 0.052], [35.3, 0.155, 0.12, 0.038, 0.054],
+  [35.36, 0.327, 0.15, 0.105, 0.068], [35.43, 0.364, 0.149, 0.083, 0.064],
+  [35.52, 0.339, 0.137, 0.018, 0.061], [35.84, 0.188, 0.12, 0, 0.058],
+  [36.02, 0.102, 0.158, 0, 0.058], [36.22, 0, 0.25, 0, 0.058],
 ];
 
-const lid = (x: number): number => 35.515 + 0.49 * (x - 0.52) ** 2 + 0.062 * (x - 0.52);
-const lip = (x: number): number => 34.482 + 0.029 * sin(7.9 * x) - 0.11 * ease(0.39, 0.53, x);
+const lid = (x: number): number => 35.9 + 0.036 * Math.min(1, ((x - 0.56) / 0.22) ** 2);
+const lip = (x: number): number => 35.12 + 0.009 * (1 - bell(x, 0.145));
 
 function features(x: number, y: number): number {
   const [projection, width, wing, breadth] = section(nose, y);
-  const bridge = projection * Math.max(0, 1 - (x / width) ** 2) ** 0.62;
-  const nostril = wing * bell(x - 0.163, breadth + 0.006) - 0.07 * bell(x - 0.145, 0.054) * bell(y - 34.815, 0.037);
-  const brow = 35.756 + 0.18 * x ** 1.7 + 0.042 * ease(0.79, 1.01, x);
-  const eye = bell(x - 0.54, 0.34);
+  const bridge = projection * bell((x / width) ** 1.36, 1);
+  const nostril = wing * bell(x - 0.158, breadth) - 0.023 * bell(x - 0.132, 0.05) * bell(y - 35.314, 0.028);
+  const brow = 36.015 + 0.105 * ease(0.22, 0.65, x);
+  const eye = bell((abs(x - 0.56) / 0.221) ** 1.5, 1);
   const line = y - lid(x);
-  const orbit = 0.165 * bell(y - brow, y < brow ? 0.085 : 0.196) * bell(x - 0.49, 0.52)
-    - 0.18 * bell(y - brow + 0.162, 0.171) * eye + eye * (0.113 * bell(line - 0.068, 0.077)
-      - 0.049 * bell(line, 0.027) + 0.055 * bell(line + 0.05, 0.056));
-  const cheek = 0.112 * bell(x - 0.735, 0.28) * bell(y - 35.16, 0.32)
-    - 0.059 * bell(x - 0.5, 0.24) * bell(y - 34.84, 0.27);
+  const orbit = 0.083 * bell(y - brow, y < brow ? 0.087 : 0.195) * ease(0.02, 0.34, x) * ease(1, 0.8, x)
+    - 0.069 * bell(y - 35.946, 0.139) * bell(x - 0.549, 0.32)
+    + eye * (0.075 * bell(line - 0.045, 0.075) - 0.008 * bell(line, 0.019) + 0.07 * bell(line + 0.1, 0.07));
+  const cheek = 0.066 * bell(x - 0.655, 0.31) * bell(y - 35.595, 0.326);
   const mouth = y - lip(x);
-  const beard = 0.133 * bell(x - 0.28, 0.198) * bell(y - 33.59, 0.41)
-    - 0.043 * bell(x, 0.103) * bell(y - 33.38, 0.34)
-    + 0.069 * bell(x - 0.52 - (y - 33.72) * 0.34, 0.116) * bell(y - 34.07, 0.48);
-  const moustache = 0.156 * bell(mouth - 0.114, 0.112) * bell(x - 0.204, 0.26)
-    - 0.048 * bell(x - 0.49 + (y - 34.51) * 0.58, 0.044) * bell(y - 34.51, 0.172);
-  return bridge + nostril + orbit + cheek + beard + moustache
-    + bell(x, 0.394) * (0.086 * bell(mouth + 0.061, 0.067) - 0.066 * bell(mouth, 0.031) - 0.046 * bell(mouth + 0.176, 0.05));
+  const lips = ease(0.435, 0.265, x) * (0.024 * bell(mouth - 0.041, 0.043)
+    + 0.03 * bell(mouth + 0.052, 0.057) - 0.014 * bell(mouth, 0.02));
+  const moustache = 0.026 * bell(y - 35.228 + 0.165 * (x / 0.485) ** 2, 0.063)
+    * ease(0.575, 0.422, x) * (1 - 0.38 * bell(x, 0.084));
+  const tuft = 0.33 - 0.085 * ease(34.56, 34.31, y);
+  const beard = (0.112 * bell(x - tuft, 0.19) - 0.028 * bell(x, 0.092))
+    * ease(35, 34.78, y) * ease(34.31, 34.43, y) * ease(0.55, 0.45, x);
+  return bridge + nostril + orbit + cheek + lips + moustache + beard;
 }
 
 function face(out: Builder, full: boolean): void {
-  const across = full ? 96 : 12;
-  const back = full ? 20 : 6;
-  const levels = full ? 124 : 10;
+  const across = full ? 92 : 12;
+  const back = full ? 16 : 6;
+  const heights = [34.31, 34.46, 34.82, 35.12, 35.28, 35.43, 35.9, 36.12, 36.42, 36.86, 37.62];
+  const levels = full ? 114 : heights.length - 1;
   const rows = Array.from({ length: levels + 1 }, (_, i) => {
-    const level = !full ? mix(33.1, 37.62, i / levels)
-      : i <= 22 ? mix(33.1, 34.3, i / 22) : i <= 76 ? mix(34.3, 35.515, (i - 22) / 54)
-      : i <= 98 ? mix(35.515, 36.03, (i - 76) / 22) : mix(36.03, 37.62, (i - 98) / 26);
-    const [radius, front, side, rear] = section(skull, level);
-    const width = radius * 0.949;
-    const h = 33.4 + (level - 33.1) - 0.3 * ease(36.03, 37.62, level);
+    const y = !full ? heights[i]! : i <= 18 ? mix(34.31, 34.99, i / 18)
+      : i <= 54 ? mix(34.99, 35.53, (i - 18) / 36) : i <= 72 ? mix(35.53, 35.9, (i - 54) / 18)
+      : i <= 90 ? mix(35.9, 36.17, (i - 72) / 18) : mix(36.17, 37.62, (i - 90) / 24);
+    const [width, front, side, rear] = section(skull, y);
     return points(across + back, j => {
       if (j > across) {
         const a = PI * (j - across) / back;
-        return [width * cos(a), h, side + (rear - side) * sin(a)];
+        return [width * cos(a), y, side + (rear - side) * sin(a)];
       }
       const u = 2 * j / across - 1;
       const s = u * (1.25 - 0.25 * u ** 4);
       const x = width * s;
-      const offset = (lid(abs(x)) - 35.515) * ease(0.28, 0.07, abs(level - 35.515))
-        * ease(1, 0.79, abs(u)) * ease(0.08, 0.23, abs(x));
-      const z = side + (front - side) * Math.max(0, 1 - (x / width) ** 2) ** 0.35;
-      return [x, h + offset, z + features(abs(x), level + offset) * ease(1, 0.8, abs(u))];
+      const r = abs(x);
+      const h = y + (lid(r) - 35.9) * ease(0.15, 0.04, abs(y - 35.9))
+        * ease(0.22, 0.35, r) * ease(0.94, 0.8, r);
+      const z = side + (front - side) * Math.max(0, 1 - s * s) ** 0.315;
+      return [x, h, z + features(r, h) * ease(1, 0.8, abs(u))];
     });
   });
   out.skin(stone, rows, { shade: (i, j) => {
-    const [x, h] = rows[i]![j]!;
-    if (j > across) return 0.92;
-    const y = h - 0.3;
+    if (j > across) return 0.94;
+    const [x, y] = rows[i]![j]!;
     const r = abs(x);
-    return 1 - 0.28 * bell(r - 0.512, 0.381) * bell(y - 35.654 - 0.14 * r * r, 0.139)
-      - 0.49 * bell(y - lid(r), 0.025) * bell(r - 0.534, 0.288)
-      - 0.42 * bell(y - lip(r), 0.031) * bell(r, 0.48)
-      - 0.23 * bell(y - 34.801, 0.05) * bell(r, 0.234) - 0.13 * ease(33.59, 33.1, y);
+    const brow = 36.015 + 0.105 * ease(0.22, 0.65, r);
+    const inBrow = ease(0.16, 0.3, r) * ease(1.0, 0.86, r);
+    return 1 - 0.3 * bell(y - brow + 0.085, 0.052) * inBrow - 0.12 * bell(r - 0.55, 0.26) * bell(y - 35.98, 0.1)
+      - 0.24 * bell(y - lid(r), 0.024) * ease(0.3, 0.2, abs(r - 0.56))
+      - 0.14 * bell(y - lid(r) + 0.13, 0.045) * ease(0.28, 0.18, abs(r - 0.56))
+      - 0.24 * bell(y - lip(r), 0.022) * ease(0.45, 0.33, r)
+      - 0.2 * bell(y - 35.29, 0.05) * bell(r, 0.3)
+      - 0.2 * bell(y - 35.19 + 0.17 * (r / 0.485) ** 2, 0.035) * ease(0.56, 0.4, r)
+      - 0.24 * bell(x, 0.11) * ease(35.0, 34.82, y) - 0.22 * bell(y - 34.96, 0.07) * ease(0.5, 0.36, r)
+      - 0.3 * bell(r - 0.6, 0.1) * ease(35.1, 34.8, y) - 0.12 * ease(35.05, 34.85, y) * bell(r - 0.3, 0.3);
   } });
-  end(out, rows[0]!, [0, 33.4, 1.18], true);
+  end(out, rows[0]!, [0, 34.31, 1.39], true);
   end(out, rows.at(-1)!, [0, 37.64, 0.57]);
 }
 
-// The centre part rises above three scalloped waves, then turns down at the temples.
+// Squared radii let the last rings turn smoothly over the summit.
+const crown: Sections = [
+  [36.2, 1.27 ** 2, 1.59 ** 2, 1.55 ** 2, 0.53], [36.4, 1.26 ** 2, 1.58 ** 2, 1.55 ** 2, 0.53],
+  [37, 1.13 ** 2, 1.46 ** 2, 1.43 ** 2, 0.53], [37.6, 0.94 ** 2, 1.05 ** 2, 1.04 ** 2, 0.53],
+  [37.8, 0.69 ** 2, 0.78 ** 2, 0.78 ** 2, 0.53], [38, 0, 0, 0, 0.53],
+];
+
+const tresses: Sections = [
+  [34.25, 1.29, 1.01, 0.78, -0.69], [34.7, 1.4, 1.04, 1.046, -1.016],
+  [35.3, 1.37, 0.956, 1.318, -1.08], [35.9, 1.28, 1.008, 1.415, -1.076],
+  [36.42, 1.26, 1, 1.486, -1.02],
+];
+
 function hair(out: Builder, full: boolean): void {
-  const n = full ? 128 : 16;
-  const temple = n / 8;
-  const height = full ? 42 : 5;
-  const fringe = (a: number): number => 36.21 + 0.532 * ease(1.03, 0.24, abs(a))
-    + 0.173 * bell(a, 0.14) + 0.031 * sin(11 * abs(a) - 0.87) * bell(a, 0.94);
-  const angle = (j: number): number => turn * (j / n - 0.5);
+  const n = full ? 144 : 16;
+  const temple = full ? 21 : 2;
+  const height = full ? 38 : 5;
+  const angle = (j: number): number => {
+    const k = j - n / 2;
+    return abs(k) <= temple ? 0.92 * k / temple
+      : Math.sign(k) * mix(0.92, PI, (abs(k) - temple) / (n / 2 - temple));
+  };
   const cap = Array.from({ length: height + 1 }, (_, i) => {
-    const t = !full ? i / height : i <= 18 ? 0.22 * i / 18 : mix(0.22, 1, (i - 18) / 24);
-    const rise = sin(t * 1.549);
     return points(n, j => {
       const a = angle(j);
-      const edge = fringe(a);
-      const part = bell(a, 0.052) * ease(1, 0.43, t);
-      const wave = cos(turn * (i - 0.8) / 6);
-      const comb = full ? 0.023 * wave * ease(19, 11, i) * ease(1.18, 0.69, abs(a)) : 0;
-      const strand = 0.017 * cos(24 * a + 2.1 * sin(4 * t)) * ease(0.67, 1.26, abs(a));
-      const r = cos(t * 1.549) ** 0.74 * (1 + comb + strand * (1 - rise) - 0.043 * part
-        + 0.017 * bell(abs(a) - 0.12, 0.086) - 0.058 * rise);
-      const y = mix(edge, 38, rise) - 0.043 * part * rise
-        + 0.039 * sin(9 * abs(a) + 0.5) * ease(0, 0.21, t) * ease(0.71, 0.24, t);
-      return [1.39 * r * sin(a), y, 0.525 + 1.57 * r * cos(a)];
+      const r = abs(a);
+      const edge = 36.83 - 0.128 * ease(0, 0.29, r) - 0.122 * ease(0.25, 0.74, r)
+        - 0.38 * ease(0.67, 1.22, r);
+      const y = !full ? mix(edge, 37.999, sin(1.57 * i / height))
+        : i <= 18 ? edge + 0.318 * i / 18
+        : mix(edge + 0.318, 37.999, sin(1.57 * (i - 18) / 20));
+      const [width, depth, rear, centre] = section(crown, y);
+      const part = 0.033 * bell(a, 0.058) * ease(37.32, 36.83, y);
+      const wave = full ? (0.012 - 0.036 * bell(cos(PI * (i - 1) / 6), 0.437))
+        * ease(19, 13, i) * ease(1.27, 0.85, r) * ease(0, 0.145, r) : 0;
+      const radius = sqrt(cos(a) < 0 ? rear : depth);
+      return [(sqrt(width) + wave) * sin(a), y, centre + (radius + wave - part) * cos(a)];
     });
   });
-  out.skin(stone, cap, { shade: (i, j) => 1 - 0.18 * bell(angle(j), 0.058) * ease(height, 0, i) });
-  end(out, cap.at(-1)!, [0, 38, 0.525]);
+  out.skin(stone, cap, { shade: (i, j) => {
+    const a = angle(j);
+    return 1 - (full ? 0.2 * bell(cos(PI * (i - 1) / 6), 0.437) * ease(19, 13, i) * ease(1.27, 0.85, abs(a)) : 0)
+      - 0.12 * bell(a, 0.04) * ease(37.3, 36.83, cap[i]![j]![1]);
+  } });
+  end(out, cap.at(-1)!, [0, 38, 0.53]);
   const outer = cap[0]!;
   const brow = outer.slice(n / 2 - temple, n / 2 + temple + 1);
-  out.skin(hollow, [brow.map(([x, y, z]): Vec3 => [x * 0.93, y - 0.044, z - 0.37]), brow], { closed: false });
-  const locks = full ? 39 : 4;
+  const turns = full ? 7 : 1;
+  const tuck = ([x, y, z]: Vec3, u: number): Vec3 => {
+    const bend = sin(PI * u / 2);
+    const depth = 1 - cos(PI * u / 2);
+    return [x * (1 - 0.42 * bend), y - 0.046 * bend, z - (0.24 * bend + 0.56 * depth)];
+  };
+  out.skin(stone, Array.from({ length: turns + 1 }, (_, i) =>
+    brow.map(p => tuck(p, 1 - i / turns))), { closed: false });
+
+  const locks = full ? 34 : 4;
   const rows = Array.from({ length: locks + 1 }, (_, i) => {
     const t = 1 - i / locks;
     return points(n - 2 * temple + 1, j => {
       const k = (n / 2 + temple + j) % n;
       const a = angle(k);
-      const [x, y, z] = outer[k]!;
-      const side = abs(sin(a));
-      const w = abs(a) + (0.073 * sin(8 * t + 1.8 * abs(a)) + 0.031 * sin(15 * t - a)) * ease(0, 0.36, t);
-      const fluting = full ? (0.053 * cos(24 * w) + 0.039 * cos(12 * w + 0.4)) * ease(0, 0.18, t) : 0;
-      const fall = 33.94 - 0.49 * side + 0.074 * cos(12 * a);
-      const flow = 0.123 * t + 0.057 * sin(9 * t) * t - 0.088 * sin(PI * t);
-      return [x + sin(a) * (flow + fluting), mix(y, fall, t),
-        z - t * (0.27 + 0.18 * cos(a)) + (fluting + 0.054 * sin(10 * t) * t) * cos(a)];
+      const r = abs(a);
+      const [x, top, z] = outer[k]!;
+      const fall = 34.26 + 0.068 * cos(13 * a) + 0.12 * ease(1.7, PI, r);
+      const y = mix(top, fall, t);
+      const [width, cheek, front, rear] = section(tresses, y);
+      const sway = 0.048 * sin(8.7 * t + 2 * r) + 0.023 * sin(14 * t - 3 * r);
+      const phase = 10 * PI * (r - 0.92 + sway * ease(PI, 2.68, r)) / (PI - 0.92);
+      const groove = ((1 - cos(phase)) / 2) ** 2;
+      const relief = full ? (0.012 - 0.103 * groove) * ease(1.01, 0.85, t) : 0;
+      const join = ease(0, 0.24, t);
+      const curl = ease(1.57, 0.92, r);
+      const dx = (cheek - width * sin(0.92) + 0.49 * sway) * curl;
+      const dz = (front - 0.53) / cos(0.92);
+      const radius = mix(0.53 - rear, dz, ease(1.98, 1.15, r));
+      return [mix(x, (width + relief) * sin(a) + Math.sign(a) * dx, join), y,
+        mix(z, 0.53 + (radius + relief) * cos(a), join)];
     });
   });
-  out.skin(stone, rows, { closed: false });
-  const inner = rows.map(row => row.map(([x, y, z]): Vec3 => [0.58 * x, y, 0.52 * z]));
-  out.skin(hollow, inner.filter((_, i) => !full || i % 13 === 0), { closed: false, flip: true });
-  for (const side of [0, n - 2 * temple]) {
-    out.skin(stone, rows.map((row, i) => [inner[i]![side]!, row[side]!]), { closed: false, flip: side !== 0 });
+  // Deep partings between the falling strands, as they read from the front and the sides.
+  out.skin(stone, rows, { closed: false, shade: (i, j) => {
+    if (!full) return 1;
+    const [x, y, z] = rows[i]![j]!;
+    const run = abs(x) + 0.55 * (0.53 - Math.min(0.53, z)) + 0.045 * sin(4.2 * y);
+    return 1 - 0.36 * bell(cos(PI * run / 0.21), 0.42) * ease(36.3, 35.8, y);
+  } });
+  const last = n - 2 * temple;
+  for (const side of [0, last]) {
+    out.skin(stone, rows.map(row => points(turns + 1, j => tuck(row[side]!, 1 - j / turns))),
+      { closed: false, flip: side !== 0 });
   }
-  out.skin(hollow, [inner[0]!, rows[0]!], { closed: false });
+  const inner = rows.filter((_, i) => i === 0 || i === locks || i === locks / 2).map(row =>
+    row.map((p, j): Vec3 => j === 0 || j === last ? tuck(p, 1) : [0.58 * p[0], p[1], 0.52 * p[2]]));
+  out.skin(stone, inner, { closed: false, flip: true });
+  out.skin(stone, [inner[0]!, rows[0]!], { closed: false });
 }
 
 function build(detail: Detail): Mesh {

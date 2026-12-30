@@ -139,7 +139,7 @@ export const MATERIALS = {
   // Christ the Redeemer's soapstone mosaic, and the dark polished granite of its pedestal
   christStone: of("#cfcbb2", 0.8),
   christShade: of("#b3af98", 0.85),
-  christGranite: of("#5d5857", 0.3, 0.1),
+  christGranite: of("#3a3230", 0.12, 0.2),
   christCap: of("#d9d7d0", 0.7),
   // the Sydney Opera House: its two tiles, its ribs, the pink granite of the podium and the bronze-tinted glass
   operaTile: of("#f5ead0", 0.3),

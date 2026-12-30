@@ -188,26 +188,26 @@ const TRAVERTINE: Surface = {
 }`,
 };
 
-// soapstone laid as a mosaic of small triangles: speckled close to, faintly stained where the rain runs
+// soapstone laid as a mosaic of small irregular triangles, faintly stained where the rain runs
 const SOAPSTONE: Surface = {
   colour: `{
-  float tile = hashAt(floor(vAt * 19.0)) - 0.5;
-  float near = 1.0 - smoothstep(0.2, 0.7, length(fwidth(vAt * 19.0)));
+  vec2 at = vec2(vAt.x + vAt.z * 0.8, vAt.y) / 0.075 + (vec2(noiseAt(vAt * 11.0), noiseAt(vAt * 11.0 + 7.0)) - 0.5) * 0.9;
+  vec2 skew = vec2(at.x - at.y * 0.577, at.y * 1.155);
+  vec2 f = fract(skew);
+  float upper = step(1.0, f.x + f.y);
+  float tile = hashAt(vec3(floor(skew), upper)) - 0.5;
+  float edge = mix(min(min(f.x, f.y), 1.0 - f.x - f.y), min(min(1.0 - f.x, 1.0 - f.y), f.x + f.y - 1.0), upper);
+  float wide = max(fwidth(at.x), fwidth(at.y));
+  float near = 1.0 - smoothstep(0.35, 0.8, wide);
+  float joint = (1.0 - smoothstep(0.0, max(0.09, wide), edge)) * near;
   float stain = smoothstep(0.5, 0.85, fine(vec3(vAt.x * 1.3, vAt.y * 0.11, vAt.z * 1.3)));
-  diffuseColor.rgb *= 1.0 + tile * 0.22 * near + (fine(vAt * 0.6) - 0.5) * 0.14 + (fine(vAt * 2.4) - 0.5) * 0.1 - stain * 0.14;
+  diffuseColor.rgb *= 1.0 + tile * 0.24 * near - joint * 0.17 + (fine(vAt * 0.6) - 0.5) * 0.14 + (fine(vAt * 2.4) - 0.5) * 0.1 - stain * 0.14;
 }`,
 };
 
-// polished granite in large slabs with fine joints
+// polished black stone, faintly speckled
 const GRANITE: Surface = {
-  colour: `{
-  float course = vAt.y / 0.95;
-  float along = (vAt.x + vAt.z) / 1.15;
-  float joint = max((1.0 - smoothstep(0.0, max(0.02, fwidth(course)), 0.5 - abs(fract(course) - 0.5))) * min(1.0, 0.04 / max(fwidth(course), 0.001)),
-                    (1.0 - smoothstep(0.0, max(0.018, fwidth(along)), 0.5 - abs(fract(along) - 0.5))) * min(1.0, 0.04 / max(fwidth(along), 0.001)));
-  float slab = hashAt(vec3(floor(course), floor(along), 6.0)) - 0.5;
-  diffuseColor.rgb *= 1.0 + slab * 0.16 + (fine(vAt * 3.0) - 0.5) * 0.35 + joint * 0.6;
-}`,
+  colour: "diffuseColor.rgb *= 1.0 + (fine(vAt * 14.0) - 0.5) * 0.35 + (fine(vAt * 1.2) - 0.5) * 0.18;",
 };
 
 // Gaudí's stonework: rough courses of small blocks, each its own tone, a shadow under each course
