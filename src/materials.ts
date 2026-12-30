@@ -105,6 +105,8 @@ export const MATERIALS = {
   pyramidSlopeDark: of("#b89058", 0.95),
   casing: of("#cbbc9c", 0.6),
   enamelGreen: of("#2f6b4c", 0.45, 0.1),
+  // the orange-red paint of a great suspension bridge
+  bridgeOrange: of("#cc4a2e", 0.55, 0.15),
   // the two colours of a tower painted for aircraft to see
   towerOrange: of("#f4500c", 0.55, 0.05),
   towerWhite: of("#e4e5e2", 0.5, 0.15),
