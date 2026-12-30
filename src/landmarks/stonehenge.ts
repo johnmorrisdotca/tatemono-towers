@@ -430,6 +430,7 @@ export const stonehenge: Landmark = {
     },
   },
   tags: ["monument", "stones", "united-kingdom"],
+  status: "real",
   setting: { surroundings: "grass", light: "flood", lamp: "#d8a878" },
   build,
 };

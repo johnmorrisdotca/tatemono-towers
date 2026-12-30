@@ -275,6 +275,7 @@ export const cantonTower: Landmark = {
     basedOn: { en: "The published ovals, twist, columns, sloping rings and core; floor stacks, roof and mast from photographs, scaled to the published heights", ja: "楕円、ねじれ、柱、傾いた輪、中央の塔は公表されている形を使い、階の重なり、屋上、アンテナは写真から取って、公表されている高さに合わせています" },
   },
   tags: ["tower", "lattice", "asia"],
+  status: "real",
   setting: { surroundings: "waterfront", light: "lattice", lamp: "#ff59b4" },
   build,
 };

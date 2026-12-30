@@ -417,6 +417,7 @@ export const spaceNeedle: Landmark = {
     },
   },
   tags: ["tower", "steel", "observation"],
+  status: "real",
   setting: { surroundings: "garden", light: "crown", lamp: "#fff0d2", from: 0 },
   build,
 };

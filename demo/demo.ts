@@ -3,6 +3,7 @@ import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import "@johnmorrisdotca/kazoku-ui/search-box/define";
 import "@johnmorrisdotca/kazoku-ui/view-controls/define";
 import { boundsOf, LANDMARKS, type Landmark, meshOf, PERSON, svgGroupOf, svgOf } from "../src/index.ts";
+import { continentOf } from "./continents.ts";
 import { HOURS } from "../src/weather.ts";
 import { type AddressMood, embedCode, officialHeight, readChoice, readMood, type Side, type TimeName, writeMood } from "./code.ts";
 import { type Viewer, type View, viewer } from "./viewer.ts";
@@ -111,6 +112,10 @@ function facts(): void {
     ["heightLabel", metres(official)],
     ...(tip ? ([["tipLabel", tip]] as [Word, string][]) : []),
     ["place", one.place[lang]],
+    ["status", word(one.status)],
+    ...(one.statusNote ? ([["statusNote", one.statusNote[lang]]] as [Word, string][]) : []),
+    ...(one.from ? ([["from", one.from[lang]]] as [Word, string][]) : []),
+    ...(one.lost ? ([["lost", one.lost < 0 ? word("beforeYears").replace("{year}", String(-one.lost)) : String(one.lost)]] as [Word, string][]) : []),
     ...(one.year ? ([["finished", one.year < 0 ? word("beforeYears").replace("{year}", String(-one.year)) : String(one.year)]] as [Word, string][]) : []),
     ["licence", one.shape.licence[lang]],
     ["credit", one.shape.credit[lang]],
@@ -118,7 +123,7 @@ function facts(): void {
     ["heightFrom", one.heightSource[lang]],
   ];
   byId("facts-name").textContent = one.name[lang];
-  byId("summary").textContent = `${metres(official)} · ${one.place[lang]}`;
+  byId("summary").textContent = `${metres(official)} · ${one.place[lang]} · ${word(one.status)}`;
   byId("tip").textContent = tip ? `${word("tipLabel")}: ${tip}` : "";
   byId("tip").hidden = !tip;
   byId("facts").replaceChildren(
@@ -152,8 +157,17 @@ function keepAddress(): void {
 const grid = byId("cards");
 const cards = [...grid.querySelectorAll<HTMLButtonElement>("button")];
 const kinds = byId("kind") as HTMLElement & { value: string };
-const sift = (kind: string): void => {
-  for (const card of cards) card.hidden = kind !== "all" && kindOf(LANDMARKS.find((one) => one.id === card.dataset.value)!) !== kind;
+const states = byId("status") as HTMLElement & { value: string };
+const lands = byId("continent") as HTMLElement & { value: string };
+const rows = [kinds, states, lands];
+const picked = [ "all", "all", "all" ];
+const sift = (): void => {
+  const [kind, status, continent] = picked;
+  for (const card of cards) {
+    const one = LANDMARKS.find((landmark) => landmark.id === card.dataset.value)!;
+    card.hidden = (kind !== "all" && kindOf(one) !== kind) || (status !== "all" && one.status !== status) || (continent !== "all" && continentOf(one) !== continent);
+  }
+  byId("none").hidden = cards.some((card) => !card.hidden);
 };
 // the block's top edge always falls between two rows: near the end of the list, room is added below so that it still can
 const bringIntoView = (): void => {
@@ -168,10 +182,13 @@ const bringIntoView = (): void => {
   grid.scrollTop = top;
 };
 new ResizeObserver(bringIntoView).observe(grid);
-kinds.addEventListener("kazoku-choicechange", (event) => {
-  sift((event as CustomEvent<{ value: string }>).detail.value);
-  grid.scrollTop = 0;
-  bringIntoView();
+rows.forEach((row, i) => {
+  row.addEventListener("kazoku-choicechange", (event) => {
+    picked[i] = (event as CustomEvent<{ value: string }>).detail.value;
+    sift();
+    grid.scrollTop = 0;
+    bringIntoView();
+  });
 });
 
 const find = byId("find") as HTMLElement & {
@@ -190,8 +207,10 @@ find.addEventListener("kazoku-search-pick", (event) => {
   const picked = (event as CustomEvent<{ id: string }>).detail.id;
   find.clear();
   if (cards.find((card) => card.dataset.value === picked)!.hidden) {
-    kinds.value = "all";
-    sift("all");
+    rows.forEach((row, i) => {
+      row.value = picked[i] = "all";
+    });
+    sift();
   }
   choose(picked);
   keepAddress();
@@ -225,6 +244,10 @@ for (const card of cards) {
   const one = LANDMARKS.find((landmark) => landmark.id === card.dataset.value)!;
   card.querySelector(".thumb")!.innerHTML = svgOf(one.id, { unit: 96 / one.height, margin: 1, view: spanOf(one).view }).svg;
   card.querySelector(".thumb svg")!.setAttribute("aria-hidden", "true");
+  const mark = element("small", { className: "state" });
+  mark.dataset.say = one.status;
+  mark.textContent = word(one.status);
+  card.append(mark);
   card.addEventListener("click", () => {
     choose(one.id);
     keepAddress();

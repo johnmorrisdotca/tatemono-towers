@@ -66,6 +66,23 @@
             <option value="skyscrapers" data-label-ja="超高層ビル">Skyscrapers</option>
             <option value="monuments" data-label-ja="モニュメント">Monuments</option>
           </kazoku-choice-buttons>
+          <kazoku-choice-buttons id="status" no-label label="Status">
+            <option value="all" data-label-ja="すべて">All</option>
+            <option value="real" data-label-ja="実在">Real</option>
+            <option value="future" data-label-ja="計画中・建設中">Future</option>
+            <option value="cancelled" data-label-ja="中止">Cancelled</option>
+            <option value="fictional" data-label-ja="架空">Fictional</option>
+          </kazoku-choice-buttons>
+          <kazoku-choice-buttons id="continent" no-label label="Continent">
+            <option value="all" data-label-ja="すべて">All</option>
+            <option value="africa" data-label-ja="アフリカ">Africa</option>
+            <option value="asia" data-label-ja="アジア">Asia</option>
+            <option value="europe" data-label-ja="ヨーロッパ">Europe</option>
+            <option value="northAmerica" data-label-ja="北アメリカ">North America</option>
+            <option value="southAmerica" data-label-ja="南アメリカ">South America</option>
+            <option value="oceania" data-label-ja="オセアニア">Oceania</option>
+          </kazoku-choice-buttons>
+          <p id="none" data-say="none" hidden>Nothing here yet.</p>
           <div class="cards" id="cards" role="group" data-say-label="choose">{{CARDS}}</div>
         </aside>
       </div>
