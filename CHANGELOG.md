@@ -6,6 +6,7 @@
 - The Louvre Pyramid in Paris, glass pane by pane on its steel net.
 - Notre-Dame de Paris, with its west front, rose windows, flying buttresses and the spire.
 - Hassan II Mosque, Morocco.
+- Machu Picchu, Peru.
 
 ## [0.5.0] - 2026-12-30
 
