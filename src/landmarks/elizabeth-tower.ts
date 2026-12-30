@@ -464,7 +464,7 @@ export const elizabethTower: Landmark = {
     },
     basedOn: {
       en: "The stages and roofs as they look since the restoration; the dials 6.9 m across, 54.9 m up, on a tower 12 m square",
-      ja: "修復後の姿の各層と屋根。高さ54.9mにある直径6.9mの文字盤、12m四方の塔",
+      ja: "各層と屋根は修復後の姿です。塔は12m四方、文字盤は直径6.9mで、高さ54.9mにあります",
     },
   },
   tags: ["tower", "clock", "london"],

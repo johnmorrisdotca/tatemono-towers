@@ -313,7 +313,7 @@ export const tianjinCtfFinanceCentre: Landmark = {
     },
     basedOn: {
       en: "The outline, the eight megacolumn lines, the plant floors and the open crown from photographs, scaled to the published height and the mapped footprint",
-      ja: "輪郭、8本の巨大な柱の線、設備階、透けた最上部は写真から取り、公表されている高さと地図上の建物の大きさに合わせています",
+      ja: "輪郭、8本の巨大な柱の線、設備階、骨組みだけの最上部は写真から取り、公表されている高さと地図上の建物の大きさに合わせています",
     },
   },
   tags: ["skyscraper", "glass", "asia"],
