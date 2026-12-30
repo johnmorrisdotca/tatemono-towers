@@ -392,6 +392,8 @@ const glass = (share: number, blind: number, blue = false): Surface => ({
   float room = mix(0.018, shade, detail);
   room = mix(room, ${blind}, blind);
   outgoingLight += daylight * (room * clearPart * transmission * (1.0 - glassNight));
+  // a deep blue face turned from the sky still shows its blue, never a black panel
+  ${blue ? "outgoingLight = max(outgoingLight, diffuse * 0.45 * (1.0 - glassNight));" : ""}
   if (glassLamps > 0.0) {
     ${LAMPS}
   }
