@@ -152,6 +152,21 @@ const MAKRANA: Surface = {
 }`,
 };
 
+// Roman brickwork and its patching: thin courses, mottled from rust to buff, with the holes the old fixings left
+const BRICK: Surface = {
+  colour: `{
+  float course = vAt.y / 0.3;
+  float foot = fwidth(course);
+  float line = (1.0 - smoothstep(0.0, max(0.12, foot), 0.5 - abs(fract(course) - 0.5))) * min(1.0, 0.18 / max(foot, 0.001));
+  float patches = fine(vAt * 0.23) - 0.5;
+  float grit = fine(vAt * 1.9) - 0.5;
+  float pits = smoothstep(0.7, 0.82, fine(vAt * 1.25 + 17.0));
+  float buff = smoothstep(0.52, 0.76, fine(vec3(vAt.x * 0.11, vAt.y * 0.19, vAt.z * 0.11)));
+  diffuseColor.rgb *= 1.0 + patches * 0.34 + grit * 0.26 - line * 0.2 - pits * 0.2;
+  diffuseColor.rgb *= mix(vec3(1.0), vec3(1.1, 1.13, 1.12), buff);
+}`,
+};
+
 /** A pane of glass, with so many of its rooms showing a blind, and how bright that blind is. */
 const glass = (share: number, blind: number): Surface => ({
   // no two panes of a real wall lie quite flat together, so each takes a slightly different piece of the sky; where a pane is only a pixel or two
@@ -189,8 +204,8 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   obelisk: ASHLAR,
   travertine: STONE,
   travertineShade: STONE,
-  romanBrick: STONE,
-  romanBrickDark: STONE,
+  romanBrick: BRICK,
+  romanBrickDark: BRICK,
   tufa: DUST,
   tajMarble: MAKRANA,
   tajShade: MAKRANA,

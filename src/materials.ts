@@ -127,9 +127,9 @@ export const MATERIALS = {
   tajInlay: of("#8d8779", 0.6),
   tajBronze: of("#5f543c", 0.45, 0.5),
   // the Colosseum's travertine, its brick and tufa, what is left of its white seats and the boards over part of its arena
-  travertine: of("#cdb596", 0.9),
-  travertineShade: of("#a58d70", 0.95),
-  romanBrick: of("#aa785b", 0.95),
+  travertine: of("#dfbc98", 0.9),
+  travertineShade: of("#ab8a6e", 0.95),
+  romanBrick: of("#b98062", 0.95),
   romanBrickDark: of("#80594a", 0.95),
   tufa: of("#8b7b69", 1),
   romanSeat: of("#d9d3c6", 0.8),
