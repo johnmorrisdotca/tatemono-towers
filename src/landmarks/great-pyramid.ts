@@ -353,7 +353,7 @@ export const greatPyramid: Landmark = {
     },
     basedOn: {
       en: "The pyramid as it stands: 203 courses on a 230.3 m base, both entrances on the north face and the last casing stones at the foot",
-      ja: "現在の姿。1辺230.3mの底面に203段の石を積み、北面の2つの入口と、ふもとに残る化粧石を再現しています",
+      ja: "現在の姿。1辺230.3mの底面に203段の石を積み、北面の2つの入口と、足元に残る化粧石を再現しています",
     },
   },
   tags: ["monument", "pyramid", "egypt"],
