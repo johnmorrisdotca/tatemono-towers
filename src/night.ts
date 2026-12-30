@@ -44,7 +44,7 @@ function sides(mesh: Mesh, y: number): [number, number, number][] {
 export function warningLamps(mesh: Mesh, id: string): Points | undefined {
   const landmark = landmarkOf(id);
   if (landmark.tags.includes("bridge")) return roadLamps(mesh);
-  if (landmark.height < 150) return;
+  if (landmark.height < 150 || landmark.tags.includes("ruins")) return;
   const own = landmark.setting;
   let tip: [number, number, number] = [0, -Infinity, 0];
   for (const { positions, copies } of mesh.groups)
