@@ -68,6 +68,51 @@ test("asks nothing of the machine that it does not need", async ({ page }) => {
   await drainGpu(page);
 });
 
+test("the night windows move only when asked", async ({ page }) => {
+  await page.addInitScript(COUNT_SCRIPT);
+  await page.goto("/ten-storey-building/");
+  const scene = page.locator("#scene");
+  const windows = page.locator("#windows");
+  await expect(scene).toHaveAttribute("data-still", "", still);
+  await expect(windows).toBeHidden();
+  await page.locator('#times [data-value="night"]').click();
+  await expect(windows.locator('[data-value="offices"]')).toHaveAttribute("aria-pressed", "true");
+  // Read the middle of the facade just after drawing, before the buffer is cleared.
+  await page.evaluate(() => {
+    const canvas = document.querySelector<HTMLCanvasElement>("#scene")!;
+    const gl = canvas.getContext("webgl2")!;
+    const request = window.requestAnimationFrame.bind(window);
+    let previous: Uint8Array | undefined;
+    window.requestAnimationFrame = (run) => request((time) => {
+      run(time);
+      if (canvas.dataset.changed || canvas.hasAttribute("data-still")) return;
+      const width = Math.floor(canvas.width / 3), height = Math.floor(canvas.height / 2);
+      const pixels = new Uint8Array(width * height * 4);
+      gl.readPixels(width, Math.floor(height / 2), width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+      if (previous?.length === pixels.length) {
+        for (let i = 0; i < pixels.length; i += 4) {
+          if (previous[i]! > previous[i + 2]! + 60 && pixels[i + 2]! > pixels[i]! + 60) {
+            canvas.dataset.changed = "true";
+            return;
+          }
+        }
+      }
+      previous = pixels;
+    });
+  });
+  await windows.locator('[data-value="moving"]').click();
+  await expect(scene).not.toHaveAttribute("data-still", "", still);
+  const before = (await readCounts(page)).draws;
+  await expect.poll(async () => (await readCounts(page)).draws, still).toBeGreaterThan(before);
+  await expect(scene).toHaveAttribute("data-changed", "true", still);
+  await windows.locator('[data-value="off"]').click();
+  await expect(scene).toHaveAttribute("data-still", "", still);
+  await atRest(page);
+  await windows.locator('[data-value="offices"]').click();
+  await expect(scene).toHaveAttribute("data-still", "", still);
+  await atRest(page);
+});
+
 test.describe("on a large screen", () => {
   test.use({ viewport: { width: 2560, height: 1440 }, deviceScaleFactor: 2 });
   test("keeps the canvas within its budget", async ({ page }) => {

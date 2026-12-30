@@ -28,7 +28,10 @@ const canvas = byId<HTMLCanvasElement>("scene");
 const controls = byId("turn") as HTMLElement & { set(next: Partial<View>): void; state: View };
 let turntable: Viewer | undefined;
 try {
-  turntable = viewer(canvas);
+  turntable = viewer(canvas, (available) => {
+    glass = available;
+    windowRow();
+  });
 } catch {
   canvas.hidden = true;
   controls.hidden = true;
@@ -37,6 +40,8 @@ try {
 controls.addEventListener("kazoku-viewchange", (event) => turntable?.look((event as CustomEvent<View>).detail));
 // The light: what the address names, and for the rest a day whose sky is clear on one visit and clouded on the next.
 let asked: AddressMood = readMood(location.search);
+let windows: "offices" | "moving" | "off" = "offices";
+let glass = false;
 const remembered = "tatemono-sky";
 const visit = ((): "clear" | "clouds" => {
   try {
@@ -55,6 +60,11 @@ const brightSlider = byId<HTMLInputElement>("bright");
 const press = (group: string, value: string): void => {
   for (const button of document.querySelectorAll<HTMLButtonElement>(`#${group} button`)) button.setAttribute("aria-pressed", String(button.dataset.value === value));
 };
+function windowRow(): void {
+  const hidden = !glass || timeOf(hourOf()) !== "night";
+  byId("window-label").hidden = byId("window-row").hidden = hidden;
+  press("windows", windows);
+}
 function mood(): void {
   const hour = hourOf();
   const weather = asked.weather ?? visit;
@@ -66,7 +76,8 @@ function mood(): void {
   const minutes = Math.round((hour % 1) * 60);
   byId("clock").textContent = `${Math.floor(hour) % 24}:${String(minutes).padStart(2, "0")}`;
   brightSlider.value = String(asked.brightness ?? 1);
-  turntable?.feel({ hour, lamps: asked.lamps, brightness: asked.brightness ?? 1, weather, surroundings: asked.surroundings ?? true });
+  windowRow();
+  turntable?.feel({ hour, lamps: asked.lamps, brightness: asked.brightness ?? 1, weather, surroundings: asked.surroundings ?? true, windows: timeOf(hour) === "night" ? windows : "offices" });
 }
 const choice = (next: AddressMood): void => {
   asked = { ...asked, ...next };
@@ -86,6 +97,10 @@ onPress("times", (value) => {
 });
 onPress("skies", (value) => choice({ weather: value as NonNullable<AddressMood["weather"]> }));
 onPress("lamps", (value) => choice({ lamps: value === "on" }));
+onPress("windows", (value) => {
+  windows = value as typeof windows;
+  mood();
+});
 onPress("around", (value) => choice({ surroundings: value === "on" }));
 hourSlider.addEventListener("input", () => {
   delete asked.time;

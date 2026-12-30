@@ -2,7 +2,9 @@
 // as the worker has it. Behind it is the sky asked for, photographed once that has arrived, and under it, unless it stands on its own, a square and a city.
 import * as THREE from "three";
 import { boundsOf, flatten, landmarkOf, type Mesh, meshOf } from "../src/index.ts";
-import { createPlace, createSky, groupOf, HOUR, loadPhotoSky, type PhotoName, type PhotoSky, photoFor, type Place, type Weather } from "../src/three.ts";
+import { extensions, sheets } from "../src/mesh.ts";
+import { hasWindows } from "../src/surfaces.ts";
+import { createPlace, createSky, groupOf, HOUR, lightWindows, loadPhotoSky, type PhotoName, type PhotoSky, photoFor, type Place, type Weather } from "../src/three.ts";
 import { gaps, quick } from "./gaps.ts";
 import { stage } from "./stage.ts";
 
@@ -20,6 +22,7 @@ export interface Mood {
   hour: number;
   /** Unset, the lamps come on with the dark. */
   lamps: boolean | undefined;
+  windows: "offices" | "moving" | "off";
   brightness: number;
   weather: Weather;
   /** With what stands around it: a city, a square, sand, water. */
@@ -54,7 +57,8 @@ const spinOf = (id: string): number => ([...id].reduce((sum, letter) => (sum * 3
 
 interface Built {
   id: string;
-  object: THREE.Object3D;
+  object: THREE.Group;
+  glass: boolean;
   centre: THREE.Vector3;
   size: THREE.Vector3;
   /** At each of `STEPS` heights, how far it reaches from the upright line through its middle; below 0 where nothing is. */
@@ -80,13 +84,33 @@ function made(mesh: Mesh, detail: Built["detail"], id: string): Built {
     points = [];
     for (const { positions } of flat.groups) for (let i = 0; i < positions.length; i += 3 * 7) points.push(positions[i]!, positions[i + 1]!, positions[i + 2]!);
   }
-  return { id, object: groupOf(mesh, id), centre, size, reach, points, detail };
+  const glass = mesh.groups.some((part) => hasWindows(part.material));
+  return { id, object: groupOf(mesh, id), glass, centre, size, reach, points, detail };
 }
 
-export function viewer(canvas: HTMLCanvasElement): Viewer {
+function colours(picture: THREE.DataTexture, step: number): void {
+  const { width, height } = picture.image;
+  const data = picture.image.data as Uint8Array;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      const wave = (x + y + step) % 32;
+      data[i] = wave < 8 ? 255 : 0;
+      data[i + 1] = wave >= 8 && wave < 16 ? 225 : wave < 8 ? 65 : 0;
+      data[i + 2] = wave >= 8 && wave < 24 ? 255 : 0;
+      data[i + 3] = 255;
+    }
+  }
+  picture.needsUpdate = true;
+}
+
+export function viewer(canvas: HTMLCanvasElement, showWindows: (glass: boolean) => void): Viewer {
   const set = stage(canvas, { shadows: 2048, plain: true });
   set.scene.remove(set.sun, set.sun.target);
-  let mood: Mood = { hour: 10, lamps: undefined, brightness: 1, weather: "clouds", surroundings: true };
+  let mood: Mood = { hour: 10, lamps: undefined, brightness: 1, weather: "clouds", surroundings: true, windows: "offices" };
+  const picture = new THREE.DataTexture(new Uint8Array(96 * 48 * 4), 96, 48);
+  picture.needsUpdate = true;
+  let moving = 0;
   const sky = createSky(set.renderer, { sunAzimuth: SUN, weather: mood.weather, hour: mood.hour });
   set.scene.add(sky.dome, sky.sun, sky.sun.target);
   set.scene.environment = sky.environment;
@@ -104,6 +128,7 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
   const corners = quick(set.renderer) ? gaps(set.scene) : undefined;
   let still = 0;
   const stillness = window.matchMedia("(prefers-reduced-motion: reduce)");
+  stillness.addEventListener("change", () => ask());
   // nothing is drawn while the picture is scrolled out of sight
   let seen = true;
 
@@ -113,6 +138,7 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
 
   const draw = (): void => {
     waiting = false;
+    clearTimeout(moving);
     const { clientWidth: width, clientHeight: height } = canvas;
     if (!seen || !shown || !width || !height) return;
     set.renderer.setPixelRatio(corners ? fineness(width, height) : Math.min(2, window.devicePixelRatio));
@@ -172,6 +198,8 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
     camera.setViewOffset(width, height, middle - view.panX, -view.panY - shift - (HEAD - FOOT) / 2, width, height);
     weather();
     ground();
+    const moves = shown.glass && mood.windows === "moving" && !stillness.matches;
+    if (shown.glass && mood.windows === "moving") colours(picture, moves ? Math.floor(performance.now() / 100) : 0);
     place?.clearFor(camera.position);
     sky.aim(centre, Math.max(size.x, size.y, size.z) * 0.6);
     // the warning lamps blink slowly while the picture is being drawn anyway, and burn steadily when it rests
@@ -182,7 +210,8 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
     canvas.dataset.detail = shown.detail;
     clearTimeout(still);
     delete canvas.dataset.still;
-    if (shown.detail === "full")
+    if (moves) moving = window.setTimeout(ask, 100);
+    else if (shown.detail === "full")
       still = window.setTimeout(() => {
         set.renderer.setPixelRatio(fineness(width, height));
         set.renderer.setSize(width, height, false);
@@ -232,9 +261,17 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
   new IntersectionObserver((entries) => {
     seen = entries.at(-1)!.isIntersecting;
     if (seen) ask();
-    else clearTimeout(still);
+    else {
+      clearTimeout(still);
+      clearTimeout(moving);
+    }
   }).observe(canvas);
 
+  const light = (building: Built): void => {
+    if (!building.glass) return;
+    if (mood.windows === "offices") lightWindows(building.object, null);
+    else lightWindows(building.object, picture, { strength: mood.windows === "off" ? 0 : 1 });
+  };
   const put = (next: Built): void => {
     // the one put away keeps its numbers and gives back its place on the graphics card
     if (shown && shown !== next) {
@@ -246,11 +283,18 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
     }
     changed ||= shown?.id !== next.id;
     shown = next;
+    showWindows(next.glass);
+    light(next);
     set.scene.add(next.object);
     ask();
   };
   const worker = new Worker(new URL("worker.js", document.baseURI), { type: "module" });
-  worker.onmessage = (event: MessageEvent<Mesh & { id: string }>): void => {
+  worker.onmessage = (event: MessageEvent<Mesh & { id: string; layout: { sheets?: number[]; extensions?: NonNullable<ReturnType<typeof extensions.get>> }[] }>): void => {
+    event.data.groups.forEach((group, i) => {
+      const layout = event.data.layout[i]!;
+      if (layout.sheets) sheets.set(group, layout.sheets);
+      if (layout.extensions) extensions.set(group, layout.extensions);
+    });
     const old = built.get(event.data.id)!;
     const next = made(event.data, "full", event.data.id);
     built.set(event.data.id, next);
@@ -274,6 +318,7 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
     },
     feel(next) {
       mood = next;
+      if (shown) light(shown);
       changed = true;
       ask();
     },
