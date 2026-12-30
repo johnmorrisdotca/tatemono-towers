@@ -41,7 +41,7 @@ interface Built {
   detail: "light" | "full";
 }
 
-function made(mesh: Mesh, detail: Built["detail"]): Built {
+function made(mesh: Mesh, detail: Built["detail"], id: string): Built {
   const flat = flatten(mesh);
   const { min, max } = boundsOf(flat);
   const centre = new THREE.Vector3((min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2);
@@ -52,7 +52,7 @@ function made(mesh: Mesh, detail: Built["detail"]): Built {
       const at = Math.round(((positions[i + 1]! - min[1]) / size.y) * STEPS);
       reach[at] = Math.max(reach[at]!, Math.hypot(positions[i]! - centre.x, positions[i + 2]! - centre.z));
     }
-  return { object: groupOf(mesh), centre, size, reach, detail };
+  return { object: groupOf(mesh, id), centre, size, reach, detail };
 }
 
 export function viewer(canvas: HTMLCanvasElement): Viewer {
@@ -158,7 +158,7 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
       return;
     }
     const old = built.get(event.data.id)!;
-    const next = made(event.data, "full");
+    const next = made(event.data, "full", event.data.id);
     built.set(event.data.id, next);
     if (shown === old) put(next);
   };
@@ -167,7 +167,7 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
     show(id) {
       let next = built.get(id);
       if (!next) {
-        next = made(meshOf(id, "light"), "light");
+        next = made(meshOf(id, "light"), "light", id);
         built.set(id, next);
         worker.postMessage(id);
       }

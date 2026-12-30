@@ -36,6 +36,8 @@ interface Surface {
   lean?: string;
   glow?: string;
   last?: string;
+  /** What it gives off of itself once the lamps are on. */
+  lit?: string;
 }
 
 const CONCRETE: Surface = {
@@ -146,6 +148,8 @@ uniform float glassNight;
 uniform float glassLamps;
 uniform vec3 glassSun;
 uniform vec3 glassLight;
+// no floor to sit in above this, so the glass there only mirrors
+uniform float glassTop;
 
 float resolved(float span) { return 1.0 - smoothstep(0.22, 0.55, span); }
 
@@ -253,7 +257,7 @@ const LAMPS = `
   light = mix(light, 0.22, blind);
   float strip = smoothstep(0.61 - blur, 0.61 + blur, pane.y);
   light = mix(mix(0.25, 0.115 + 0.45 * strip, floors), light, detail);
-  outgoingLight += bulb * (glassLamps * power * outputScale * clearPart * light * transmission
+  outgoingLight += bulb * (step(sill, glassTop) * glassLamps * power * outputScale * clearPart * light * transmission
                           * (0.035 + 1.85 * glassNight * glassNight));
 `;
 
@@ -294,7 +298,16 @@ const FAR: Surface = {
 }`,
 };
 
+// lamps of the building's own, as its night photographs show them
+const STRIP: Surface = { ...METAL, lit: "vec3(2.6, 2.2, 2.35)" };
+const FLOODED: Surface = { lit: "vec3(0.14, 0.17, 0.23) * (0.5 + fine(vec3(vAt.y * 0.05)))" };
+// gilding is lit from below: bright at its foot, and still warm at the top
+const GOLD: Surface = { lit: "diffuseColor.rgb * vec3(1.5, 1.2, 0.8) * (0.4 + 0.8 * exp(-vAt.y * 0.02))" };
+
 const SURFACES: Readonly<Record<string, Surface>> = {
+  lamps: STRIP,
+  spireFar: FLOODED,
+  gilt: GOLD,
   pyramid: STONE,
   pyramidDark: STONE,
   pyramidPale: DUST,
@@ -329,6 +342,7 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   glassDeck: glass(0.04, 0.05),
   glassPale: glass(0.03, 0.12),
   glassDeep: glass(0.03, 0.06),
+  glassSpire: { ...glass(0.03, 0.06), lit: FLOODED.lit! },
   glassSmoke: glass(0.05, 0.07),
   glassSlate: glass(0.001, 0.05),
   glassTeal: glass(0.001, 0.05),
@@ -338,9 +352,9 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   glassAzure: glass(0.001, 0.05),
 };
 
-/** Gives a material the detail its name calls for, if any. */
-export function dress(material: MeshStandardMaterial, name: string): void {
-  const surface = name.startsWith("far") ? FAR : SURFACES[name];
+/** Gives a material the detail its name calls for, if any. `top` is the height of the highest floor, in metres above the ground: glass higher than it has no rooms behind it. */
+export function dress(material: MeshStandardMaterial, name: string, top = 1e6): void {
+  const surface = SURFACES[name] ?? (name.startsWith("far") ? FAR : undefined);
   if (!surface) return;
   material.onBeforeCompile = (shader) => {
     const base = surface.windows ? "flat varying vec3 vBase;" : "";
@@ -351,13 +365,16 @@ export function dress(material: MeshStandardMaterial, name: string): void {
       shader.uniforms.glassLamps = HOUR.lamps;
       shader.uniforms.glassSun = HOUR.sun;
       shader.uniforms.glassLight = HOUR.light;
+      shader.uniforms.glassTop = { value: top };
     }
-    let fragment = shader.fragmentShader.replace("#include <common>", `#include <common>\n${VARYINGS}${NOISE}${surface.windows ? WINDOWS : ""}`);
+    if (surface.lit) shader.uniforms.glassLamps = HOUR.lamps;
+    let fragment = shader.fragmentShader.replace("#include <common>", `#include <common>\n${VARYINGS}${NOISE}${surface.windows ? WINDOWS : surface.lit ? "uniform float glassLamps;" : ""}`);
     if (surface.colour) fragment = fragment.replace("#include <color_fragment>", `#include <color_fragment>\n${surface.colour}`);
     if (surface.rough) fragment = fragment.replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\n${surface.rough}`);
     if (surface.lean) fragment = fragment.replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${surface.lean}`);
     if (surface.glow) fragment = fragment.replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\n${surface.glow}`);
-    if (surface.last) fragment = fragment.replace("#include <opaque_fragment>", `${surface.last}\n#include <opaque_fragment>`);
+    const last = (surface.last ?? "") + (surface.lit ? `\noutgoingLight += glassLamps * ${surface.lit};` : "");
+    if (last) fragment = fragment.replace("#include <opaque_fragment>", `${last}\n#include <opaque_fragment>`);
     shader.fragmentShader = fragment;
   };
   material.customProgramCacheKey = () => name;
