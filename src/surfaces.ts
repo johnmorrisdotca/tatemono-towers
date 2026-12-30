@@ -189,33 +189,34 @@ const FRAME = `
   float site = hashAt(floor(vBase * 2.0 + 0.5) + 7.0);
   float faceKey = dot(rightward, vec3(3.0, 0.0, 7.0));
   vec3 key = framed ? floor(vCorner * 10.0 + 0.5) : vec3(column, level, faceKey);
-  float detail = resolved(max(span.x, span.y));
-  float floors = resolved(span.y);
+  float detail = 1.0 - smoothstep(0.11, 0.42, max(span.x, span.y));
+  float floors = 1.0 - smoothstep(0.09, 0.46, span.y);
   float facade = 1.0 - smoothstep(0.55, 0.85, abs(wall.y));
   float facing = clamp(abs(dot(wall, eye)), 0.0, 1.0);
+  float lot = hashAt(key + 5.0);
+  float late = smoothstep(0.58, 1.0, glassNight);
 `;
 
 const REFLECTION = `
-  vec2 tilt = vec2(hashAt(key + 11.0), hashAt(key + 23.0)) - 0.5;
-  vec2 bow = (pane - 0.5) * (0.012 + 0.014 * hashAt(key + 39.0));
-  vec2 slope = (tilt * 0.019 + bow) * detail * facade;
+  vec2 tilt = fract(lot * vec2(17.0, 31.0)) - 0.5;
+  vec2 slope = (tilt * 0.004 + (pane - 0.5) * 0.006) * detail * facade;
   normal = normalize(normal + mat3(viewMatrix) * (across * slope.x + upward * slope.y));
   #ifdef USE_ENVMAP
     // Let the standard environment lookup handle rotation, intensity and filtering.
     // Apply the coating and Fresnel once, after sampling it as a neutral mirror.
-    vec3 coating = mix(vec3(0.16) + 0.74 * diffuseColor.rgb, vec3(0.35), 0.22);
+    vec3 coating = mix(diffuse, diffuseColor.rgb, framed ? 0.45 * detail : 1.0);
     diffuseColor.rgb = vec3(1.0);
     metalnessFactor = 1.0;
-    roughnessFactor = clamp(roughnessFactor, 0.05, 0.105);
+    roughnessFactor = clamp(roughnessFactor, 0.04, 0.105);
   #endif
 `;
 
 const ROOMS = `
-  float blur = max(0.004, 0.5 * span.y);
+  float blur = max(0.004, 0.85 * span.y);
   float opening = smoothstep(0.07 - blur, 0.07 + blur, pane.y) * (1.0 - smoothstep(0.84 - blur, 0.84 + blur, pane.y));
   float clearPart = mix(0.77, opening, floors);
-  float roomDetail = resolved(max(span.x * 0.25, span.y));
-  float transmission = facade * (0.32 + 0.68 * smoothstep(0.0, 0.65, facing));
+  float roomDetail = 1.0 - smoothstep(0.08, 0.46, max(span.x * 0.25, span.y));
+  float transmission = facade * step(sill, glassTop) * (0.32 + 0.68 * smoothstep(0.0, 0.65, facing));
   float tenancy = hashAt(vec3(level, site, 13.0));
   float bay = column + floor(4.0 * fract(tenancy * 11.0));
 
@@ -229,56 +230,61 @@ const ROOMS = `
   float ceiling = slab * step(0.0, ray.y);
   float back = step(6.0, depth);
   float shade = (0.016 + 0.012 * back + 0.028 * ceiling - 0.009 * slab) * (1.0 - 0.085 * depth);
-  float lot = hashAt(key + 5.0);
   float blind = step(lot, blindShare) * smoothstep(0.94 - lot * 4.8 - blur, 0.94 - lot * 4.8 + blur, pane.y) * detail;
 `;
 
 const LAMPS = `
-  // A fifth each dark, fully lit and split in half, the rest let by office.
-  float halfFloor = step(0.0, column) == step(0.50, tenancy) ? 1.0 : 0.0;
+  // Tenants keep different hours. Each office switches on separately.
   vec3 lease = vec3(level, floor(bay / 4.0), site + faceKey + 29.0);
-  float occupied = step(0.5, hashAt(lease));
-  occupied = mix(0.5, occupied, resolved(span.x * 0.25));
-  if (tenancy < 0.20) occupied = 0.0;
-  else if (tenancy < 0.40) occupied = 1.0;
-  else if (tenancy < 0.60) occupied = mix(0.5, halfFloor, resolved(span.x * 0.05));
-  float service = 1.0 - step(4.2, mod(sill + site * 42.0, 63.0));
-  float lobby = (1.0 - step(7.0, sill)) * resolved(span.y * 0.5);
-  float power = mix(0.47, occupied * (1.0 - service), floors);
-  power = mix(power, 1.0, lobby);
+  float litShare = mix(0.13, 0.43, late);
+  float activity = litShare * (0.18 + 1.64 * tenancy);
+  float occupied = smoothstep(-0.025, 0.025, activity - hashAt(lease));
+  float dimmer = hashAt(lease + 71.0);
+  float power = mix(litShare, occupied * (0.28 + 2.16 * dimmer * dimmer), roomDetail);
   float warmth = mix(0.5, hashAt(lease + 47.0), roomDetail);
-  vec3 bulb = mix(vec3(0.77, 0.90, 1.0), vec3(1.0, 0.64, 0.32), mix(warmth, 0.86, lobby));
-  float outputScale = mix(1.0, 0.5 + hashAt(lease + 71.0), roomDetail) * (1.0 + lobby * 0.6);
+  vec3 bulb = mix(vec3(0.58, 0.80, 1.0), vec3(1.18, 0.65, 0.24), warmth);
 
   float depthSpan = 4.2 * span.y / max(abs(ray.y), 0.001);
   float rows = fittings(depth / 2.0, 0.19, depthSpan / 2.0)
              * fittings(hit.x / 2.2, 0.65, (1.65 * span.x + abs(ray.x) * depthSpan) / 2.2);
-  float light = 0.09 + 0.07 * back + ceiling * (0.12 + 2.6 * rows);
-  light = mix(light, 0.22, blind);
-  float strip = smoothstep(0.61 - blur, 0.61 + blur, pane.y);
-  light = mix(mix(0.25, 0.115 + 0.45 * strip, floors), light, detail);
-  outgoingLight += bulb * (step(sill, glassTop) * glassLamps * power * outputScale * clearPart * light * transmission
-                          * (0.035 + 1.85 * glassNight * glassNight));
+  float light = (0.105 + 0.08 * back + ceiling * (0.11 + 2.3 * rows)) * (1.0 - 0.12 * depth);
+  light = mix(light, 0.14, blind);
+  // When the fittings merge, keep the pool of light between the office walls.
+  float centre = start.x / 6.6 - 0.5;
+  float pool = mix(1.0, 1.5 - 6.0 * centre * centre, roomDetail);
+  float meanLight = 0.10 + 0.15 * clamp(ray.y, 0.0, 1.0);
+  light = mix(meanLight * pool, light, detail);
+  outgoingLight += bulb * (glassLamps * power * clearPart * light * transmission
+                          * (0.035 + 0.42 * glassNight + 1.15 * late));
 `;
 
-const glass = (share: number, blind: number): Surface => ({
+const glass = (share: number, blind: number, blue = false): Surface => ({
   windows: true,
   lean: FRAME + REFLECTION,
   last: `{
   float blindShare = ${share};
   ${ROOMS}
+  float sunward = max(dot(wall, glassSun), 0.0);
+  float grazing = (1.0 - facing) * (1.0 - facing);
+  float twilight = smoothstep(0.16, 0.55, glassNight);
   #ifdef USE_ENVMAP
-    float edge = pow(1.0 - facing, 5.0);
     vec3 sky = reflectedLight.indirectSpecular;
-    sky = mix(sky, vec3(dot(sky, vec3(0.21, 0.72, 0.07))), 0.20);
-    vec3 mirror = sky * mix(coating, vec3(0.82), edge) + reflectedLight.directSpecular * 0.32;
+    // Bright clouds and grazing reflections show the clear outer surface.
+    vec3 tint = ${blue ? "vec3(0.009, 0.055, 0.095) + coating * vec3(0.65, 1.0, 0.94)" : "vec3(0.035, 0.105, 0.14) + 0.95 * coating"};
+    float cloud = smoothstep(0.38, 1.24, min(sky.r, sky.g));
+    float horizon = 1.0 - smoothstep(0.0, 0.18, abs(reflect(-eye, wall).y));
+    float sunset = horizon * twilight * (1.0 - late) * smoothstep(0.0, 0.25, sky.r - sky.b);
+    tint = mix(tint, vec3(0.94), max(max(cloud, 0.55 * sunset), grazing * grazing));
+    vec3 mirror = sky * tint * (0.68 + 0.54 * sunward + 0.65 * grazing) + reflectedLight.directSpecular * 0.32;
     mirror *= mix(0.55, 1.0, smoothstep(0.0, 115.0, place.y));
     float peak = max(mirror.r, max(mirror.g, mirror.b));
-    outgoingLight = mirror / (1.0 + 0.86 * max(0.0, peak - 0.35));
+    outgoingLight = mirror / (1.0 + (0.48 + 1.5 * late) * max(0.0, peak - 0.35));
   #endif
+  vec3 sheen = mix(vec3(0.022, 0.044, 0.095), vec3(0.014, 0.024, 0.048), late);
+  outgoingLight += sheen * twilight * (0.65 + 0.78 * sunward + 0.9 * grazing);
   float recess = (1.0 - smoothstep(0.0, 0.06, min(pane.x, 1.0 - pane.x))) * detail;
-  outgoingLight *= 1.0 - facade * (0.23 * (1.0 - clearPart) + 0.12 * recess);
-  vec3 daylight = vec3(0.54, 0.66, 0.8) + 0.58 * glassLight * max(dot(wall, glassSun), 0.0);
+  outgoingLight *= 1.0 - transmission * (0.09 * (1.0 - clearPart) + 0.07 * recess);
+  vec3 daylight = vec3(0.12, 0.23, 0.38) + 0.16 * glassLight * sunward;
   float room = mix(0.018, shade, detail);
   room = mix(room, ${blind}, blind);
   outgoingLight += daylight * (room * clearPart * transmission * (1.0 - glassNight));
@@ -299,10 +305,10 @@ const FAR: Surface = {
 };
 
 // lamps of the building's own, as its night photographs show them
-const STRIP: Surface = { ...METAL, lit: "vec3(2.6, 2.2, 2.35)" };
+const STRIP: Surface = { ...METAL, lit: "vec3(6.0, 5.1, 5.5)" };
 const FLOODED: Surface = { lit: "vec3(0.14, 0.17, 0.23) * (0.5 + fine(vec3(vAt.y * 0.05)))" };
 // gilding is lit from below: bright at its foot, and still warm at the top
-const GOLD: Surface = { lit: "diffuseColor.rgb * vec3(1.5, 1.2, 0.8) * (0.4 + 0.8 * exp(-vAt.y * 0.02))" };
+const GOLD: Surface = { lit: "diffuseColor.rgb * vec3(1.0, 0.8, 0.5) * (0.2 + 0.9 * exp(-max(vAt.y - 8.0, 0.0) * 0.11))" };
 
 const SURFACES: Readonly<Record<string, Surface>> = {
   lamps: STRIP,
@@ -334,22 +340,22 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   glassRuby: GLASS,
   glassDusk: GLASS,
   glassSilver: GLASS,
-  glassBlue: GLASS,
+  glassBlue: glass(0.16, 0.11, true),
   glassGreen: GLASS,
   glassBronze: GLASS,
   glassAmber: GLASS,
   glassJade: GLASS,
   glassDeck: glass(0.04, 0.05),
   glassPale: glass(0.03, 0.12),
-  glassDeep: glass(0.03, 0.06),
-  glassSpire: { ...glass(0.03, 0.06), lit: FLOODED.lit! },
+  glassDeep: glass(0.03, 0.06, true),
+  glassSpire: { ...glass(0.03, 0.06, true), lit: FLOODED.lit! },
   glassSmoke: glass(0.05, 0.07),
   glassSlate: glass(0.001, 0.05),
   glassTeal: glass(0.001, 0.05),
   glassPearl: glass(0.001, 0.05),
   glassSage: glass(0.001, 0.05),
   glassCyan: glass(0.001, 0.05),
-  glassAzure: glass(0.001, 0.05),
+  glassAzure: glass(0.001, 0.05, true),
 };
 
 /** Gives a material the detail its name calls for, if any. `top` is the height of the highest floor, in metres above the ground: glass higher than it has no rooms behind it. */

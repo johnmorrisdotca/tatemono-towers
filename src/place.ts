@@ -199,7 +199,7 @@ function surface(kind: string, colour: string, plaza: number, stride: number): M
         float lightsOn = lampAmount * smoothstep(0., .65, nightAmount);
         ${colour}`)
       .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${water ? waterNormal : ""}`)
-      .replace("#include <opaque_fragment>", `${building || kind === "ground" ? air : ""}\n#include <opaque_fragment>`);
+      .replace("#include <opaque_fragment>", `${building || kind === "ground" ? air : water ? "outgoingLight *= 1. - .8 * nightAmount;" : ""}\n#include <opaque_fragment>`);
   };
   return material;
 }
@@ -368,8 +368,11 @@ export function createPlace({ clear, height, water = false, seed = 17 }: PlaceCh
     for (let i = -22; i < 22; i++) {
       const x = (i + .5) * 13 + 4 * (random() - .5);
       const r = 2.1 + 1.25 * random();
+      // trees come in clumps with gaps between, not as a row of dots
+      if (random() < .3) continue;
+      const size = r * (.7 + .9 * random());
       quay(x, 1.75, shore - 3.4, .31, 3.8, .31, 0x504940);
-      row(x, 2 + r, shore - 3.4, r, r * 1.1, .84 * r, pick(greens), random() * 6.28);
+      row(x, 1.6 + size, shore - 3.4, size * 1.3, size, .9 * size, pick(greens), random() * 6.28);
     }
   }
 
