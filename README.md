@@ -94,6 +94,7 @@ In a page, without a build:
 | `empire-state-building` | 381 m (tip 443.2 m) | Empire State Building | エンパイアステートビル |
 | `tokyo-tower` | 333 m | Tokyo Tower | 東京タワー |
 | `eiffel-tower` | 330 m | Eiffel Tower | エッフェル塔 |
+| `chrysler-building` | 319 m | Chrysler Building | クライスラービル |
 | `golden-gate-bridge` | 227.4 m | Golden Gate Bridge | ゴールデン・ゲート・ブリッジ |
 | `marina-bay-sands` | 207 m | Marina Bay Sands | マリーナベイ・サンズ |
 | `space-needle` | 184.4 m | Space Needle | スペースニードル |
