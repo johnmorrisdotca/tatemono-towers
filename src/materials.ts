@@ -304,6 +304,18 @@ export const MATERIALS = {
   shardEdge: of("#e0e6e9", 0.19, 0.58),
   shardSteel: of("#bac5cb", 0.39, 0.37),
   shardGrate: of("#536470", 0.52, 0.36),
+  baaSteel: of("#f7fafc", 0.29, 0.19),
+  baaLinen: of("#fffefa", 0.84),
+  baaPearl: of("#dae5ec", 0.36, 0.21),
+  baaTrim: of("#9eb4c6", 0.31, 0.47),
+  baaCable: of("#526b83", 0.35, 0.48),
+  baaSea: of("#3979b0", 0.13, 0.28),
+  baaSky: of("#75add4", 0.11, 0.31),
+  baaMarine: of("#1b4674", 0.14, 0.27),
+  baaNight: of("#112c49", 0.19, 0.23),
+  baaDeck: of("#638d89", 0.77),
+  baaBark: of("#876b4b", 0.88),
+  baaPalm: of("#47744e", 0.81),
 } as const satisfies Record<string, Material>;
 
 /**
