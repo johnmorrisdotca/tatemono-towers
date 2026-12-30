@@ -127,6 +127,7 @@ In a page, without a build:
 | `ten-storey-building` | 30 m | Ten-storey building | 10階建てのビル |
 | `el-castillo` | 30 m | El Castillo | エル・カスティーヨ |
 | `brandenburg-gate` | 26 m | Brandenburg Gate | ブランデンブルク門 |
+| `louvre-pyramid` | 21.6 m | Louvre Pyramid | ルーヴル・ピラミッド |
 | `parthenon` | 18 m | Parthenon | パルテノン神殿 |
 | `kamakura-buddha` | 13.35 m | Great Buddha of Kamakura | 鎌倉大仏 |
 | `stonehenge` | 7.3 m | Stonehenge | ストーンヘンジ |
