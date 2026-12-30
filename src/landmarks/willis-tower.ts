@@ -181,6 +181,6 @@ export const willisTower: Landmark = {
     basedOn: { en: "The tubes from the published description; bands, columns and antennas from photographs", ja: "9本の筒の並びは公開されている説明、黒い帯・柱・アンテナは写真" },
   },
   tags: ["skyscraper", "steel", "chicago"],
-  setting: { surroundings: "city", light: "offices", lamp: "#dfe8ff" },
+  setting: { surroundings: "city", light: "crown", lamp: "#b4caff", from: 444 },
   build,
 };

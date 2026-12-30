@@ -539,6 +539,6 @@ export const marinaBaySands: Landmark = {
     },
   },
   tags: ["building", "hotel", "singapore"],
-  setting: { surroundings: "waterfront", light: "crown", lamp: "#dfe8ff" },
+  setting: { surroundings: "waterfront", light: "crown", lamp: "#fff1cf" },
   build,
 };

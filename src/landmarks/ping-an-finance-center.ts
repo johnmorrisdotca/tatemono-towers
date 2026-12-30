@@ -337,6 +337,6 @@ export const pingAnFinanceCenter: Landmark = {
     },
   },
   tags: ["skyscraper", "steel", "glass", "asia"],
-  setting: { surroundings: "city", light: "crown", lamp: "#dfe8ff" },
+  setting: { surroundings: "city", light: "crown", lamp: "#ffbb55" },
   build,
 };
