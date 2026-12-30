@@ -135,6 +135,23 @@ const ASHLAR: Surface = {
 }`,
 };
 
+// the white marble of Agra: blocks a little warmer, greyer or paler than their neighbours, faintly veined
+const MAKRANA: Surface = {
+  colour: `{
+  float course = vAt.y / 0.55;
+  float along = (vAt.x + vAt.z) / 1.25 + hashAt(vec3(floor(course), 5.0, 2.0)) * 3.0;
+  float foot = max(fwidth(course), fwidth(along));
+  float near = 1.0 - smoothstep(0.25, 0.9, foot);
+  float tone = hashAt(vec3(floor(course), floor(along), 3.0)) - 0.5;
+  float warm = hashAt(vec3(floor(along), floor(course), 11.0)) - 0.5;
+  float joint = max(1.0 - smoothstep(0.0, max(0.05, fwidth(course)), 0.5 - abs(fract(course) - 0.5)),
+                    1.0 - smoothstep(0.0, max(0.025, fwidth(along)), 0.5 - abs(fract(along) - 0.5))) * near;
+  float vein = smoothstep(0.56, 0.8, fine(vec3(vAt.x * 0.7, vAt.y * 1.9, vAt.z * 0.7)));
+  diffuseColor.rgb *= 1.0 + tone * 0.17 * near + (fine(vAt * 0.21) - 0.5) * 0.13 - joint * 0.1 - vein * 0.07;
+  diffuseColor.rgb *= mix(vec3(1.0), vec3(1.03, 0.99, 0.91), clamp(warm * near + fine(vAt * 0.09 + 5.0) - 0.3, 0.0, 1.0));
+}`,
+};
+
 /** A pane of glass, with so many of its rooms showing a blind, and how bright that blind is. */
 const glass = (share: number, blind: number): Surface => ({
   // no two panes of a real wall lie quite flat together, so each takes a slightly different piece of the sky; where a pane is only a pixel or two
@@ -175,8 +192,8 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   romanBrick: STONE,
   romanBrickDark: STONE,
   tufa: DUST,
-  tajMarble: ASHLAR,
-  tajShade: ASHLAR,
+  tajMarble: MAKRANA,
+  tajShade: MAKRANA,
   obeliskBand: ASHLAR,
   obeliskLower: ASHLAR,
   copper: PATINA,

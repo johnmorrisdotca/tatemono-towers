@@ -80,17 +80,25 @@ function plinth(out: Builder, detail: Detail): void {
     ledge(out, f, -47.75, 47.75, 0, 0.32, -0.12, 0.16, 0.91);
     ledge(out, f, -47.75, 47.75, 5.65, 5.83, -0.12, 0.09, 0.8);
     ledge(out, f, -47.75, 47.75, 5.83, 6.1, -0.45, 0.19);
-    for (let j = 0; j < 30; j++) {
-      const x = (j - 14.5) * 2.94;
+    for (let j = 0; j < 34; j++) {
+      const x = (j - 16.5) * 2.66;
       const bay: Wall = (u, y, d) => f(x + u, y, d);
-      frame(out, bay, 0, 2.65, 0.49, 4.68, 0.018, 0.042);
-      frame(out, bay, 0, 2.51, 0.57, 4.59, 0.03, 0.085, shade);
-      pointed(out, bay, shade, 0, 2.02, 0.7, 3.04, 4.32, 0.026, 1);
-      edging(out, bay, 2.08, 0.68, 3.04, 4.37, 0.045, 0.048, ink, 3);
-      for (const s of sides) diamond(out, bay, s * 0.88, 4.16, 0.18, 0.2, 0.04, shade);
-      panel(out, bay, shade, -1.12, 1.12, 4.91, 5.48, 0.02);
-      frame(out, bay, 0, 2.64, 4.79, 5.58, 0.035, 0.04);
+      ledge(out, bay, -1.36, -1.12, 0.32, 5.65, 0, 0.11);
+      frame(out, bay, 0, 2.14, 0.55, 3.62, 0.028, 0.09, shade);
+      pointed(out, bay, shade, 0, 1.56, 0.7, 2.28, 3.2, 0.024, 1.04);
+      for (const s of sides) {
+        diamond(out, bay, s * 0.62, 2.42, 0.2, 0.2, 0.034, marble);
+        diamond(out, bay, s * 0.76, 3.18, 0.17, 0.22, 0.04, shade);
+        stroke(out, bay, [s * 0.78, 0.7], [s * 0.78, 2.28], 0.06, 0.045);
+        stroke(out, bay, [s * 0.78, 2.28], [s * 0.5, 2.62], 0.06, 0.045);
+        stroke(out, bay, [s * 0.5, 2.62], [s * 0.44, 2.95], 0.06, 0.045);
+        stroke(out, bay, [s * 0.44, 2.95], [0, 3.24], 0.06, 0.045);
+      }
+      frame(out, bay, 0, 2.14, 3.98, 5.42, 0.028, 0.09, shade);
+      frame(out, bay, 0, 1.76, 4.18, 5.22, 0.034, 0.05);
     }
+    for (const s of sides) ledge(out, f, s * 45.22 - 0.12, s * 45.22 + 0.12, 0.32, 5.65, 0, 0.11);
+    ledge(out, f, -45.3, 45.3, 3.72, 3.88, 0, 0.09, 0.95);
     ledge(out, f, -44, 44, 6.09, 6.23, -0.38, 0.01);
     ledge(out, f, -44, 44, 6.68, 6.86, -0.38, 0.01);
     for (let j = 0; j < 44; j++) {
@@ -174,7 +182,7 @@ function screen(out: Builder, f: Wall, base: number, top: number, depth: number,
 function vault(out: Builder, f: Wall, sill: number, spring: number, width: number, rise: number, rear: number, depth: number): void {
   const rows = depth > 2 ? 5 : 3;
   const backRise = rise * rear / width;
-  pointed(out, f, marble, 0, rear, sill, spring, spring + backRise, -depth, 0.95, 8);
+  pointed(out, f, marble, 0, rear, sill, spring, spring + backRise, -depth, 1.12, 8);
   const head = archHead("keel", width, rise, 8);
   const at = ([x, y]: Point, t: number, inset = 0): Vec3 => {
     const scale = 1 - t * (1 - rear / width) - inset;
@@ -186,10 +194,10 @@ function vault(out: Builder, f: Wall, sill: number, spring: number, width: numbe
       const a = at(p, j / rows), b = at(p, (j + 1) / rows);
       const c = at(q, (j + 1) / rows), d = at(q, j / rows);
       const mid = at([(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], (j + 0.5) / rows, (i + j) % 2 ? 0.028 : 0.016);
-      out.tri(marble, a, b, mid, 0.89);
-      out.tri(marble, b, c, mid, 0.95);
-      out.tri(marble, c, d, mid, 0.92);
-      out.tri(marble, d, a, mid, 0.86);
+      out.tri(marble, a, b, mid, 1.04);
+      out.tri(marble, b, c, mid, 1.12);
+      out.tri(marble, c, d, mid, 1.08);
+      out.tri(marble, d, a, mid, 1.0);
     }
   }
 }
@@ -206,9 +214,9 @@ function niche(out: Builder, f: Wall, span: number, width: number, high: boolean
     kind: "keel", width, sill: sill - foot, spring: spring - foot, rise, top: (high ? 27.2 : 15.3) - foot,
     depth: 0,
   }, detail);
-  const depth = 1.6, rear = width - 1;
+  const depth = 0.85, rear = width - 0.45;
   vault(out, f, sill, spring, width, rise, rear, depth);
-  out.quad(marble, f(-width / 2, sill), f(width / 2, sill), f(rear / 2, sill, -depth), f(-rear / 2, sill, -depth), 0.93);
+  out.quad(marble, f(-width / 2, sill), f(width / 2, sill), f(rear / 2, sill, -depth), f(-rear / 2, sill, -depth), 1.05);
   edging(out, f, width + 0.14, sill, spring, apex + 0.075, 0.025, 0.13, shade);
   edging(out, f, width + 0.36, sill, spring, apex + 0.21, 0.039, 0.046, ink);
   frame(out, f, 0, width + 0.72, sill - 0.14, apex + 0.74, 0.024, 0.092);
@@ -222,7 +230,7 @@ function niche(out: Builder, f: Wall, span: number, width: number, high: boolean
   for (const s of sides) {
     const l = s < 0 ? -width / 2 : rear / 2, r = s < 0 ? -rear / 2 : width / 2;
     const a = s < 0 ? 0 : -depth, b = s < 0 ? -depth : 0;
-    out.quad(marble, f(l, sill, a), f(r, sill, b), f(r, spring, b), f(l, spring, a), 0.92);
+    out.quad(marble, f(l, sill, a), f(r, sill, b), f(r, spring, b), f(l, spring, a), 1.08);
     frame(out, f, s * (rear / 4 + 0.56), rear / 2 - 1.32, sill + 0.18, sill + 2.93, -depth + 0.03, 0.075, marble);
     pointed(out, f, marble, s * 0.72, 1.23, sill + 3.5, spring, apex - 1.38, -depth + 0.03, 0.86);
   }
@@ -232,12 +240,15 @@ function niche(out: Builder, f: Wall, span: number, width: number, high: boolean
 // The broad inlaid border follows three sides of the great portal.
 function border(out: Builder, f: Wall): void {
   for (const s of sides) {
-    panel(out, f, marble, s * 8.86 - 0.8, s * 8.86 + 0.8, 8.1, 28.95, 0.015, 0.85);
-    frame(out, f, s * 8.86, 1.6, 8.1, 29.01, 0.038, 0.06);
+    panel(out, f, marble, s * 8.86 - 0.7, s * 8.86 + 0.7, 8.1, 29.05, 0.015, 0.64);
+    for (const [x, top] of [[8.16, 29.05], [9.56, 30.45]] as const) {
+      panel(out, f, ink, s * x - 0.04, s * x + 0.04, 8.1, top, 0.038);
+    }
     frame(out, f, s * 9, 3.22, 6.28, 7.95, 0.03, 0.09, shade);
   }
-  panel(out, f, marble, -9.66, 9.66, 28.95, 30.55, 0.022, 0.85);
-  frame(out, f, 0, 19.32, 28.95, 30.55, 0.045, 0.06);
+  panel(out, f, marble, -9.56, 9.56, 29.05, 30.45, 0.022, 0.86);
+  panel(out, f, ink, -8.2, 8.2, 29.01, 29.09, 0.045);
+  panel(out, f, ink, -9.6, 9.6, 30.41, 30.49, 0.045);
   for (const s of sides) {
     panel(out, f, ink, 9.87 * s - 0.022, 9.87 * s + 0.022, 8.02, 30.8, 0.03);
     ledge(out, f, 7.44 * s - 0.09, 7.44 * s + 0.09, 6, 28.35, -0.06, 0.15);
@@ -245,15 +256,18 @@ function border(out: Builder, f: Wall): void {
   panel(out, f, ink, -9.89, 9.89, 30.76, 30.8, 0.03);
   ledge(out, f, -7.53, 7.53, 28.28, 28.45, -0.06, 0.15);
   for (const run of [-1, 0, 1]) {
-    const count = run === 0 ? 64 : 70;
-    const at = (i: number, v: number): Point => run === 0 ? [-9.54 + 19.08 * i / count, 29.75 + v] : [run * (8.86 + v), 8.22 + 20.56 * i / count];
+    const count = run === 0 ? 85 : 94;
+    const at = (i: number, v: number): Point => run === 0 ? [-9.51 + 19.02 * i / count, 29.75 + v] : [run * (8.86 + v), 8.13 + 20.92 * i / count];
     for (let i = 0; i < count; i++) {
-      const h = 0.32 + 0.31 * (0.5 + 0.5 * Math.sin(i * 2.4));
-      stroke(out, f, at(i, -0.56), at(i + 0.35, h), 0.047, 0.055);
-      stroke(out, f, at(i, 0.04), at(i + 0.55, -0.28), 0.052, 0.059);
-      stroke(out, f, at(i + 0.55, -0.28), at(i + 1, 0.04), 0.042, 0.059);
-      const [x, y] = at(i + 0.72, i % 3 ? 0.31 : -0.54);
-      diamond(out, f, x, y, 0.068, 0.071, 0.063);
+      for (let row = -1; row <= 1; row++) {
+        const phase = i * 2.39 + row * 4.1;
+        const y = row * 0.41, tilt = 0.42 * Math.sin(phase);
+        const h = 0.2 + 0.086 * Math.cos(phase * 1.7);
+        stroke(out, f, at(i + 0.5 - tilt, y - h), at(i + 0.5 + tilt, y + h * 0.91), 0.1, 0.055, ink, 0.63);
+        if ((i + row) % 2 === 0) {
+          stroke(out, f, at(i, y + 0.05), at(i + 1.15, y - h * 0.6), 0.075, 0.063, ink, 0.54);
+        }
+      }
     }
   }
 }
@@ -261,8 +275,9 @@ function border(out: Builder, f: Wall): void {
 function portal(out: Builder, f: Wall, detail: Detail): void {
   if (detail === "light") {
     ledge(out, f, -11.2, 11.2, 6, 33.7, -2.2, 0);
-    pointed(out, f, shade, 0, 13.2, 6, 20, 26.1, 0.15, 0.68, 4);
-    for (const b of [6, 15.5]) pointed(out, f, "opening", 0, 4, b, b + 3.9, b + 5.6, 0.18, 1, 2);
+    pointed(out, f, marble, 0, 13.2, 6, 20, 26.1, 0.15, 0.86, 4);
+    pointed(out, f, ink, 0, 4, 6, 9.68, 11.5, 0.18, 0.76, 2);
+    pointed(out, f, ink, 0, 5, 17, 20.18, 22, 0.18, 0.76, 2);
     return;
   }
   archWall(out, marble, f(-11.2, 6), f(11.2, 6), {
@@ -274,37 +289,33 @@ function portal(out: Builder, f: Wall, detail: Detail): void {
     const l = s < 0 ? -0.6 : 0, r = s < 0 ? 0 : -0.6;
     out.quad(marble, f(x, 6, l), f(x, 6, r), f(x, 28, r), f(x, 28, l));
   }
-  const front = archHead("keel", 13.2, 6.1, 8), rear = archHead("keel", 9.2, 4.25, 8);
-  for (let i = 0; i < 16; i++) {
-    const [a, b] = front[i]!, [c, d] = front[i + 1]!;
-    const [e, g] = rear[i]!, [h, k] = rear[i + 1]!;
-    const p = f(e, 20 + g, -5), q = f(h, 20 + k, -5);
-    out.quad(shade, f(a, 20 + b), p, q, f(c, 20 + d), 0.77 + 0.06 * (i % 2));
-    out.quad(shade, f(e, 6, -5), f(h, 6, -5), q, p, 0.89);
-  }
+  const depth = 2, rear = 11.8, splay = (13.2 - rear) / 2, length = Math.hypot(splay, depth);
+  vault(out, f, 6, 20, 13.2, 6.1, rear, depth);
   for (const s of sides) {
-    const length = Math.hypot(2, 5);
-    const cheek: Wall = (u, y, d = 0) => f(5.6 * s + (2 * u - 5 * s * d) / length, y, -2.5 + (5 * s * u + 2 * d) / length);
-    panel(out, cheek, shade, -length / 2, length / 2, 6, 20, 0, 0.84);
+    const cheek: Wall = (u, y, d = 0) => f((13.2 + rear) / 4 * s + (splay * u - depth * s * d) / length, y, -depth / 2 + (depth * s * u + splay * d) / length);
+    panel(out, cheek, marble, -length / 2, length / 2, 6, 20, 0, 1.06);
     for (const base of [6.38, 13.36]) {
-      for (const x of [-1.27, 1.27]) {
-        frame(out, cheek, x, 2.35, base, base + 6.1, 0.021, 0.09, marble);
-        pointed(out, cheek, marble, x, 1.96, base + 0.23, base + 4.32, base + 5.68, 0.035, 0.79);
-        pointed(out, cheek, shade, x, 1.74, base + 0.33, base + 4.28, base + 5.5, 0.049, 0.68);
-        frame(out, cheek, x, 1.42, base + 0.5, base + 2.8, 0.06, 0.065, marble);
-      }
+      frame(out, cheek, 0, 1.7, base, base + 6.1, 0.021, 0.08, marble);
+      pointed(out, cheek, marble, 0, 1.42, base + 0.23, base + 4.32, base + 5.68, 0.035, 1.1);
+      edging(out, cheek, 1.42, base + 0.23, base + 4.32, base + 5.68, 0.05, 0.05, shade, 3);
     }
-    panel(out, cheek, marble, -length / 2, length / 2, 13, 13.2, 0.062, 0.8);
-    for (const y of [6.4, 10.8, 15.7]) {
-      frame(out, f, 3.62 * s, 1.6, y, y + 3.61, -4.96, 0.11, marble);
-      pointed(out, f, shade, 3.62 * s, 1.26, y + 0.18, y + 2.51, y + 3.34, -4.94, 0.76);
+    panel(out, cheek, marble, -length / 2, length / 2, 13, 13.2, 0.062, 0.9);
+    for (const y of [6.4, 10.8, 16.4]) {
+      const x = (y < 15 ? 4.04 : 3.74) * s, w = y < 15 ? 0.9 : 1.42;
+      frame(out, f, x, w, y, y + 3.61, -depth + 0.04, 0.09, marble);
+      pointed(out, f, marble, x, w - 0.22, y + 0.18, y + 2.51, y + 3.34, -depth + 0.06, 0.86);
     }
   }
-  screen(out, f, 6.02, 11.6, -4.93, 4, true);
-  screen(out, f, 17, 22, -4.93, 5);
-  frame(out, f, 0, 5.17, 6.08, 14.68, -4.95, 0.12);
-  frame(out, f, 0, 5.52, 6.04, 14.91, -4.92, 0.13, marble);
-  panel(out, f, marble, -4.6, 4.6, 15.24, 15.47, -4.9, 0.8);
+  screen(out, f, 6.02, 11.5, -depth + 0.07, 4, true);
+  screen(out, f, 17, 22, -depth + 0.07, 5);
+  frame(out, f, 0, 7, 6, 15, -depth + 0.03, 0.17, marble);
+  frame(out, f, 0, 6.62, 6.02, 14.82, -depth + 0.05, 0.33);
+  frame(out, f, 0, 6.44, 6.04, 14.73, -depth + 0.06, 0.15, shade);
+  frame(out, f, 0, 5.45, 6.05, 12.23, -depth + 0.04, 0.1);
+  frame(out, f, 0, 5.45, 12.46, 14.15, -depth + 0.04, 0.11);
+  ledge(out, f, -4.6, 4.6, 15.94, 16.17, -depth, -depth + 0.19, 0.92);
+  frame(out, f, 0, 5.96, 16.48, 22.51, -depth + 0.03, 0.14, marble);
+  frame(out, f, 0, 5.64, 16.64, 22.36, -depth + 0.05, 0.075);
   edging(out, f, 13.37, 6, 20, 26.21, 0.025, 0.16, shade);
   edging(out, f, 13.64, 6, 20, 26.35, 0.033, 0.065, ink);
   frame(out, f, 0, 13.99, 6.03, 27.57, 0.022, 0.067);
@@ -379,11 +390,11 @@ function tomb(out: Builder, detail: Detail): void {
 
 function greatDome(out: Builder, detail: Detail): void {
   const outline: Profile = [[13.8, 45], [14.2, 46.4], [14.5, 48.3], [14.4, 50.3], [13.6, 53],
-    [12.1, 55.6], [9.6, 58.2], [7.1, 60.2], [6, 61]];
-  const lotus: Profile = [[6.2, 60.8], [6, 61.2], [3.5, 62.3], [1.6, 63.6], [0.9, 64.5]];
+    [11.7, 55.6], [8.95, 58.2], [6.5, 59.9], [5.6, 60.6]];
+  const lotus: Profile = [[6.75, 59.55], [6.45, 60.5], [4.7, 61.7], [2.9, 62.6], [1.5, 63.6], [0.85, 64.5]];
   if (detail === "light") {
     dome(out, marble, [[12.9, 28], [12.9, 44.4], ...outline, [3.5, 62.3], [0.9, 64.5]], 0, 0, detail);
-    out.stick(bronze, [0, 64.47, 0], [0, 73, 0], 0.83);
+    out.stick(bronze, [0, 64.47, 0], [0, 73, 0], 0.3);
     return;
   }
   const n = 88;
@@ -406,19 +417,25 @@ function greatDome(out: Builder, detail: Detail): void {
     for (const u of [-0.32, 0, 0.32]) stroke(out, radial, [u - 0.13, 44.58], [u + 0.13, 44.76], 0.075, 13.49);
   }
   dome(out, marble, curve(outline, 3), 0, 0, detail, { segs: 64 });
-  dome(out, marble, lotus, 0, 0, detail, { segs: 64, lobes: { count: 32, depth: 0.044 } });
+  dome(out, marble, lotus, 0, 0, detail, {
+    segs: 256, lobes: { count: 32, depth: 0.044 },
+    paint: (_, j) => j % 8 === 0 ? ink : marble,
+    shade: (_, j) => j % 8 === 7 ? 0.77 : 1,
+  });
   for (let i = 0; i < 32; i++) {
     const f = wall(0, 0, i * tau / 32);
-    const l = f(-0.58, 61.14, 6.03), r = f(0.58, 61.14, 6.03);
-    const tip = f(0, 60.62, 6.47), ridge = f(0, 61.23, 6.28), root = f(0, 61.67, 4.95);
+    const l = f(-0.62, 59.72, 6.72), r = f(0.62, 59.72, 6.72);
+    const tip = f(0, 58.75, 7.12), ridge = f(0, 60.05, 7.02), root = f(0, 61.9, 4.62);
     out.tri(marble, l, tip, ridge, 0.89);
-    out.tri(marble, ridge, tip, r);
+    out.tri(marble, ridge, tip, r, 1.04);
     out.tri(marble, l, ridge, root, 0.94);
-    out.tri(marble, ridge, r, root);
-    out.tri(shade, tip, l, r);
+    out.tri(marble, ridge, r, root, 1.04);
+    out.stick(ink, l, tip, 0.07);
+    out.stick(ink, tip, r, 0.07);
+    out.stick(ink, l, f(-0.1, 61.9, 4.66), 0.05);
   }
-  dome(out, bronze, curve([[0.9, 64.5], [0.35, 65.2], [0.8, 66], [0.3, 66.7],
-    [1, 68], [0.25, 69.1], [0.6, 69.9], [0.15, 70.6]], 4), 0, 0, detail, { segs: 24 });
+  dome(out, bronze, curve([[0.85, 64.5], [0.28, 65.2], [0.55, 66], [0.24, 66.7],
+    [0.7, 68], [0.2, 69.1], [0.42, 69.9], [0.12, 70.6]], 4), 0, 0, detail, { segs: 24 });
   dome(out, bronze, [[0.15, 70.6], [0.11, 71.85], [0.24, 72.11], [0.1, 72.35], [0.02, 73]], 0, 0, detail, { segs: 12 });
   for (const s of sides) {
     const horn = (t: number): Vec3 => [s * 0.92 * Math.sin(1.93 * t), 71.2 + 0.93 * (1 - Math.cos(1.93 * t)), 0];
@@ -435,7 +452,7 @@ function pavilion(out: Builder, x: number, z: number, small: boolean, detail: De
     for (const [u, v] of ring(4, circle, tau / 8, x, z)) out.stick(marble, [u, base, v], [u, eave, v], thick * 2.5);
     dome(out, marble, [[rim, eave], [r, drum], [r * 0.87, drum + (crown - drum) * 0.51],
       [r * 0.44, crown - 0.55], [0.19, crown]], x, z, detail, { segs: 8 });
-    out.stick(bronze, [x, crown, z], [x, tip, z], 0.29);
+    out.stick(bronze, [x, crown, z], [x, tip, z], 0.14);
     return;
   }
   const rise = small ? 0.89 : 1.61, spring = eave - rise - (small ? 0.38 : 0.65);
@@ -469,9 +486,13 @@ function pavilion(out: Builder, x: number, z: number, small: boolean, detail: De
   const bulb: Profile = [[0.96, 0], [1, 0.16], [0.94, 0.42], [0.75, 0.65], [0.44, 0.82], [0.27, 0.88], [0.085, 1]];
   dome(out, marble, curve(bulb.map(([u, v]) => [u * r, drum + v * (crown - drum)] as const), 2), x, z, detail, { segs: 24 });
   dome(out, marble, [[r * 0.47, crown - (crown - drum) * 0.18], [r * 0.36, crown - (crown - drum) * 0.13],
-    [r * 0.09, crown + 0.06]], x, z, detail, { segs: 24, lobes: { count: 12, depth: 0.11 } });
-  const spire: Profile = [[0.09, 0], [0.056, 0.1], [0.093, 0.17], [0.077, 0.23], [0.035, 0.27],
-    [0.097, 0.37], [0.09, 0.44], [0.035, 0.52], [0.025, 0.6], [0.064, 0.67], [0.024, 0.73], [0.005, 1]];
+    [r * 0.09, crown + 0.06]], x, z, detail, {
+    segs: 96, lobes: { count: 12, depth: 0.11 },
+    paint: (_, j) => j % 8 === 0 ? ink : marble,
+    shade: (_, j) => j % 8 === 7 ? 0.77 : 1,
+  });
+  const spire: Profile = [[0.09, 0], [0.056, 0.1], [0.0744, 0.17], [0.0616, 0.23], [0.035, 0.27],
+    [0.0776, 0.37], [0.072, 0.44], [0.035, 0.52], [0.025, 0.6], [0.0512, 0.67], [0.024, 0.73], [0.005, 1]];
   dome(out, bronze, spire.map(([u, v]) => [u * (tip - crown), crown + v * (tip - crown)] as const), x, z, detail, { segs: 10 });
 }
 

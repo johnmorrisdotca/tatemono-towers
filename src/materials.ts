@@ -122,8 +122,8 @@ export const MATERIALS = {
   glassTeal: of("#2b535e", 0.025, 0.93),
   glassPearl: of("#b6c5d4", 0.04, 0.9),
   // the Taj Mahal's white Makrana marble, its recesses, the dark stone inlaid in it and its bronze finials
-  tajMarble: of("#ebe4d4", 0.55),
-  tajShade: of("#cdc6b8", 0.7),
+  tajMarble: of("#ece3cf", 0.55),
+  tajShade: of("#d3cab6", 0.7),
   tajInlay: of("#8d8779", 0.6),
   tajBronze: of("#5f543c", 0.45, 0.5),
   // the Colosseum's travertine, its brick and tufa, what is left of its white seats and the boards over part of its arena
