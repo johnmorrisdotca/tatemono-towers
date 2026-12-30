@@ -99,6 +99,7 @@ In a page, without a build:
 | `the-shard` | 309.6 m | The Shard | ザ・シャード |
 | `golden-gate-bridge` | 227.4 m | Golden Gate Bridge | ゴールデン・ゲート・ブリッジ |
 | `marina-bay-sands` | 207 m | Marina Bay Sands | マリーナベイ・サンズ |
+| `gateway-arch` | 192 m | Gateway Arch | ゲートウェイ・アーチ |
 | `space-needle` | 184.4 m | Space Needle | スペースニードル |
 | `sagrada-familia` | 172.5 m | Sagrada Família | サグラダ・ファミリア |
 | `washington-monument` | 169.05 m | Washington Monument | ワシントン記念塔 |
