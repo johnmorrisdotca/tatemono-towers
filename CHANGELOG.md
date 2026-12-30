@@ -10,6 +10,7 @@
 - Chicago Spire.
 - Avengers Tower.
 - Sky Tower, New Zealand.
+- Ryugyong Hotel.
 
 ## [0.5.0] - 2026-12-30
 
