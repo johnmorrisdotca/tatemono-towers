@@ -77,8 +77,8 @@ describe.each(ALL)("$id", (landmark) => {
   });
 
   it("has its place on the Earth and the way it faces, unless it is no one real place", () => {
-    const { at, turn, year } = landmark;
-    if (year === 0) {
+    const { at, turn, year, status } = landmark;
+    if (year === 0 && (status !== "cancelled" || !at)) {
       expect(at).toBeUndefined();
       expect(turn).toBeUndefined();
       return;

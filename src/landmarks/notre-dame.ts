@@ -996,7 +996,7 @@ export const notreDame: Landmark = {
       ja: "ウィキメディア・コモンズのP e z i（CC BY-SA 3.0）、Benh LIEU SONG（CC BY-SA 3.0）、Georges Redon（パブリックドメイン）、Mbzt（CC BY-SA 3.0）、cjuneau（CC BY 2.0）の写真をなぞりました。寸法はウィキペディア英語版から取りました。",
     },
     basedOn: {
-      en: "I followed the west towers, carved entrances, rose window, gallery railings, buttress tops and spire in the pictures.",
+      en: "We followed the west towers, carved entrances, rose window, gallery railings, buttress tops and spire in the pictures.",
       ja: "写真や絵を見ながら、西の二つの塔、入り口の彫刻、バラ窓、回廊の手すり、屋根を支える柱の上の部分と尖塔をなぞりました。",
     },
   },

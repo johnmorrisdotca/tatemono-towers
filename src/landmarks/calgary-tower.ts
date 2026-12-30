@@ -420,7 +420,7 @@ export const calgaryTower: Landmark = {
       ja: "ウィキメディア・コモンズのTony Hisgett from Birmingham, UK（CC BY 2.0）、Oddbodz（CC BY 3.0）、User:HordeFTL（パブリックドメイン）の写真をなぞりました。寸法はウィキペディア英語版から取りました。",
     },
     basedOn: {
-      en: "I followed the curved underside, red walls, two rows of windows and white dome in photos taken from the front and below.",
+      en: "We followed the curved underside, red walls, two rows of windows and white dome in photos taken from the front and below.",
       ja: "正面と下から撮った写真に合わせて、展望台の下のカーブ、赤い壁、上下に並ぶ窓の列、白いドームを描きました。",
     },
   },

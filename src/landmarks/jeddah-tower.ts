@@ -387,7 +387,7 @@ export const jeddahTower: Landmark = {
       ja: "ウィキメディア・コモンズのAmmar shaker（CC BY-SA 4.0）、Xtremez21（CC BY-SA 4.0）の写真をなぞりました。寸法はウィキペディア英語版から取りました。",
     },
     basedOn: {
-      en: "I followed the sloping ends of the wings and the curved walls between them in the construction photos and estimated the shape above them.",
+      en: "We followed the sloping ends of the wings and the curved walls between them in the construction photos and estimated the shape above them.",
       ja: "工事中の写真を見て、三方に伸びる建物の端の傾きとその間の壁の丸みをなぞり、上の部分の形は推定しました。",
     },
   },
