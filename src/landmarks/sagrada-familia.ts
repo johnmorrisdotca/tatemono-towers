@@ -931,11 +931,11 @@ export const sagradaFamilia: Landmark = {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from photographs by ほっきー (CC0), Canaan (CC BY-SA 4.0), ProtoplasmaKid (CC BY 4.0), Txllxt TxllxT (CC BY-SA 4.0) and Blablabalooo (CC BY-SA 4.0), Wikimedia Commons; tower heights from English Wikipedia",
-      ja: "ウィキメディア・コモンズにあるほっきー（CC0）、Canaan（CC BY-SA 4.0）、ProtoplasmaKid（CC BY 4.0）、Txllxt TxllxT（CC BY-SA 4.0）、Blablabalooo（CC BY-SA 4.0）の写真をなぞって作成。塔の高さはウィキペディア英語版によります",
+      ja: "ほっきー（CC0）、Canaan（CC BY-SA 4.0）、ProtoplasmaKid（CC BY 4.0）、Txllxt TxllxT（CC BY-SA 4.0）、Blablabalooo（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。塔の高さはウィキペディア英語版によります",
     },
     basedOn: {
       en: "The basilica as photographed on 9 August 2026, facing the Nativity façade, with the cross on the central tower and the Glory façade still unfinished; cranes and netting are left out",
-      ja: "2026年8月9日の写真にある姿で、生誕の門が正面です。中央の塔には十字架が立ち、栄光の門はまだ工事中です。クレーンと足場の網は省いています",
+      ja: "2026年8月9日に撮った写真の姿で、生誕のファサードを正面にしています。中央の塔には十字架が立ち、栄光のファサードはまだ工事中です。クレーンと足場の網は省いています",
     },
   },
   tags: ["monument", "church", "gaudi", "spain"],

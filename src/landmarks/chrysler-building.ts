@@ -618,19 +618,19 @@ export const chryslerBuilding: Landmark = {
   height: 319,
   heightSource: {
     en: "English Wikipedia (from CTBUH): 1,046 ft (319 m) to the tip of the spire",
-    ja: "英語版ウィキペディア（CTBUH出典）：尖塔の先まで1,046フィート（319m）",
+    ja: "ウィキペディア英語版（出典はCTBUH）：尖塔の先まで1,046フィート（319m）",
   },
   at: { lon: -73.97528, lat: 40.75167 },
   turn: 209,
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
-      en: "Traced from photographs by David Shankbone and Overand (public domain), Epicgenius (CC BY-SA 4.0), Carol M. Highsmith (public domain), Jason Eppink (CC BY 2.0) and Rev Stan (CC BY 2.0), Wikimedia Commons; sizes from English Wikipedia",
-      ja: "ウィキメディア・コモンズにあるDavid ShankboneとOverand（パブリックドメイン）、Epicgenius（CC BY-SA 4.0）、Carol M. Highsmith（パブリックドメイン）、Jason EppinkとRev Stan（CC BY 2.0）の写真をなぞって作成。寸法は英語版ウィキペディアより",
+      en: "Traced from photographs by David Shankbone, retouched by Overand (public domain), Epicgenius (CC BY-SA 4.0), Carol M. Highsmith (public domain), Jason Eppink (CC BY 2.0) and Rev Stan (CC BY 2.0), Wikimedia Commons; sizes from English Wikipedia",
+      ja: "David Shankbone（Overandが修整、パブリックドメイン）、Epicgenius（CC BY-SA 4.0）、Carol M. Highsmith（パブリックドメイン）、Jason EppinkとRev Stan（CC BY 2.0）の写真（ウィキメディア・コモンズ）をなぞって作成。寸法はウィキペディア英語版によります",
     },
     basedOn: {
       en: "The setbacks and window bays, the wheels and winged radiator caps, the eight eagles and the arches of the stainless steel crown",
-      ja: "上に行くほど細くなる形と窓の並び、車輪と翼の付いたラジエーターキャップ、8羽のワシ、頂上のステンレスのアーチ",
+      ja: "段状のセットバックと窓の並び、車輪の飾り、翼の付いたラジエーターキャップ、8羽のワシ、頂上のステンレスのアーチ",
     },
   },
   tags: ["skyscraper", "stone", "art-deco", "new-york", "usa"],

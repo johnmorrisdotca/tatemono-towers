@@ -549,18 +549,18 @@ export const elCastillo: Landmark = {
   place: { en: "Chichén Itzá, Mexico", ja: "メキシコ・チチェン・イッツァ" },
   year: 1000,
   height: 30,
-  heightSource: { en: "English Wikipedia: 24 m pyramid and 6 m temple, base 55.3 m across", ja: "英語版ウィキペディア：ピラミッド24m、上の神殿6m、底の一辺55.3m" },
+  heightSource: { en: "English Wikipedia: 24 m pyramid and 6 m temple, base 55.3 m across", ja: "ウィキペディア英語版：ピラミッド24m、上の神殿6m、底の一辺55.3m" },
   at: { lon: -88.5686, lat: 20.6829 },
   turn: 0,
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from photographs by Daniel Schwen (CC BY-SA 4.0), Luka Peternel (CC BY-SA 4.0), Kos Nina (CC0) and Frank Kovalchek (CC BY 2.0), Wikimedia Commons; sizes from English Wikipedia",
-      ja: "ウィキメディア・コモンズのDaniel Schwen（CC BY-SA 4.0）、Luka Peternel（CC BY-SA 4.0）、Kos Nina（CC0）、Frank Kovalchek（CC BY 2.0）の写真をなぞって作成。寸法は英語版ウィキペディアによります",
+      ja: "Daniel Schwen（CC BY-SA 4.0）、Luka Peternel（CC BY-SA 4.0）、Kos Nina（CC0）、Frank Kovalchek（CC BY 2.0）の写真（ウィキメディア・コモンズ）をなぞって作成。寸法はウィキペディア英語版によります",
     },
     basedOn: {
       en: "The Temple of Kukulcan, with nine terraces, the restored north and west stairs, the open jaws of the two stone serpents and the exposed rubble on the south and east sides",
-      ja: "ククルカンの神殿。9段の土台、修復された北と西の階段、口を開けた2つの石のヘビ、南と東の面でむき出しになった石積みを写真から写しました",
+      ja: "ククルカンの神殿。9段の基壇、修復された北と西の階段、口を開けた2つの石のヘビの頭、南と東の面のむき出しの石積みを、写真をもとに表しています",
     },
   },
   tags: ["monument", "pyramid", "temple", "mexico"],

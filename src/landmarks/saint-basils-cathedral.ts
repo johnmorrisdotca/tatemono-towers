@@ -805,11 +805,11 @@ export const saintBasilsCathedral: Landmark = {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from photographs by Tsy1980 (CC BY-SA 4.0), Anton Zelenov (CC BY-SA 3.0), Safa.daneshvar (CC BY 4.0) and Petar Milošević (CC BY-SA 4.0), Wikimedia Commons; heights from Russian Wikipedia",
-      ja: "ウィキメディア・コモンズのTsy1980（CC BY-SA 4.0）、Anton Zelenov（CC BY-SA 3.0）、Safa.daneshvar（CC BY 4.0）、Petar Milošević（CC BY-SA 4.0）の写真をなぞって作成。高さはロシア語版ウィキペディアによります",
+      ja: "Tsy1980（CC BY-SA 4.0）、Anton Zelenov（CC BY-SA 3.0）、Safa.daneshvar（CC BY 4.0）、Petar Milošević（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。高さはロシア語版ウィキペディアによります",
     },
     basedOn: {
       en: "The view from Red Square, with the central tent roof, eight chapels with patterned onion domes, covered stairs and the bell tower",
-      ja: "赤の広場から見た大聖堂。中央のとがった屋根を、模様の違う玉ねぎ形のドームを持つ八つの礼拝堂が囲みます。屋根付きの階段と鐘楼もあります",
+      ja: "赤の広場から見た大聖堂。中央のとがった屋根を、模様の違う玉ねぎ形のドームを持つ8つの礼拝堂が囲みます。屋根付きの階段と鐘楼もあります",
     },
   },
   tags: ["monument", "church", "russia"],

@@ -519,18 +519,18 @@ export const marinaBaySands: Landmark = {
   place: { en: "Singapore", ja: "シンガポール" },
   year: 2010,
   height: 207,
-  heightSource: { en: "CTBUH: the hotel towers are 207 m", ja: "CTBUH（高層ビル・都市居住協議会）：ホテル棟の高さは207m" },
+  heightSource: { en: "CTBUH: the hotel towers are 207 m", ja: "高層ビル・都市居住協議会（CTBUH）：ホテル棟の高さは207m" },
   at: { lon: 103.8601, lat: 1.2834 },
   turn: 291,
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from photographs by Supanut Arunoprayote (CC BY 4.0), Erwin Soo (CC BY 2.0), Balon Greyjoy (CC0) and Mike Peel (CC BY-SA 4.0), Wikimedia Commons; plan and sections read from The Arup Journal 1/2012; sizes from CTBUH and English Wikipedia",
-      ja: "ウィキメディア・コモンズのSupanut Arunoprayote（CC BY 4.0）、Erwin Soo（CC BY 2.0）、Balon Greyjoy（CC0）、Mike Peel（CC BY-SA 4.0）の写真をなぞって作成。平面図と断面図はThe Arup Journal 2012年第1号、寸法はCTBUHとウィキペディア英語版によります",
+      ja: "Supanut Arunoprayote（CC BY 4.0）、Erwin Soo（CC BY 2.0）、Balon Greyjoy（CC0）、Mike Peel（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。平面図と断面図はThe Arup Journal 2012年第1号から読み取り、寸法はCTBUHとウィキペディア英語版によります",
     },
     basedOn: {
       en: "The three hotel towers along the bay, their curved garden balconies and glass atrium, and the SkyPark with its pool and long northern overhang",
-      ja: "湾に沿って並ぶ3棟のホテルと、庭園側の曲線を描くバルコニー、ガラス張りの吹き抜け、プールがあり北に長く張り出すスカイパーク",
+      ja: "湾に沿って並ぶ3棟のホテルと、庭園側で曲線を描くバルコニー、ガラス張りの吹き抜け、プールがあり北に長く張り出すスカイパーク",
     },
   },
   tags: ["building", "hotel", "singapore"],

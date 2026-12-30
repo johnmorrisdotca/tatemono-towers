@@ -706,19 +706,19 @@ export const parthenon: Landmark = {
   height: 18,
   heightSource: {
     en: "English Wikipedia: 13.72 m to the top of the entablature; the steps and pediment measured on photographs",
-    ja: "英語版ウィキペディア：上の横材の上端まで13.72m。階段と三角の壁は写真から測定",
+    ja: "ウィキペディア英語版：エンタブラチュア（柱の上の横材）の上端まで13.72m。階段と破風（三角の壁）は写真から測定",
   },
   at: { lon: 23.7267, lat: 37.9715 },
   turn: 257,
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
-      en: "Traced from photographs by Jakub Hałun (CC BY 4.0), A.Savin (CC BY-SA 3.0), George E. Koronaios (CC BY-SA 2.0) and PinterPandai.com (CC BY-SA 4.0), Wikimedia Commons; sizes from English Wikipedia",
-      ja: "ウィキメディア・コモンズのJakub Hałun（CC BY 4.0）、A.Savin（CC BY-SA 3.0）、George E. Koronaios（CC BY-SA 2.0）、PinterPandai.com（CC BY-SA 4.0）の写真をなぞって作成。寸法は英語版ウィキペディアによります",
+      en: "Traced from photographs by Jakub Hałun (CC BY 4.0), A.Savin (CC BY-SA 3.0), George E. Koronaios (CC BY-SA 2.0), PinterPandai.com (CC BY-SA 4.0) and Wolfgang Moroder (CC BY-SA 3.0) and the floor plan by Io Herodotus (CC BY-SA 4.0), Wikimedia Commons; sizes from English Wikipedia",
+      ja: "Jakub Hałun（CC BY 4.0）、A.Savin（CC BY-SA 3.0）、George E. Koronaios（CC BY-SA 2.0）、PinterPandai.com（CC BY-SA 4.0）、Wolfgang Moroder（CC BY-SA 3.0）の写真と、Io Herodotusの平面図（CC BY-SA 4.0）（いずれもウィキメディア・コモンズ）をなぞって作成。寸法はウィキペディア英語版によります",
     },
     basedOn: {
       en: "The roofless temple on its three steps, with eight columns at each end and seventeen along each side, the broken pediments and the loose marble blocks lying on the rock round it",
-      ja: "屋根を失った神殿を3段の土台とともに描きました。正面と裏に8本、両側に17本の柱があり、欠けた三角の壁と、まわりの岩の上に残る大理石のかたまりも描いています",
+      ja: "屋根を失った神殿を3段の基壇とともに描きました。正面と裏に8本、両側に17本の柱があり、欠けた破風と、まわりの岩の上に残る大理石のかたまりも描いています",
     },
   },
   tags: ["monument", "temple", "greece", "athens"],

@@ -692,19 +692,19 @@ export const hagiaSophia: Landmark = {
   height: 60,
   heightSource: {
     en: "Live Science, citing Kleiner: the minarets are about 60 m tall",
-    ja: "Live Science（美術史家クライナーを引く）：ミナレット（塔）の高さは約60m",
+    ja: "Live Science（美術史家クライナーの説明を引用）：ミナレット（尖塔）の高さは約60m",
   },
   at: { lon: 28.98, lat: 41.0085 },
   turn: 180,
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
-      en: "Traced from photographs by Adli Wahid (CC BY-SA 3.0), Jaba1977 (CC BY-SA 4.0), Interfase (CC BY-SA 4.0) and Rabe! (CC BY-SA 4.0), Wikimedia Commons; the ground plan read from the museum's sign; sizes from English Wikipedia",
-      ja: "ウィキメディア・コモンズのAdli Wahid（CC BY-SA 3.0）、Jaba1977（CC BY-SA 4.0）、Interfase（CC BY-SA 4.0）、Rabe!（CC BY-SA 4.0）の写真をなぞって作成。建物の配置は博物館の案内板から読み取り、大きさはウィキペディア英語版を参考にしました",
+      en: "Traced from photographs by Adli Wahid (CC BY-SA 3.0), Jaba1977 (CC BY-SA 4.0), Interfase (CC BY-SA 4.0) and Rabe! (CC BY-SA 4.0), Wikimedia Commons; the ground plan read from the museum's sign in a photograph by Ray Swi-hymn (CC BY-SA 2.0); sizes from English Wikipedia",
+      ja: "Adli Wahid（CC BY-SA 3.0）、Jaba1977（CC BY-SA 4.0）、Interfase（CC BY-SA 4.0）、Rabe!（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。建物の平面はRay Swi-hymnの写真（CC BY-SA 2.0）に写る博物館の案内板から読み取り、大きさはウィキペディア英語版によります",
     },
     basedOn: {
       en: "Hagia Sophia from the south, with forty windows below the great dome, half domes to the east and west, four minarets and three domed tombs in front",
-      ja: "南から見たアヤソフィア。大ドームの下に40の窓が並び、東西に半ドーム、四隅にミナレット、手前にドーム屋根のお墓が3つあります",
+      ja: "南から見たアヤソフィア。大ドームの下に40の窓が並び、東西に半ドーム、四隅に4本のミナレット、手前にドーム屋根の墓廟が3つあります",
     },
   },
   tags: ["monument", "mosque", "church", "turkey"],

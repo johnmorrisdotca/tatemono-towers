@@ -953,11 +953,11 @@ export const colosseum: Landmark = {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from photographs by FeaturedPics (CC BY-SA 4.0), Diliff (CC BY-SA 2.5), AlexanderVanLoon (CC BY-SA 3.0), Julian Lupyan (CC0) and Livioandronico2013 (CC BY-SA 4.0), and a public domain section, Wikimedia Commons; heights and arena size from English Wikipedia",
-      ja: "ウィキメディア・コモンズのFeaturedPics（CC BY-SA 4.0）、Diliff（CC BY-SA 2.5）、AlexanderVanLoon（CC BY-SA 3.0）、Julian Lupyan（CC0）、Livioandronico2013（CC BY-SA 4.0）の写真と、著作権の切れた断面図をなぞって作成。高さと競技場の広さはウィキペディア英語版によります",
+      ja: "FeaturedPics（CC BY-SA 4.0）、Diliff（CC BY-SA 2.5）、AlexanderVanLoon（CC BY-SA 3.0）、Julian Lupyan（CC0）、Livioandronico2013（CC BY-SA 4.0）の写真と、パブリックドメインの断面図（ウィキメディア・コモンズ）をなぞって作成。高さと中央のアリーナの大きさはウィキペディア英語版によります",
     },
     basedOn: {
       en: "The ruins today, with 31 bays of the north wall, a sloping brick buttress at the east end, stepped arches at the west, and the underground passages exposed below the broken tiers of seats",
-      ja: "今も北側に残る外壁の31区画と、東端の斜めのれんがの支え、西端の階段状のアーチを描きました。崩れた客席の下には地下通路が見えます",
+      ja: "今も北側に残る外壁の31区画と、東端の斜めのれんがの支え壁、西端の階段状のアーチを描きました。崩れた客席の下には地下通路が見えます",
     },
   },
   tags: ["monument", "arena", "roman", "italy"],

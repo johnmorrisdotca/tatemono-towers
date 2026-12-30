@@ -566,8 +566,8 @@ export const sydneyOperaHouse: Landmark = {
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
-      en: "Traced from photographs by Mfield, Matthew Field (CC BY-SA 3.0), Boyd159 (CC BY-SA 4.0), Cabrils (CC BY-SA 4.0), Dietmar Rabich (CC BY-SA 4.0), James Cridland (CC BY 2.0) and Hpeterswald (CC BY-SA 3.0), Wikimedia Commons; sizes from English Wikipedia",
-      ja: "ウィキメディア・コモンズのMfield, Matthew Field（CC BY-SA 3.0）、Boyd159（CC BY-SA 4.0）、Cabrils（CC BY-SA 4.0）、Dietmar Rabich（CC BY-SA 4.0）、James Cridland（CC BY 2.0）、Hpeterswald（CC BY-SA 3.0）の写真をなぞって作成。大きさはウィキペディア英語版によります",
+      en: "Traced from photographs by Mfield, Matthew Field (CC BY-SA 3.0), Boyd159 (CC BY-SA 4.0), Cabrils (CC BY-SA 4.0), Dietmar Rabich (CC BY-SA 4.0), James Cridland (CC BY 2.0) and Hpeterswald (CC BY-SA 3.0) and Whiteghost.ink (CC BY-SA 4.0), Wikimedia Commons; sizes from English Wikipedia",
+      ja: "Mfield, Matthew Field（CC BY-SA 3.0）、Boyd159（CC BY-SA 4.0）、Cabrils（CC BY-SA 4.0）、Dietmar Rabich（CC BY-SA 4.0）、James Cridland（CC BY 2.0）、Hpeterswald（CC BY-SA 3.0）、Whiteghost.ink（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。大きさはウィキペディア英語版によります",
     },
     basedOn: {
       en: "The Concert Hall, Joan Sutherland Theatre and restaurant seen from the harbour and the southern steps, with the fan of chevron tiles on each shell",

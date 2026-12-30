@@ -1145,22 +1145,22 @@ function build(detail: Detail): Mesh {
 
 export const petraTreasury: Landmark = {
   id: "petra-treasury",
-  name: { en: "The Treasury at Petra", ja: "ペトラの宝物庫" },
+  name: { en: "The Treasury at Petra", ja: "ペトラの宝物殿" },
   place: { en: "Petra, Jordan", ja: "ヨルダン・ペトラ" },
   year: 40,
   height,
-  heightSource: { en: "English Wikipedia: 39.1 m high and 25.3 m wide", ja: "英語版ウィキペディア：高さ39.1m、幅25.3m" },
+  heightSource: { en: "English Wikipedia: 39.1 m high and 25.3 m wide", ja: "ウィキペディア英語版：高さ39.1m、幅25.3m" },
   at: { lon: 35.45154, lat: 30.32208 },
   turn: 285,
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from photographs by Susanahajer, Azurfrog and Kfoulk (CC BY-SA 3.0), Bernard Gagnon (CC BY-SA 4.0 and CC BY-SA 3.0), Daniel Case (CC BY-SA 3.0), Dosseman (CC BY-SA 4.0) and Graham Racher (CC BY-SA 2.0), Wikimedia Commons; sizes from English Wikipedia",
-      ja: "ウィキメディア・コモンズのSusanahajer、Azurfrog、Kfoulk（CC BY-SA 3.0）、Bernard Gagnon（CC BY-SA 4.0、CC BY-SA 3.0）、Daniel Case（CC BY-SA 3.0）、Dosseman（CC BY-SA 4.0）、Graham Racher（CC BY-SA 2.0）の写真をなぞって作成。大きさは英語版ウィキペディアによります",
+      ja: "Susanahajer、Azurfrog、Kfoulk（CC BY-SA 3.0）、Bernard Gagnon（CC BY-SA 4.0、CC BY-SA 3.0）、Daniel Case（CC BY-SA 3.0）、Dosseman（CC BY-SA 4.0）、Graham Racher（CC BY-SA 2.0）の写真（ウィキメディア・コモンズ）をなぞって作成。大きさはウィキペディア英語版によります",
     },
     basedOn: {
       en: "Al-Khazneh as seen from the Siq, with six columns below, two half pediments flanking the round shrine and its urn above, and rows of footholds in the sandstone",
-      ja: "シークの谷から見たエル・ハズネ。下には6本の柱が並び、上には壺をのせた丸いお堂と、その両側に三角の屋根が半分ずつ残っています。砂岩の崖には足をかける穴が並んでいます",
+      ja: "シーク（細い谷）から見たエル・ハズネ。下には6本の柱が並び、上には壺をのせた円形のお堂があり、その両側に半分の形の破風があります。砂岩の崖には足をかける穴が並んでいます",
     },
   },
   tags: ["monument", "temple", "tomb", "jordan"],
