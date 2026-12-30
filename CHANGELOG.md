@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.6.0] - not yet released
+
+- The Calgary Tower, with its slender concrete shaft, red pod, white dome and the torch at the top.
+
 ## [0.5.0] - 2026-12-30
 
 - The Shard in London, with its eight glass faces, the narrow gaps between them and the sharp blades of glass at the top.
