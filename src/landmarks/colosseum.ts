@@ -648,30 +648,31 @@ function pierStones(out: Builder, b: Bay, i: number, k: number, radius: number, 
     const high = bed(j + 1) - 0.025;
     const wear = hash(seed, j, 3);
     const upper = low > spring + 0.16;
-    if (j && wear < (upper ? 0.13 : 0.04)) continue;
+    if (j && wear < (upper ? 0.42 : 0.2)) continue;
     const limit = upper ? 1.1 : Math.min(0.81, b.h - radius);
-    const w = Math.min(2.2, 2 * limit) * (0.76 + 0.24 * hash(j, seed, 19));
-    const width = wear < 0.27 ? 0.6 + 0.45 * hash(j, 4, seed) : w;
+    const w = Math.min(2.2, 2 * limit) * (0.62 + 0.38 * hash(j, seed, 19));
+    const width = wear < 0.55 ? 0.55 + 0.7 * hash(j, 4, seed) : w;
     const x = centre + (hash(seed, 9, j) - 0.5) * (2 * limit - width);
-    const d = 0.22 + 0.25 * hash(j, 8, seed);
+    const d = 0.05 + 0.08 * hash(j, 8, seed);
     const left = x - width / 2;
     const right = x + width / 2;
-    const shade = 0.82 + 0.16 * hash(j, seed, 17);
-    const m = hash(seed, j, 23) < 0.42 ? "travertineShade" : "travertine";
-    // The back of each stone is buried across the joint between two bays.
-    const a = b.at(left, low, d);
-    const c = b.at(right, low, d);
-    const e = b.at(right, high, d);
-    const f = b.at(left, high, d);
-    const l = b.at(left, low, -0.18);
-    const r = b.at(right, low, -0.18);
-    const u = b.at(right, high, -0.18);
-    const v = b.at(left, high, -0.18);
+    const shade = 0.84 + 0.18 * hash(j, seed, 17);
+    const m = hash(seed, j, 23) < 0.55 ? "travertineShade" : "travertine";
+    const chip = (n: number): number => 0.03 + 0.22 * hash(seed + n, j, 29) ** 2;
+    // Each stone sits almost flush, its edges worn back unevenly into the wall.
+    const a = b.at(left + chip(1), low + chip(2), d);
+    const c = b.at(right - chip(3), low + chip(4) * 0.6, d);
+    const e = b.at(right - chip(5) * 0.6, high - chip(6), d);
+    const f = b.at(left + chip(7) * 0.6, high - chip(8) * 0.6, d);
+    const l = b.at(left, low, -0.02);
+    const r = b.at(right, low, -0.02);
+    const u = b.at(right, high, -0.02);
+    const v = b.at(left, high, -0.02);
     out.quad(m, a, c, e, f, shade);
-    out.quad(m, c, r, u, e, shade);
-    out.quad(m, l, a, f, v, shade);
+    out.quad(m, c, r, u, e, shade * 0.93);
+    out.quad(m, l, a, f, v, shade * 0.93);
     out.quad(m, f, e, u, v, shade);
-    if (low) out.quad(m, l, r, c, a, shade);
+    out.quad(m, l, r, c, a, shade * 0.86);
     if (wear < 0.27 || wear > 0.9) continue;
     const hole = x - 0.34 * width + 0.55 * width * hash(j, i, k);
     const size = 0.09 + 0.1 * hash(seed, j, 6);
@@ -712,10 +713,11 @@ function innerWall(out: Builder, i: number, full: boolean): void {
           if (!gap && (i < 34 || i > 46)) {
             for (const sign of [-1, 1]) {
               for (let j = 0; j < 2; j++) {
+                if (hash(i + j, k, sign) < 0.45) continue;
                 const w = 0.68 + hash(i, j + 2 * k, sign) * 0.91;
                 const v = y + spring + 2.34 + j * 0.85;
                 const x = sign * (h - 0.85 - w / 2);
-                slab(out, b, "travertine", x, w, v, v + 0.61 + 0.22 * hash(i, sign, j), -0.08, 0.09 + 0.06 * hash(j, i, sign), 0.96);
+                slab(out, b, "travertineShade", x, w, v, v + 0.5 + 0.3 * hash(i, sign, j), -0.08, 0.03 + 0.03 * hash(j, i, sign), 1.08);
               }
             }
           }
