@@ -188,6 +188,42 @@ const TRAVERTINE: Surface = {
 }`,
 };
 
+// soapstone laid as a mosaic of small triangles: speckled close to, faintly stained where the rain runs
+const SOAPSTONE: Surface = {
+  colour: `{
+  float tile = hashAt(floor(vAt * 7.0)) - 0.5;
+  float near = 1.0 - smoothstep(0.2, 0.7, length(fwidth(vAt * 7.0)));
+  float stain = smoothstep(0.5, 0.85, fine(vec3(vAt.x * 1.3, vAt.y * 0.11, vAt.z * 1.3)));
+  diffuseColor.rgb *= 1.0 + tile * 0.22 * near + (fine(vAt * 0.6) - 0.5) * 0.14 + (fine(vAt * 2.4) - 0.5) * 0.1 - stain * 0.14;
+}`,
+};
+
+// polished granite in large slabs with fine joints
+const GRANITE: Surface = {
+  colour: `{
+  float course = vAt.y / 0.95;
+  float along = (vAt.x + vAt.z) / 1.15;
+  float joint = max((1.0 - smoothstep(0.0, max(0.02, fwidth(course)), 0.5 - abs(fract(course) - 0.5))) * min(1.0, 0.04 / max(fwidth(course), 0.001)),
+                    (1.0 - smoothstep(0.0, max(0.018, fwidth(along)), 0.5 - abs(fract(along) - 0.5))) * min(1.0, 0.04 / max(fwidth(along), 0.001)));
+  float slab = hashAt(vec3(floor(course), floor(along), 6.0)) - 0.5;
+  diffuseColor.rgb *= 1.0 + slab * 0.16 + (fine(vAt * 3.0) - 0.5) * 0.35 + joint * 0.6;
+}`,
+};
+
+// Gaudí's stonework: rough courses of small blocks, each its own tone, a shadow under each course
+const GAUDI: Surface = {
+  colour: `{
+  float course = vAt.y / 0.62 + (noiseAt(vAt * 0.9) - 0.5) * 0.3;
+  float along = (vAt.x + vAt.z * 0.81) / 0.95 + hashAt(vec3(floor(course), 7.0, 1.0)) * 5.0;
+  float foot = fwidth(course);
+  float near = 1.0 - smoothstep(0.3, 1.0, foot);
+  float block = hashAt(vec3(floor(course), floor(along), 2.0)) - 0.5;
+  float joint = (1.0 - smoothstep(0.0, max(0.16, foot), fract(course))) * near;
+  float soot = smoothstep(0.5, 0.82, fine(vec3(vAt.x * 0.35, vAt.y * 0.06, vAt.z * 0.35)));
+  diffuseColor.rgb *= 1.0 + block * 0.34 * near + (fine(vAt * 1.6) - 0.5) * 0.3 + (fine(vAt * 0.16) - 0.5) * 0.16 - joint * 0.3 - soot * 0.14;
+}`,
+};
+
 /** A pane of glass, with so many of its rooms showing a blind, and how bright that blind is. */
 const glass = (share: number, blind: number): Surface => ({
   // no two panes of a real wall lie quite flat together, so each takes a slightly different piece of the sky; where a pane is only a pixel or two
@@ -223,9 +259,12 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   marbleColumn: MARBLE,
   marbleWall: GALLERY_WALL,
   obelisk: ASHLAR,
-  gaudiOld: STONE,
-  gaudiStone: DUST,
-  gaudiPale: DUST,
+  christStone: SOAPSTONE,
+  christShade: SOAPSTONE,
+  christGranite: GRANITE,
+  gaudiOld: GAUDI,
+  gaudiStone: GAUDI,
+  gaudiPale: GAUDI,
   travertine: TRAVERTINE,
   travertineShade: TRAVERTINE,
   romanBrick: BRICK,
