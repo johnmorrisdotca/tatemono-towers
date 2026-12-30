@@ -422,11 +422,11 @@ export const stonehenge: Landmark = {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from photographs by Mavratti (Public domain), garethwiscombe (CC BY 2.0), Anthony Johnson (CC BY 3.0), Salix alba (CC BY-SA 3.0), Wikimedia Commons; plan measured on OpenStreetMap (© OpenStreetMap contributors); sizes from English Wikipedia",
-      ja: "ウィキメディア・コモンズのMavratti（パブリックドメイン）、garethwiscombe（CC BY 2.0）、Anthony Johnson（CC BY 3.0）、Salix alba（CC BY-SA 3.0）の写真をなぞりました。建物を上から見た形はOpenStreetMap（© OpenStreetMap contributors）で測りました。寸法はウィキペディア英語版から取りました。",
+      ja: "ウィキメディア・コモンズのMavratti（パブリックドメイン）、garethwiscombe（CC BY 2.0）、Anthony Johnson（CC BY 3.0）、Salix alba（CC BY-SA 3.0）の写真をなぞりました。石の配置はOpenStreetMap（© OpenStreetMap contributors）で測りました。寸法はウィキペディア英語版から取りました。",
     },
     basedOn: {
       en: "I followed the numbered plan for the standing and fallen stones and the photographs for their worn edges, hollows and patches of lichen.",
-      ja: "番号付きの図に合わせて立っている石と倒れた石を並べ、写真を見ながら石の丸くなった角やくぼみ、地衣類が広がる様子を描きました。",
+      ja: "番号付きの図に合わせて、立っている石と倒れた石を並べ、写真を見ながら石の丸くなった角やくぼみ、地衣類が広がる様子を描きました。",
     },
   },
   tags: ["monument", "stones", "united-kingdom"],

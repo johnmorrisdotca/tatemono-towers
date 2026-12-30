@@ -357,14 +357,14 @@ export const theShard: Landmark = {
   year: 2012,
   height: TIP,
   heights: { architectural: TIP, roof: ROOF },
-  heightSource: { en: "English Wikipedia: 309.6 m (architectural height)", ja: "ウィキペディア英語版：建物の高さ309.6m" },
+  heightSource: { en: "English Wikipedia: 309.6 m (architectural height)", ja: "ウィキペディア英語版：建築上の高さ309.6m" },
   at: { lon: -0.0865, lat: 51.5045 },
   turn: 329,
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from photographs by Acabashi (CC BY-SA 4.0) and Michaelmas1957 (CC BY-SA 3.0), Wikimedia Commons; plan measured on OpenStreetMap (© OpenStreetMap contributors); sizes from English Wikipedia",
-      ja: "ウィキメディア・コモンズのAcabashi（CC BY-SA 4.0）とMichaelmas1957（CC BY-SA 3.0）の写真をなぞり、建物の形をOpenStreetMap（© OpenStreetMap contributors）で測りました。寸法はウィキペディア英語版から取りました",
+      ja: "ウィキメディア・コモンズのAcabashi（CC BY-SA 4.0）とMichaelmas1957（CC BY-SA 3.0）の写真をなぞり、建物を上から見た形をOpenStreetMap（© OpenStreetMap contributors）で測りました。寸法はウィキペディア英語版から取りました。",
     },
     basedOn: {
       en: "The eight glass faces follow the mapped footprint, with the taper, narrow gaps and exposed steel at the tips traced from photographs.",
