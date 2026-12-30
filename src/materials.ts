@@ -360,6 +360,15 @@ export const MATERIALS = {
   twbWalkGlass: of("#91acb6", 0.28, 0.12),
   twbLeaded: of("#505050", 0.34, 0.12),
   twbJoint: of("#86735e", 0.95),
+  kmkGranite: of("#767774", 0.97),
+  kmkCap: of("#a69c8d", 0.94),
+  kmkMortar: of("#474744", 0.98),
+  kmkBronze: of("#78968b", 0.62, 0.35),
+  kmkRobe: of("#6c8780", 0.67, 0.34),
+  kmkPatina: of("#98b5a5", 0.59, 0.31),
+  kmkCast: of("#686e6b", 0.69, 0.36),
+  kmkCopper: of("#81796e", 0.58, 0.42),
+  kmkCrease: of("#293b39", 0.79, 0.22),
 } as const satisfies Record<string, Material>;
 
 /**
