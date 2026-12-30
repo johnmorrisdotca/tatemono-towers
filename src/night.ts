@@ -5,6 +5,16 @@ import { HOUR } from "./hour.ts";
 import { landmarkOf } from "./index.ts";
 import type { Mesh } from "./mesh.ts";
 
+/**
+ * What one tower shows of its own after dark.
+ *
+ * @example
+ * ```ts
+ * import type { NightLights } from "@johnmorrisdotca/tatemono-towers/three";
+ *
+ * const own: NightLights = { rings: [100, 200] };
+ * ```
+ */
 export interface NightLights {
   /** Everything above `from` metres glows with this linear colour. */
   crown?: { from: number; colour: readonly [number, number, number] };
@@ -14,7 +24,16 @@ export interface NightLights {
   white?: boolean;
 }
 
-/** The towers whose night photographs show more than office windows. */
+/**
+ * The towers whose night photographs show more than office windows.
+ *
+ * @example
+ * ```ts
+ * import { NIGHT_LIGHTS } from "@johnmorrisdotca/tatemono-towers/three";
+ *
+ * console.log(Object.keys(NIGHT_LIGHTS));
+ * ```
+ */
 export const NIGHT_LIGHTS: Readonly<Record<string, NightLights>> = {
   "one-world-trade-center": { crown: { from: 399, colour: [0.24, 0.29, 0.4] }, white: true },
   "shanghai-tower": { crown: { from: 583, colour: [0.03, 0.09, 0.34] }, rings: [33, 98, 168, 239, 314, 388, 466, 542] },
@@ -42,7 +61,20 @@ function sides(mesh: Mesh, y: number): [number, number, number][] {
   return best.filter(Boolean);
 }
 
-/** The warning lamps of a tall landmark as points of light, or nothing for a low one or a bridge. They keep their size however far off they are. */
+/**
+ * The warning lamps of a tall landmark as points of light that keep their size however far off they are.
+ *
+ * @param mesh - The landmark's mesh.
+ * @param id - Which landmark it is.
+ * @returns The lamps, or `undefined` for a low one or a bridge.
+ * @example
+ * ```ts
+ * import { meshOf } from "@johnmorrisdotca/tatemono-towers";
+ * import { warningLamps } from "@johnmorrisdotca/tatemono-towers/three";
+ *
+ * console.log(warningLamps(meshOf("cn-tower", "light"), "cn-tower")?.name);
+ * ```
+ */
 export function warningLamps(mesh: Mesh, id: string): Points | undefined {
   const landmark = landmarkOf(id);
   if (landmark.height < 150 || landmark.tags.includes("bridge")) return;

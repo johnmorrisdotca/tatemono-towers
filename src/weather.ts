@@ -113,8 +113,11 @@ export interface SkyChoice {
  * A sky in a three.js scene: add `dome`, `sun` and `sun.target`, give the scene `environment`, and call `air` after each picture.
  *
  * @example
- * ```ts
+ * ```ts no-run
  * import { createSky, type Sky } from "@johnmorrisdotca/tatemono-towers/three";
+ *
+ * declare const renderer: import("three").WebGLRenderer;
+ * declare const scene: import("three").Scene;
  *
  * const sky: Sky = createSky(renderer, { time: "golden" });
  * scene.add(sky.dome, sky.sun, sky.sun.target);
@@ -459,8 +462,11 @@ function smooth(a: number, b: number, x: number): number {
  * @param choice - The weather and hour to start with.
  * @returns The sky.
  * @example
- * ```ts
+ * ```ts no-run
  * import { createSky } from "@johnmorrisdotca/tatemono-towers/three";
+ *
+ * declare const renderer: import("three").WebGLRenderer;
+ * declare const centre: import("three").Vector3;
  *
  * const sky = createSky(renderer, { weather: "clouds", time: "dusk" });
  * sky.aim(centre, 300);
