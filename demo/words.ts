@@ -107,7 +107,7 @@ export const WORDS = {
     clouds: "雲あり",
     low: "低い雲",
     overcast: "曇り",
-    surroundings: "周囲",
+    surroundings: "周りの景色",
     shown: "あり",
     hidden: "なし",
     no3d: "このブラウザーでは3Dを表示できません。図は見られます。",
