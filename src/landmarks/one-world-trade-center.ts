@@ -115,7 +115,7 @@ function base(out: Builder, full: boolean): void {
     const turn = (i / 4) * Math.PI * 2;
     const [n, h] = [way(turn, 1, 0), way(turn + Math.PI / 2, 1, 0)];
     const on = (s: number, y: number, proud: number): Vec3 => add(add(scale(h, s), scale(n, HALF + proud)), [0, y, 0]);
-    out.pane("glassBlue", on(-9, 0, 0.06), scale(h, 18), [0, 15, 0]);
+    out.sheet("glassBlue", on(-9, 0, 0.06), scale(h, 18), [0, 15, 0]);
     out.stick("steel", on(-10, 15.4, 1.6), on(10, 15.4, 1.6), 3.2, 0.5, n);
     if (!full) {
       striped(out, [on(-HALF, 17, 0.08), on(HALF, 17, 0.08), on(HALF, FOOT, 0.08), on(-HALF, FOOT, 0.08)], { glass: "cladding", line: "farSilverLine", share: 0.45 }, 7);

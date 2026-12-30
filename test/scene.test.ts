@@ -61,6 +61,55 @@ describe("a picture in the windows", () => {
     expect(size.height).toBeCloseTo(3.55 + 8 * 2.78 + 2.15);
   });
 
+  it("counts a wide pane once and marks only the sheet beside it", () => {
+    const out = new Builder();
+    out.pane("glassDeep", [0, 0, 9], [6, 0, 0], [0, 4.5, 0]);
+    out.sheet("glassDeep", [6, 0, 9], [6, 0, 0], [0, 4.5, 0]);
+    const mesh = out.done();
+    expect(measureWindows(mesh)).toEqual({ columns: 5, floors: 1, height: 4.5 });
+    const group = groupOf(mesh);
+    lightWindows(group, new Texture());
+    const geometry = (group.getObjectByName("glassDeep") as Mesh).geometry;
+    const flags = geometry.getAttribute("windowSheet");
+    expect([flags.getX(0), flags.getX(1)]).toEqual([0, 1]);
+    expect(compiled(glass(group, "glassDeep"))).toContain("vSheet == 0.0");
+    lightWindows(group, null);
+    expect(geometry.hasAttribute("windowSheet")).toBe(false);
+  });
+
+  it("reaches the upper deck and keeps the spire floodlights", () => {
+    expect(windowsOf("space-needle")!.height).toBeCloseTo(160.64);
+    const needle = objectOf("space-needle", "light");
+    lightWindows(needle, new Texture());
+    const deck = shaderOf(glass(needle, "farSlate"));
+    expect(deck.uniforms.glassTop!.value).toBe(158);
+    expect(deck.uniforms.windowTop!.value).toBeCloseTo(160.64);
+    const out = new Builder();
+    out.pane("glassDeep", [0, 0, 9], [6, 0, 0], [0, 4.5, 0]);
+    out.pane("glassSpire", [0, 510.8, 9], [1, 0, 0], [0, 4, 0]);
+    const group = groupOf(out.done());
+    const spire = glass(group, "glassSpire");
+    const before = compiled(spire);
+    expect(before).toContain("outgoingLight += glassLamps * vec3(0.14");
+    expect(lightWindows(group, new Texture(), { strength: 0 })).toBe(true);
+    expect(compiled(spire)).toBe(before);
+    expect(shaderOf(glass(group, "glassDeep")).uniforms.windowHeight!.value).toBe(4.5);
+  });
+
+  it("uses the sliding door's own height across a grid line", () => {
+    const out = new Builder();
+    out.box("glass", [-2, 3.69, 4], [0, 5.7, 4.02]);
+    const group = groupOf(out.done());
+    lightWindows(group, new Texture());
+    const centres = (group.getObjectByName("glass") as Mesh).geometry.getAttribute("windowCentre");
+    const rise = centres.getW(0);
+    const sill = centres.getY(0) - rise / 2;
+    expect(sill).toBeCloseTo(3.69);
+    expect(sill + rise).toBeCloseTo(5.7);
+    expect((4.2 - sill) / rise).toBeCloseTo(0.254);
+    expect(compiled(glass(group, "glass"))).toContain("(vLocal.y - sill) / vRise");
+  });
+
   it("keeps the texture with the caller and restores each group's own glass", () => {
     const id = "ten-storey-building";
     const one = objectOf(id);
@@ -86,6 +135,8 @@ describe("a picture in the windows", () => {
     expect(lit.fragmentShader).toContain("atan(p.x, p.z)");
     expect(lit.fragmentShader).toContain("textureLod(windowPicture, uv, 0.0)");
     expect(lit.fragmentShader).toContain("sum / 16.0");
+    expect(lit.fragmentShader).toContain("windowTap(edge - halfTexel, lod)");
+    expect(lit.fragmentShader).toContain("windowTap(edge + halfTexel, lod)");
     expect(lit.vertexShader).toContain("vLocal = at.xyz");
     expect(first.customProgramCacheKey()).not.toBe(key);
     expect(compiled(glass(plain, "glass"))).toBe(before.fragmentShader);

@@ -503,6 +503,7 @@ const SURFACES: Readonly<Record<string, Surface>> = {
 };
 
 export function hasWindows(name: string): boolean {
+  if (name === "glassSpire") return false;
   return name === "chryslerGlass" || SURFACES[name]?.windows === true ||
     (name.startsWith("far") && !name.endsWith("Line") && !["farLimestone", "farStone", "farBrown", "farSandstone"].includes(name));
 }
@@ -511,35 +512,56 @@ export interface WindowLight {
   picture: { value: Texture | null };
   strength: { value: number };
   height: { value: number };
+  top: { value: number };
   boxes?: boolean;
+  sheets?: boolean;
 }
 
 const PICTURE_VERTEX = `
 varying vec3 vLocal;
 flat varying vec3 vMiddle;
-flat varying vec2 vSize;
+flat varying float vRise, vSheet;
 `;
 
 const PICTURE_PLACE = `
   vLocal = at.xyz;
+  vSheet = 0.0;
   #ifdef USE_INSTANCING
     vMiddle = (instanceMatrix * vec4(0.5, 0.5, 0.0, 1.0)).xyz;
-    vSize = vec2(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz));
+    vRise = instanceMatrix[1].y;
+    #ifdef WINDOW_SHEETS
+      vSheet = windowSheet;
+    #endif
   #elif defined(WINDOW_BOXES)
-    vMiddle = windowCentre;
-    vSize = vec2(0.0);
+    vMiddle = windowCentre.xyz;
+    vRise = windowCentre.w;
   #else
     vMiddle = vec3(0.0);
-    vSize = vec2(0.0);
+    vRise = 0.0;
   #endif
 `;
 
 const PICTURE = `${PICTURE_VERTEX}
 uniform sampler2D windowPicture;
-uniform float windowHeight, windowStrength;
+uniform float windowHeight, windowTop, windowStrength;
 
 vec2 windowUV(vec3 p) {
   return vec2(fract(atan(p.x, p.z) / 6.2831853), clamp(p.y / windowHeight, 0.0, 1.0));
+}
+
+vec3 windowTap(vec2 p, float lod) {
+  return textureLod(windowPicture, vec2(fract(p.x), clamp(p.y, 0.0, 1.0)), lod).rgb;
+}
+
+// Average adjacent texels before sampling a wide footprint. This also works
+// with a live texture that has only level zero and uses nearest filtering.
+vec3 windowPair(vec2 p, vec2 size, vec2 width, float lod) {
+  vec2 wide = step(vec2(4.0), width);
+  vec2 edge = mix(p, floor(p * size) / size, wide);
+  vec2 halfTexel = 0.5 * wide / size;
+  return 0.25 * (windowTap(edge - halfTexel, lod) + windowTap(edge + halfTexel, lod)
+    + windowTap(edge + vec2(halfTexel.x, -halfTexel.y), lod)
+    + windowTap(edge + vec2(-halfTexel.x, halfTexel.y), lod));
 }
 
 vec3 windowColour(vec2 pitch, float top, bool small) {
@@ -557,13 +579,17 @@ vec3 windowColour(vec2 pitch, float top, bool small) {
   if (small) other -= side;
   if (abs(dot(face, other)) > 0.001) centre -= other * dot(face, centre - vLocal) / dot(face, other);
   // A broad sheet in the light mesh stands in for many panes.
-  bool framed = vPane.x >= 0.0 && all(lessThanEqual(vSize, 2.0 * pitch));
-  bool box = vPane.x < 0.0 && vMiddle.y > 0.0;
+  bool framed = vPane.x >= 0.0 && vSheet == 0.0;
+  bool box = vPane.x < 0.0 && vRise > 0.0;
   if (framed || box) centre = vMiddle;
   vec2 pane = framed ? vPane : fract(grid);
   vec2 framedSpan = fwidth(vPane);
   if (framed) span = framedSpan;
-  float sill = framed || box ? vMiddle.y - 0.5 * vSize.y : floor(grid.y) * pitch.y;
+  float sill = framed || box ? vMiddle.y - 0.5 * vRise : floor(grid.y) * pitch.y;
+  if (box) {
+    pane = vec2(0.5, (vLocal.y - sill) / vRise);
+    span = vec2(0.0, (abs(dx.y) + abs(dy.y)) / vRise);
+  }
   vec2 uv = windowUV(centre);
   vec3 colour = textureLod(windowPicture, uv, 0.0).rgb;
   float tiny = smoothstep(0.45, 1.0, max(span.x, span.y));
@@ -572,13 +598,13 @@ vec3 windowColour(vec2 pitch, float top, bool small) {
     vec2 tangent = vec2(vLocal.z, -vLocal.x) / max(0.001, 6.2831853 * dot(vLocal.xz, vLocal.xz));
     vec2 footprint = vec2(dot(abs(tangent), abs(dx.xz) + abs(dy.xz)), (abs(dx.y) + abs(dy.y)) / windowHeight);
     vec2 size = vec2(textureSize(windowPicture, 0));
-    float lod = log2(max(1.0, max(footprint.x * size.x, footprint.y * size.y) * 0.25));
+    vec2 width = footprint * size;
+    float lod = log2(max(1.0, max(width.x, width.y) * 0.25));
     vec3 sum = vec3(0.0);
     vec2 at = windowUV(vLocal);
-    // A live picture may have only its first level. Average nearby colours too.
     for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) {
       vec2 p = at + (vec2(i,j) - 1.5) * footprint * 0.25;
-      sum += textureLod(windowPicture, vec2(fract(p.x), clamp(p.y, 0.0, 1.0)), lod).rgb;
+      sum += lod > 0.0 ? windowPair(p, size, width, lod) : windowTap(p, lod);
     }
     colour = mix(colour, sum / 16.0, tiny);
   }
@@ -592,7 +618,7 @@ vec3 windowColour(vec2 pitch, float top, bool small) {
 `;
 
 const PANE_LIGHT = `
-  outgoingLight += windowColour(vec2(1.65, 4.2), glassTop, false) * facade;
+  outgoingLight += windowColour(vec2(1.65, 4.2), windowTop, false) * facade;
 `;
 
 const SMALL_LIGHT = `outgoingLight += windowColour(vec2(2.4, 3.4), windowHeight, true);`;
@@ -686,11 +712,13 @@ export function dress(material: MeshStandardMaterial, name: string, top = 1e6, o
     let base = surface.windows ? "flat varying vec3 vBase;" : "";
     let place = surface.windows ? `${PLACE}\nvBase = modelMatrix[3].xyz;\nvCorner = mat3(modelMatrix) * vCorner;` : PLACE;
     if (picture) {
-      if (picture.boxes) base += "\n#define WINDOW_BOXES\nattribute vec3 windowCentre;\n";
+      if (picture.boxes) base += "\n#define WINDOW_BOXES\nattribute vec4 windowCentre;\n";
+      if (picture.sheets) base += "\n#define WINDOW_SHEETS\nattribute float windowSheet;\n";
       base += PICTURE_VERTEX;
       place = place.replace("vAt =", `${PICTURE_PLACE}  vAt =`);
       shader.uniforms.windowPicture = picture.picture;
       shader.uniforms.windowHeight = picture.height;
+      shader.uniforms.windowTop = picture.top;
       shader.uniforms.windowStrength = picture.strength;
       shader.uniforms.glassNight = HOUR.night;
     }
@@ -706,7 +734,7 @@ export function dress(material: MeshStandardMaterial, name: string, top = 1e6, o
     }
     if (surface.lit) shader.uniforms.glassLamps = HOUR.lamps;
     let added = "";
-    let shine = surface.lit && !picture ? `\noutgoingLight += glassLamps * ${surface.lit};` : "";
+    let shine = surface.lit ? `\noutgoingLight += glassLamps * ${surface.lit};` : "";
     let last = !glass && windows?.picture.value ? "" : surface.last ?? "";
     if (picture) {
       if (surface === FAR) last = `{${FRAME}${PANE_LIGHT}}`;
@@ -714,7 +742,7 @@ export function dress(material: MeshStandardMaterial, name: string, top = 1e6, o
       else shine = SMALL_LIGHT;
       added = (surface.windows ? "" : "uniform float glassNight;\n") + PICTURE;
     }
-    if (own && light !== "offices" && !picture) {
+    if (own && light !== "offices") {
       shader.uniforms.lampsOn = HOUR.lamps;
       shader.uniforms.lampNight = HOUR.night;
       shader.uniforms.lampColour = { value: new Color(own.setting.lamp) };
@@ -749,5 +777,5 @@ export function dress(material: MeshStandardMaterial, name: string, top = 1e6, o
     shader.fragmentShader = fragment;
   };
   const key = light === "offices" ? name : `${name}+${light}`;
-  material.customProgramCacheKey = () => windows?.picture.value ? `${key}+picture${windows.boxes ? "+boxes" : ""}` : key;
+  material.customProgramCacheKey = () => windows?.picture.value ? `${key}+picture${windows.boxes ? "+boxes" : ""}${windows.sheets ? "+sheets" : ""}` : key;
 }

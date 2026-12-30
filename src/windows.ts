@@ -1,4 +1,4 @@
-import type { Group, Mesh } from "./mesh.ts";
+import { extensions, type Group, type Mesh, sheets } from "./mesh.ts";
 import { hasWindows } from "./surfaces.ts";
 
 // Count whole panes where there are frames. For a sheet, measure its width
@@ -18,13 +18,15 @@ export function measureWindows(mesh: Mesh, top = Infinity, boxes?: (part: Group,
     const bay = small ? 2.4 : 1.65;
     const last = small ? Infinity : Math.floor(top / pitch);
     if (copies) {
+      const sheet = new Set(sheets.get(part));
       for (let i = 0; i < copies.length; i += 13) {
         const sill = copies[i + 10]!;
         const rise = copies[i + 4]!;
         if ((!small && sill > top) || rise <= 0) continue;
         const width = Math.hypot(copies[i]!, copies[i + 2]!);
-        const count = width > bay * 2 ? Math.round(width / bay) : 1;
-        const floors = rise > pitch * 2 ? Math.round(rise / pitch) : 1;
+        const continuous = sheet.has(i / 13) || indices.length !== 6;
+        const count = continuous ? Math.max(1, Math.round(width / bay)) : 1;
+        const floors = continuous ? Math.max(1, Math.round(rise / pitch)) : 1;
         height = Math.max(height, sill + rise);
         for (let f = 0; f < floors; f++) {
           add(sill + (f + 0.5) * rise / floors, count);
@@ -33,8 +35,17 @@ export function measureWindows(mesh: Mesh, top = Infinity, boxes?: (part: Group,
       continue;
     }
     let centres: Float32Array | undefined;
+    const extra = new Map(extensions.get(part)?.map((edge) => [edge.first, edge] as const));
     for (let i = 0; i < indices.length; i += 3) {
       const a = indices[i]! * 3, b = indices[i + 1]! * 3, c = indices[i + 2]! * 3;
+      const edge = extra.get(i);
+      if (edge) {
+        if (boxes) {
+          centres ??= new Float32Array(positions.length / 3 * 4);
+          for (const vertex of [a, b, c]) centres.set([...edge.centre, edge.rise], vertex / 3 * 4);
+        }
+        continue;
+      }
       // A thin box has six faces in order. Its two broad faces are one window.
       if (normals[a + 2] === 1 && normals[a + 14] === -1 && normals[a + 24] === 1 &&
           normals[a + 36] === -1 && normals[a + 49] === 1 && normals[a + 61] === -1 &&
@@ -48,11 +59,12 @@ export function measureWindows(mesh: Mesh, top = Infinity, boxes?: (part: Group,
             height = Math.max(height, high);
           }
           if (boxes) {
-            centres ??= new Float32Array(positions.length);
-            for (let p = a; p < a + 72; p += 3) {
+            centres ??= new Float32Array(positions.length / 3 * 4);
+            for (let p = a / 3 * 4; p < a / 3 * 4 + 96; p += 4) {
               centres[p] = positions[a]! + dx / 2;
               centres[p + 1] = y;
               centres[p + 2] = positions[a + 2]! - dz / 2;
+              centres[p + 3] = high - low;
             }
           }
           i += 33;

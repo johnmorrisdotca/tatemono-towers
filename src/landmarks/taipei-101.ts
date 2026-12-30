@@ -164,7 +164,7 @@ function foot(out: Builder, detail: Detail): void {
     }
     // the way in: a canopy, tall glass doors under it
     const ground = low / 2;
-    out.pane("glassBlue", on(f, -8, 0.1, ground + 0.3), scale(sides(f).along, 16), [0, 9, 0]);
+    out.sheet("glassBlue", on(f, -8, 0.1, ground + 0.3), scale(sides(f).along, 16), [0, 9, 0]);
     for (let x = -8; x <= 8; x += 2) out.stick("aluminium", on(f, x, 0, ground + 0.45), on(f, x, 9, ground + 0.45), 0.16);
     out.stick("aluminium", on(f, -10, 9.6, ground + 2), on(f, 10, 9.6, ground + 2), 4.5, 0.6, n);
   }
