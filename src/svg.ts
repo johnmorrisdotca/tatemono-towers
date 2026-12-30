@@ -252,7 +252,9 @@ export function drawMesh(mesh: Mesh, placing: Placing): Drawing {
     const fillOf = (a: number, b: number, c: number): string => {
       const normal = unit([0, 1, 2].map((k) => group.normals[a * 3 + k]! + group.normals[b * 3 + k]! + group.normals[c * 3 + k]!) as Vec3);
       const lit = (0.55 + 0.62 * Math.max(0, dot(normal, sun)) + 0.07 * normal[1]) * ((group.shades[a]! + group.shades[b]! + group.shades[c]!) / 3);
-      return `#${base.map((v) => Math.min(255, Math.round((v * lit) / step) * step).toString(16).padStart(2, "0")).join("")}`;
+      // the light is rounded, not each channel: rounding the channels apart turns one stone or glass green on one face and grey on the next
+      const level = (Math.round((lit * 128) / step) * step) / 128;
+      return `#${base.map((v) => Math.min(255, Math.round(v * level)).toString(16).padStart(2, "0")).join("")}`;
     };
     const corner = (i: number): Corner => [screen[i * 2]!, screen[i * 2 + 1]!, depth[i]!, group.positions[i * 3]!, group.positions[i * 3 + 1]!, group.positions[i * 3 + 2]!];
     const limit = STRUTS.has(group.material) ? piece * 10 : piece;
