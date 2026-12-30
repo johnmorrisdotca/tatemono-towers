@@ -44,6 +44,7 @@ import { parthenon } from "./landmarks/parthenon.ts";
 import { elCastillo } from "./landmarks/el-castillo.ts";
 import { stPetersBasilica } from "./landmarks/st-peters-basilica.ts";
 import { brandenburgGate } from "./landmarks/brandenburg-gate.ts";
+import { petraTreasury } from "./landmarks/petra-treasury.ts";
 import { chryslerBuilding } from "./landmarks/chrysler-building.ts";
 import type { Mesh } from "./mesh.ts";
 import { type Angle, drawMesh, type Drawing, type Placing, type ViewName, VIEWS } from "./svg.ts";
@@ -65,7 +66,7 @@ export { type Angle, drawMesh, type Drawing, type Placing, type ViewName, VIEWS 
  * for (const one of LANDMARKS) console.log(one.id, one.height);
  * ```
  */
-export const LANDMARKS: readonly Landmark[] = [tenStorey, wuhanGreenlandCenter, centralParkTower, spaceNeedle, internationalCommerceCentre, tianjinCtfFinanceCentre, washingtonMonument, leaningTowerOfPisa, greatPyramid, liberty, elizabethTower, eiffel, tokyoTower, burjKhalifa, cnTower, tokyoSkytree, willisTower, oneWorldTradeCenter, empireStateBuilding, taipei101, petronasTowers, orientalPearlTower, shanghaiWorldFinancialCenter, makkahClockRoyalTower, cantonTower, shanghaiTower, merdeka118, lotteWorldTower, pingAnFinanceCenter, ostankinoTower, lakhtaCenter, citicTower, guangzhouCtfFinanceCentre, goldenGateBridge, tajMahal, colosseum, sagradaFamilia, sydneyOperaHouse, saintBasilsCathedral, marinaBaySands, hagiaSophia, parthenon, elCastillo, stPetersBasilica, brandenburgGate, chryslerBuilding].sort((a, b) => a.height - b.height);
+export const LANDMARKS: readonly Landmark[] = [tenStorey, wuhanGreenlandCenter, centralParkTower, spaceNeedle, internationalCommerceCentre, tianjinCtfFinanceCentre, washingtonMonument, leaningTowerOfPisa, greatPyramid, liberty, elizabethTower, eiffel, tokyoTower, burjKhalifa, cnTower, tokyoSkytree, willisTower, oneWorldTradeCenter, empireStateBuilding, taipei101, petronasTowers, orientalPearlTower, shanghaiWorldFinancialCenter, makkahClockRoyalTower, cantonTower, shanghaiTower, merdeka118, lotteWorldTower, pingAnFinanceCenter, ostankinoTower, lakhtaCenter, citicTower, guangzhouCtfFinanceCentre, goldenGateBridge, tajMahal, colosseum, sagradaFamilia, sydneyOperaHouse, saintBasilsCathedral, marinaBaySands, hagiaSophia, parthenon, elCastillo, stPetersBasilica, brandenburgGate, petraTreasury, chryslerBuilding].sort((a, b) => a.height - b.height);
 
 /**
  * A 1.8 m person to stand beside them for scale: not a landmark, but built and drawn the same way.
