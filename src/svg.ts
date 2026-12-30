@@ -91,8 +91,8 @@ export interface Placing {
 const PIECE = 1.2;
 /** Nor shorter than this many pixels as drawn. */
 const SHOWN = 8;
-/** Struts of one colour: their order among themselves hardly shows, so they are cut into far longer lengths and the drawing stays small. */
-const STRUTS: ReadonlySet<MaterialName> = new Set(["ironLow", "iron", "ironHigh", "rail"]);
+/** Struts of one colour, and the stones of one outward slope, which never hide one another: they are cut into far longer lengths and the drawing stays small. */
+const STRUTS: ReadonlySet<MaterialName> = new Set(["ironLow", "iron", "ironHigh", "rail", "towerOrange", "towerWhite", "bridgeOrange", "pyramidSlope", "pyramidSlopeDark"]);
 
 const SUN: Vec3 = unit([-0.55, 0.62, 0.56]);
 const channels = (hex: string): [number, number, number] => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
@@ -190,12 +190,15 @@ function paint(faces: Face[]): string {
     run.d += `${run.d ? "m" : "M"}${written([x - run.from[0], y - run.from[1]])}l${written(steps)}z`;
     run.from = [x, y];
   }
-  // a hairline of its own colour closes the seams between neighbouring faces; each path names its colour once, and the group paints with it
-  return `<g transform="scale(.1)" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">${runs.map(({ fill, solid, d }) => `<path color="${fill}"${solid ? ' stroke-width="5"' : ""} d="${d}"/>`).join("")}</g>`;
+  // a hairline of its own colour closes the seams between neighbouring faces; each path names its colour once, and the group paints with it,
+  // at the width most of its paths share
+  const wide = runs.filter((run) => run.solid).length * 2 > runs.length;
+  const width = (solid: boolean): string => (solid ? "5" : "2.5");
+  return `<g transform="scale(.1)" fill="currentColor" stroke="currentColor" stroke-width="${width(wide)}" stroke-linejoin="round">${runs.map(({ fill, solid, d }) => `<path color="${fill}"${solid === wide ? "" : ` stroke-width="${width(solid)}"`} d="${d}"/>`).join("")}</g>`;
 }
 
 /** What lies flat on a face, lettering, glazing and doors, would sink into it when sorted by middles: it is sorted as if this many metres nearer. */
-const INLAID: Partial<Record<MaterialName, number>> = { letter: 0.5, glass: 0.55, glassLit: 0.55, frame: 0.6, door: 0.55, opening: 0.4, tile: 0.35 };
+const INLAID: Partial<Record<MaterialName, number>> = { clockBlue: 0.6, opal: 0.3, letter: 0.5, glass: 0.55, glassLit: 0.55, frame: 0.6, door: 0.55, opening: 0.4, tile: 0.35 };
 
 /**
  * A mesh drawn flat at a place and a scale, the far faces first.

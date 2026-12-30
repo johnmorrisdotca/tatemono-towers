@@ -17,7 +17,7 @@ console.log(svgOf("eiffel-tower", { unit: 1 }).svg.slice(0, 4));
 
 ## The SVG is large
 
-A drawing is made of many small faces. Ask for `detail: "light"` for anything small on screen, and keep the result if you draw it more than once. A drawing drawn small is far lighter than the same one drawn large in full.
+A drawing is made of many small faces. It is drawn from the light model unless you ask for `detail: "full"`, so leave that out for anything small on screen, and keep the result if you draw it more than once. The same model drawn small is lighter than drawn large.
 
 ## The 3D model looks dark
 

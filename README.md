@@ -80,16 +80,27 @@ In a page, without a build:
 | `one-world-trade-center` | 541.3 m (tip 546.2 m) | One World Trade Center | ワン・ワールドトレードセンター |
 | `ostankino-tower` | 540.1 m | Ostankino Tower | オスタンキノ・タワー |
 | `guangzhou-ctf-finance-centre` | 530 m | Guangzhou CTF Finance Centre | 広州周大福金融中心 |
+| `tianjin-ctf-finance-centre` | 530 m (tip 530.4 m) | Tianjin CTF Finance Centre | 天津周大福金融中心 |
 | `citic-tower` | 527.7 m | CITIC Tower | 中信タワー |
 | `taipei-101` | 508 m | Taipei 101 | 台北101 |
 | `shanghai-world-financial-center` | 492 m (tip 494.3 m) | Shanghai World Financial Center | 上海環球金融中心 |
+| `international-commerce-centre` | 484 m | International Commerce Centre | 環球貿易広場 |
+| `wuhan-greenland-center` | 475.6 m | Wuhan Greenland Center | 武漢グリーンランドセンター |
+| `central-park-tower` | 472.4 m | Central Park Tower | セントラルパークタワー |
 | `oriental-pearl-tower` | 468 m | Oriental Pearl Tower | 東方明珠電視塔 |
 | `lakhta-center` | 462 m | Lakhta Center | ラフタ・センター |
 | `petronas-towers` | 451.9 m | Petronas Towers | ペトロナスツインタワー |
 | `willis-tower` | 442.1 m (tip 527 m) | Willis Tower | ウィリス・タワー |
 | `empire-state-building` | 381 m (tip 443.2 m) | Empire State Building | エンパイアステートビル |
+| `tokyo-tower` | 333 m | Tokyo Tower | 東京タワー |
 | `eiffel-tower` | 330 m | Eiffel Tower | エッフェル塔 |
+| `golden-gate-bridge` | 227.4 m | Golden Gate Bridge | ゴールデン・ゲート・ブリッジ |
+| `space-needle` | 184.4 m | Space Needle | スペースニードル |
+| `washington-monument` | 169.05 m | Washington Monument | ワシントン記念塔 |
+| `great-pyramid` | 138.5 m | Great Pyramid of Giza | ギザの大ピラミッド |
+| `elizabeth-tower` | 96 m | Elizabeth Tower (Big Ben) | エリザベス・タワー（ビッグ・ベン） |
 | `statue-of-liberty` | 92.99 m | Statue of Liberty | 自由の女神像 |
+| `leaning-tower-of-pisa` | 56.67 m | Leaning Tower of Pisa | ピサの斜塔 |
 | `ten-storey-building` | 30 m | Ten-storey building | 10階建てのビル |
 | `person` | 1.8 m | Person | 人 |
 
@@ -236,6 +247,20 @@ console.log(`${name.en}: ${shape.credit.en}. ${shape.licence.en}.`);
 console.log(`${name.ja}：${shape.credit.ja}。`);
 ```
 
+### Where it stands / 建っている場所
+
+Every real building carries `at`, the middle of its foot in degrees of WGS 84, and `turn`, the compass bearing its front (+z) really looks, in degrees clockwise from north. To stand a model on a map, put it at `at` and turn its +z towards `turn`. The ten-storey building and the person have neither.
+
+実在する建物には、足元の中心の経度と緯度（WGS 84、度）を表す `at` と、モデルの正面（+z）が実際に向いている方角を北から時計回りの度で表す `turn` があります。地図に置くときは、`at` の位置に合わせて、+z を `turn` の方角に向けます。10階建てのビルと人にはありません。
+
+```js
+import { landmarkOf } from "@johnmorrisdotca/tatemono-towers";
+
+const { at, turn } = landmarkOf("washington-monument");
+console.log(at.lon, at.lat); // -77.0353 38.8894
+console.log(turn); // 90: its front, +z, looks due east
+```
+
 ### The size of a mesh / メッシュの大きさ
 
 ```js
@@ -272,7 +297,7 @@ The colours are in `MATERIALS`, one for each surface. A drawing is filled paths 
 
 - Fine carving, most lettering, logos and the buildings around each one are simplified or left out. / 細かい彫刻、ほとんどの文字、ロゴ、周りの建物は、簡単にするか省いています。
 - The shapes are drawings for comparing and looking, not surveys. / 形は比べたり眺めたりするためのもので、測量図ではありません。
-- A drawing in `full` detail can be several megabytes. Left out, `detail` is `full` for a thing drawn over 700 pixels high and `light` below that; ask for `light` for anything small. / `full` の図は数MBになることがあります。`detail` を指定しないと、高さが700ピクセルを超えるときは `full`、それ以下は `light` になります。小さく見せるときは `light` を指定してください。
+- A drawing is made from the `light` model unless you ask for `detail: "full"`, which has every bar and pane and can be several megabytes. / 図は `light` のモデルから作ります。`detail: "full"` を指定すると、骨組みや窓の一つ一つまで描きますが、数MBになることがあります。
 - The tower's night lighting is a protected work and is not modelled. / エッフェル塔の夜のライトアップは著作権で保護されているため、再現していません。
 
 ## Accessibility / アクセシビリティ
@@ -492,9 +517,9 @@ Open an issue. A new landmark names what it was traced or copied from, in its re
 
 ## Changes / 変更履歴
 
-See [CHANGELOG.md](CHANGELOG.md). 0.1.0 is the first version.
+See [CHANGELOG.md](CHANGELOG.md).
 
-[CHANGELOG.md](CHANGELOG.md) を見てください。0.1.0 が最初のバージョンです。
+[CHANGELOG.md](CHANGELOG.md) を見てください。
 
 ## Licence / ライセンス
 

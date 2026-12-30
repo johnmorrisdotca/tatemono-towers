@@ -233,6 +233,8 @@ export const lotteWorldTower: Landmark = {
   height: 555.7,
   heights: { architectural: 554.5, floor: 497.6 },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 555.7 m to the tip, architectural height 554.5 m, highest floor 497.6 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで555.7m、建築上の高さ554.5m、最上階497.6m" },
+  at: { lon: 127.1027, lat: 37.5125 },
+  turn: 292,
   shape: {
     licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: {

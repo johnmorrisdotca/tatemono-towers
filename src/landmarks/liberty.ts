@@ -172,6 +172,8 @@ export const liberty: Landmark = {
   year: 1886,
   height: 92.99,
   heightSource: { en: "National Park Service, Statue Statistics: 92.99 m from the ground to the tip of the torch", ja: "アメリカ国立公園局の資料：地面からたいまつの先まで92.99m" },
+  at: { lon: -74.0445, lat: 40.6892 },
+  turn: 147,
   shape: {
     licence: { en: "Drawn for this package (MIT) from public domain measured drawings and photographs", ja: "パブリックドメインの実測図と写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {

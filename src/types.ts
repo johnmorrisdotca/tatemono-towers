@@ -49,6 +49,10 @@ export interface Landmark {
   /** Metres from the ground to its highest point. */
   height: number;
   heightSource: Words;
+  /** Where the middle of its foot is on the Earth, in degrees of WGS 84. Left out for a thing that is not one real place. */
+  at?: { lon: number; lat: number };
+  /** Which way the model's front (+z) really looks, in degrees clockwise from north, to stand it on a map the right way round. Given wherever `at` is. */
+  turn?: number;
   /** A tall building's other heights in metres, where they differ from the tip: to its architectural top, to its roof, to its highest floor. */
   heights?: { architectural?: number; roof?: number; floor?: number };
   /** What its shape is made from, and on what terms. */

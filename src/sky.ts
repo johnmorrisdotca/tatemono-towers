@@ -63,7 +63,7 @@ export function sky(width: number, height: number, clouds: boolean): Float32Arra
           const lit = Math.min(1, Math.max(0, 0.5 + (here - heaped(round, up + 2.2)) * 8 - (here - 0.56) * 1.2));
           const white = 1 + 0.2 * side;
           const cloud = mix([0.46, 0.5, 0.68], [1.55, 1.52, 1.65], lit);
-          colour = mix(colour, [cloud[0] * white, cloud[1] * white, cloud[2] * white], cover * 0.96);
+          colour = mix(colour, [cloud[0] * white, cloud[1] * white, cloud[2] * white], cover * 0.26);
         }
       }
       const away = Math.hypot(turn, up - 41);

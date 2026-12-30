@@ -323,6 +323,8 @@ export const pingAnFinanceCenter: Landmark = {
   height: TOP,
   heights: { architectural: TOP, floor: 555.6 },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 599.1 m to the top, highest floor 555.6 m", ja: "高層ビル・都市居住協議会（CTBUH）：最上部まで599.1m、最上階555.6m" },
+  at: { lon: 114.0503, lat: 22.5367 },
+  turn: 180,
   shape: {
     licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: {
