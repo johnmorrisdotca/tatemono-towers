@@ -2,13 +2,24 @@ import { burjKhalifa } from "./landmarks/burj-khalifa.ts";
 import { cantonTower } from "./landmarks/canton-tower.ts";
 import { citicTower } from "./landmarks/citic-tower.ts";
 import { cnTower } from "./landmarks/cn-tower.ts";
+import { greatPyramid } from "./landmarks/great-pyramid.ts";
+import { leaningTowerOfPisa } from "./landmarks/leaning-tower-of-pisa.ts";
+import { washingtonMonument } from "./landmarks/washington-monument.ts";
+import { internationalCommerceCentre } from "./landmarks/international-commerce-centre.ts";
+import { centralParkTower } from "./landmarks/central-park-tower.ts";
+import { spaceNeedle } from "./landmarks/space-needle.ts";
+import { goldenGateBridge } from "./landmarks/golden-gate-bridge.ts";
+import { wuhanGreenlandCenter } from "./landmarks/wuhan-greenland-center.ts";
+import { tianjinCtfFinanceCentre } from "./landmarks/tianjin-ctf-finance-centre.ts";
 import { eiffel } from "./landmarks/eiffel.ts";
+import { elizabethTower } from "./landmarks/elizabeth-tower.ts";
 import { guangzhouCtfFinanceCentre } from "./landmarks/guangzhou-ctf-finance-centre.ts";
 import { lakhtaCenter } from "./landmarks/lakhta-center.ts";
 import { liberty } from "./landmarks/liberty.ts";
 import { person } from "./landmarks/person.ts";
 import { tenStorey } from "./landmarks/tenstorey.ts";
 import { tokyoSkytree } from "./landmarks/tokyo-skytree.ts";
+import { tokyoTower } from "./landmarks/tokyo-tower.ts";
 import { willisTower } from "./landmarks/willis-tower.ts";
 import { oneWorldTradeCenter } from "./landmarks/one-world-trade-center.ts";
 import { lotteWorldTower } from "./landmarks/lotte-world-tower.ts";
@@ -42,7 +53,7 @@ export { type Angle, drawMesh, type Drawing, type Placing, type ViewName, VIEWS 
  * for (const one of LANDMARKS) console.log(one.id, one.height);
  * ```
  */
-export const LANDMARKS: readonly Landmark[] = [tenStorey, liberty, eiffel, burjKhalifa, cnTower, tokyoSkytree, willisTower, oneWorldTradeCenter, empireStateBuilding, taipei101, petronasTowers, orientalPearlTower, shanghaiWorldFinancialCenter, makkahClockRoyalTower, cantonTower, shanghaiTower, merdeka118, lotteWorldTower, pingAnFinanceCenter, ostankinoTower, lakhtaCenter, citicTower, guangzhouCtfFinanceCentre].sort((a, b) => a.height - b.height);
+export const LANDMARKS: readonly Landmark[] = [tenStorey, wuhanGreenlandCenter, centralParkTower, spaceNeedle, internationalCommerceCentre, tianjinCtfFinanceCentre, washingtonMonument, leaningTowerOfPisa, greatPyramid, liberty, elizabethTower, eiffel, tokyoTower, burjKhalifa, cnTower, tokyoSkytree, willisTower, oneWorldTradeCenter, empireStateBuilding, taipei101, petronasTowers, orientalPearlTower, shanghaiWorldFinancialCenter, makkahClockRoyalTower, cantonTower, shanghaiTower, merdeka118, lotteWorldTower, pingAnFinanceCenter, ostankinoTower, lakhtaCenter, citicTower, guangzhouCtfFinanceCentre, goldenGateBridge].sort((a, b) => a.height - b.height);
 
 /**
  * A 1.8 m person to stand beside them for scale: not a landmark, but built and drawn the same way.
@@ -111,7 +122,7 @@ export function meshOf(id: string, detail: Detail = "full"): Mesh {
  * ```
  */
 export interface DrawOptions extends Placing {
-  /** Left out: `full` once the thing stands over 700 pixels high, `light` below that. */
+  /** Left out: `light`, whatever the size. `full` is every bar and pane, and can be megabytes. */
   detail?: Detail;
 }
 
@@ -130,15 +141,14 @@ export interface DrawOptions extends Placing {
  * ```
  */
 export function svgGroupOf(id: string, options: DrawOptions): Drawing {
-  const detail = options.detail ?? (landmarkOf(id).height * options.unit > 700 ? "full" : "light");
-  return drawMesh(meshOf(id, detail), options);
+  return drawMesh(meshOf(id, options.detail ?? "light"), options);
 }
 
 /**
  * A landmark as a whole SVG picture of its own, `unit` pixels to a metre.
  *
  * @param id - A landmark's id.
- * @param options - `unit` is the pixels for a metre; `view`, `detail` and `margin` are optional.
+ * @param options - `unit` is the pixels for a metre; `view`, `detail` and `margin` are optional. `detail` is `light` unless `full` is asked for.
  * @returns The picture, with its size in pixels.
  * @example
  * ```ts

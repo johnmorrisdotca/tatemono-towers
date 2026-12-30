@@ -20,6 +20,8 @@ console.log(picture.width, picture.height);
 
 `picture.svg` is a whole `<svg>` as a string. Put it in the page or write it to a file.
 
+A drawing is made from the light model, which is small at any size. For every bar and pane, ask for `detail: "full"`; such a drawing can be several megabytes.
+
 ## A line-up to scale
 
 `svgGroupOf` gives a `<g>` that stands on a point of your own drawing. `x` is the middle of the thing and `y` is the ground.
@@ -35,6 +37,18 @@ for (const one of [PERSON, ...LANDMARKS]) {
   x += drawing.width + 20;
 }
 console.log(`<svg viewBox="0 0 ${Math.ceil(x)} 350" xmlns="http://www.w3.org/2000/svg">${art}</svg>`.length);
+```
+
+## On a map
+
+Every real building carries `at`, the middle of its foot in degrees of WGS 84, and `turn`, the compass bearing its front (+z) really looks, in degrees clockwise from north. To stand a model on a map, put it at `at` and turn its +z towards `turn`. In a three.js scene where x runs east and z runs south, that is `model.rotation.y = ((180 - turn) * Math.PI) / 180`.
+
+```js
+import { landmarkOf } from "@johnmorrisdotca/tatemono-towers";
+
+const { at, turn } = landmarkOf("washington-monument");
+console.log(at.lon, at.lat); // -77.0353 38.8894
+console.log(turn); // 90: its front, +z, looks due east
 ```
 
 ## In a page without a build

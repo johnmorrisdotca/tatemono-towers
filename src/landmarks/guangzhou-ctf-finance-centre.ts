@@ -203,6 +203,8 @@ export const guangzhouCtfFinanceCentre: Landmark = {
     en: "CTBUH, the council that keeps tall-building records: architectural height 530 m, the same to the tip, highest floor 495.5 m; the 518 m roof is from Wikipedia",
     ja: "高層ビル・都市居住協議会（CTBUH）：建築上の高さ530m（先端まで同じ）、最上階495.5m。屋根の518mはウィキペディア英語版の数字です",
   },
+  at: { lon: 113.3209, lat: 23.1206 },
+  turn: 270,
   shape: {
     licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: {

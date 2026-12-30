@@ -67,6 +67,19 @@ describe.each(ALL)("$id", (landmark) => {
     expect(drawing.height).toBeLessThanOrEqual(Math.ceil(landmark.height * 2) + 1);
   });
 
+  it("has its place on the Earth and the way it faces, unless it is no one real place", () => {
+    const { at, turn, year } = landmark;
+    if (year === 0) {
+      expect(at).toBeUndefined();
+      expect(turn).toBeUndefined();
+      return;
+    }
+    expect(Math.abs(at!.lon)).toBeLessThanOrEqual(180);
+    expect(Math.abs(at!.lat)).toBeLessThanOrEqual(90);
+    expect(turn).toBeGreaterThanOrEqual(0);
+    expect(turn).toBeLessThan(360);
+  });
+
   it("stands on the point it is placed on", () => {
     const drawing = svgGroupOf(landmark.id, { x: 500, y: 900, unit: 2, detail: "light" });
     expect(drawing.left + drawing.right).toBeCloseTo(drawing.width, 5);
@@ -95,5 +108,12 @@ describe("the list", () => {
 describe("small drawings", () => {
   it("draws the tower for a line-up 300 pixels high in under 170 kB", () => {
     expect(svgOf("eiffel-tower", { unit: 300 / 330 }).svg.length).toBeLessThan(170_000);
+  });
+
+  it("draws the light model unless the full one is asked for, however large the drawing", () => {
+    const small = svgOf("burj-khalifa", { unit: 1 }).svg;
+    expect(small).toBe(svgOf("burj-khalifa", { unit: 1, detail: "light" }).svg);
+    expect(small.length).toBeLessThan(200_000);
+    expect(svgOf("burj-khalifa", { unit: 1, detail: "full" }).svg.length).toBeGreaterThan(small.length * 3);
   });
 });

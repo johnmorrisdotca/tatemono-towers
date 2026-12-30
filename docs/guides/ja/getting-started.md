@@ -20,6 +20,8 @@ console.log(picture.width, picture.height);
 
 `picture.svg` は、`<svg>` 全体の文字列です。ページに入れるか、ファイルに書き出して使います。
 
+図は軽いモデル（`light`）から作るので、どの大きさで描いてもデータは小さくすみます。骨組みや窓の一つ一つまで描くには `detail: "full"` を指定します。その場合は数MBになることがあります。
+
 ## 同じ縮尺で並べる
 
 `svgGroupOf` は、自分の図の指定した点に立つ `<g>` を返します。`x` は建物の中心、`y` は地面の位置です。
@@ -35,6 +37,18 @@ for (const one of [PERSON, ...LANDMARKS]) {
   x += drawing.width + 20;
 }
 console.log(`<svg viewBox="0 0 ${Math.ceil(x)} 350" xmlns="http://www.w3.org/2000/svg">${art}</svg>`.length);
+```
+
+## 地図に置く
+
+実在する建物には、足元の中心の経度と緯度（WGS 84、度）を表す `at` と、モデルの正面（+z）が実際に向いている方角を北から時計回りの度で表す `turn` があります。地図に置くときは、`at` の位置に合わせて、+z を `turn` の方角に向けます。x が東、z が南を向く three.js のシーンでは、`model.rotation.y = ((180 - turn) * Math.PI) / 180` です。
+
+```js
+import { landmarkOf } from "@johnmorrisdotca/tatemono-towers";
+
+const { at, turn } = landmarkOf("washington-monument");
+console.log(at.lon, at.lat); // -77.0353 38.8894
+console.log(turn); // 90: 正面（+z）は真東向き
 ```
 
 ## ビルドなしのページで使う

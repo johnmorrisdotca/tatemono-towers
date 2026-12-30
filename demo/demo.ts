@@ -52,7 +52,7 @@ function facts(): void {
     ["heightLabel", metres(official)],
     ...(tip ? ([["tipLabel", tip]] as [Word, string][]) : []),
     ["place", one.place[lang]],
-    ...(one.year ? ([["finished", String(one.year)]] as [Word, string][]) : []),
+    ...(one.year ? ([["finished", one.year < 0 ? word("beforeYears").replace("{year}", String(-one.year)) : String(one.year)]] as [Word, string][]) : []),
     ["licence", one.shape.licence[lang]],
     ["credit", one.shape.credit[lang]],
     ["basedOn", one.shape.basedOn[lang]],
@@ -156,9 +156,15 @@ function choose(next: string): void {
   facts();
 }
 
+// a bridge is ten times as long as it is high: on its card and in the line-up it stands end on, at the same scale, so it does not dwarf the rest
+const spanOf = (one: Landmark): { wide: number; view: "front" | "right" } => {
+  const { min, max } = boundsOf(meshOf(one.id, "light"));
+  return max[0] - min[0] > 3 * one.height ? { wide: max[2] - min[2], view: "right" } : { wide: max[0] - min[0], view: "front" };
+};
+
 for (const card of cards) {
   const one = LANDMARKS.find((landmark) => landmark.id === card.dataset.value)!;
-  card.querySelector(".thumb")!.innerHTML = svgOf(one.id, { unit: 96 / one.height, margin: 1 }).svg;
+  card.querySelector(".thumb")!.innerHTML = svgOf(one.id, { unit: 96 / one.height, margin: 1, view: spanOf(one).view }).svg;
   card.querySelector(".thumb svg")!.setAttribute("aria-hidden", "true");
   card.addEventListener("click", () => {
     choose(one.id);
@@ -193,11 +199,6 @@ const fitButtons = [...document.querySelectorAll<HTMLButtonElement>("#fit button
 let upTo = Number(fitButtons.at(-1)!.dataset.value);
 const sheet = byId("to-scale");
 const scroller = byId("lineup-scroll");
-const widthOf = (one: Landmark): number => {
-  const { min, max } = boundsOf(meshOf(one.id, "light"));
-  return max[0] - min[0];
-};
-
 function lineup(): void {
   const room = scroller.clientWidth;
   if (!room) return;
@@ -210,7 +211,7 @@ function lineup(): void {
   // the names under the picture stay on the first screen where they can
   const plot = Math.max(260, Math.min(520, innerHeight - (sheet.getBoundingClientRect().top + scrollY) - 120));
   const unit = (plot - 40) / tallest;
-  const slots = shown.map((one) => Math.ceil(Math.max(narrowest, widthOf(one) * unit)));
+  const slots = shown.map((one) => Math.ceil(Math.max(narrowest, spanOf(one).wide * unit)));
   // when they do not all fit, the ones first seen share the room so that the next one shows by half: a sign that there is more, never a stray letter
   if (slots.reduce((sum, slot) => sum + slot, gap * (shown.length - 1)) > room) {
     let [seen, taken] = [0, 0];
@@ -225,7 +226,7 @@ function lineup(): void {
   let art = "";
   shown.forEach((one, i) => {
     const middle = x + slots[i]! / 2;
-    art += svgGroupOf(one.id, { x: middle, y: ground, unit }).svg;
+    art += svgGroupOf(one.id, { x: middle, y: ground, unit, view: spanOf(one).view }).svg;
     // at this scale a person is a few pixels high: an arrow says where
     if (one.id === PERSON.id) {
       const top = ground - one.height * unit - 4;

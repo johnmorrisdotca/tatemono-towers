@@ -327,6 +327,8 @@ export const ostankinoTower: Landmark = {
   height: TOP,
   heights: { architectural: TOP, floor: 337 },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 540 m; 540.1 m with the pole, observation deck about 337 m", ja: "高層ビル・都市居住協議会（CTBUH）：540m。ポールを含めて540.1m、展望台は約337m" },
+  at: { lon: 37.6117, lat: 55.8197 },
+  turn: 0,
   shape: {
     licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: {

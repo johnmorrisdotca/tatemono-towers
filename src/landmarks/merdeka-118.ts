@@ -237,6 +237,8 @@ export const merdeka118: Landmark = {
   height: TIP,
   heights: { architectural: 678.9, floor: ROOF },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 680.5 m to the tip, architectural height 678.9 m, highest floor 502.8 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで680.5m、建築上の高さ678.9m、最上階502.8m" },
+  at: { lon: 101.7006, lat: 3.1417 },
+  turn: 282,
   shape: {
     licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: {

@@ -267,6 +267,8 @@ export const cantonTower: Landmark = {
   height: 604,
   heights: { architectural: 604, floor: 448.8 },
   heightSource: { en: "CTBUH: 604 m to the tip, highest floor 448.8 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで604m、最上階448.8m" },
+  at: { lon: 113.3192, lat: 23.1090 },
+  turn: 270,
   shape: {
     licence: { en: "Made for this package (MIT), traced from the engineers' paper and photographs", ja: "技術者の論文と写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: { en: "Traced from the structural paper by Xia and others and photographs by Nissangeniss (CC BY-SA 4.0), S5A-0043 (CC BY 4.0) and xiquinhosilva (CC BY 2.0), Wikimedia Commons; no image is included", ja: "Xiaらの構造に関する論文をもとに、Nissangeniss（CC BY-SA 4.0）、S5A-0043（CC BY 4.0）、xiquinhosilva（CC BY 2.0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません" },
