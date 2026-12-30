@@ -178,11 +178,12 @@ const TRAVERTINE: Surface = {
   float patches = fine(vAt * 0.13) - 0.5;
   float grit = fine(vAt * 2.2) - 0.5;
   float beds = smoothstep(0.66, 0.84, fine(vec3(vAt.x * 0.9, vAt.y * 3.4, vAt.z * 0.9)));
-  diffuseColor.rgb *= 1.0 + patches * 0.18 + grit * 0.16 - beds * 0.09 - stain * 0.2;
+  diffuseColor.rgb *= 1.0 + patches * 0.24 + grit * 0.22 - beds * 0.12 - stain * 0.24;
   if (vPane.x >= 0.0) {
+    diffuseColor.rgb *= 0.95 + 0.1 * hashAt(vCorner * 0.73 + 2.0);
     float edge = 1.0 - smoothstep(0.0, max(0.035, fwidth(vPane.x)), min(vPane.x, 1.0 - vPane.x));
     float joint = 1.0 - smoothstep(0.0, max(0.05, fwidth(vPane.y)), min(vPane.y, 1.0 - vPane.y));
-    diffuseColor.rgb *= 1.0 - max(edge, joint) * 0.13 * (1.0 - smoothstep(0.3, 0.8, fwidth(vPane.y)));
+    diffuseColor.rgb *= 1.0 - max(edge, joint) * 0.2 * (1.0 - smoothstep(0.3, 0.8, fwidth(vPane.y)));
   }
 }`,
 };
