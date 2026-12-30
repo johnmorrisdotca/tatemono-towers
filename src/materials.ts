@@ -121,6 +121,7 @@ export const MATERIALS = {
   glassSlate: of("#617188", 0.03, 0.92),
   glassTeal: of("#2b535e", 0.025, 0.93),
   glassPearl: of("#b6c5d4", 0.04, 0.9),
+  glassCyan: of("#86b4cc", 0.04, 0.9),
   // the light forms: flat colours, matched to what the full faces look like from far off
   farBronze: of("#4a4540", 0.8),
   farBronzeLine: of("#91867b", 0.8),
@@ -146,6 +147,8 @@ export const MATERIALS = {
   farPetrol: of("#3a5965", 0.8),
   farPearl: of("#a3b5c8", 0.8),
   farPearlLine: of("#d3dce6", 0.8),
+  farCyan: of("#85aac2", 0.8),
+  farCyanLine: of("#c2d6e2", 0.8),
 } as const satisfies Record<string, Material>;
 
 /**
