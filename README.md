@@ -63,8 +63,8 @@ In a page, without a build:
 - A [3D mesh](#in-threejs--threejs-で使う) for three.js, or the plain numbers for anything else. / three.js 用の3Dメッシュ。ほかで使うための数値データもあります。
 - Two levels of detail, `light` for a line-up and `full` for a close look. / 細かさは2段階で、並べて見る用の `light` と、近くで見る用の `full` があります。
 - Names, places, licences and credits in English and Japanese. / 名前、場所、ライセンス、クレジットは英語と日本語の両方。
-- Day, golden hour, dusk and night in three.js, with each landmark's lights after dark. / three.js では昼、夕方の金色の光、夕暮れ、夜を選べ、建物ごとの夜の灯りがつきます。
-- Something to stand in: a city, a square, a garden, grass, sand, rock or water. / 周りの景色は、街、広場、庭、草地、砂漠、岩場、水面から建物に合うものがつきます。
+- Day, golden hour, dusk and night in three.js, with each landmark's lights after dark. / three.js では、昼、ゴールデンアワー、夕暮れ、夜を選べます。日が暮れると、建物ごとの照明がつきます。
+- Something to stand in: a city, a square, a garden, grass, sand, rock or water. / 周りの景色として、街、広場、庭、芝生、砂漠、岩場、水面の中から、建物に合うものが表示されます。
 
 ### What's in it / 入っているもの
 
@@ -313,7 +313,7 @@ The colours are in `MATERIALS`, one for each surface. A drawing is filled paths 
 - Fine carving, most lettering, logos and the buildings around each one are simplified or left out. / 細かい彫刻、ほとんどの文字、ロゴ、周りの建物は、簡単にするか省いています。
 - The shapes are drawings for comparing and looking, not surveys. / 形は比べたり眺めたりするためのもので、測量図ではありません。
 - A drawing is made from the `light` model unless you ask for `detail: "full"`, which has every bar and pane and can be several megabytes. / 図は `light` のモデルから作ります。`detail: "full"` を指定すると、骨組みや窓の一つ一つまで描きますが、数MBになることがあります。
-- After dark the Eiffel Tower is a plain golden glow without the sparkle; the company that runs it claims rights over pictures of its night lighting. / 夜のエッフェル塔は金色の光だけで、点滅はしません。運営会社は夜のライトアップの画像に権利を主張しています。
+- After dark the Eiffel Tower is a plain golden glow without the sparkle; the company that runs it claims rights over pictures of its night lighting. / このパッケージでは、夜のエッフェル塔は金色に光るだけで、点滅する演出は再現していません。塔の運営会社は、夜のライトアップの画像の権利を主張しています。
 - The surroundings are made up to suit each place; they are not a map of it. / 周りの景色はその場所らしく作ったもので、実際の地図ではありません。
 
 ## Accessibility / アクセシビリティ
