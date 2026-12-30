@@ -1,7 +1,6 @@
 import type { MaterialName } from "../materials.ts";
 import { Builder, type Mesh, type Vec3 } from "../mesh.ts";
-import { archWall } from "../parts/arch.ts";
-import { column } from "../parts/column.ts";
+import { archHead } from "../parts/arch.ts";
 import { dome } from "../parts/dome.ts";
 import type { Detail, Landmark } from "../types.ts";
 import { hash } from "../vec.ts";
@@ -75,6 +74,20 @@ function end(out: Builder, b: Bay, m: MaterialName, side: number, from: number, 
   out.quad(m, at(x, from, a), at(x, from, -depth - a), at(x, to, -depth - a), at(x, to, a), 0.83);
 }
 
+function brokenEnd(out: Builder, b: Bay, side: number, from: number, to: number): void {
+  end(out, b, "romanBrick", side, from, to, 2.4);
+  const rows = Math.ceil((to - from) / 0.74);
+  for (let j = 0; j < rows; j++) {
+    const wear = hash(side, from, j);
+    if (wear < 0.19) continue;
+    const low = from + (to - from) * j / rows;
+    const high = low + (to - from) / rows - 0.03 - 0.09 * hash(j, side, from);
+    const w = 0.43 + 0.35 * hash(j, from, side);
+    slab(out, b, from === 33.9 || side < 0 ? "travertine" : "romanBrick",
+      side * (b.h - w / 2 + 0.21 * wear), w, low, high, -0.83 - 1.26 * wear, 0.04 + 0.09 * wear, 0.98);
+  }
+}
+
 function windowWall(out: Builder, b: Bay, m: MaterialName, y: number, top: number, depth: number, half: number, sill: number, head: number, shade: number, cap = true): void {
   const { at, h } = b;
   const section = (l: number, r: number, low: number, high: number): void => {
@@ -97,33 +110,55 @@ function windowWall(out: Builder, b: Bay, m: MaterialName, y: number, top: numbe
 
 function passage(out: Builder, b: Bay, m: MaterialName, y: number, top: number, width: number, spring: number, sill: number, depth: number, shade: number, outer = false, fine = false): void {
   const { at, h } = b;
-  const detail = outer || fine ? "full" : "light";
-  const arch = { width, spring, sill, top: top - y };
-  archWall(out, m, at(-h, y), at(h, y), {
-    ...arch, depth, shade, reveal: outer || fine ? "travertineShade" : "romanBrickDark",
-    revealShade: shade * 0.66,
-  }, detail);
-  archWall(out, outer ? "travertineShade" : "romanBrick", at(h, y, -depth), at(-h, y, -depth), {
-    ...arch, depth: 0, shade: shade * 0.78,
-  }, detail);
+  const steps = outer || fine ? 8 : 3;
+  const head = archHead("round", width, width / 2, steps);
+  const r = width / 2;
+  const reveal = outer || fine ? "travertineShade" : "romanBrickDark";
+  const low = y + sill;
+  for (const sign of [1, -1]) {
+    const d = sign > 0 ? 0 : -depth;
+    const stone = sign > 0 ? m : outer ? "travertineShade" : "romanBrick";
+    const light = sign > 0 ? shade : shade * 0.78;
+    panel(out, b, stone, -sign * h, -sign * r, y, top, d, light);
+    panel(out, b, stone, sign * r, sign * h, y, top, d, light);
+    if (sill) panel(out, b, stone, -sign * r, sign * r, y, low, d, light);
+    // Each half of the spandrel fans out from its upper corner.
+    const arc = head.map(([x, v]) => at(sign * x, y + spring + v, d));
+    const left = at(-sign * r, top, d);
+    const right = at(sign * r, top, d);
+    for (let j = 0; j < steps * 2; j++) {
+      out.tri(stone, arc[j]!, arc[j + 1]!, j < steps ? left : right, light);
+    }
+    out.tri(stone, arc[steps]!, right, left, light);
+  }
+  const edge = [[-r, low], ...head.map(([x, v]) => [x, y + spring + v] as const), [r, low]] as const;
+  for (let j = 1; j < edge.length; j++) {
+    const [x, v] = edge[j - 1]!;
+    const [u, w] = edge[j]!;
+    out.quad(reveal, at(x, v), at(x, v, -depth), at(u, w, -depth), at(u, w), shade * 0.66);
+  }
+  out.quad(reveal, at(-r, low), at(r, low), at(r, low, -depth), at(-r, low, -depth));
 }
 
 // The wedge-shaped stones fan out above the impost, with a darker joint at the spring.
 function archStones(out: Builder, b: Bay, i: number, y: number, radius: number, outer: boolean, brick: boolean): void {
   const { at, h } = b;
   const m = brick ? "romanBrick" : "travertine";
+  const exposed = !outer && i > 18;
+  const missing = exposed && hash(i, y, 37) < 0.34 ? 4 + Math.floor(7 * hash(i, y, 38)) : -3;
   const edge = (k: number, r: number, d: number): Vec3 => at(-r * Math.cos(k * pi / 16), y + r * Math.sin(k * pi / 16), d);
   for (let k = 0; k < 16; k++) {
     const wear = hash(i, k, y);
-    const s = radius + (outer ? 0.23 : 0.47) + 0.14 * wear;
-    const d = outer ? 0.14 : 0.08;
-    const stone = brick || wear < 0.16 ? "romanBrick" : wear < 0.31 ? "travertineShade" : m;
+    if (k === missing || k === missing + 1) continue;
+    const s = radius + (outer ? 0.23 : exposed ? 0.56 : 0.47) + (exposed ? 0.36 : 0.14) * wear;
+    const d = outer ? 0.14 : exposed ? 0.17 : 0.08;
+    const stone = brick || wear < (exposed ? 0.07 : 0.16) ? "romanBrick" : wear < 0.31 ? "travertineShade" : m;
     out.quad("travertineShade", edge(k, radius, 0), edge(k + 1, radius, 0), edge(k + 1, radius, d), edge(k, radius, d), 0.69);
     out.quad(stone, edge(k, radius, d), edge(k + 1, radius, d), edge(k + 1, s, 0), edge(k, s, 0), 0.91 + 0.2 * wear);
   }
   for (const sign of [-1, 1]) {
     const w = h - radius + 0.15;
-    slab(out, b, m, sign * (h - w / 2), w, y - 0.19, y + 0.035, outer ? -2.41 : -2.06, 0.2, 1.04);
+    slab(out, b, m, sign * (h - w / 2), w, y - 0.19, y + 0.035, outer ? -2.41 : -2.06, exposed ? 0.54 : 0.2, 1.04);
     panel(out, b, "travertineShade", sign * (h - w / 2) - w / 2, sign * (h - w / 2) + w / 2, y - 0.28, y - 0.19, 0.09, 0.69);
   }
 }
@@ -131,7 +166,7 @@ function archStones(out: Builder, b: Bay, i: number, y: number, radius: number, 
 function railing(out: Builder, b: Bay): void {
   for (let j = -7; j <= 7; j++) {
     const x = j * 0.29;
-    out.stick("opening", b.at(x, 0, -0.36), b.at(x, 3, -0.36), 0.048, 0.048, b.along(1), 0.55);
+    out.beam("opening", b.at(x, 0, -0.36), b.at(x, 3, -0.36), 0.048, 0.048, b.along(1), 0.55);
   }
   for (const y of [0.32, 2.82]) {
     out.stick("opening", b.at(-2.28, y, -0.33), b.at(2.28, y, -0.33), 0.073, 0.05, [0, 1, 0], 0.55);
@@ -182,9 +217,26 @@ function order(out: Builder, i: number, level: number, brick: boolean): void {
   };
   if (level) plinth(levels[level]!, bottom, 1.53, 0.71);
   if (level < 2) {
-    column(out, m, foot, high - bottom, 0.55, "full", {
-      order: orders[level]!, base: true, capital: "travertine", segs: 8, facing, flutes: 0,
-    });
+    const sweep = [facing - 1.64, facing + 1.64] as const;
+    const neck = high - 0.55;
+    const shaft = neck - bottom - 0.385;
+    plinth(bottom, bottom + 0.17325, 1.485, 0.9225);
+    dome(out, m, [
+      [0.715, bottom + 0.17325], [0.748, bottom + 0.2387], [0.605, bottom + 0.28875],
+      [0.66, bottom + 0.3388], [0.55, bottom + 0.385],
+      [0.535, neck - shaft * 0.67], [0.508, neck - shaft * 0.34], [0.4675, neck],
+    ], foot[0], foot[2], "full", { segs: 8, sweep });
+    if (orders[level] === "ionic") {
+      dome(out, "travertine", [[0.4675, neck], [0.524, neck + 0.3025]], foot[0], foot[2], "full", { segs: 8, sweep });
+      for (const side of [-1, 1]) {
+        const scroll = (d: number): Vec3 => [foot[0] + side * 0.5775 * x + d * z, neck + 0.2475, foot[2] - side * 0.5775 * z + d * x];
+        out.tube("travertine", scroll(-0.08), scroll(0.5225), 0.3575);
+      }
+      plinth(neck + 0.3025, high, 1.32, 0.7575);
+    } else {
+      dome(out, "travertine", [[0.4675, neck], [0.505, neck + 0.066], [0.66, neck + 0.275]], foot[0], foot[2], "full", { segs: 8, sweep });
+      plinth(neck + 0.275, high, 1.364, 0.862);
+    }
     return;
   }
   plinth(bottom, bottom + 0.21, 1.4, 0.87);
@@ -206,13 +258,30 @@ function cornice(out: Builder, i: number, level: number, full: boolean): void {
   const y = levels[level + 1]!;
   const attic = level === 3;
   if (full) {
+    const lip = (t: number, depth: number, v: number): Vec3 => {
+      const a = point(i, -depth, v);
+      const b = point(i + 1, -depth, v);
+      return [a[0] + t * (b[0] - a[0]), v, a[2] + t * (b[2] - a[2])];
+    };
+    const start = 0.045 + 0.77 * hash(level, i, 14);
+    const stop = start + 0.045 + 0.084 * hash(i, 19, level);
+    const bite = 0.09 + 0.31 * hash(i, level, 17);
     if (!attic) {
       const base = y - (level ? 3.1 : 2.35);
       const wear = hash(i, level, 13);
       const m = wear < 0.49 || i > 15 ? "romanBrick" : "travertine";
-      band(out, i, "travertineShade", 0, base, -0.42, base + 0.17, 0.71);
-      band(out, i, "travertine", -0.42, base + 0.17, -0.42, base + 0.46);
-      band(out, i, "travertine", -0.42, base + 0.46, -0.14, base + 0.55);
+      const lower = [0, 1 - stop, 1 - stop + 0.015, 1 - start, 1].map((t, j) => {
+        const cut = j === 2 ? bite * 0.63 : 0;
+        return [lip(t, 0, base), lip(t, 0.42 - cut, base + 0.17 + cut * 0.48),
+          lip(t, 0.42 - cut * 0.46, base + 0.46), lip(t, 0.14, base + 0.55)];
+      });
+      for (let j = 1; j < lower.length; j++) {
+        const a = lower[j - 1]!;
+        const b = lower[j]!;
+        for (let k = 0; k < 3; k++) {
+          out.quad(k ? "travertine" : "travertineShade", a[k]!, b[k]!, b[k + 1]!, a[k + 1]!, k ? 1 : 0.71);
+        }
+      }
       band(out, i, m, -0.14, base + 0.55, -0.14, y - 0.8, 0.96);
       const b = bay(i, 0);
       const x = (hash(level, i, 11) - 0.5) * 3.1;
@@ -224,38 +293,25 @@ function cornice(out: Builder, i: number, level: number, full: boolean): void {
     }
     band(out, i, "travertineShade", attic ? 0 : -0.14, y - (attic ? 1.2 : 0.8), -0.49, y - 0.65, 0.66);
     band(out, i, "travertine", -0.49, y - 0.65, -0.49, y - 0.48);
-    if (!attic && hash(i, level, 17) < 0.62) {
-      const start = 0.06 + 0.71 * hash(level, i, 14);
-      const stop = start + 0.055 + 0.11 * hash(i, 19, level);
-      const lip = (t: number, depth: number, v: number): Vec3 => {
-        const a = point(i, -depth, v);
-        const b = point(i + 1, -depth, v);
-        return [a[0] + t * (b[0] - a[0]), v, a[2] + t * (b[2] - a[2])];
-      };
-      const cuts = [0, start, start + 0.024, stop - 0.018, stop, 1];
-      const edge = cuts.map((t, j) => {
-        const gap = j === 2 || j === 3;
-        return [lip(t, 0.49, y - 0.48), lip(t, gap ? 0.29 : 0.7, y - 0.35),
-          lip(t, gap ? 0.34 : 0.7, y - 0.12), lip(t, 0.61, y)];
-      });
-      for (let j = 0; j < edge.length - 1; j++) {
-        const a = edge[j]!;
-        const b = edge[j + 1]!;
-        for (let k = 0; k < 3; k++) {
-          const m = j === 2 ? "romanBrick" : k === 0 ? "travertineShade" : "travertine";
-          out.quad(m, a[k]!, b[k]!, b[k + 1]!, a[k + 1]!, k === 0 || j === 2 ? 0.72 : 1.04);
-        }
+    const edge = [0, start, start + 0.013, stop - 0.009, stop, 1].map((t, j) => {
+      const cut = j === 2 ? bite : j === 3 ? bite * 0.76 : 0;
+      return [lip(t, 0.49, y - 0.48), lip(t, 0.7 - cut, y - 0.35 + cut * 0.17),
+        lip(t, 0.7 - cut * 0.88, y - 0.12 - cut * 0.2), lip(t, 0.61 - cut * 0.71, y),
+        lip(t, attic ? -2.48 : 0, y)];
+    });
+    for (let j = 0; j < edge.length - 1; j++) {
+      const a = edge[j]!;
+      const b = edge[j + 1]!;
+      for (let k = 0; k < 4; k++) {
+        const m = j === 2 && !attic && bite > 0.29 ? "romanBrick" : k === 0 ? "travertineShade" : "travertine";
+        out.quad(m, a[k]!, b[k]!, b[k + 1]!, a[k + 1]!, k === 0 ? 0.72 : j === 2 ? 0.91 : 1.04);
       }
-    } else {
-      band(out, i, "travertineShade", -0.49, y - 0.48, -0.7, y - 0.35, 0.72);
-      band(out, i, "travertine", -0.7, y - 0.35, -0.7, y - 0.12, 1.05);
-      band(out, i, "travertine", -0.7, y - 0.12, -0.61, y);
     }
   } else {
     band(out, i, "travertineShade", 0, y - 0.8, -0.7, y - 0.43, 0.76);
     band(out, i, "travertine", -0.7, y - 0.43, -0.61, y, 1.05);
+    band(out, i, "travertine", -0.61, y, attic ? 2.48 : 0, y);
   }
-  band(out, i, "travertine", -0.61, y, attic ? 2.48 : 0, y);
 }
 
 function attic(out: Builder, i: number, b: Bay): void {
@@ -263,7 +319,7 @@ function attic(out: Builder, i: number, b: Bay): void {
   const window = i % 2 === 0;
   const slot = i === 14 || i === 11 || i === 7 || i === 2 || i === -5 || i === -12;
   if (slot) windowWall(out, b, "travertine", 33.9, 35.15, 2.4, 0.34 + 0.19 * hash(i, 2, 1), 34.04, 34.82, 1, false);
-  windowWall(out, b, "travertine", slot ? 35.15 : 33.9, 47.86, 2.4, window ? 0.8 : 0, 39, 41.2, 1.04);
+  windowWall(out, b, "travertine", slot ? 35.15 : 33.9, 47.86, 2.4, window ? 0.8 : 0, 39, 41.2, 1.02);
   band(out, i, "travertineShade", 0, 35.16, -0.27, 35.31, 0.82);
   band(out, i, "travertine", -0.27, 35.31, 0, 35.54);
   for (const u of i === 15 ? [-h, h] : [-h]) {
@@ -277,23 +333,49 @@ function attic(out: Builder, i: number, b: Bay): void {
     slab(out, b, "travertine", u, 0.54, 46.36, 47.28, -0.05, 0.64, 0.95);
     panel(out, b, "opening", u - 0.14, u + 0.14, 47.49, 47.69, 0.71, 0.76);
   }
-  for (let row = 0; row < 12; row++) {
-    const y = 35.55 + row * 0.88;
+  const bed = (row: number): number => 35.55 + row * 0.88 + 0.12 * (hash(i, row, 21) - 0.5);
+  for (let row = 0; row < 13; row++) {
+    const y = bed(row);
+    const high = bed(row + 1);
+    const jamb = window && y < 41.2 && high > 39;
     let l = -h;
     for (let k = 0; l < h - 0.06; k++) {
       const wear = hash(i, row, k);
-      const r = Math.min(h, l + 0.76 + hash(k, i, row) * 1.51);
+      if (jamb && l >= -0.81 && l < 0.81) l = 0.81;
+      const r = Math.min(jamb && l < -0.81 ? -0.81 : h, l + 0.76 + hash(k, i, row) * 1.51);
       const left = l;
-      l = r + 0.016;
-      if (window && left < 0.81 && r > -0.81 && y < 41.2 && y + 0.85 > 39) continue;
-      panel(out, b, "travertine", left, r, y, y + 0.86, 0.013, 1.1 - 0.08 * wear);
+      l = r + 0.012 + 0.015 * wear;
+      if (r - left < 0.1) continue;
+      const joint = 0.012 + 0.019 * hash(row, i, k);
+      const chipped = wear > 0.9 && r - left > 0.52;
+      const d = chipped ? 0.02 + 0.02 * hash(k, row, i) : 0.009;
+      const cut = chipped ? 0.08 + 0.13 * hash(i, k, row) : 0;
+      const shade = 1.036 + 0.018 * wear;
+      const a = at(left, y, d);
+      const c = at(r, high - joint - cut, d);
+      const e = at(left, high - joint * 0.6, d);
+      out.quad("travertine", a, at(r, y, d), c, e, shade);
+      if (chipped) {
+        const tip = at(r - cut, high - joint, d);
+        out.tri("travertine", e, c, tip, shade);
+        out.quad("travertine", e, tip, at(r - cut, high - joint), at(left, high - joint * 0.6));
+        out.quad("travertine", tip, c, at(r, high - joint - cut), at(r - cut, high - joint));
+        out.quad("travertine", at(r, y, d), at(r, y), at(r, high - joint - cut), c);
+        out.quad("travertine", at(left, y), a, e, at(left, high - joint * 0.6));
+        out.quad("travertine", at(left, y), at(r, y), at(r, y, d), a);
+      }
+      if (wear > 0.57 && r - left > 0.34) {
+        panel(out, b, "travertineShade", left + 0.16 * wear, r - 0.08, high - joint, high, 0.003, 1.06);
+      } else if (wear < 0.39 && l < h) {
+        panel(out, b, "travertineShade", r, l, y + 0.14 * wear, high - joint, 0.003, 1.09);
+      }
       if (r - left > 0.57 && hash(row, k, i) < 0.21) {
         const x = left + 0.22;
-        panel(out, b, "romanBrickDark", x, x + 0.16, y + 0.16, y + 0.31, 0.027, 0.39);
+        panel(out, b, "romanBrickDark", x, x + 0.16, y + 0.16, y + 0.31, d + 0.008, 0.39);
       }
     }
   }
-  if (Math.abs(i) === 15) end(out, b, "romanBrick", Math.sign(i), 33.9, 48, 2.4);
+  if (Math.abs(i) === 15) brokenEnd(out, b, Math.sign(i), 33.9, 48);
 }
 
 function flatArch(out: Builder, b: Bay, y: number, spring: number, r: number): void {
@@ -328,7 +410,7 @@ function facade(out: Builder, i: number, full: boolean): void {
       }
       band(out, i, "romanBrickDark", 6.65, top - 0.64, 2.26, top - 0.64, 0.62);
       band(out, i, "romanBrick", 2.27, top, 6.67, top, 0.82);
-      if (i === -15 || i === 18 - k) end(out, b, "romanBrick", i < 0 ? -1 : 1, y, top, 2.4);
+      if (i === -15 || i === 18 - k) brokenEnd(out, b, i < 0 ? -1 : 1, y, top);
     } else {
       band(out, i, m, 0, y, 0, top);
       flatArch(out, b, y + sill, y + spring, 2.25);
@@ -354,7 +436,7 @@ function facade(out: Builder, i: number, full: boolean): void {
 }
 
 // The eastern prop has a single long rake. At the west a shorter rake braces each step.
-function buttress(out: Builder, i: number, side: number, y: number, height: number, run: number, depth: number): void {
+function buttress(out: Builder, i: number, side: number, y: number, height: number, run: number, depth: number, full: boolean): void {
   const a = point(i, 0, y);
   const t = angle(i);
   const x = 94.5 * Math.cos(t);
@@ -373,6 +455,102 @@ function buttress(out: Builder, i: number, side: number, y: number, height: numb
   for (let j = 0; j < 4; j++) {
     const next = (j + 1) % 4;
     out.quad("romanBrick", front[j]!, back[j]!, back[next]!, front[next]!, 0.88);
+  }
+  if (!full) return;
+  const d = side < 0 ? -0.24 : 0.94;
+  const rake = (v: number): number => run - (run - 0.58) * v / height;
+  const across = (w: number): Vec3 => [w * x / l, 0, w * z / l];
+  const normal = (w: number): Vec3 => [-w * z / l, 0, w * x / l];
+  const rows = Math.ceil(height / 0.49);
+  for (let j = 0; j < rows; j++) {
+    const v = height * j / rows;
+    const rise = height / rows;
+    const wear = hash(i, j, y);
+    const edge = rake(v) + 0.025 + 0.1 * wear;
+    out.block("romanBrick", p(side * edge, v, -depth + 0.025), across(-side * 0.42),
+      [0, rise - 0.012, 0], normal(depth + d + 0.008 + 0.055 * hash(j, i, y)), 0.91 + 0.14 * wear);
+  }
+  for (let j = 1; j * 1.2 < height - 0.12; j++) {
+    const v = j * 1.2;
+    const w = rake(v) + 0.38;
+    const proud = 0.03 + 0.02 * hash(i, j, 7);
+    out.rib("romanBrick", p(-side * 0.38, v, d - 0.01), p(side * rake(v), v, d - 0.01), 0.105, proud + 0.01, normal(1));
+    if (j % 2 || w < 1.5) continue;
+    const u = side * (0.14 + (w - 1.22) * hash(j, i, 13));
+    out.pane("opening", p(u - 0.074, v + 0.32, d + 0.012), across(0.148), [0, 0.148, 0], 0.63);
+  }
+}
+
+function westArch(out: Builder, b: Bay, i: number, k: number): void {
+  const { at, h } = b;
+  const y = levels[k]!;
+  const spring = y + arcade[k]!.spring;
+  const top = levels[k + 1]!;
+  const edge = (t: number, r: number, d: number): Vec3 => at(-r * Math.cos(t), spring + r * Math.sin(t), d);
+  for (let ring = 0; ring < 2; ring++) {
+    const count = ring ? 55 : 48;
+    const inner = ring ? 2.51 : 2.25;
+    const outer = ring ? 2.78 : 2.51;
+    const d = ring ? 0.093 : 0.137;
+    for (let j = 0; j < count; j++) {
+      const a = pi * j / count;
+      const c = pi * (j + 1) / count;
+      const light = 0.9 + 0.1 * ((j + ring) % 2) + 0.08 * hash(i, j, k + ring);
+      const back = ring ? 0 : 0.093;
+      out.quad("romanBrick", edge(a, inner, d), edge(c, inner, d), edge(c, outer, d), edge(a, outer, d), light);
+      out.quad("romanBrick", edge(a, outer, d), edge(c, outer, d), edge(c, outer, back), edge(a, outer, back), light);
+      if (!ring) out.quad("romanBrick", edge(a, inner, 0), edge(c, inner, 0), edge(c, inner, d), edge(a, inner, d), 0.82);
+    }
+  }
+  for (const sign of [-1, 1]) {
+    const u = sign * (h + 2.25) / 2;
+    slab(out, b, "travertine", u, h - 2.01, spring - 0.24, spring + 0.036, -1.08, 0.27, 1.05);
+    slab(out, b, "travertineShade", u, h - 2.16, spring - 0.34, spring - 0.24, -0.24, 0.19, 1.08);
+    for (let j = 0; j < (k && i === 18 ? 5 : 1); j++) {
+      const w = 0.42 + 0.61 * hash(i, j, sign);
+      const v = spring - 0.34 - j * 0.47;
+      slab(out, b, "travertine", sign * (2.24 + w / 2), w, v - 0.45, v, -0.19, 0.1 + hash(j, sign, i) * 0.12, 0.97);
+    }
+  }
+  for (let v = y + 1.2; v < top - 0.8; v += 1.2) {
+    const rise = v - spring - 0.06;
+    const gap = rise < 0 ? 2.26 : Math.sqrt(Math.max(0, 2.78 ** 2 - rise ** 2));
+    const d = 0.03 + 0.02 * hash(i, k, v);
+    for (const [a, c] of gap ? [[-h, -gap], [gap, h]] as const : [[-h, h]] as const) {
+      out.rib("romanBrick", at(a, v, -0.01), at(c, v, -0.01), 0.096, d + 0.01, b.normal(1));
+    }
+  }
+  if (i === 19 - k) {
+    const bottom = y + arcade[k]!.sill;
+    const head = top - 1.24;
+    const foot = at(h, bottom);
+    const n = b.normal(1);
+    const facing = Math.atan2(n[0], n[2]);
+    slab(out, b, "travertine", h, 1.34, y, bottom + 0.33, -0.16, 0.59);
+    slab(out, b, "travertine", h, 1.16, bottom + 0.33, bottom + 0.48, -0.15, 0.65);
+    dome(out, "romanBrick", [[0.52, bottom + 0.48], [0.49, spring], [0.46, head - 0.48]],
+      foot[0], foot[2], "full", { segs: 16, sweep: [facing - 1.62, facing + 1.72] });
+    slab(out, b, "travertine", h, 1.09, head - 0.48, head - 0.26, -0.14, 0.56);
+    slab(out, b, "travertine", h, 1.43, head - 0.26, head, -0.18, 0.68, 1.07);
+  }
+  slab(out, b, "romanBrickDark", 0, 2 * h, top - 1.24, top - 1.12, -0.09, 0.24, 0.83);
+  slab(out, b, "romanBrick", 0, 2 * h, top - 1.12, top - 0.46, -0.12, 0.37, 0.94);
+  for (let j = 0; j < 6; j++) {
+    const x = h * ((j + 0.5) / 3 - 1);
+    slab(out, b, "travertine", x, h / 3 - 0.016 - 0.06 * hash(i, j, 3), top - 0.46, top, -0.25, 0.4 + 0.14 * hash(j, i, k));
+  }
+  if (!k && i === 19) return;
+  for (let j = 0; j < 8; j++) {
+    const x = h * ((j + 0.5) / 4 - 1);
+    const high = top + 0.97 + 0.22 * hash(i, j, k) + (j === 7 || j === 0 ? 0.2 : 0);
+    slab(out, b, "romanBrick", x, h / 4 - 0.012, top, high, -0.84, 0.15 + 0.08 * hash(j, k, i), 0.91 + 0.11 * hash(k, i, j));
+    slab(out, b, "romanBrick", x, h / 4 - 0.024, high, high + 0.1, -0.88, 0.28, 1.06);
+  }
+  const rail = top + 1.89;
+  out.stick("opening", at(-h, rail, -0.36), at(h, rail, -0.36), 0.05, 0.05);
+  for (let j = 0; j <= 24; j++) {
+    const x = (j / 12 - 1) * (h - 0.09);
+    out.stick("opening", at(x, top + 0.88, -0.36), at(x, rail, -0.36), 0.031);
   }
 }
 
@@ -401,16 +579,13 @@ function west(out: Builder, full: boolean): void {
     const { spring, sill } = arcade[k]!;
     const first = 19 - k;
     const last = k === 2 ? first - 1 : first + 1;
-    buttress(out, first, 1, y, top - 0.48 - y, 3.42, 3.74);
+    buttress(out, first, 1, y, top - 0.48 - y, 3.42, 3.74, full);
     for (let i = first; i <= last; i++) {
       const b = bay(i, -0.72);
       if (full) {
         passage(out, b, "romanBrick", y, top, 4.5, spring, sill, 4.32, 0.99, true);
-        archStones(out, b, i, y + spring, 2.25, true, true);
+        westArch(out, b, i, k);
         if (!k) railing(out, b);
-        slab(out, b, "travertineShade", 0, 2 * b.h, top - 0.45, top - 0.27, -0.22, 0.18);
-        slab(out, b, "travertine", 0, 2 * b.h, top - 0.27, top, -0.27, 0.31);
-        slab(out, b, "travertine", b.h - 0.54, 1.08, y, y + 0.57, -0.12, 0.14);
         if (!k && i === first) plaque(out, b);
       } else {
         band(out, i, "romanBrick", -0.72, y, -0.72, top);
@@ -420,9 +595,9 @@ function west(out: Builder, full: boolean): void {
       if (i === first) end(out, b, "romanBrick", -1, y, top, 4.32);
       if (i === last) end(out, b, "romanBrick", 1, y, top, 4.32);
     }
-    if (k < 2) buttress(out, last + 1, 1, y, top - 0.35 - y, 4.8, 4.16);
+    if (k < 2) buttress(out, last + 1, 1, y, top - 0.35 - y, 4.8, 4.16, full);
   }
-  buttress(out, 16, 1, 33.9, 13.48, 5.36, 3.42);
+  buttress(out, 16, 1, 33.9, 13.48, 5.36, 3.42, full);
 }
 
 function brokenTop(i: number): number {
@@ -459,6 +634,55 @@ function breach(out: Builder, b: Bay, i: number, top: number): void {
   out.quad("romanBrick", at(-h, top), at(h, top), at(h, top, -2.04), at(-h, top, -2.04));
 }
 
+function pierStones(out: Builder, b: Bay, i: number, k: number, radius: number, top: number): void {
+  const y = levels[k]!;
+  const spring = y + arcade[k]!.spring;
+  const seed = 3 * i + k;
+  const south = i >= 34 && i <= 46;
+  const stop = Math.min(top - 0.24, spring + (k ? 5.7 : 2.75) + (k ? 3.72 : 1.84) * hash(seed, 4, 21));
+  const centre = -b.h;
+  const count = Math.ceil((stop - y) / 1.13);
+  const bed = (j: number): number => y + (stop - y) * j / count + (j && j < count ? 0.39 * (hash(seed, j, 7) - 0.5) : 0);
+  for (let j = 0; j < count; j++) {
+    const low = bed(j);
+    const high = bed(j + 1) - 0.025;
+    const wear = hash(seed, j, 3);
+    const upper = low > spring + 0.16;
+    if (j && wear < (upper ? 0.13 : 0.04)) continue;
+    const limit = upper ? 1.1 : Math.min(0.81, b.h - radius);
+    const w = Math.min(2.2, 2 * limit) * (0.76 + 0.24 * hash(j, seed, 19));
+    const width = wear < 0.27 ? 0.6 + 0.45 * hash(j, 4, seed) : w;
+    const x = centre + (hash(seed, 9, j) - 0.5) * (2 * limit - width);
+    const d = 0.22 + 0.25 * hash(j, 8, seed);
+    const left = x - width / 2;
+    const right = x + width / 2;
+    const shade = 0.82 + 0.16 * hash(j, seed, 17);
+    const m = hash(seed, j, 23) < 0.42 ? "travertineShade" : "travertine";
+    // The back of each stone is buried across the joint between two bays.
+    const a = b.at(left, low, d);
+    const c = b.at(right, low, d);
+    const e = b.at(right, high, d);
+    const f = b.at(left, high, d);
+    const l = b.at(left, low, -0.18);
+    const r = b.at(right, low, -0.18);
+    const u = b.at(right, high, -0.18);
+    const v = b.at(left, high, -0.18);
+    out.quad(m, a, c, e, f, shade);
+    out.quad(m, c, r, u, e, shade);
+    out.quad(m, l, a, f, v, shade);
+    out.quad(m, f, e, u, v, shade);
+    if (low) out.quad(m, l, r, c, a, shade);
+    if (wear < 0.27 || wear > 0.9) continue;
+    const hole = x - 0.34 * width + 0.55 * width * hash(j, i, k);
+    const size = 0.09 + 0.1 * hash(seed, j, 6);
+    panel(out, b, "opening", hole, hole + size, low + 0.22, low + 0.22 + size, d + 0.009, south ? 0.52 : 0.84);
+    if (width > 1.36 && wear > 0.58) {
+      const p = hole < x ? x + 0.34 : x - 0.49;
+      panel(out, b, "opening", p, p + 0.13, high - 0.29, high - 0.16, d + 0.01, 0.71);
+    }
+  }
+}
+
 function innerWall(out: Builder, i: number, full: boolean): void {
   const b = bay(i, 6.5);
   const { h } = b;
@@ -474,15 +698,28 @@ function innerWall(out: Builder, i: number, full: boolean): void {
     const { spring, sill: floor } = arcade[k]!;
     const gap = k === 1 && broken;
     if (full) {
+      const radius = i > 18 && !gap ? 2.25 + 0.18 * (hash(i, 32, k) - 0.5) : 2.25;
       if (gap) breach(out, b, i, top);
       else if (!open && !k) {
         band(out, i, "romanBrickDark", 6.5, y, 6.5, high, 0.59);
         band(out, i, "romanBrickDark", 8.54, high, 8.54, y, 0.59);
-      } else passage(out, b, "romanBrick", y, high, 4.5, spring, floor, 2.04, open ? 0.96 : 0.54, false, open);
+      } else passage(out, b, "romanBrick", y, high, 2 * radius, spring, floor, 2.04, open ? 0.96 : 0.54, false, open);
       if (open) {
-        if (!gap) archStones(out, b, i, y + spring, 2.25, false, i >= 34 && i <= 46);
+        if (!gap) archStones(out, b, i, y + spring, radius, false, i >= 34 && i <= 46);
         if (!k && i > 20) railing(out, b);
-        for (const sign of [-1, 1]) {
+        if (i > 18) {
+          pierStones(out, b, i, k, radius, top);
+          if (!gap && (i < 34 || i > 46)) {
+            for (const sign of [-1, 1]) {
+              for (let j = 0; j < 2; j++) {
+                const w = 0.68 + hash(i, j + 2 * k, sign) * 0.91;
+                const v = y + spring + 2.34 + j * 0.85;
+                const x = sign * (h - 0.85 - w / 2);
+                slab(out, b, "travertine", x, w, v, v + 0.61 + 0.22 * hash(i, sign, j), -0.08, 0.09 + 0.06 * hash(j, i, sign), 0.96);
+              }
+            }
+          }
+        } else for (const sign of [-1, 1]) {
           const u = sign * (h + 2.25) / 2;
           const width = h - 2.25;
           const stone = i >= 34 && i <= 46 ? 0.52 : 0.93;
@@ -521,10 +758,10 @@ function innerWall(out: Builder, i: number, full: boolean): void {
     band(out, i, "romanBrickDark", 8.6, top, 8.6, 16);
     return;
   }
-  if (!broken) windowWall(out, b, "romanBrick", 22.3, top, 2.04, window ? 0.83 : 0, sill, head, open ? 0.93 : 0.62);
+  if (!broken) windowWall(out, b, "romanBrick", 22.3, top, 2.04, window ? 0.83 : 0, sill, head, open ? 0.78 + 0.08 * hash(i, 4, 12) : 0.62);
   for (const sign of [-1, 1]) {
     end(out, b, "romanBrickDark", sign, 22.3, top, 2.04);
-    if (open && hash(i, 17, sign) > 0.16) {
+    if (open && i <= 18 && hash(i, 17, sign) > 0.16) {
       const high = Math.min(top - 0.24, 22.91 + 3.44 * hash(i, 6, sign));
       const w = 0.53 + 0.32 * hash(sign, 9, i);
       const d = 0.3 + 0.29 * hash(sign, i, 4);
@@ -533,10 +770,10 @@ function innerWall(out: Builder, i: number, full: boolean): void {
     }
   }
   if (!open) return;
-  for (let row = 0; row < 3; row++) {
+  for (let row = 0; row < (i > 18 ? 4 : 3); row++) {
     for (let j = -4; j <= 4; j++) {
-      const x = j * 0.68 + 0.12 * hash(i, j, row);
-      const y = top - 0.76 - row * 0.87 + 0.16 * hash(j, i, row);
+      const x = j * 0.68 + 0.21 * hash(i, j, row) - 0.11;
+      const y = top - 0.76 - row * 0.87 + 0.28 * hash(j, i, row);
       if (y < 22.4 || hash(i, row, j) < 0.24 || (window && Math.abs(x) < 1 && y < head) || (broken && Math.abs(x) < 2.3)) continue;
       const size = 0.12 + 0.092 * hash(row, j, i);
       panel(out, b, "opening", x, x + size, y, y + size, 0.024, 0.58);
@@ -647,7 +884,7 @@ function arena(out: Builder, full: boolean): void {
   for (let i = 0; i < 80; i++) out.tri("tufa", [0, 0, 0], point(i, 51, 0), point(i + 1, 51, 0), 0.48);
   const edge = (z: number): number => 43.5 * Math.sqrt(Math.max(0, 1 - (z / 27.5) ** 2));
   const limit = 27.5 * Math.sqrt(1 - (20 / 43.5) ** 2);
-  const strips = full ? 64 : 8;
+  const strips = full ? 28 : 8;
   for (let j = 0; j < strips; j++) {
     const a = -limit + 2 * limit * j / strips;
     const b = -limit + 2 * limit * (j + 1) / strips;
@@ -695,7 +932,7 @@ function build(detail: Detail): Mesh {
     // the passages behind stay in shadow, except where the ruin is broken right through
     if (full && hash(i, 4, 2) > 0.16) band(out, i, "romanBrickDark", 9.6, 0, 9.6, i >= -15 && i <= 18 ? 20 : 19, 0.6);
   }
-  buttress(out, -15, -1, 0, 47.37, 13.56, 4.28);
+  buttress(out, -15, -1, 0, 47.37, 13.56, 4.28, full);
   west(out, full);
   arena(out, full);
   return out.done();
