@@ -3,7 +3,8 @@ import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import "@johnmorrisdotca/kazoku-ui/search-box/define";
 import "@johnmorrisdotca/kazoku-ui/view-controls/define";
 import { boundsOf, LANDMARKS, type Landmark, meshOf, PERSON, svgGroupOf, svgOf } from "../src/index.ts";
-import { embedCode, officialHeight, readChoice, type Side } from "./code.ts";
+import { HOURS } from "../src/weather.ts";
+import { type AddressMood, embedCode, officialHeight, readChoice, readMood, type Side, type TimeName, writeMood } from "./code.ts";
 import { type Viewer, type View, viewer } from "./viewer.ts";
 import { importLine, type Language, VIEW_WORDS, type Word, WORDS } from "./words.ts";
 
@@ -38,6 +39,64 @@ try {
   byId("no3d").hidden = false;
 }
 controls.addEventListener("kazoku-viewchange", (event) => turntable?.look((event as CustomEvent<View>).detail));
+// The light: what the address names, and for the rest a day whose sky is clear on one visit and clouded on the next.
+let asked: AddressMood = readMood(location.search);
+const remembered = "tatemono-sky";
+const visit = ((): "clear" | "clouds" => {
+  try {
+    const next = localStorage.getItem(remembered) === "clouds" ? "clear" : "clouds";
+    localStorage.setItem(remembered, next);
+    return next;
+  } catch {
+    return "clouds";
+  }
+})();
+const hourOf = (): number => asked.hour ?? HOURS[asked.time ?? "day"];
+// the name of the part of the day an hour falls in, for the buttons
+const timeOf = (hour: number): TimeName => (hour < 5.5 || hour >= 19.25 ? "night" : hour < 6.5 || hour >= 17.9 ? "dusk" : hour < 7.75 || hour >= 16.5 ? "golden" : "day");
+const hourSlider = byId<HTMLInputElement>("hour");
+const brightSlider = byId<HTMLInputElement>("bright");
+const press = (group: string, value: string): void => {
+  for (const button of document.querySelectorAll<HTMLButtonElement>(`#${group} button`)) button.setAttribute("aria-pressed", String(button.dataset.value === value));
+};
+function mood(): void {
+  const hour = hourOf();
+  const weather = asked.weather ?? visit;
+  press("times", timeOf(hour));
+  press("skies", weather);
+  press("lamps", (asked.lamps ?? (hour >= 17.9 || hour < 6.5)) ? "on" : "off");
+  byId("alone").setAttribute("aria-pressed", String(asked.alone ?? false));
+  hourSlider.value = String(hour);
+  const minutes = Math.round((hour % 1) * 60);
+  byId("clock").textContent = `${Math.floor(hour) % 24}:${String(minutes).padStart(2, "0")}`;
+  brightSlider.value = String(asked.brightness ?? 1);
+  turntable?.feel({ hour, lamps: asked.lamps, brightness: asked.brightness ?? 1, weather, alone: asked.alone });
+}
+const choice = (next: AddressMood): void => {
+  asked = { ...asked, ...next };
+  const address = new URL(location.href);
+  writeMood(address.searchParams, asked);
+  history.replaceState(history.state, "", address);
+  mood();
+};
+const onPress = (group: string, run: (value: string) => void): void => {
+  for (const button of document.querySelectorAll<HTMLButtonElement>(`#${group} button`)) button.addEventListener("click", () => run(button.dataset.value!));
+};
+onPress("times", (value) => {
+  // a named time takes the slider's hour and the lamps' own choice with it
+  delete asked.hour;
+  delete asked.lamps;
+  choice({ time: value as TimeName });
+});
+onPress("skies", (value) => choice({ weather: value as NonNullable<AddressMood["weather"]> }));
+onPress("lamps", (value) => choice({ lamps: value === "on" }));
+byId("alone").addEventListener("click", () => choice({ alone: byId("alone").getAttribute("aria-pressed") !== "true" }));
+hourSlider.addEventListener("input", () => {
+  delete asked.time;
+  choice({ hour: Number(hourSlider.value) });
+});
+brightSlider.addEventListener("input", () => choice({ brightness: Number(brightSlider.value) }));
+
 const TURNS: Record<Side, number> = { front: 0, "three-quarter": -35, right: -90, back: 180, left: 90 };
 const turnTo = (side: Side): void => {
   controls.set({ yaw: TURNS[side], tilt: 0, zoom: 1, panX: 0, panY: 0 });
@@ -326,5 +385,6 @@ function words(next: Language): void {
 
 const language = familyLanguage({ id: "tatemono-towers", words: WORDS, onChange: words });
 turnTo(view);
+mood();
 words(language.lang);
 panel.value = id;
