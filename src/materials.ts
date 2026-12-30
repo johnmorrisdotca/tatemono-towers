@@ -369,6 +369,15 @@ export const MATERIALS = {
   kmkCast: of("#686e6b", 0.69, 0.36),
   kmkCopper: of("#81796e", 0.58, 0.42),
   kmkCrease: of("#293b39", 0.79, 0.22),
+  sthSarsen: of("#a3a191", 0.97),
+  sthBuff: of("#b1a58c", 0.98),
+  sthGrey: of("#92938b", 0.97),
+  sthBlue: of("#646f70", 0.94),
+  sthSand: of("#99856c", 0.98),
+  sthOlive: of("#777852", 1),
+  sthChalk: of("#d7d4c3", 1),
+  sthCrust: of("#545442", 1),
+  sthGrass: of("#596e31", 1),
 } as const satisfies Record<string, Material>;
 
 /**
