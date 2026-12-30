@@ -191,8 +191,8 @@ const TRAVERTINE: Surface = {
 // soapstone laid as a mosaic of small triangles: speckled close to, faintly stained where the rain runs
 const SOAPSTONE: Surface = {
   colour: `{
-  float tile = hashAt(floor(vAt * 7.0)) - 0.5;
-  float near = 1.0 - smoothstep(0.2, 0.7, length(fwidth(vAt * 7.0)));
+  float tile = hashAt(floor(vAt * 19.0)) - 0.5;
+  float near = 1.0 - smoothstep(0.2, 0.7, length(fwidth(vAt * 19.0)));
   float stain = smoothstep(0.5, 0.85, fine(vec3(vAt.x * 1.3, vAt.y * 0.11, vAt.z * 1.3)));
   diffuseColor.rgb *= 1.0 + tile * 0.22 * near + (fine(vAt * 0.6) - 0.5) * 0.14 + (fine(vAt * 2.4) - 0.5) * 0.1 - stain * 0.14;
 }`,
@@ -221,6 +221,30 @@ const GAUDI: Surface = {
   float joint = (1.0 - smoothstep(0.0, max(0.16, foot), fract(course))) * near;
   float soot = smoothstep(0.5, 0.82, fine(vec3(vAt.x * 0.35, vAt.y * 0.06, vAt.z * 0.35)));
   diffuseColor.rgb *= 1.0 + block * 0.34 * near + (fine(vAt * 1.6) - 0.5) * 0.3 + (fine(vAt * 0.16) - 0.5) * 0.16 - joint * 0.3 - soot * 0.14;
+}`,
+};
+
+// the Opera House's podium: tall granite panels side by side, each a little its own tone, fine grained
+const PANELLED: Surface = {
+  colour: `{
+  float along = (vAt.x + vAt.z) / 1.25;
+  float foot = fwidth(along);
+  float near = 1.0 - smoothstep(0.25, 0.8, foot);
+  float joint = (1.0 - smoothstep(0.0, max(0.03, foot), 0.5 - abs(fract(along) - 0.5))) * near;
+  float panel = hashAt(vec3(floor(along), floor(vAt.y / 4.2), 9.0)) - 0.5;
+  diffuseColor.rgb *= 1.0 + panel * 0.13 * near + (fine(vAt * 3.1) - 0.5) * 0.2 + (fine(vAt * 0.11) - 0.5) * 0.1 - joint * 0.28;
+}`,
+};
+
+// small red bricks in fine courses, pale in the joints, a little uneven from brick to brick
+const SMALL_BRICK: Surface = {
+  colour: `{
+  float course = vAt.y / 0.14;
+  float foot = fwidth(course);
+  float near = 1.0 - smoothstep(0.25, 0.7, foot);
+  float joint = (1.0 - smoothstep(0.0, max(0.1, foot), 0.5 - abs(fract(course) - 0.5))) * near;
+  float brick = hashAt(vec3(floor(course), floor((vAt.x + vAt.z) / 0.3 + floor(course) * 0.5), 4.0)) - 0.5;
+  diffuseColor.rgb *= 1.0 + brick * 0.24 * near + (fine(vAt * 0.3) - 0.5) * 0.18 + (fine(vAt * 2.0) - 0.5) * 0.12 + joint * 0.3;
 }`,
 };
 
@@ -262,6 +286,9 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   christStone: SOAPSTONE,
   christShade: SOAPSTONE,
   christGranite: GRANITE,
+  operaGranite: PANELLED,
+  operaQuay: PANELLED,
+  basilBrick: SMALL_BRICK,
   gaudiOld: GAUDI,
   gaudiStone: GAUDI,
   gaudiPale: GAUDI,
