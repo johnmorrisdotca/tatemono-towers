@@ -20,6 +20,10 @@ Burj Khalifa, Merdeka 118, Tokyo Skytree, the CN Tower, the Eiffel Tower and mor
 <em>On a desk: choose a landmark, turn it, or see it as a drawing.</em>
 </p>
 <p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/night-desk-dark.webp"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/night-desk-light.webp" alt="One World Trade Center at night in the demo, with its office lights on and the city lit around it" width="640"></picture>
+<em>After dark: the offices light up, and each landmark has its own night lights.</em>
+</p>
+<p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/hero-phone-dark.webp"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/hero-phone-light.webp" alt="The demo on a phone, with Burj Khalifa in 3D and its height under it" width="260"></picture>
 <em>On a phone, the model comes first and the choices follow.</em>
 </p>
