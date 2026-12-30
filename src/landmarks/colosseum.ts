@@ -286,8 +286,7 @@ function attic(out: Builder, i: number, b: Bay): void {
       const left = l;
       l = r + 0.016;
       if (window && left < 0.81 && r > -0.81 && y < 41.2 && y + 0.85 > 39) continue;
-      const m = wear < 0.19 ? "romanBrick" : wear < 0.32 ? "travertineShade" : "travertine";
-      panel(out, b, m, left, r, y, y + 0.86, 0.013, 1.16 - 0.18 * wear);
+      panel(out, b, "travertine", left, r, y, y + 0.86, 0.013, 1.1 - 0.08 * wear);
       if (r - left > 0.57 && hash(row, k, i) < 0.21) {
         const x = left + 0.22;
         panel(out, b, "romanBrickDark", x, x + 0.16, y + 0.16, y + 0.31, 0.027, 0.39);
@@ -377,13 +376,31 @@ function buttress(out: Builder, i: number, side: number, y: number, height: numb
   }
 }
 
+// The popes' tablet over the west arches, round headed with a cross; its lettering is only lines.
+function plaque(out: Builder, b: Bay): void {
+  const { at } = b;
+  const r = 1.2;
+  const head = (k: number, d: number): Vec3 => at(-r * Math.cos(k * pi / 12), 11.3 + r * Math.sin(k * pi / 12), d);
+  slab(out, b, "travertine", 0, 3.5, 8.65, 11.3, -0.1, 0.56, 1.17);
+  for (let k = 0; k < 12; k++) {
+    out.tri("travertine", at(0, 11.3, 0.56), head(k + 1, 0.56), head(k, 0.56), 1.17);
+    out.quad("travertine", head(k, 0.56), head(k + 1, 0.56), head(k + 1, -0.1), head(k, -0.1));
+  }
+  panel(out, b, "opening", -0.09, 0.09, 11.32, 12.32, 0.58, 0.8);
+  panel(out, b, "opening", -0.36, 0.36, 11.88, 12.06, 0.58, 0.8);
+  for (let line = 0; line < 6; line++) {
+    const y = 8.95 + line * 0.37;
+    panel(out, b, "travertineShade", -1.45 + 0.5 * hash(line, 1, 2), 1.45 - 0.5 * hash(line, 2, 3), y, y + 0.11, 0.575, 0.85);
+  }
+}
+
 function west(out: Builder, full: boolean): void {
   for (let k = 0; k < 3; k++) {
     const y = levels[k]!;
     const top = levels[k + 1]!;
     const { spring, sill } = arcade[k]!;
     const first = 19 - k;
-    const last = first + (k === 2 ? 0 : 1);
+    const last = k === 2 ? first - 1 : first + 1;
     buttress(out, first, 1, y, top - 0.48 - y, 3.42, 3.74);
     for (let i = first; i <= last; i++) {
       const b = bay(i, -0.72);
@@ -394,15 +411,7 @@ function west(out: Builder, full: boolean): void {
         slab(out, b, "travertineShade", 0, 2 * b.h, top - 0.45, top - 0.27, -0.22, 0.18);
         slab(out, b, "travertine", 0, 2 * b.h, top - 0.27, top, -0.27, 0.31);
         slab(out, b, "travertine", b.h - 0.54, 1.08, y, y + 0.57, -0.12, 0.14);
-        if (k === 1 && i === first) {
-          slab(out, b, "travertine", -b.h + 0.3, 4.4, y + 0.4, y + 3.6, 0.3, 0.55, 1.12);
-          slab(out, b, "travertineShade", -b.h + 0.3, 4.4, y + 3.45, y + 3.75, 0.3, 0.66);
-          for (let line = 0; line < 6; line++)
-            for (let word = 0; word < 6; word++) {
-              const wide = 0.3 + 0.32 * hash(line, word, 5);
-              panel(out, b, "travertineShade", -b.h - 1.6 + word * 0.66, -b.h - 1.6 + word * 0.66 + wide, y + 0.75 + line * 0.42, y + 0.92 + line * 0.42, 0.56, 0.62);
-            }
-        }
+        if (!k && i === first) plaque(out, b);
       } else {
         band(out, i, "romanBrick", -0.72, y, -0.72, top);
         flatArch(out, b, y + sill, y + spring, 2.25);
@@ -411,7 +420,7 @@ function west(out: Builder, full: boolean): void {
       if (i === first) end(out, b, "romanBrick", -1, y, top, 4.32);
       if (i === last) end(out, b, "romanBrick", 1, y, top, 4.32);
     }
-    buttress(out, last + 1, 1, y, top - 0.35 - y, 4.8, 4.16);
+    if (k < 2) buttress(out, last + 1, 1, y, top - 0.35 - y, 4.8, 4.16);
   }
   buttress(out, 16, 1, 33.9, 13.48, 5.36, 3.42);
 }

@@ -152,18 +152,38 @@ const MAKRANA: Surface = {
 }`,
 };
 
-// Roman brickwork and its patching: thin courses, mottled from rust to buff, with the holes the old fixings left
+// the Colosseum's ledges stand at these heights, and the rain that runs off them leaves the wall below each one darker
+const LEDGE = `
+  float below = vAt.y < 10.5 ? 10.5 - vAt.y : vAt.y < 22.3 ? 22.3 - vAt.y : vAt.y < 33.9 ? 33.9 - vAt.y : 48.0 - vAt.y;
+  float stain = (1.0 - smoothstep(0.5, 3.6, below)) * smoothstep(0.36, 0.74, fine(vec3(vAt.x * 0.9, vAt.y * 0.07, vAt.z * 0.9)));`;
+
+// Roman brickwork and its patching: thin courses, each a little its own tone, in soft patches from rose to buff
 const BRICK: Surface = {
-  colour: `{
+  colour: `{${LEDGE}
   float course = vAt.y / 0.3;
   float foot = fwidth(course);
   float line = (1.0 - smoothstep(0.0, max(0.12, foot), 0.5 - abs(fract(course) - 0.5))) * min(1.0, 0.18 / max(foot, 0.001));
   float patches = fine(vAt * 0.23) - 0.5;
   float grit = fine(vAt * 1.9) - 0.5;
-  float pits = smoothstep(0.7, 0.82, fine(vAt * 1.25 + 17.0));
-  float buff = smoothstep(0.52, 0.76, fine(vec3(vAt.x * 0.11, vAt.y * 0.19, vAt.z * 0.11)));
-  diffuseColor.rgb *= 1.0 + patches * 0.34 + grit * 0.26 - line * 0.2 - pits * 0.2;
-  diffuseColor.rgb *= mix(vec3(1.0), vec3(1.1, 1.13, 1.12), buff);
+  float run = fine(vec3(vAt.x * 0.17, vAt.y * 1.6, vAt.z * 0.17)) - 0.5;
+  float buff = smoothstep(0.5, 0.78, fine(vec3(vAt.x * 0.11, vAt.y * 0.19, vAt.z * 0.11)));
+  diffuseColor.rgb *= 1.0 + patches * 0.2 + grit * 0.18 + run * 0.24 - line * 0.22 - stain * 0.24;
+  diffuseColor.rgb *= mix(vec3(1.0), vec3(1.09, 1.11, 1.1), buff);
+}`,
+};
+
+// travertine: one warm stone, finely pitted in level beds, its blocks parted by thin joints and hardly differing from each other
+const TRAVERTINE: Surface = {
+  colour: `{${LEDGE}
+  float patches = fine(vAt * 0.13) - 0.5;
+  float grit = fine(vAt * 2.2) - 0.5;
+  float beds = smoothstep(0.66, 0.84, fine(vec3(vAt.x * 0.9, vAt.y * 3.4, vAt.z * 0.9)));
+  diffuseColor.rgb *= 1.0 + patches * 0.18 + grit * 0.16 - beds * 0.09 - stain * 0.2;
+  if (vPane.x >= 0.0) {
+    float edge = 1.0 - smoothstep(0.0, max(0.035, fwidth(vPane.x)), min(vPane.x, 1.0 - vPane.x));
+    float joint = 1.0 - smoothstep(0.0, max(0.05, fwidth(vPane.y)), min(vPane.y, 1.0 - vPane.y));
+    diffuseColor.rgb *= 1.0 - max(edge, joint) * 0.13 * (1.0 - smoothstep(0.3, 0.8, fwidth(vPane.y)));
+  }
 }`,
 };
 
@@ -202,8 +222,11 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   marbleColumn: MARBLE,
   marbleWall: GALLERY_WALL,
   obelisk: ASHLAR,
-  travertine: STONE,
-  travertineShade: STONE,
+  gaudiOld: STONE,
+  gaudiStone: DUST,
+  gaudiPale: DUST,
+  travertine: TRAVERTINE,
+  travertineShade: TRAVERTINE,
   romanBrick: BRICK,
   romanBrickDark: BRICK,
   tufa: DUST,
