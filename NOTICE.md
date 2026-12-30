@@ -248,6 +248,10 @@ The place of each landmark (`at`) is from its page on [Wikipedia](https://www.wi
 
 **ストーンヘンジ。** [Mavratti](https://commons.wikimedia.org/wiki/File:Stonehenge_on_27.01.08.jpg)（パブリックドメイン）、[garethwiscombe](https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg)（CC BY 2.0）、[Anthony Johnson](https://commons.wikimedia.org/wiki/File:Stone_Plan.jpg)（CC BY 3.0）、[Salix alba](https://commons.wikimedia.org/wiki/File:Stonehenge84.jpg)（CC BY-SA 3.0）の写真をなぞりました。平面はOpenStreetMap（© OpenStreetMap contributors）で測りました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Stonehenge)によります。堀、土手、離れた場所の石は省いています。
 
+**Calgary Tower.** Traced from photographs by [Tony Hisgett from Birmingham, UK](https://commons.wikimedia.org/wiki/File:Calgary_Tower_(8033515499).jpg) (CC BY 2.0), [Oddbodz](https://commons.wikimedia.org/wiki/File:Calgary_Tower_August_2007.jpg) (CC BY 3.0), [User:HordeFTL](https://commons.wikimedia.org/wiki/File:CalgaryTowerBelow.jpg) (Public domain). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/Calgary_Tower)'s. The buildings round its foot are left out.
+
+**カルガリータワー。** [Tony Hisgett from Birmingham, UK](https://commons.wikimedia.org/wiki/File:Calgary_Tower_(8033515499).jpg)（CC BY 2.0）、[Oddbodz](https://commons.wikimedia.org/wiki/File:Calgary_Tower_August_2007.jpg)（CC BY 3.0）、[User:HordeFTL](https://commons.wikimedia.org/wiki/File:CalgaryTowerBelow.jpg)（パブリックドメイン）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Calgary_Tower)によります。足元のまわりの建物は省いています。
+
 ## Also looked at / ほかに参考にした写真
 
 These photographs, on Wikimedia Commons, were looked at to judge how each thing looks. Nothing was traced or measured from them.
