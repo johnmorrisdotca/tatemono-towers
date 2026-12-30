@@ -401,6 +401,17 @@ export const MATERIALS = {
   cgyFloor: of("#879690", 0.22, 0.21),
   cgyBronze: of("#89655a", 0.43, 0.24),
   cgyEnamel: of("#f5f4ed", 0.38, 0.04),
+  lvpGlass: of("#e2edeb", 0.065, 0.12),
+  lvpSeal: of("#262425", 0.46, 0.18),
+  lvpFrame: of("#504b44", 0.31, 0.62),
+  lvpSteel: of("#c6c3b9", 0.21, 0.72),
+  lvpCable: of("#989591", 0.29, 0.56),
+  lvpStone: of("#d4c5ae", 0.79),
+  lvpWell: of("#5c5247", 0.65),
+  lvpCoping: of("#9c9488", 0.62),
+  lvpWater: of("#506665", 0.075, 0.54),
+  lvpRail: of("#b2986e", 0.23, 0.63),
+  lvpLamp: of("#f6ead4", 0.26),
 } as const satisfies Record<string, Material>;
 
 /**

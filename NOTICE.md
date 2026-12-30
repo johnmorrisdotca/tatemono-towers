@@ -252,6 +252,10 @@ The place of each landmark (`at`) is from its page on [Wikipedia](https://www.wi
 
 **カルガリータワー。** [Tony Hisgett from Birmingham, UK](https://commons.wikimedia.org/wiki/File:Calgary_Tower_(8033515499).jpg)（CC BY 2.0）、[Oddbodz](https://commons.wikimedia.org/wiki/File:Calgary_Tower_August_2007.jpg)（CC BY 3.0）、[User:HordeFTL](https://commons.wikimedia.org/wiki/File:CalgaryTowerBelow.jpg)（パブリックドメイン）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Calgary_Tower)によります。足元のまわりの建物は省いています。
 
+**Louvre Pyramid.** Traced from photographs by [Benh LIEU SONG (Flickr)](https://commons.wikimedia.org/wiki/File:Louvre_Museum_Wikimedia_Commons.jpg) (CC BY-SA 3.0), [Umesh Gopinath from Bangalore, India](https://commons.wikimedia.org/wiki/File:Hall_Napol%C3%A9on_(22158664186).jpg) (CC BY 2.0), [Babyaimeesmom](https://commons.wikimedia.org/wiki/File:View_of_the_Louvre_Palace_from_inside_of_the_Louvre_Pyramid.jpg) (CC BY-SA 4.0). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/Louvre_Pyramid)'s. The palace round it is left out.
+
+**ルーヴル・ピラミッド。** [Benh LIEU SONG (Flickr)](https://commons.wikimedia.org/wiki/File:Louvre_Museum_Wikimedia_Commons.jpg)（CC BY-SA 3.0）、[Umesh Gopinath from Bangalore, India](https://commons.wikimedia.org/wiki/File:Hall_Napol%C3%A9on_(22158664186).jpg)（CC BY 2.0）、[Babyaimeesmom](https://commons.wikimedia.org/wiki/File:View_of_the_Louvre_Palace_from_inside_of_the_Louvre_Pyramid.jpg)（CC BY-SA 4.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Louvre_Pyramid)によります。まわりの宮殿は省いています。
+
 ## Also looked at / ほかに参考にした写真
 
 These photographs, on Wikimedia Commons, were looked at to judge how each thing looks. Nothing was traced or measured from them.

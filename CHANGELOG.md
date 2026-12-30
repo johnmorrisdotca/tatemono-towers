@@ -3,6 +3,7 @@
 ## [0.6.0] - not yet released
 
 - The Calgary Tower, with its slender concrete shaft, red pod, white dome and the torch at the top.
+- The Louvre Pyramid in Paris, glass pane by pane on its steel net.
 
 ## [0.5.0] - 2026-12-30
 
