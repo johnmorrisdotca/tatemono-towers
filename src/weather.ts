@@ -102,6 +102,8 @@ export interface SkyChoice {
   lamps?: boolean;
   brightness?: number;
   sunAzimuth?: number;
+  /** Degrees the photographed day sky behind is turned, so that two views need not share their clouds. */
+  spin?: number;
   cloudBase?: number;
   cloudTop?: number;
   seed?: number;
@@ -248,7 +250,7 @@ uniform bool broken;
 uniform bool reflection;
 uniform sampler2D backPicture;
 uniform sampler2D lightPicture;
-uniform float turned, held, lightScale, exposure;
+uniform float turned, spun, held, lightScale, exposure;
 uniform vec2 fade;
 uniform vec3 tint, glow;
 uniform float lift;
@@ -259,7 +261,7 @@ vec2 around(vec3 d) {
 
 // The level of the picture is chosen by hand: the angle round the sky jumps where the picture's two edges meet.
 vec3 photoBack(vec3 d, float pixel) {
-  vec2 at = around(d);
+  vec2 at = around(d) + vec2(spun, 0.0);
   float level = max(0.0, log2(pixel * float(textureSize(backPicture, 0).x) / 6.2831853));
   float up = asin(clamp(d.y, -1.0, 1.0));
   // the slide dies away toward the top, or the sky overhead would be drawn out into streaks
@@ -514,6 +516,7 @@ export function createSky(renderer: WebGLRenderer, choice: SkyChoice = {}): Sky 
     backPicture: { value: null as Texture | null },
     lightPicture: { value: null as Texture | null },
     turned: { value: 0 },
+    spun: { value: 0 },
     held: { value: 1 },
     lightScale: { value: 1 },
     exposure: { value: 1 },
@@ -612,7 +615,7 @@ export function createSky(renderer: WebGLRenderer, choice: SkyChoice = {}): Sky 
   function set(next: SkyChoice): void {
     settings = { ...settings, ...next };
     if (next.time !== undefined && next.hour === undefined) delete settings.hour;
-    const { weather = "clouds", time = "day", hour = HOURS[time], lamps, brightness = 1, sunAzimuth, cloudBase = 420, cloudTop = 520, photo } = settings;
+    const { weather = "clouds", time = "day", hour = HOURS[time], lamps, brightness = 1, sunAzimuth, spin = 0, cloudBase = 420, cloudTop = 520, photo } = settings;
     const turn = (Math.max(0, Math.min(24, hour)) - 12) * Math.PI / 12;
     const bearing = sunAzimuth === undefined ? turn : sunAzimuth * Math.PI / 180;
     const elevation = 0.80 * Math.cos(turn);
@@ -649,6 +652,8 @@ export function createSky(renderer: WebGLRenderer, choice: SkyChoice = {}): Sky 
     uniforms.backPicture.value = photo?.back ?? null;
     uniforms.lightPicture.value = photo?.light ?? null;
     if (photo) stand(photo, bearing, lamps, low);
+    // only by day: at the other hours the glow in the picture has to stay with the sun
+    uniforms.spun.value = photo && PHOTO_SKIES[photo.name].night === 0 ? spin / 360 : 0;
 
     // Exposure is applied after lighting. Keep the texture already assigned to the scene.
     const key = [weather, turn, bearing, photo?.name, HOUR.lamps.value, cloudBase, cloudTop, settings.seed ?? 7, elapsed].join("/");
