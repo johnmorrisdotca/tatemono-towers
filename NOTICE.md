@@ -299,3 +299,7 @@ These photographs, on Wikimedia Commons, were looked at to judge how each thing 
 **Barad-dûr.** Our own model, not connected with or approved by the owners of the work. Our own model from written descriptions, not connected with or approved by the owners of the work.
 
 **バラド＝ドゥール。** 独自に作ったモデルで、作品の権利者とは関係がなく、承認も受けていません。文章の説明だけをもとにした独自のモデルで、作品の権利者とは関係がなく、承認も受けていません。
+
+**Hogwarts.** Our own model from written descriptions, not connected with or approved by the owners of the work.
+
+**ホグワーツ。** 文章の説明だけをもとにした独自のモデルで、作品の権利者とは関係がなく、承認も受けていません。
