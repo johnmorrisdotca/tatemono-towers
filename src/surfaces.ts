@@ -1,10 +1,14 @@
-// What a flat colour cannot say: the streaks and pour lines of concrete, the uneven shine of metal, and the dim rooms behind a pane of glass.
+// Weathering and joints on solid surfaces, and the reflection and rooms seen together in a sheet of glass.
 import type { MeshStandardMaterial } from "three";
+import { HOUR } from "./hour.ts";
 
-const NOISE = `
+const VARYINGS = `
 varying vec3 vAt;
 varying vec2 vPane;
-varying vec3 vCorner;
+flat varying vec3 vCorner;
+`;
+
+const NOISE = `
 float hashAt(vec3 p){ p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
 float noiseAt(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(hashAt(i), hashAt(i + vec3(1,0,0)), f.x), mix(hashAt(i + vec3(0,1,0)), hashAt(i + vec3(1,1,0)), f.x), f.y),
@@ -26,6 +30,7 @@ const PLACE = `#include <begin_vertex>
   vAt = (modelMatrix * at).xyz; }`;
 
 interface Surface {
+  windows?: boolean;
   colour?: string;
   rough?: string;
   lean?: string;
@@ -135,29 +140,159 @@ const ASHLAR: Surface = {
 }`,
 };
 
-/** A pane of glass, with so many of its rooms showing a blind, and how bright that blind is. */
+const WINDOWS = `
+flat varying vec3 vBase;
+uniform float glassNight;
+uniform float glassLamps;
+uniform vec3 glassSun;
+uniform vec3 glassLight;
+
+float resolved(float span) { return 1.0 - smoothstep(0.22, 0.55, span); }
+
+// A row of fittings, tending to its area coverage as it recedes.
+float fittings(float at, float width, float span) {
+  float d = abs(fract(at) - 0.5);
+  float blur = max(0.002, span * 0.5);
+  float cover = 1.0 - smoothstep(width * 0.5 - blur, width * 0.5 + blur, d);
+  return mix(width, cover, resolved(span));
+}
+`;
+
+// Invert the pane's screen derivatives to find its axes in metres. On a continuous
+// sheet, use the longer horizontal projection so the grid also works on a round wall.
+const FRAME = `
+  vec3 wall = normalize(normal * mat3(viewMatrix));
+  vec3 eye = normalize((isOrthographic ? vec3(0.0, 0.0, 1.0) : vViewPosition) * mat3(viewMatrix));
+  vec3 rightward = abs(wall.x) > abs(wall.z) + 0.0001 ? vec3(0.0, 0.0, -sign(wall.x)) : vec3(sign(wall.z), 0.0, 0.0);
+  vec3 across = abs(wall.y) < 0.9999 ? normalize(vec3(wall.z, 0.0, -wall.x)) : vec3(1.0, 0.0, 0.0);
+  vec3 upward = cross(wall, across);
+  vec2 dx = dFdx(vPane), dy = dFdy(vPane);
+  vec3 px = dFdx(vAt), py = dFdy(vAt);
+  float det = dx.x * dy.y - dx.y * dy.x;
+  bool framed = vPane.x >= 0.0 && abs(det) > 1e-12;
+  if (framed) {
+    across = normalize((px * dy.y - py * dx.y) * sign(det));
+    upward = normalize((py * dx.x - px * dy.x) * sign(det));
+  }
+  vec3 place = vAt - vBase;
+  vec2 grid = vec2(dot(place, rightward) / 1.65, place.y / 4.2);
+  vec2 span = fwidth(grid);
+  if (framed) span = abs(dx) + abs(dy);
+  vec2 pane = framed ? vPane : fract(grid);
+  float column = framed ? floor(dot(vCorner, rightward) / 1.65 + 0.5) : floor(grid.x);
+  float sill = framed ? vCorner.y : 4.2 * floor(grid.y);
+  float level = floor(sill * 4.0 + 0.5);
+  float site = hashAt(floor(vBase * 2.0 + 0.5) + 7.0);
+  float faceKey = dot(rightward, vec3(3.0, 0.0, 7.0));
+  vec3 key = framed ? floor(vCorner * 10.0 + 0.5) : vec3(column, level, faceKey);
+  float detail = resolved(max(span.x, span.y));
+  float floors = resolved(span.y);
+  float facade = 1.0 - smoothstep(0.55, 0.85, abs(wall.y));
+  float facing = clamp(abs(dot(wall, eye)), 0.0, 1.0);
+`;
+
+const REFLECTION = `
+  vec2 tilt = vec2(hashAt(key + 11.0), hashAt(key + 23.0)) - 0.5;
+  vec2 bow = (pane - 0.5) * (0.012 + 0.014 * hashAt(key + 39.0));
+  vec2 slope = (tilt * 0.019 + bow) * detail * facade;
+  normal = normalize(normal + mat3(viewMatrix) * (across * slope.x + upward * slope.y));
+  #ifdef USE_ENVMAP
+    // Let the standard environment lookup handle rotation, intensity and filtering.
+    // Apply the coating and Fresnel once, after sampling it as a neutral mirror.
+    vec3 coating = mix(vec3(0.16) + 0.74 * diffuseColor.rgb, vec3(0.35), 0.22);
+    diffuseColor.rgb = vec3(1.0);
+    metalnessFactor = 1.0;
+    roughnessFactor = clamp(roughnessFactor, 0.05, 0.105);
+  #endif
+`;
+
+const ROOMS = `
+  float blur = max(0.004, 0.5 * span.y);
+  float opening = smoothstep(0.07 - blur, 0.07 + blur, pane.y) * (1.0 - smoothstep(0.84 - blur, 0.84 + blur, pane.y));
+  float clearPart = mix(0.77, opening, floors);
+  float roomDetail = resolved(max(span.x * 0.25, span.y));
+  float transmission = facade * (0.32 + 0.68 * smoothstep(0.0, 0.65, facing));
+  float tenancy = hashAt(vec3(level, site, 13.0));
+  float bay = column + floor(4.0 * fract(tenancy * 11.0));
+
+  // Four bays to an office. Intersect the ray with the first side, slab or back wall.
+  vec2 ray = -vec2(dot(eye, across), dot(eye, upward)) / max(facing, 0.035);
+  vec2 start = vec2((mod(bay, 4.0) + pane.x) * 1.65, clamp(pane.y - 0.07, 0.0, 0.77) * 4.2);
+  vec2 reach = mix(start, vec2(6.6, 3.234) - start, step(vec2(0.0), ray)) / max(abs(ray), vec2(0.0001));
+  float depth = min(6.0, min(reach.x, reach.y));
+  vec2 hit = start + ray * depth;
+  float slab = step(reach.y, depth);
+  float ceiling = slab * step(0.0, ray.y);
+  float back = step(6.0, depth);
+  float shade = (0.016 + 0.012 * back + 0.028 * ceiling - 0.009 * slab) * (1.0 - 0.085 * depth);
+  float lot = hashAt(key + 5.0);
+  float blind = step(lot, blindShare) * smoothstep(0.94 - lot * 4.8 - blur, 0.94 - lot * 4.8 + blur, pane.y) * detail;
+`;
+
+const LAMPS = `
+  // A fifth each dark, fully lit and split in half, the rest let by office.
+  float halfFloor = step(0.0, column) == step(0.50, tenancy) ? 1.0 : 0.0;
+  vec3 lease = vec3(level, floor(bay / 4.0), site + faceKey + 29.0);
+  float occupied = step(0.5, hashAt(lease));
+  occupied = mix(0.5, occupied, resolved(span.x * 0.25));
+  if (tenancy < 0.20) occupied = 0.0;
+  else if (tenancy < 0.40) occupied = 1.0;
+  else if (tenancy < 0.60) occupied = mix(0.5, halfFloor, resolved(span.x * 0.05));
+  float service = 1.0 - step(4.2, mod(sill + site * 42.0, 63.0));
+  float lobby = (1.0 - step(7.0, sill)) * resolved(span.y * 0.5);
+  float power = mix(0.47, occupied * (1.0 - service), floors);
+  power = mix(power, 1.0, lobby);
+  float warmth = mix(0.5, hashAt(lease + 47.0), roomDetail);
+  vec3 bulb = mix(vec3(0.77, 0.90, 1.0), vec3(1.0, 0.64, 0.32), mix(warmth, 0.86, lobby));
+  float outputScale = mix(1.0, 0.5 + hashAt(lease + 71.0), roomDetail) * (1.0 + lobby * 0.6);
+
+  float depthSpan = 4.2 * span.y / max(abs(ray.y), 0.001);
+  float rows = fittings(depth / 2.0, 0.19, depthSpan / 2.0)
+             * fittings(hit.x / 2.2, 0.65, (1.65 * span.x + abs(ray.x) * depthSpan) / 2.2);
+  float light = 0.09 + 0.07 * back + ceiling * (0.12 + 2.6 * rows);
+  light = mix(light, 0.22, blind);
+  float strip = smoothstep(0.61 - blur, 0.61 + blur, pane.y);
+  light = mix(mix(0.25, 0.115 + 0.45 * strip, floors), light, detail);
+  outgoingLight += bulb * (glassLamps * power * outputScale * clearPart * light * transmission
+                          * (0.035 + 1.85 * glassNight * glassNight));
+`;
+
 const glass = (share: number, blind: number): Surface => ({
-  // no two panes of a real wall lie quite flat together, so each takes a slightly different piece of the sky; where a pane is only a pixel or two
-  // across, they lie flat, or the wall would turn to speckle
-  lean: `if (vPane.x >= 0.0) {
-  float near = 1.0 - smoothstep(0.035, 0.11, max(fwidth(vPane.x), fwidth(vPane.y)));
-  vec3 upward = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
-  vec3 across = normalize(cross(upward, normal) + vec3(1e-5));
-  normal = normalize(normal + (across * (hashAt(vCorner * 0.53 + 11.0) - 0.5) + upward * (hashAt(vCorner * 0.47 + 23.0) - 0.5)) * 0.008 * near);
+  windows: true,
+  lean: FRAME + REFLECTION,
+  last: `{
+  float blindShare = ${share};
+  ${ROOMS}
+  #ifdef USE_ENVMAP
+    float edge = pow(1.0 - facing, 5.0);
+    vec3 sky = reflectedLight.indirectSpecular;
+    sky = mix(sky, vec3(dot(sky, vec3(0.21, 0.72, 0.07))), 0.20);
+    vec3 mirror = sky * mix(coating, vec3(0.82), edge) + reflectedLight.directSpecular * 0.32;
+    mirror *= mix(0.55, 1.0, smoothstep(0.0, 115.0, place.y));
+    float peak = max(mirror.r, max(mirror.g, mirror.b));
+    outgoingLight = mirror / (1.0 + 0.86 * max(0.0, peak - 0.35));
+  #endif
+  float recess = (1.0 - smoothstep(0.0, 0.06, min(pane.x, 1.0 - pane.x))) * detail;
+  outgoingLight *= 1.0 - facade * (0.23 * (1.0 - clearPart) + 0.12 * recess);
+  vec3 daylight = vec3(0.54, 0.66, 0.8) + 0.58 * glassLight * max(dot(wall, glassSun), 0.0);
+  float room = mix(0.018, shade, detail);
+  room = mix(room, ${blind}, blind);
+  outgoingLight += daylight * (room * clearPart * transmission * (1.0 - glassNight));
+  if (glassLamps > 0.0) {
+    ${LAMPS}
+  }
 }`,
-  glow: `if (vPane.x >= 0.0) {
-  // the room behind: dark, the ceiling at the head of each floor, and here and there a blind let down
-  float lot = hashAt(vCorner * 0.37 + 5.0);
-  float far = clamp((max(fwidth(vPane.x), fwidth(vPane.y)) - 0.04) * 12.0, 0.0, 1.0);
-  vec3 room = vec3(0.010, 0.012, 0.016) * mix(0.6 + 0.8 * hashAt(vCorner * 0.61), 1.0, far);
-  room = mix(room, vec3(0.055, 0.050, 0.040), mix(smoothstep(0.80, 0.86, vPane.y), 0.17, far));
-  if (lot < ${share}) room = mix(room, vec3(${blind}, ${blind * 0.95}, ${blind * 0.86}), mix(step(1.0 - lot * 5.0, vPane.y), lot * 5.0, far));
-  totalEmissiveRadiance += room;
-} else totalEmissiveRadiance += vec3(0.012, 0.013, 0.016);`,
-  // seen almost edge on, glass would mirror the sky at its full strength and go white: held down, the clouds still show in it
-  last: "outgoingLight = mix(outgoingLight, outgoingLight * 0.85 / (1.0 + 1.1 * outgoingLight), smoothstep(0.35, 0.75, 1.0 - abs(dot(normal, normalize(vViewPosition)))));",
 });
 const GLASS = glass(0.16, 0.11);
+const FAR: Surface = {
+  windows: true,
+  last: `if (glassLamps > 0.0) {
+  ${FRAME}
+  float blindShare = 0.0;
+  ${ROOMS}
+  ${LAMPS}
+}`,
+};
 
 const SURFACES: Readonly<Record<string, Surface>> = {
   pyramid: STONE,
@@ -181,6 +316,10 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   aluminium: METAL,
   stainless: METAL,
   louvre: METAL,
+  glass: GLASS,
+  glassLit: GLASS,
+  glassRuby: GLASS,
+  glassDusk: GLASS,
   glassSilver: GLASS,
   glassBlue: GLASS,
   glassGreen: GLASS,
@@ -201,11 +340,19 @@ const SURFACES: Readonly<Record<string, Surface>> = {
 
 /** Gives a material the detail its name calls for, if any. */
 export function dress(material: MeshStandardMaterial, name: string): void {
-  const surface = SURFACES[name];
+  const surface = name.startsWith("far") ? FAR : SURFACES[name];
   if (!surface) return;
   material.onBeforeCompile = (shader) => {
-    shader.vertexShader = shader.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vAt;\nvarying vec2 vPane;\nvarying vec3 vCorner;").replace("#include <begin_vertex>", PLACE);
-    let fragment = shader.fragmentShader.replace("#include <common>", `#include <common>\n${NOISE}`);
+    const base = surface.windows ? "flat varying vec3 vBase;" : "";
+    const place = surface.windows ? `${PLACE}\nvBase = modelMatrix[3].xyz;\nvCorner = mat3(modelMatrix) * vCorner;` : PLACE;
+    shader.vertexShader = shader.vertexShader.replace("#include <common>", `#include <common>\n${VARYINGS}${base}`).replace("#include <begin_vertex>", place);
+    if (surface.windows) {
+      shader.uniforms.glassNight = HOUR.night;
+      shader.uniforms.glassLamps = HOUR.lamps;
+      shader.uniforms.glassSun = HOUR.sun;
+      shader.uniforms.glassLight = HOUR.light;
+    }
+    let fragment = shader.fragmentShader.replace("#include <common>", `#include <common>\n${VARYINGS}${NOISE}${surface.windows ? WINDOWS : ""}`);
     if (surface.colour) fragment = fragment.replace("#include <color_fragment>", `#include <color_fragment>\n${surface.colour}`);
     if (surface.rough) fragment = fragment.replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\n${surface.rough}`);
     if (surface.lean) fragment = fragment.replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${surface.lean}`);
