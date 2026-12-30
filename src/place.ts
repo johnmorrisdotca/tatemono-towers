@@ -53,7 +53,7 @@ varying vec3 site;
 varying vec3 localPoint;
 uniform float nightAmount, lampAmount;
 uniform vec3 skyDirection, skyLight;
-uniform vec2 squareSize;
+uniform vec3 squareSize;
 uniform float waterfront, shore, haze;
 uniform vec4 basin;
 `;
@@ -76,9 +76,8 @@ float repeatBand(float phase, float radius, float pixel) {
 `;
 
 const air = `
-  float rangeToEdge = length(site.xz);
-  float veil = 1. - exp(-haze * max(0., rangeToEdge - 160.));
-  veil = mix(veil, 1., smoothstep(2600., 3800., rangeToEdge * min(1., haze / .00052)));
+  float distanceToEye = length(vViewPosition);
+  float veil = 1. - exp(-haze * max(0., distanceToEye - 65.));
   float towards = max(0., dot(normalize(-vViewPosition), mat3(viewMatrix) * skyDirection));
   vec3 horizon = mix(vec3(.42, .52, .66), vec3(.014, .016, .028), 1. - (1. - nightAmount) * (1. - nightAmount));
   horizon += .12 * skyLight * towards * towards * (1. - nightAmount);
@@ -230,12 +229,18 @@ const waterFragment = `
   varying vec3 site;
   varying vec3 ray;
   varying vec3 mirror;
+  #ifndef POOL
+  varying float clipDepth;
+  #endif
   uniform float night, lamps, captured;
   uniform sampler2D picture;
   uniform vec3 sun, light;
   ${filters}
   ${ripples}
   void main() {
+    #ifndef POOL
+    gl_FragDepth = clamp(.5 + .5 * clipDepth * gl_FragCoord.w, 0., 1.);
+    #endif
     vec3 view = normalize(ray);
     #ifdef HARBOUR
     float inland = max(.08, -view.z);
@@ -291,7 +296,7 @@ const waterFragment = `
     #ifdef HARBOUR
     water += lamps * smoothstep(.27, .95, night) * front * streaks * max(.04, .65 + 1.42 * ripple);
     #endif
-    float radius = length(site.xz) / extent;
+    float radius = length(ray.xz) / extent;
     float haze = smoothstep(.32, .96, radius);
     vec3 horizon = mix(vec3(.42, .52, .66), vec3(.014, .016, .028), night * (2. - night));
     gl_FragColor = vec4(mix(water, horizon, haze), 1. - smoothstep(.78, .99, radius));
@@ -325,27 +330,28 @@ const waterFragment = `
 
 const setts = `
   vec2 p = site.xz;
-  vec2 cell = p / vec2(.31, .18);
+  float wear = swell(p * .084) + .55 * swell(p * .37);
+  vec2 cell = p / vec2(.29, .17) + vec2(.46 * wear, .38 * swell(p * .24));
   vec2 pixel = fwidth(cell);
-  cell.x += .5 * mod(floor(cell.y), 2.);
-  float course = repeatBand(cell.y, .034, pixel.y);
-  float joint = mix(repeatBand(cell.x, .023, pixel.x), .046, smoothstep(.3, .95, pixel.y));
-  float detail = 1. - smoothstep(.3, 1., max(pixel.x, pixel.y));
-  float block = (sampleLot(floor(cell)) - .5) * detail;
-  vec2 grid = p / 9.;
-  vec2 width = fwidth(grid);
-  float border = max(repeatBand(grid.x, .034, width.x), repeatBand(grid.y, .034, width.y));
-  float inlay = max(repeatBand(grid.x, .009, width.x), repeatBand(grid.y, .009, width.y));
+  cell.x += .5 * mod(floor(cell.y), 2.) + .27 * sampleLot(vec2(floor(cell.y), 7.));
+  float course = repeatBand(cell.y, .031, pixel.y);
+  float joint = repeatBand(cell.x, .021, pixel.x);
+  float detail = 1. - smoothstep(.27, .86, max(pixel.x, pixel.y));
+  float block = sampleLot(floor(cell)) - .5;
+  float grain = 1. + .26 * wear + .13 * swell(p * 1.8)
+    + detail * (.31 * block - .32 * (max(course, joint) - .1));
+  diffuseColor.rgb = vec3(.278, .243, .199) * grain;
   float radius = max(abs(p.x), abs(p.y));
   float distanceToRim = radius - squareSize.x;
-  float rim = band(distanceToRim, 1.4, fwidth(radius));
-  vec3 stone = mix(vec3(.295, .259, .222), vec3(.51, .46, .37), border);
-  stone *= 1. - .43 * inlay - .31 * max(course, joint) + .28 * block + .12 * swell(p * .45);
-  diffuseColor.rgb = mix(stone, vec3(.14, .126, .114), .61 * rim);
   float t = min(abs(p.x), abs(p.y));
-  vec2 toLamp = vec2(distanceToRim + 1.1, mod(t, squareSize.y) - .5 * squareSize.y);
-  float glow = 1. / (1. + .065 * dot(toLamp, toLamp));
-  totalEmissiveRadiance += lightsOn * vec3(.72, .39, .15) * (.025 + glow * glow);
+  float nearest = min(floor(t / squareSize.y) + .5, squareSize.x / squareSize.y - .5);
+  vec2 toLamp = vec2(distanceToRim + .49, t - nearest * squareSize.y);
+  float blur = length(fwidth(p));
+  float glow = 1. / (1. + .023 * dot(toLamp, toLamp) + .003 * blur * blur);
+  float apron = max(0., length(p) - squareSize.z);
+  float bounce = 1. / (1. + .002 * apron * apron);
+  totalEmissiveRadiance += lightsOn * grain * vec3(1., .61, .31)
+    * (.028 + .57 * glow * glow + .21 * bounce * (1. + .48 * wear));
 `;
 
 const meadow = `
@@ -381,13 +387,14 @@ const sandFloor = `
   float phase = 2.1 * p.y + .48 * p.x + 1.3 * swell(p * .49) + 2.9 * drift;
   float wave = sin(6.283 * phase) * (1. - smoothstep(.18, .72, fwidth(phase)));
   float grit = swell(p * 7.);
-  diffuseColor.rgb = mix(vec3(.49, .298, .133), vec3(.73, .551, .301), .5 + drift);
-  diffuseColor.rgb *= (1. + .073 * wave + .16 * grit + .135 * swell(p * .43)) * (1. - .69 * nightAmount);
-  vec2 toLight = abs(p) - (squareSize.x - 31.);
-  float radius = max(abs(p.x), abs(p.y)) - squareSize.x + 31.;
-  float t = min(abs(p.x), abs(p.y));
-  float spill = exp(-.003 * dot(toLight, toLight)) + exp(-.003 * radius * radius - .0016 * t * t);
-  totalEmissiveRadiance += lightsOn * vec3(.47, .205, .051) * spill;
+  float textureSand = 1. + .058 * wave + .15 * grit + .14 * swell(p * .43) + .19 * drift;
+  diffuseColor.rgb = mix(vec3(.52, .252, .064), vec3(.83, .51, .164), .5 + drift) * textureSand;
+  float radius = max(abs(p.x), abs(p.y)) - squareSize.z - 9.;
+  float along = min(abs(p.x), abs(p.y)) / 52.;
+  float pools = .5 + .5 * cos(6.283 * along) * (1. - smoothstep(.2, .75, fwidth(along)));
+  float spill = (.18 + pools * pools) / (1. + .0021 * radius * radius);
+  totalEmissiveRadiance += textureSand * (nightAmount * vec3(.023, .024, .033)
+    + lightsOn * vec3(.22, .092, .024) * spill);
 `;
 
 const bedrock = `
@@ -397,6 +404,8 @@ const bedrock = `
   float dust = swell(p * .08) + .42 * swell(p * .6);
   diffuseColor.rgb = mix(vec3(.23, .159, .11), vec3(.527, .384, .26), .5 + dust);
   diffuseColor.rgb *= 1. - .38 * split + .24 * swell(p * 5.7);
+  float apron = max(0., length(p) - squareSize.z);
+  totalEmissiveRadiance += lightsOn * vec3(.12, .048, .012) * (1. + dust) / (1. + .026 * apron * apron);
 `;
 
 const oldWalls = `
@@ -431,7 +440,7 @@ const headlights = `
   totalEmissiveRadiance += lightsOn * lens * bulb * endFace * (1. - smoothstep(.6, 2., max(pixel.x, pixel.y)));
 `;
 
-function surface(kind: string, colour: string, plaza: number, stride: number, waterfront: boolean, shore: number, pool: Vector4, haze: number): MeshStandardMaterial {
+function surface(kind: string, colour: string, plaza: number, stride: number, clear: number, waterfront: boolean, shore: number, pool: Vector4, haze: number): MeshStandardMaterial {
   const building = kind === "buildings";
   const material = new MeshStandardMaterial({
     roughness: .84,
@@ -443,7 +452,7 @@ function surface(kind: string, colour: string, plaza: number, stride: number, wa
     shader.uniforms.lampAmount = HOUR.lamps;
     shader.uniforms.skyDirection = HOUR.sun;
     shader.uniforms.skyLight = HOUR.light;
-    shader.uniforms.squareSize = { value: [plaza, stride] };
+    shader.uniforms.squareSize = { value: [plaza, stride, clear] };
     shader.uniforms.waterfront = { value: Number(waterfront) };
     shader.uniforms.shore = { value: shore };
     shader.uniforms.basin = { value: pool };
@@ -594,9 +603,9 @@ export function createPlace({ clear, height, surroundings = "city", seed = 17 }:
   const box = new BoxGeometry();
   const road = new PlaneGeometry().rotateX(-Math.PI / 2);
   const pieces: { mesh: InstancedMesh; at: number; built: Matrix4 }[] = [];
-  const stands: { first: number; end: number; bounds: Box3; hidden: boolean }[] = [];
+  const stands: { first: number; end: number; bounds: Box3; clearance: number; hidden: boolean }[] = [];
   const bounds = new Box3();
-  function together(first: number) {
+  function together(first: number, clearance = 0) {
     const extent = new Box3();
     for (let i = first; i < pieces.length; i++) {
       const { mesh, built } = pieces[i]!;
@@ -604,12 +613,12 @@ export function createPlace({ clear, height, surroundings = "city", seed = 17 }:
       if (!shape.boundingBox) shape.computeBoundingBox();
       extent.union(bounds.copy(shape.boundingBox!).applyMatrix4(built));
     }
-    const stand = { first, end: pieces.length, bounds: extent, hidden: false };
+    const stand = { first, end: pieces.length, bounds: extent, clearance, hidden: false };
     stands.push(stand);
     return stand;
   }
   function finish(kind: string, colour = ""): MeshStandardMaterial {
-    const material = surface(kind, colour, plaza, stride, water, shore, pool, sea ? .00016 : garden ? .0018 : city ? .00052 : .001);
+    const material = surface(kind, colour, plaza, stride, clear, water, shore, pool, sea ? .00009 : garden ? .00042 : city ? .00024 : .00075);
     materials.add(material);
     return material;
   }
@@ -632,7 +641,7 @@ export function createPlace({ clear, height, surroundings = "city", seed = 17 }:
   }
   const solid = finish("solid");
   const lamps = city ? 125 : surroundings === "plaza" ? 56 : 0;
-  const trees = city ? 184 : garden ? 156 : surroundings === "grass" ? 140 : 0;
+  const trees = city ? 184 : garden ? 308 : surroundings === "grass" ? 140 : 0;
   const fittings = batch(box, solid, trees + lamps);
   const lots: { x: number; z: number; w: number; stand: ReturnType<typeof together> }[] = [];
   const skyline = Array.from({ length: 6 }, () => new Vector4(0, 0, 0, 1));
@@ -648,11 +657,22 @@ export function createPlace({ clear, height, surroundings = "city", seed = 17 }:
       uniforms: { ...HOUR, shore: { value: shore }, skyline: { value: skyline }, picture, captured, extent: { value: edge } },
       vertexShader: `
         varying vec3 ray, site, mirror;
+        #ifndef POOL
+        varying float clipDepth;
+        #endif
         void main() {
           vec4 point = instanceMatrix * vec4(position, 1.);
+          #if !defined(POOL) && !defined(HARBOUR)
+          point.xz += cameraPosition.xz;
+          #endif
           site = point.xyz;
           ray = site - cameraPosition;
           gl_Position = projectionMatrix * modelViewMatrix * point;
+          #ifndef POOL
+          // Bring the near clip inside eye height, keeping the original depth for occlusion.
+          clipDepth = gl_Position.z;
+          gl_Position.z = mix(gl_Position.w, clipDepth, .01);
+          #endif
           // Intersect the reflected ray with a vertical plane through the
           // subject. Keep the denominator until after interpolation.
           vec2 axis = cameraPosition.xz / max(length(cameraPosition.xz), .001);
@@ -669,6 +689,11 @@ export function createPlace({ clear, height, surroundings = "city", seed = 17 }:
     });
     materials.add(material);
     const sheet = batch(road, material, 1, false, true);
+    if (sea) sheet.mesh.frustumCulled = false;
+    if (water) {
+      end += edge;
+      half += edge;
+    }
     sheet(0, y, (start + end) / 2, 2 * half, 1, end - start, 0xffffff);
     sheet.mesh.renderOrder = -1;
     sheet.mesh.onBeforeRender = (renderer, scene) => {
@@ -728,35 +753,46 @@ export function createPlace({ clear, height, surroundings = "city", seed = 17 }:
     together(first);
   }
 
-  const foliage = new IcosahedronGeometry(1, 0);
+  const foliage = new SphereGeometry(1, 6, 4);
   const vertices = foliage.getAttribute("position");
-  foliage.setAttribute("normal", vertices.clone());
   for (let i = 0; i < vertices.count; i++) {
     const x = vertices.getX(i), y = vertices.getY(i), z = vertices.getZ(i);
-    const r = 1 + .19 * Math.sin(5 * x + 7 * z) * Math.cos(4 * y - x);
-    vertices.setXYZ(i, x * r + .13 * y, y * r, z * r);
+    const r = 1 + .15 * Math.sin(5 * x + 7 * z) * Math.cos(4 * y - x) + .08 * Math.sin(9 * y + 4 * z);
+    vertices.setXYZ(i, x * r + .08 * y, y * r, z * r);
   }
-  const crown = batch(foliage, finish("leaves", `
-    diffuseColor.rgb *= .83 + .38 * localPoint.y + .36 * swell(site.xz * .64 + site.y * .8);
-    totalEmissiveRadiance += lightsOn * vec3(.011, .006, .001) * (1. - localPoint.y);
-  `), trees * 3 + (garden ? 152 : 0));
-  function tree(x: number, z: number, y: number, size: number): void {
+  const leaves = finish("leaves", `
+    vec2 p = site.xz + vec2(.73, -.48) * site.y;
+    float clusters = swell(p * 1.35) + .55 * swell(p * 4.1);
+    float shade = .78 + .31 * localPoint.y + .46 * clusters;
+    diffuseColor.rgb *= shade;
+    totalEmissiveRadiance += nightAmount * shade * vec3(.009, .021, .016)
+      + lightsOn * vec3(.016, .009, .002) * exp(-.29 * site.y);
+  `);
+  const crown = batch(foliage, leaves, trees * 4);
+  const belt = garden || surroundings === "grass" ? 180 : 0;
+  const canopy = batch(foliage, leaves, belt * 2, false);
+  const trunks = batch(new CylinderGeometry(.34, .57, 1, 6), solid, belt, false);
+  function tree(x: number, z: number, y: number, size: number, narrow = false, far = false): void {
     const first = pieces.length;
-    const height = size * (.79 + random() * .85);
-    const top = y + 2.05 + height;
-    const bark = .086 * size;
-    fittings(x, (y + top) / 2, z, bark, top - y, bark, 0x504236);
+    const h = size * (narrow ? 2.55 + .36 * random() : .89 + .55 * random());
+    const top = y + (narrow ? 1.08 : 1.91) + h;
+    const bark = (narrow ? .16 : .11) * size;
+    const stem = far ? trunks : fittings;
+    const cluster = far ? canopy : crown;
+    stem(x, (y + top) / 2, z, bark, top - y, bark, 0x504236);
     const green = pick(greens);
-    const theta = random() * Math.PI;
-    crown(x, top, z, size, height, size * .86, green, theta);
-    for (const side of [-1, 1]) {
-      const r = size * (.53 + random() * .35);
-      const angle = theta + random() * .68;
-      crown(x + side * size * .63 * Math.cos(angle), top - .38 * height * random(),
-        z + side * size * .63 * Math.sin(angle), r, height * (.49 + .36 * random()), .92 * r,
+    const theta = random() * 6.28;
+    cluster(x, top + .23 * h, z, .76 * size, .84 * h, .72 * size, green, theta);
+    const count = far ? 1 : 3;
+    for (let j = 0; j < count; j++) {
+      const r = size * (.46 + random() * .26);
+      const angle = theta + j * 6.28 / count + random() * .42;
+      const spread = size * (narrow ? .37 : .65);
+      cluster(x + spread * Math.cos(angle), top - (.12 + .36 * random()) * h,
+        z + spread * Math.sin(angle), r, h * (.46 + .24 * random()), .94 * r,
         random() < .68 ? green : pick(greens), angle);
     }
-    together(first);
+    together(first, 9 * Math.max(size, h));
   }
 
   function oldTown(): void {
@@ -860,16 +896,14 @@ export function createPlace({ clear, height, surroundings = "city", seed = 17 }:
     if (hedge) {
       oldTown();
       for (const side of [-1, 1]) {
-        const count = Math.min(76, Math.round((poolEnd - poolStart) / 12));
+        const count = Math.min(50, Math.round((poolEnd - poolStart) / 16));
         const step = (poolEnd - poolStart) / count;
         for (let i = 0; i < count; i++) {
           const z = poolStart + (i + .5) * step;
           const x = side * pool.w;
           hedge(x, .54, z, 1.5, 1.08, step - (i % 4 === 0 || i % 4 === 3 ? 2.5 : 0), 0x3e5828);
           together(pieces.length - 1);
-          const h = 4.4 + random() * 1.6;
-          crown(x, h * .86, z, 1.43, h, 1.4, pick([0x25432a, 0x36502a, 0x244035]), random() * 6);
-          together(pieces.length - 1);
+          tree(x, z, 0, 1.18 + .31 * random(), true);
           if (i % 2 === 0) tree(side * (pool.w + 33), z, 0, 3.4 + random() * 1.3);
         }
       }
@@ -884,38 +918,31 @@ export function createPlace({ clear, height, surroundings = "city", seed = 17 }:
         if (Math.max(Math.abs(x), Math.abs(z)) < clear + 10) continue;
         if (garden && z > poolStart - 9 && Math.abs(x) < pool.w + 42) continue;
         const size = 2.8 + 3.3 * random();
-        if (i % 4 === 0) {
-          crown(x, .85 * size, z, .51 * size, 1.27 * size, .56 * size, pick(greens), random() * 6);
-          together(pieces.length - 1);
-        } else tree(x, z, 0, size);
+        if (i % 4 === 0) tree(x, z, 0, .48 * size, true);
+        else tree(x, z, 0, size);
       }
     }
-    const belt = batch(foliage, finish("wood", `
-      diffuseColor.rgb *= .68 + .46 * localPoint.y + .27 * swell(site.xz * .67);
-    `), 520, false);
-    for (let i = 0; i < 520; i++) {
-      const a = i * 2 * Math.PI / 520;
+    for (let i = 0; i < belt; i++) {
+      const a = i * 2 * Math.PI / belt;
       const r = clear + 207 + 34 * Math.sin(5 * a) + 58 * random();
       const x = Math.sin(a) * r, z = Math.cos(a) * r;
       if (garden && z > 0 && Math.abs(x) < pool.w + 44) continue;
-      const h = 4 + random() * 7 + 2 * Math.cos(17 * a);
-      const w = 4 + random() * 6;
-      belt(x, .51 * h, z, w, h, .91 * w, pick(greens), 6.28 * random());
-      together(pieces.length - 1);
+      tree(x, z, 0, 3.3 + random() * 3.8 + .9 * Math.cos(17 * a), false, true);
     }
   }
 
   function ridges(): void {
-    const shape = new PlaneGeometry(1, 1, 16, 8).rotateX(-Math.PI / 2);
+    const shape = new PlaneGeometry(1, 1, 42, 9).rotateX(-Math.PI / 2);
     const v = shape.getAttribute("position");
     for (let i = 0; i < v.count; i++) {
       const x = 2 * v.getX(i), z = 2 * v.getZ(i);
       const crest = .21 * Math.sin(x * 4) - .13;
       const across = (z - crest) / (1 - Math.sign(z - crest) * crest);
-      const fall = Math.max(0, 1 - Math.abs(across));
-      const profile = Math.max(0, 1 - x * x) * fall ** (across > 0 ? 1.67 : .87);
-      const rough = sand ? .052 : .48;
-      const high = profile * (.89 + .16 * Math.sin(8 * x + z) + rough * (random() - .5));
+      const fall = Math.max(0, 1 - across * across);
+      const profile = Math.max(0, 1 - x ** 4) * fall ** (across > 0 ? 2.1 : 1.35);
+      const folds = .16 * Math.sin(8 * x + z) + .12 * Math.cos(17 * x - 2 * z)
+        + .066 * Math.sin(32 * x + 4 * z) + .14 * (random() - .5);
+      const high = profile * (.82 + (sand ? .38 : 1) * folds);
       v.setY(i, high - .058);
     }
     shape.computeVertexNormals();
@@ -926,35 +953,36 @@ export function createPlace({ clear, height, surroundings = "city", seed = 17 }:
     ` : sand ? `
       diffuseColor.rgb *= .86 + .27 * localPoint.y + .15 * swell(site.xz * .016);
     ` : `
-      float tier = site.y * .37 + .34 * swell(site.xz * .14);
-      diffuseColor.rgb *= .85 + .32 * swell(site.xz * .4) - .22 * repeatBand(tier, .061, fwidth(tier));
+      float tier = site.y * .37 + .53 * swell(site.xz * .14);
+      diffuseColor.rgb *= .85 + .36 * swell(site.xz * .063) + .21 * swell(site.xz * .4)
+        - .12 * repeatBand(tier, .061, fwidth(tier));
     `);
-    const hill = batch(shape, slope, 56, false);
+    const hill = batch(shape, slope, 20, false);
     const woods = sea ? batch(foliage, finish("headland", `
       diffuseColor.rgb *= .72 + .37 * localPoint.y + swell(site.xz * .16) * .56;
-    `), 28 * 24, false) : undefined;
+    `), 10 * 36, false) : undefined;
     const distance = sea ? Math.max(3500, clear * 3.15) : clear + (sand ? 427 : 173);
-    for (let i = 0; i < 56; i++) {
-      const a = (i + .37 * random()) * Math.PI / 28;
+    for (let i = 0; i < 20; i++) {
+      const a = (i + .48 * random()) * Math.PI / 10;
       const outer = i % 2 === 0;
       const r = distance * ((outer ? 1.48 : 1) + random() * .22);
       const x = r * Math.sin(a), z = r * Math.cos(a);
-      const w = r * (.33 + .46 * random());
-      const d = r * (.21 + .24 * random());
+      const w = r * (.92 + .56 * random());
+      const d = r * (.32 + .29 * random());
       const high = sea ? r * (.016 + .056 * random()) * (.46 + .54 * Math.abs(Math.sin(a * 2)))
-        : sand ? r * (.024 + .045 * random()) : r * (.065 + .108 * random());
+        : sand ? r * (.017 + .035 * random()) : r * (.052 + .086 * random());
       const colour = sea ? pick([0x354d3c, 0x4c633b, 0x30463a]) : sand ? pick([0xd0a56a, 0xe6c08b, 0xdcb17a])
         : pick([0x99816d, 0x866e57, 0xb69a77]);
-      const turn = a + Math.PI + (random() - .5) * .85;
+      const turn = a + Math.PI + (random() - .5) * .43;
       const first = pieces.length;
       hill(x, 0, z, w, high, d, colour, turn);
       if (woods && !outer) {
         const c = Math.cos(turn), s = Math.sin(turn);
-        for (let j = 0; j < 24; j++) {
-          const u = (j - 11.5) * w * .029;
+        for (let j = 0; j < 36; j++) {
+          const u = (j - 17.5) * w * .022;
           const v = d * (.23 + .08 * random());
           const h = 8 + 19 * random();
-          woods(x + u * c + v * s, h * .42, z + v * c - u * s, w * .024, h, 34, pick(greens), turn);
+          woods(x + u * c + v * s, h * .42, z + v * c - u * s, w * .012, h, 34, pick(greens), turn);
         }
       }
       together(first);
@@ -966,8 +994,9 @@ export function createPlace({ clear, height, surroundings = "city", seed = 17 }:
     const v = shape.getAttribute("position");
     for (let i = 0; i < v.count; i++) {
       const x = v.getX(i), y = v.getY(i), z = v.getZ(i);
-      const cut = .74 + .23 * Math.sin(4 * x - 6 * y + 13 * z);
-      v.setXYZ(i, x + .21 * y, Math.min(.56 + .18 * x, y * cut), z * cut - .09 * x);
+      const cut = .92 + .13 * Math.sin(4 * x - 6 * y + 13 * z);
+      v.setXYZ(i, Math.min(.76 + .2 * z, x * cut + .14 * y),
+        Math.min(.69 + .22 * x - .13 * z, y * cut), z * cut - .09 * x);
     }
     shape.computeVertexNormals();
     const boulder = batch(shape, finish("boulder", `
@@ -988,7 +1017,7 @@ export function createPlace({ clear, height, surroundings = "city", seed = 17 }:
       const size = large ? 2.8 + 4.3 * random() : .25 + 1.49 * random();
       for (let j = 0; j < 10; j++) {
         const w = size * (j === 0 ? 1 : .056 + random() ** 3 * .65);
-        const h = w * (large ? 1.25 : .49 + .44 * random());
+        const h = w * (large ? .65 + .42 * random() : .49 + .44 * random());
         const u = x + (random() - .5) * 11, v = z + (random() - .5) * 10;
         if (Math.max(Math.abs(u), Math.abs(v)) < clear + 1.5 * w) continue;
         boulder(u, .14 * h, v, w, h, w * (.55 + .42 * random()), pick(palette), 6.28 * random());
@@ -1080,11 +1109,7 @@ export function createPlace({ clear, height, surroundings = "city", seed = 17 }:
     // At most 240 inner lots with seven boxes each, including setbacks
     // and plant. Tank legs and the two round pieces are budgeted separately.
     const close = streets(240 * 3, true);
-    const middle = streets(336, false);
-    const distant = batch(box, finish("far", `
-      diffuseColor.rgb *= .39 + .27 * smoothstep(0., 90., site.y);
-      totalEmissiveRadiance += vec3(.024, .017, .01) * lightsOn;
-    `), 416 + 152 + 504, false);
+    const middle = streets(336 + 416 + 152 + 504, false);
     function develop(x: number, z: number, w: number, d: number, ring: number, pitch: number): void {
       const near = pitch === 80 && ring <= 5;
       const range = Math.hypot(x, z);
@@ -1098,7 +1123,7 @@ export function createPlace({ clear, height, surroundings = "city", seed = 17 }:
       const floor = kind === 1 ? 4.55 : kind === 4 || kind === 0 ? 3.16 : 3.86;
       const scale = Math.min(650, Math.max(48, height));
       const peak = tall ? scale * (.245 + .23 * random()) : mid ? scale * (.064 + .147 * random()) : 10 + 23 * random();
-      const taper = pitch === 80 ? 1 : Math.min(1, 1100 / range);
+      const taper = pitch === 80 ? 1 : Math.min(.65, 640 / range);
       const storeys = Math.max(2, Math.round(Math.min(scale * .48, peak) * taper / floor));
       const stepped = near && (kind === 7 || kind === 11) && storeys >= 10;
       const h = floor * (stepped ? Math.round(storeys * .72) : storeys);
@@ -1109,9 +1134,7 @@ export function createPlace({ clear, height, surroundings = "city", seed = 17 }:
         const at = put(x, base + height / 2 - .15, z, width, height, depth, colour);
         put.profile.setXYZW(at, kind, bayWidths[kind]!, floor, code + base);
       }
-      const walls = near ? close : middle;
-      if (pitch === 80) section(walls, 0, h, w, d);
-      else distant(x, h / 2 - .15, z, w, h, d, colour);
+      section(near ? close : middle, 0, h, w, d);
 
       if (near) {
         function block(dx: number, dz: number, base: number, width: number, height: number, depth: number, tint: number): void {
@@ -1148,7 +1171,7 @@ export function createPlace({ clear, height, surroundings = "city", seed = 17 }:
           }
         }
       }
-      const stand = together(first);
+      const stand = together(first, Math.min(4 * h, .28 * range));
       if (water) lots.push({ x, z, w, stand });
     }
 
@@ -1183,7 +1206,8 @@ export function createPlace({ clear, height, surroundings = "city", seed = 17 }:
           const dz = split && !across ? depth / 2 : depth;
           for (let k = 0; k < (split ? 2 : 1); k++) {
             if (random() < (pitch === 80 ? .089 : .038)) continue;
-            const w = dx * (.68 + .29 * random()), d = dz * (.68 + .29 * random());
+            const w = (pitch === 80 ? dx : Math.min(dx, 96)) * (.68 + .29 * random());
+            const d = (pitch === 80 ? dz : Math.min(dz, 96)) * (.68 + .29 * random());
             const x = x0 + (across ? k * dx : 0) + w / 2 + (dx - w) * random();
             const z = z0 + (across ? 0 : k * dz) + d / 2 + (dz - d) * random();
             develop(x, z, w, d, ring, pitch);
@@ -1298,8 +1322,9 @@ export function createPlace({ clear, height, surroundings = "city", seed = 17 }:
       clip(eye.z + width, max.z + width);
       clip(-eye.z + width, -min.z + width);
       clip(eye.y, max.y + .2);
-      const inside = eye.x >= min.x - margin && eye.x <= max.x + margin
-        && eye.z >= min.z - margin && eye.z <= max.z + margin && eye.y <= max.y + margin;
+      const gap = Math.max(margin, stand.clearance);
+      const inside = eye.x >= min.x - gap && eye.x <= max.x + gap
+        && eye.z >= min.z - gap && eye.z <= max.z + gap && eye.y <= max.y + gap;
       const hidden = inside || first <= last;
       if (hidden === stand.hidden) continue;
       stand.hidden = hidden;
