@@ -136,10 +136,15 @@ export const MATERIALS = {
   romanSeat: of("#d9d3c6", 0.8),
   arenaBoards: of("#b39a72", 0.9),
   // the Sagrada Familia: the old weathered Nativity stone, the newer stone and the newest, and the glazed pinnacles, crosses and star
-  gaudiOld: of("#8b7355", 0.95),
+  // Christ the Redeemer's soapstone mosaic, and the dark polished granite of its pedestal
+  christStone: of("#cbc8b8", 0.8),
+  christShade: of("#a5a294", 0.85),
+  christGranite: of("#4c3b35", 0.3, 0.1),
+  christCap: of("#d9d7d0", 0.7),
+  gaudiOld: of("#8a6e51", 0.95),
   gaudiDeep: of("#5e4d3b", 1),
-  gaudiStone: of("#b7a688", 0.9),
-  gaudiPale: of("#d8cdb5", 0.85),
+  gaudiStone: of("#c6ab84", 0.9),
+  gaudiPale: of("#dbc9a6", 0.85),
   gaudiRed: of("#a8412f", 0.45, 0.1),
   gaudiGold: of("#d9a83c", 0.35, 0.45),
   gaudiGreen: of("#5f7f4e", 0.7),

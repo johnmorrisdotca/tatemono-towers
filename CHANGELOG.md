@@ -10,6 +10,7 @@
 - The Tianjin CTF Finance Centre, with its eight curving columns and open crown.
 - The Taj Mahal, with its onion dome, four chhatris, inlaid arches and four minarets on the marble plinth.
 - The Colosseum as it stands, with the surviving outer wall, its brick buttresses, the inner arcades, the broken seating and the passages under the arena.
+- The Sagrada Família as it stood in August 2026, with its finished central tower and cross, the Nativity façade and the nave.
 - `svgOf` and `svgGroupOf` draw the light model unless `detail: "full"` is asked for, so a copied example gets a small drawing (Burj Khalifa at 1 pixel to a metre: about 155 kB, not 1.7 MB).
 - Smaller SVG drawings, identical on screen: the common stroke width is written once.
 
