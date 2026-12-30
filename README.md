@@ -76,6 +76,7 @@ In a page, without a build:
 | --- | --- | --- | --- |
 | `jeddah-tower` | 1008 m | Jeddah Tower | ジッダ・タワー |
 | `burj-khalifa` | 828 m (tip 829.8 m) | Burj Khalifa | ブルジュ・ハリファ |
+| `barad-dur` | 720 m | Barad-dûr | バラド＝ドゥール |
 | `merdeka-118` | 678.9 m (tip 680.5 m) | Merdeka 118 | ムルデカ118 |
 | `tokyo-skytree` | 634 m | Tokyo Skytree | 東京スカイツリー |
 | `shanghai-tower` | 632 m | Shanghai Tower | 上海タワー |

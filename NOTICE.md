@@ -287,3 +287,7 @@ These photographs, on Wikimedia Commons, were looked at to judge how each thing 
 - 上海タワー：[1](https://commons.wikimedia.org/wiki/File:Shanghai_Tower_20251126.jpg) Supanut Arunoprayote撮影（CC BY 4.0）
 - 東京スカイツリー：[1](https://commons.wikimedia.org/wiki/File:Worm%27s-eye_view_of_Tokyo_Skytree_with_vertical_symmetry_impression,_a_sunny_day,_in_Japan.jpg) Basile Morin撮影（CC BY-SA 4.0）
 - ワン・ワールドトレードセンター：[1](https://commons.wikimedia.org/wiki/File:One_World_Trade_Center_and_Lower_Manhattan_skyline_from_the_harbor,_New_York.jpg) Christian David撮影（CC BY-SA 4.0）
+
+**Barad-dûr.** Our own model, not connected with or approved by the owners of the work. Our own model from written descriptions, not connected with or approved by the owners of the work.
+
+**バラド＝ドゥール。** 独自に作ったモデルで、作品の権利者とは関係がなく、承認も受けていません。文章の説明だけをもとにした独自のモデルで、作品の権利者とは関係がなく、承認も受けていません。
