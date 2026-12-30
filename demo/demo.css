@@ -25,6 +25,7 @@
 .light { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: center; }
 .light-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
 .light-row .fam-seg { flex-wrap: wrap; }
+.light-row[hidden] { display: none; }
 .slide { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 150px; }
 .slide input { flex: 1; min-width: 0; }
 #clock { min-width: 3.2em; font-variant-numeric: tabular-nums; }

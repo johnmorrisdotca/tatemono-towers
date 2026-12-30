@@ -3,7 +3,9 @@ import { Matrix4, Mesh, type MeshStandardMaterial, PerspectiveCamera, Scene, Tex
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readMood, writeMood } from "../demo/code.ts";
 import { LANDMARKS, meshOf } from "../src/index.ts";
-import { createPlace, createSky, HOUR, HOURS, loadPhotoSky, objectOf, PHOTO_SKIES, photoFor, readHdr, TIMES, warningLamps, WEATHERS } from "../src/three.ts";
+import { Builder } from "../src/mesh.ts";
+import { measureWindows } from "../src/windows.ts";
+import { createPlace, createSky, groupOf, HOUR, HOURS, lightWindows, loadPhotoSky, objectOf, PHOTO_SKIES, photoFor, readHdr, TIMES, warningLamps, WEATHERS, windowsOf } from "../src/three.ts";
 
 // the two things of a sky that need a graphics chip stand in for themselves
 vi.mock("three", async (original) => {
@@ -28,17 +30,112 @@ const renderer = (): WebGLRenderer => ({ toneMappingExposure: 1, autoClear: true
 const sky = (name: string): Uint8Array => new Uint8Array(readFileSync(new URL(`../demo/skies/${name}.hdr`, import.meta.url)));
 
 /** The shader a material ends up with, run over the lines it looks for. */
-const compiled = (material: MeshStandardMaterial): string => {
+const shaderOf = (material: MeshStandardMaterial): WebGLProgramParametersWithUniforms => {
   const shader = {
     uniforms: {},
     vertexShader: "#include <common>\n#include <begin_vertex>",
     fragmentShader: "#include <common>\n#include <color_fragment>\n#include <roughnessmap_fragment>\n#include <normal_fragment_maps>\n#include <emissivemap_fragment>\n#include <opaque_fragment>",
   } as unknown as WebGLProgramParametersWithUniforms;
   material.onBeforeCompile(shader, undefined as unknown as WebGLRenderer);
-  return shader.fragmentShader;
+  return shader;
 };
+const compiled = (material: MeshStandardMaterial): string => shaderOf(material).fragmentShader;
 
 afterEach(() => vi.unstubAllGlobals());
+
+describe("a picture in the windows", () => {
+  const glass = (group: ReturnType<typeof groupOf>, name: string): MeshStandardMaterial =>
+    (group.getObjectByName(name) as Mesh).material as MeshStandardMaterial;
+
+  it("counts the glass in the mesh and leaves a figure alone", () => {
+    expect(windowsOf("person")).toBeUndefined();
+    const person = objectOf("person");
+    const material = glass(person, "person");
+    const version = material.version;
+    expect(lightWindows(person, new Texture())).toBe(false);
+    expect(lightWindows(person, null)).toBe(false);
+    expect(material.version).toBe(version);
+    const size = windowsOf("ten-storey-building")!;
+    expect(size.columns).toBe(18);
+    expect(size.floors).toBe(10);
+    expect(size.height).toBeCloseTo(3.55 + 8 * 2.78 + 2.15);
+  });
+
+  it("keeps the texture with the caller and restores each group's own glass", () => {
+    const id = "ten-storey-building";
+    const one = objectOf(id);
+    const two = groupOf(meshOf(id));
+    const plain = objectOf(id);
+    const first = glass(one, "glass");
+    const second = glass(two, "glass");
+    const before = shaderOf(first);
+    const key = first.customProgramCacheKey();
+    const picture = new Texture();
+    const dispose = vi.spyOn(picture, "dispose");
+    expect(lightWindows(one, picture, { strength: 2 })).toBe(true);
+    expect(lightWindows(two, picture)).toBe(true);
+    const lit = shaderOf(first);
+    const geometry = (one.getObjectByName("glass") as Mesh).geometry;
+    const centres = geometry.getAttribute("windowCentre");
+    expect(centres.getY(0)).toBeCloseTo(centres.getY(4));
+    expect(centres.getZ(0)).toBeCloseTo(centres.getZ(4));
+    expect(lit.uniforms.windowPicture!.value).toBe(picture);
+    expect(lit.uniforms.windowHeight!.value).toBe(windowsOf(id)!.height);
+    expect(lit.uniforms.windowStrength!.value).toBe(2);
+    expect(lit.fragmentShader).not.toContain("float occupied");
+    expect(lit.fragmentShader).toContain("atan(p.x, p.z)");
+    expect(lit.fragmentShader).toContain("textureLod(windowPicture, uv, 0.0)");
+    expect(lit.fragmentShader).toContain("sum / 16.0");
+    expect(lit.vertexShader).toContain("vLocal = at.xyz");
+    expect(first.customProgramCacheKey()).not.toBe(key);
+    expect(compiled(glass(plain, "glass"))).toBe(before.fragmentShader);
+    expect(compiled(glass(one, "glassLit"))).toContain("windowColour");
+    expect(compiled(glass(one, "frame"))).not.toContain("windowColour");
+    const version = first.version;
+    picture.needsUpdate = true;
+    lightWindows(one, picture, { strength: 0 });
+    expect(first.version).toBe(version);
+    expect(geometry.getAttribute("windowCentre")).toBe(centres);
+    expect(lit.uniforms.windowStrength!.value).toBe(0);
+    expect(shaderOf(second).uniforms.windowStrength!.value).toBe(1);
+    const next = new Texture();
+    lightWindows(one, next);
+    expect(first.version).toBe(version);
+    expect(lit.uniforms.windowPicture!.value).toBe(next);
+    expect(lit.uniforms.windowStrength!.value).toBe(1);
+    expect(lightWindows(one, null)).toBe(true);
+    expect(first.customProgramCacheKey()).toBe(key);
+    expect(shaderOf(first)).toEqual(before);
+    expect(geometry.hasAttribute("windowCentre")).toBe(false);
+    expect(lit.uniforms.windowPicture!.value).toBeNull();
+    expect(shaderOf(second).uniforms.windowPicture!.value).toBe(picture);
+    second.dispose();
+    expect(dispose).not.toHaveBeenCalled();
+  });
+
+  it("uses the pane centre, the far sheet and the smaller grid", () => {
+    const out = new Builder();
+    out.pane("glassSilver", [0, 0, 9], [1.65, 0, 0], [0, 4.2, 0]);
+    out.quad("farSky", [0, 0, 9], [3.3, 0, 9], [3.3, 8.4, 9], [0, 8.4, 9]);
+    out.pane("farSkyLine", [0, 0, 9], [1, 0, 0], [0, 1, 0]);
+    const mesh = out.done();
+    expect(measureWindows(mesh)).toEqual({ columns: 3, floors: 2, height: 8.4 });
+    expect(measureWindows(mesh, 0)).toEqual({ columns: 3, floors: 1, height: 4.2 });
+    const group = groupOf(mesh);
+    lightWindows(group, new Texture());
+    expect(shaderOf(glass(group, "glassSilver")).vertexShader).toContain("instanceMatrix * vec4(0.5, 0.5, 0.0, 1.0)");
+    expect(shaderOf(glass(group, "farSky")).uniforms.windowHeight!.value).toBe(8.4);
+    expect(compiled(glass(group, "farSky"))).not.toContain("float occupied");
+    expect(compiled(glass(group, "farSkyLine"))).not.toContain("windowColour");
+    expect(compiled(glass(group, "farSkyLine"))).not.toContain("float occupied");
+    const chrysler = objectOf("chrysler-building", "light");
+    expect(windowsOf("chrysler-building")!.height).toBeGreaterThan(230);
+    expect(lightWindows(chrysler, new Texture())).toBe(true);
+    const small = compiled(glass(chrysler, "chryslerGlass"));
+    expect(small).toContain("vec2(2.4, 3.4)");
+    expect(small).not.toContain("hashAt(floor(vec3((vAt.x + vAt.z)");
+  });
+});
 
 describe("the sky", () => {
   it("sets the hour every shader reads, for each weather and time", () => {

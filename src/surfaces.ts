@@ -1,5 +1,5 @@
 // Weathering and joints on solid surfaces, and the reflection and rooms seen together in a sheet of glass.
-import { Color, type MeshStandardMaterial } from "three";
+import { Color, type MeshStandardMaterial, type Texture } from "three";
 import { HOUR } from "./hour.ts";
 import type { Setting } from "./types.ts";
 
@@ -304,10 +304,12 @@ const REFLECTION = `
   #endif
 `;
 
-const ROOMS = `
+const OPENING = `
   float blur = max(0.004, 0.85 * span.y);
   float opening = smoothstep(0.07 - blur, 0.07 + blur, pane.y) * (1.0 - smoothstep(0.84 - blur, 0.84 + blur, pane.y));
-  float clearPart = mix(0.77, opening, floors);
+  float clearPart = mix(0.77, opening, floors);`;
+
+const ROOMS = `${OPENING}
   float roomDetail = 1.0 - smoothstep(0.08, 0.46, max(span.x * 0.25, span.y));
   float transmission = facade * step(sill, glassTop) * (0.32 + 0.68 * smoothstep(0.0, 0.65, facing));
   float tenancy = hashAt(vec3(level, site, 13.0));
@@ -359,6 +361,10 @@ const LAMPS = `
                           * (0.035 + 0.42 * glassNight + 1.15 * late));
 `;
 
+const OFFICES = `if (glassLamps > 0.0) {
+    ${LAMPS}
+  }`;
+
 const glass = (share: number, blind: number, blue = false): Surface => ({
   windows: true,
   lean: FRAME + REFLECTION,
@@ -395,9 +401,7 @@ const glass = (share: number, blind: number, blue = false): Surface => ({
   outgoingLight += daylight * (room * clearPart * transmission * (1.0 - glassNight));
   // a deep blue face turned from the sky still shows its blue, never a black panel
   ${blue ? "outgoingLight = max(outgoingLight, diffuse * 0.45 * (1.0 - glassNight));" : ""}
-  if (glassLamps > 0.0) {
-    ${LAMPS}
-  }
+  ${OFFICES}
 }`,
 });
 const GLASS = glass(0.16, 0.11);
@@ -498,6 +502,101 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   mbsGlassDark: glass(0.06, 0.07),
 };
 
+export function hasWindows(name: string): boolean {
+  return name === "chryslerGlass" || SURFACES[name]?.windows === true ||
+    (name.startsWith("far") && !name.endsWith("Line") && !["farLimestone", "farStone", "farBrown", "farSandstone"].includes(name));
+}
+
+export interface WindowLight {
+  picture: { value: Texture | null };
+  strength: { value: number };
+  height: { value: number };
+  boxes?: boolean;
+}
+
+const PICTURE_VERTEX = `
+varying vec3 vLocal;
+flat varying vec3 vMiddle;
+flat varying vec2 vSize;
+`;
+
+const PICTURE_PLACE = `
+  vLocal = at.xyz;
+  #ifdef USE_INSTANCING
+    vMiddle = (instanceMatrix * vec4(0.5, 0.5, 0.0, 1.0)).xyz;
+    vSize = vec2(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz));
+  #elif defined(WINDOW_BOXES)
+    vMiddle = windowCentre;
+    vSize = vec2(0.0);
+  #else
+    vMiddle = vec3(0.0);
+    vSize = vec2(0.0);
+  #endif
+`;
+
+const PICTURE = `${PICTURE_VERTEX}
+uniform sampler2D windowPicture;
+uniform float windowHeight, windowStrength;
+
+vec2 windowUV(vec3 p) {
+  return vec2(fract(atan(p.x, p.z) / 6.2831853), clamp(p.y / windowHeight, 0.0, 1.0));
+}
+
+vec3 windowColour(vec2 pitch, float top, bool small) {
+  // Work in the building's own metres even when the whole group turns or moves.
+  vec3 dx = dFdx(vLocal), dy = dFdy(vLocal);
+  vec3 face = normalize(cross(dx, dy));
+  vec3 side = abs(face.x) > abs(face.z) + 0.0001 ? vec3(0,0,1) : vec3(1,0,0);
+  vec2 grid = vec2(small ? vLocal.x + vLocal.z : dot(vLocal, side), vLocal.y) / pitch;
+  vec2 span = fwidth(grid);
+  vec3 centre = vLocal;
+  vec2 shift = (0.5 - fract(grid)) * pitch;
+  centre += side * shift.x;
+  centre.y += shift.y;
+  vec3 other = vec3(side.z, 0.0, side.x);
+  if (small) other -= side;
+  if (abs(dot(face, other)) > 0.001) centre -= other * dot(face, centre - vLocal) / dot(face, other);
+  // A broad sheet in the light mesh stands in for many panes.
+  bool framed = vPane.x >= 0.0 && all(lessThanEqual(vSize, 2.0 * pitch));
+  bool box = vPane.x < 0.0 && vMiddle.y > 0.0;
+  if (framed || box) centre = vMiddle;
+  vec2 pane = framed ? vPane : fract(grid);
+  vec2 framedSpan = fwidth(vPane);
+  if (framed) span = framedSpan;
+  float sill = framed || box ? vMiddle.y - 0.5 * vSize.y : floor(grid.y) * pitch.y;
+  vec2 uv = windowUV(centre);
+  vec3 colour = textureLod(windowPicture, uv, 0.0).rgb;
+  float tiny = smoothstep(0.45, 1.0, max(span.x, span.y));
+  if (tiny > 0.0) {
+    // Differentiate the unbroken angle, never the jump from 1 back to 0.
+    vec2 tangent = vec2(vLocal.z, -vLocal.x) / max(0.001, 6.2831853 * dot(vLocal.xz, vLocal.xz));
+    vec2 footprint = vec2(dot(abs(tangent), abs(dx.xz) + abs(dy.xz)), (abs(dx.y) + abs(dy.y)) / windowHeight);
+    vec2 size = vec2(textureSize(windowPicture, 0));
+    float lod = log2(max(1.0, max(footprint.x * size.x, footprint.y * size.y) * 0.25));
+    vec3 sum = vec3(0.0);
+    vec2 at = windowUV(vLocal);
+    // A live picture may have only its first level. Average nearby colours too.
+    for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) {
+      vec2 p = at + (vec2(i,j) - 1.5) * footprint * 0.25;
+      sum += textureLod(windowPicture, vec2(fract(p.x), clamp(p.y, 0.0, 1.0)), lod).rgb;
+    }
+    colour = mix(colour, sum / 16.0, tiny);
+  }
+  float detail = 1.0 - smoothstep(0.11, 0.42, max(span.x, span.y));
+  float floors = 1.0 - smoothstep(0.09, 0.46, span.y);
+  vec2 edge = smoothstep(vec2(0.0), vec2(0.09) + span * 0.5, min(pane, 1.0 - pane));
+  ${OPENING}
+  float mask = small ? mix(0.81, edge.x * edge.y, detail) : clearPart * mix(0.89, edge.x, detail);
+  return colour * mask * step(sill, top) * windowStrength * mix(0.045, 2.4, glassNight);
+}
+`;
+
+const PANE_LIGHT = `
+  outgoingLight += windowColour(vec2(1.65, 4.2), glassTop, false) * facade;
+`;
+
+const SMALL_LIGHT = `outgoingLight += windowColour(vec2(2.4, 3.4), windowHeight, true);`;
+
 const OWN_UNIFORMS = `
 uniform float lampsOn, lampNight, lampHeight;
 uniform vec3 lampColour;
@@ -577,13 +676,24 @@ const LATTICE = `
  * Gives a material the detail its name calls for, if any. `top` is the height of the highest floor, in metres above the ground: glass higher than it
  * has no rooms behind it. `own` is how the landmark the material belongs to is lit after dark, and how tall it is.
  */
-export function dress(material: MeshStandardMaterial, name: string, top = 1e6, own?: { setting: Setting; height: number }): void {
+export function dress(material: MeshStandardMaterial, name: string, top = 1e6, own?: { setting: Setting; height: number }, windows?: WindowLight): void {
   const light = own?.setting.light ?? "offices";
   const surface = SURFACES[name] ?? (name.startsWith("far") ? FAR : light === "offices" ? undefined : {});
   if (!surface) return;
+  const glass = hasWindows(name);
   material.onBeforeCompile = (shader) => {
-    const base = surface.windows ? "flat varying vec3 vBase;" : "";
-    const place = surface.windows ? `${PLACE}\nvBase = modelMatrix[3].xyz;\nvCorner = mat3(modelMatrix) * vCorner;` : PLACE;
+    const picture = glass && windows?.picture.value ? windows : undefined;
+    let base = surface.windows ? "flat varying vec3 vBase;" : "";
+    let place = surface.windows ? `${PLACE}\nvBase = modelMatrix[3].xyz;\nvCorner = mat3(modelMatrix) * vCorner;` : PLACE;
+    if (picture) {
+      if (picture.boxes) base += "\n#define WINDOW_BOXES\nattribute vec3 windowCentre;\n";
+      base += PICTURE_VERTEX;
+      place = place.replace("vAt =", `${PICTURE_PLACE}  vAt =`);
+      shader.uniforms.windowPicture = picture.picture;
+      shader.uniforms.windowHeight = picture.height;
+      shader.uniforms.windowStrength = picture.strength;
+      shader.uniforms.glassNight = HOUR.night;
+    }
     shader.vertexShader = shader.vertexShader.replace("#include <common>", `#include <common>\n${VARYINGS}${base}`).replace("#include <begin_vertex>", place);
     if (surface.windows) {
       shader.uniforms.glassNight = HOUR.night;
@@ -596,13 +706,20 @@ export function dress(material: MeshStandardMaterial, name: string, top = 1e6, o
     }
     if (surface.lit) shader.uniforms.glassLamps = HOUR.lamps;
     let added = "";
-    let shine = surface.lit ? `\noutgoingLight += glassLamps * ${surface.lit};` : "";
-    if (own && light !== "offices") {
+    let shine = surface.lit && !picture ? `\noutgoingLight += glassLamps * ${surface.lit};` : "";
+    let last = !glass && windows?.picture.value ? "" : surface.last ?? "";
+    if (picture) {
+      if (surface === FAR) last = `{${FRAME}${PANE_LIGHT}}`;
+      else if (surface.windows) last = last.replace(OFFICES, PANE_LIGHT);
+      else shine = SMALL_LIGHT;
+      added = (surface.windows ? "" : "uniform float glassNight;\n") + PICTURE;
+    }
+    if (own && light !== "offices" && !picture) {
       shader.uniforms.lampsOn = HOUR.lamps;
       shader.uniforms.lampNight = HOUR.night;
       shader.uniforms.lampColour = { value: new Color(own.setting.lamp) };
       shader.uniforms.lampHeight = { value: Math.max(1, own.height) };
-      added = OWN_UNIFORMS;
+      added += OWN_UNIFORMS;
       // The mirror pass can replace the glass colour with white.
       shine += `\nif (lampsOn > 0.) {
         vec3 pigment = ${surface.windows ? "diffuse" : "diffuseColor.rgb"};
@@ -627,9 +744,10 @@ export function dress(material: MeshStandardMaterial, name: string, top = 1e6, o
     if (surface.rough) fragment = fragment.replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\n${surface.rough}`);
     if (surface.lean) fragment = fragment.replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${surface.lean}`);
     if (surface.glow) fragment = fragment.replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\n${surface.glow}`);
-    const last = (surface.last ?? "") + shine;
+    last += shine;
     if (last) fragment = fragment.replace("#include <opaque_fragment>", `${last}\n#include <opaque_fragment>`);
     shader.fragmentShader = fragment;
   };
-  material.customProgramCacheKey = () => (light === "offices" ? name : `${name}+${light}`);
+  const key = light === "offices" ? name : `${name}+${light}`;
+  material.customProgramCacheKey = () => windows?.picture.value ? `${key}+picture${windows.boxes ? "+boxes" : ""}` : key;
 }

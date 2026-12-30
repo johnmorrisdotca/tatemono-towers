@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Show a moving picture in the windows with `lightWindows`, or choose Offices, Moving colours or Off at night in the demo. / `lightWindows` で窓に動く絵を映せます。デモの夜の画面では「オフィス」「動く色」「消灯」を選べます。
+
 ## [0.5.0] - 2026-12-30
 
 - The Shard in London, with its eight glass faces, the narrow gaps between them and the sharp blades of glass at the top.
