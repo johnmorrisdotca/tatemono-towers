@@ -20,7 +20,7 @@ console.log(picture.width, picture.height);
 
 `picture.svg` は、`<svg>` 全体の文字列です。ページに入れるか、ファイルに書き出して使います。
 
-図は、軽いモデル（`light`）から作るので、どの大きさでも軽くすみます。骨組みや窓の一つ一つまで描くには `detail: "full"` を指定します。その場合は数MBになることがあります。
+図は軽いモデル（`light`）から作るので、どの大きさで描いてもデータは小さくすみます。骨組みや窓の一つ一つまで描くには `detail: "full"` を指定します。その場合は数MBになることがあります。
 
 ## 同じ縮尺で並べる
 
@@ -41,7 +41,7 @@ console.log(`<svg viewBox="0 0 ${Math.ceil(x)} 350" xmlns="http://www.w3.org/200
 
 ## 地図に置く
 
-実在する建物には、足元の中心の経度と緯度（WGS 84、度）を表す `at` と、模型の正面（+z）が実際に向いている方角を北から時計回りの度で表す `turn` があります。地図に置くときは、`at` の位置に置いて、+z を `turn` の方角に向けます。x が東、z が南を向く three.js のシーンでは、`model.rotation.y = ((180 - turn) * Math.PI) / 180` です。
+実在する建物には、足元の中心の経度と緯度（WGS 84、度）を表す `at` と、モデルの正面（+z）が実際に向いている方角を北から時計回りの度で表す `turn` があります。地図に置くときは、`at` の位置に合わせて、+z を `turn` の方角に向けます。x が東、z が南を向く three.js のシーンでは、`model.rotation.y = ((180 - turn) * Math.PI) / 180` です。
 
 ```js
 import { landmarkOf } from "@johnmorrisdotca/tatemono-towers";

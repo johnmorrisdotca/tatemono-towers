@@ -433,7 +433,7 @@ function build(detail: Detail): Mesh {
 export const tokyoTower: Landmark = {
   id: "tokyo-tower",
   name: { en: "Tokyo Tower", ja: "東京タワー" },
-  place: { en: "Shiba Park, Minato, Tokyo, Japan", ja: "日本・東京都港区の芝公園" },
+  place: { en: "Shiba Park, Minato, Tokyo, Japan", ja: "日本・東京都港区芝公園" },
   year: 1958,
   height: HEIGHT,
   heightSource: { en: "Tokyo Tower's operator: 333 m", ja: "東京タワーの公式サイト：333m" },
