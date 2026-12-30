@@ -295,7 +295,7 @@ export const theIllinois: Landmark = {
   status: "cancelled",
   statusNote: {
     en: "Frank Lloyd Wright described the design in his 1957 book, but the tower was never built and does not stand in Chicago today.",
-    ja: "フランク・ロイド・ライトが1957年の本で紹介した計画は実現せず、今もシカゴにこの塔はありません。",
+    ja: "フランク・ロイド・ライトが1957年の著書で紹介した計画は実現せず、この塔がシカゴに建つことはありませんでした。",
   },
   height,
   heights: { architectural: height, roof },

@@ -696,27 +696,27 @@ const from = { en: "The Lord of the Rings, J. R. R. Tolkien (1954)", ja: "J・R�
 
 export const baradDur: Landmark = {
   id: "barad-dur",
-  name: { en: "Barad-dûr", ja: "バラド＝ドゥール" },
+  name: { en: "Barad-dûr", ja: "バラド＝ドゥーア" },
   place: from,
   year: 0,
   status: "fictional",
   statusNote: {
     en: "Barad-dûr is Sauron’s fortress in the story The Lord of the Rings.",
-    ja: "バラド＝ドゥールは『指輪物語』に出てくるサウロンのとりでです。",
+    ja: "バラド＝ドゥーアは『指輪物語』に出てくるサウロンのとりでです。",
   },
   from,
   height,
   heights: { architectural: height },
-  heightSource: { en: "Our estimate", ja: "このパッケージの推定" },
+  heightSource: { en: "Our estimate", ja: "独自の推定値" },
   shape: {
     licence: { en: "Drawn for this package (MIT)", ja: "このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Our own model, not connected with or approved by the owners of the work",
-      ja: "独自に作ったモデルで、作品の権利者とは関係がなく、承認も受けていません",
+      ja: "独自に作ったモデルです。作品の権利者とは関係がなく、承認も受けていません",
     },
     basedOn: {
       en: "We followed the written description of the black towers, the iron bridge at the west gate and the lookout beneath an iron crown.",
-      ja: "物語の文章をもとに、黒い塔がいくつも立ち、西門には鉄の橋がかかり、いちばん高い塔の鉄の冠の下に見張り窓がある姿を描きました。",
+      ja: "原作の描写をもとに、黒い塔がいくつも並ぶとりでを描きました。西門には鉄の橋をかけ、いちばん高い塔には鉄の冠の下に見張り窓を設けました。",
     },
   },
   tags: ["fortress", "tower", "mordor", "fictional"],

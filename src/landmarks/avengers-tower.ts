@@ -597,16 +597,16 @@ export const avengersTower: Landmark = {
   from,
   height,
   heights: { architectural: height },
-  heightSource: { en: "Our estimate", ja: "このパッケージの推定" },
+  heightSource: { en: "Our estimate", ja: "独自の推定値" },
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Our own model, not connected with or approved by the owners of the work",
-      ja: "独自に作ったモデルで、作品の権利者とは関係がなく、承認も受けていません",
+      ja: "独自に作ったモデルです。作品の権利者とは関係がなく、承認も受けていません",
     },
     basedOn: {
       en: "We followed the English Wikipedia description of a 93-story tower with Heimdall’s observatory on top, a 55-story building to the north and a 35-story building to the south.",
-      ja: "英語版ウィキペディアの説明に合わせて、93階建てのビルの屋上にヘイムダルの天文台を置き、北に55階建て、南に35階建てのビルを並べました。",
+      ja: "ウィキペディア英語版の説明に合わせて、93階建てのビルの屋上にヘイムダルの天文台を置き、北に55階建て、南に35階建てのビルを並べました。",
     },
   },
   tags: ["skyscraper", "headquarters", "observatory", "fictional"],

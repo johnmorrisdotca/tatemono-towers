@@ -4,7 +4,7 @@
 
 - Search, filter and sort landmarks in Browse and Line-up, share the choices in a link, or use `filterLandmarks` and `sortLandmarks` in your own page.
 - Every landmark says whether it is real, to come, cancelled or from a story, and the page sorts them by that and by continent.
-- Show a moving picture in the windows with `lightWindows`, or choose Offices, Moving colours or Off at night in the demo. The floodlights of a glass tower go down while a picture plays. / `lightWindows` で窓に動く絵を映せます。デモの夜の画面では「オフィス」「動く色」「消灯」を選べます。絵が動いている間、ガラスのタワーは外からの照明を暗くします。
+- Show a moving picture in the windows with `lightWindows`, or choose Offices, Moving colours or Off at night in the demo. The floodlights of a glass tower go down while a picture plays. / `lightWindows` で窓に動く絵を映せます。デモでは夜になると「オフィス」「色のアニメーション」「消灯」を選べます。絵を映している間は、ガラス張りのタワーを外から照らすライトが暗くなります。
 - The Calgary Tower, with its slender concrete shaft, red pod, white dome and the torch at the top.
 - The Louvre Pyramid in Paris, glass pane by pane on its steel net.
 - Notre-Dame de Paris, with its west front, rose windows, flying buttresses and the spire.

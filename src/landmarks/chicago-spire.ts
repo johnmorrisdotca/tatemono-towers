@@ -275,7 +275,7 @@ export const chicagoSpire: Landmark = {
   status: "cancelled",
   statusNote: {
     en: "Work stopped at the foundations in 2008, and the site is now part of the 400 Lake Shore project.",
-    ja: "2008年に基礎工事で止まり、今は同じ場所で「400レイクショア」の計画が進んでいます。",
+    ja: "2008年に基礎工事の段階で建設が止まり、今は同じ場所で「400レイクショア」の計画が進んでいます。",
   },
   height,
   heights: { architectural: height, roof: height, floor: topFloor },
