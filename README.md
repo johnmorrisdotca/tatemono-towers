@@ -111,6 +111,7 @@ In a page, without a build:
 | `colosseum` | 48 m | Colosseum | コロッセオ |
 | `ten-storey-building` | 30 m | Ten-storey building | 10階建てのビル |
 | `el-castillo` | 30 m | El Castillo | エル・カスティーヨ |
+| `brandenburg-gate` | 26 m | Brandenburg Gate | ブランデンブルク門 |
 | `person` | 1.8 m | Person | 人 |
 
 A height is the official one. Where antennas reach higher, the tip is given too, and the model and drawing stand to the tip.

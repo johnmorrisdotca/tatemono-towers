@@ -23,6 +23,7 @@
 - Hagia Sophia in Istanbul, with its great lead dome, the buttress towers and arched south wall, four minarets and three tombs.
 - El Castillo at Chichén Itzá, with its nine terraces, four stairs, serpent heads and the temple on top.
 - St. Peter's Basilica, with its facade and statues, the great ribbed dome and lantern, the two chapel domes and the square-side steps.
+- The Brandenburg Gate, with its twelve fluted columns, carved frieze, stepped attic, the quadriga of Victory and the two gatehouses.
 - `svgOf` and `svgGroupOf` draw the light model unless `detail: "full"` is asked for, so a copied example gets a small drawing (Burj Khalifa at 1 pixel to a metre: about 155 kB, not 1.7 MB).
 - Smaller SVG drawings, identical on screen: the common stroke width is written once.
 - The clouds mirrored in glass are softer, so a glass wall seen from below reads as one sheet.
