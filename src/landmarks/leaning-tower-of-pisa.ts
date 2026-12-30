@@ -290,5 +290,6 @@ export const leaningTowerOfPisa: Landmark = {
     },
   },
   tags: ["tower", "pisa", "italy"],
+  setting: { surroundings: "grass", light: "flood", lamp: "#fff0d2" },
   build,
 };

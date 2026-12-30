@@ -1164,5 +1164,6 @@ export const petraTreasury: Landmark = {
     },
   },
   tags: ["monument", "temple", "tomb", "jordan"],
+  setting: { surroundings: "rock", light: "flood", lamp: "#ff9a48" },
   build,
 };

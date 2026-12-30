@@ -634,5 +634,6 @@ export const chryslerBuilding: Landmark = {
     },
   },
   tags: ["skyscraper", "stone", "art-deco", "new-york", "usa"],
+  setting: { surroundings: "city", light: "crown", lamp: "#fff0d2", from: 270 },
   build,
 };

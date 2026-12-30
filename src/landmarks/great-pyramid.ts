@@ -357,5 +357,6 @@ export const greatPyramid: Landmark = {
     },
   },
   tags: ["monument", "pyramid", "egypt"],
+  setting: { surroundings: "desert", light: "flood", lamp: "#ffb866" },
   build,
 };

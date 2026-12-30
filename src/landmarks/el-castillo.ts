@@ -564,5 +564,6 @@ export const elCastillo: Landmark = {
     },
   },
   tags: ["monument", "pyramid", "temple", "mexico"],
+  setting: { surroundings: "grass", light: "flood", lamp: "#ffb866" },
   build,
 };

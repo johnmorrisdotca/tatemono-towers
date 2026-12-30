@@ -232,5 +232,6 @@ export const petronasTowers: Landmark = {
     basedOn: { en: "The outline and levels from the photographs, the star plan as it is published, scaled to the published heights", ja: "輪郭と階の高さは写真から取り、星形の平面は公表されている形を使って、公表されている高さに合わせています" },
   },
   tags: ["skyscraper", "steel", "glass", "twin", "asia"],
+  setting: { surroundings: "garden", light: "flood", lamp: "#e8eeff" },
   build,
 };

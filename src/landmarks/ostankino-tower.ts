@@ -341,5 +341,6 @@ export const ostankinoTower: Landmark = {
     },
   },
   tags: ["tower", "concrete", "europe"],
+  setting: { surroundings: "grass", light: "crown", lamp: "#fff0d2" },
   build,
 };
