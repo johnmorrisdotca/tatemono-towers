@@ -438,6 +438,16 @@ export const MATERIALS = {
   jeddahTowerCladding: of("#c4cec9", 0.34, 0.43),
   jeddahTowerPodium: of("#93afad", 0.21, 0.32),
   jeddahTowerReveal: of("#273e43", 0.51, 0.19),
+  baradDurBasalt: of("#484448", 0.98),
+  baradDurAshlar: of("#41434a", 0.91),
+  baradDurIron: of("#30323a", 0.52, 0.54),
+  baradDurScale: of("#25262e", 0.68, 0.38),
+  baradDurEdge: of("#68666a", 0.37, 0.68),
+  baradDurOxide: of("#714737", 0.79, 0.21),
+  baradDurSoot: of("#121118", 0.97),
+  baradDurGlass: of("#34242a", 0.14, 0.23),
+  baradDurEmber: of("#e75b24", 0.21, 0.12),
+  baradDurFire: of("#ffbb57", 0.17, 0.09),
 } as const satisfies Record<string, Material>;
 
 /**
