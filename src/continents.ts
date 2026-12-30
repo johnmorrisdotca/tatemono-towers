@@ -1,4 +1,4 @@
-import type { Landmark } from "../src/index.ts";
+import type { Landmark } from "./types.ts";
 
 export type Continent = "africa" | "asia" | "europe" | "northAmerica" | "southAmerica" | "oceania" | "antarctica";
 

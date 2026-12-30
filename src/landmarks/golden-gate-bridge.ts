@@ -513,7 +513,7 @@ export const goldenGateBridge: Landmark = {
       ja: "主塔、橋桁、ケーブル、コンクリートの塔（パイロン）は写真から取り、公表されているスパンと高さに合わせています。塗装の色はインターナショナルオレンジ（#c0362c）ですが、日中の見え方に合わせて、少し落ち着いた色で描いています",
     },
   },
-  tags: ["bridge", "steel"],
+  tags: ["monument", "bridge", "steel"],
   status: "real",
   setting: { surroundings: "water", light: "lattice", lamp: "#ff8a34" },
   build,

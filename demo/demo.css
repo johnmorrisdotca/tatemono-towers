@@ -3,8 +3,46 @@
 :root[data-theme="dark"] .sky { background: #1c2b3c; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sky { background: #1c2b3c; } }
 
+#filter-bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 14px; }
+.search-row, #active-filters, .filter-row > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.search-row { gap: 8px; }
+#find { flex: 1 1 18rem; }
+#result-count, .choice-count { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 400; }
+#result-count, #none { font-size: .88rem; }
+#filter-bar .fam-button { padding-inline: 10px; max-width: 100%; overflow-wrap: anywhere; line-height: 1.25; }
+#filters[aria-expanded="true"] { background: var(--tray); }
+#kind { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+#filter-bar #kind button { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; padding-block: 6px; text-align: left; font-size: .9rem; }
+#kind .thumb { height: 46px; align-items: center; }
+#kind .choice-count { font-size: .8rem; font-weight: 600; }
+#active-filters button { font-size: .8rem; }
+#filter-panel { display: grid; gap: 9px; padding: 10px; border: 1px solid var(--rule); border-radius: 10px; }
+.filter-row { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: start; gap: 4px 8px; }
+.filter-row .fam-label { display: flex; align-items: center; min-height: var(--control-height); font-size: .78rem; }
+.filter-row label { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: .8rem; }
+.from-to { display: inline-flex; gap: 6px; white-space: nowrap; }
+.filter-row input { width: 4.3rem; padding-inline: 6px; font-size: 1rem; }
+#fit button { min-height: var(--control-height); }
+@media (max-width: 900px) {
+  #kind { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter-row { grid-template-columns: minmax(0, 1fr); }
+  .filter-row .fam-label { min-height: 0; }
+}
+@media (max-width: 640px) {
+  #filter-bar, #fit { --control-height: 44px; }
+  #find { flex-basis: 100%; }
+  #result-count { flex: 1; text-align: center; font-size: .8rem; }
+  #none { order: 1; flex-basis: 100%; }
+  #filter-bar #kind button { grid-template-columns: 32px minmax(0, 1fr); gap: 0 5px; padding-inline: 6px; font-size: .8rem; }
+  #kind .thumb { grid-row: span 2; height: 40px; }
+  #kind .choice-count { align-self: start; }
+  #filter-bar .fam-button { padding-inline: 8px; }
+  #fit button { padding-inline: 7px; font-size: .8rem; }
+}
+
 /* Browse: the chosen thing large, and beside it (under it on a phone) a block of the same height to choose from. */
 .browse { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 12px; margin-bottom: 12px; }
+.browse:has(.chooser[hidden]) { grid-template-columns: minmax(0, 1fr); }
 .browse > .fam-panel { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; }
 .views { position: relative; }
 #shows { position: absolute; top: 8px; left: 8px; z-index: 1; background: var(--surface); }
@@ -49,6 +87,7 @@
 .thumb svg { max-width: 100%; height: auto; max-height: 100%; }
 .card-name { font-size: .8rem; font-weight: 700; line-height: 1.25; word-break: auto-phrase; text-wrap: balance; overflow-wrap: anywhere; }
 .card-height { color: var(--muted); font-size: .8rem; }
+.cards .state { font-size: .72rem; font-weight: 600; }
 
 .chosen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-bottom: 12px; }
 .chosen > .fam-panel { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; }
