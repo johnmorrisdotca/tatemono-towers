@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { continentOf } from "../demo/continents.ts";
 import { boundsOf, flatten, LANDMARKS, landmarkOf, type Mesh, meshOf, PERSON, svgGroupOf, svgOf, triangleCount } from "../src/index.ts";
 import { objectOf } from "../src/three.ts";
 
@@ -52,6 +53,14 @@ describe.each(ALL)("$id", (landmark) => {
     expect(max[1]).toBeCloseTo(landmark.height, 1);
     for (const group of mesh.groups) expect(group.positions.every(Number.isFinite) && group.normals.every(Number.isFinite)).toBe(true);
     expect(backwards(mesh)).toBeLessThan(0.02);
+  });
+
+  it("says whether it is real, to come, cancelled or from a story", () => {
+    const { status, statusNote, from, lost } = landmark;
+    expect(["real", "future", "cancelled", "fictional"]).toContain(status);
+    if (status !== "real" || lost !== undefined) expect([statusNote?.en, statusNote?.ja].every(Boolean)).toBe(true);
+    if (status === "fictional") expect([from?.en, from?.ja].every(Boolean)).toBe(true);
+    if (landmark.year !== 0) expect(continentOf(landmark)).toBeDefined();
   });
 
   it("is far lighter in the light form", () => {

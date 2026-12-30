@@ -363,6 +363,7 @@ export const eiffel: Landmark = {
     basedOn: { en: "The panel diagram and elevation on plate I", ja: "図版Iの立面図と骨組図" },
   },
   tags: ["tower", "lattice", "paris"],
+  status: "real",
   setting: { surroundings: "garden", light: "lattice", lamp: "#ffae3c" },
   build,
 };

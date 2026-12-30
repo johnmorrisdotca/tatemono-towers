@@ -963,6 +963,7 @@ export const stPetersBasilica: Landmark = {
     },
   },
   tags: ["monument", "church", "vatican"],
+  status: "real",
   setting: { surroundings: "plaza", light: "flood", lamp: "#ffe5be" },
   build,
 };

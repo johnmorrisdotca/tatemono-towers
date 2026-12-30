@@ -92,6 +92,14 @@ export interface Landmark {
   at?: { lon: number; lat: number };
   /** Which way the model's front (+z) really looks, in degrees clockwise from north, to stand it on a map the right way round. Given wherever `at` is. */
   turn?: number;
+  /** Whether it stands or stood, is to be built, was cancelled, or is from a story. */
+  status: "real" | "future" | "cancelled" | "fictional";
+  /** One plain sentence on its state, for all that is not plainly real. */
+  statusNote?: Words;
+  /** For a fictional one, the work it is from and its year. */
+  from?: Words;
+  /** For one that stood and is gone, the year it was gone. */
+  lost?: number;
   /** A tall building's other heights in metres, where they differ from the tip: to its architectural top, to its roof, to its highest floor. */
   heights?: { architectural?: number; roof?: number; floor?: number };
   /** What its shape is made from, and on what terms. */

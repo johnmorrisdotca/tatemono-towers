@@ -149,6 +149,7 @@ export const burjKhalifa: Landmark = {
     basedOn: { en: "The steps from the diagram, the facade from photographs", ja: "段の形は比較図、外壁は写真" },
   },
   tags: ["tower", "skyscraper", "dubai"],
+  status: "real",
   setting: { surroundings: "city", light: "crown", lamp: "#f2f6ff", from: 0 },
   build,
 };
