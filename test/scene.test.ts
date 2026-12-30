@@ -98,8 +98,8 @@ describe("the place", () => {
   const state = (object: { children: unknown[] }): string => instances(object).map((mesh) => Array.from(mesh.instanceMatrix.array, (v) => v.toFixed(2)).join()).join("|");
 
   it("is the same city for the same seed, and clears the way to the middle", () => {
-    const place = createPlace({ clear: 40, height: 500, water: true });
-    expect(state(place.object)).toBe(state(createPlace({ clear: 40, height: 500, water: true }).object));
+    const place = createPlace({ clear: 40, height: 500, surroundings: "waterfront" });
+    expect(state(place.object)).toBe(state(createPlace({ clear: 40, height: 500, surroundings: "waterfront" }).object));
     const built = state(place.object);
     place.clearFor({ x: 0, y: 2, z: 600 });
     expect(state(place.object)).not.toBe(built);
@@ -109,6 +109,18 @@ describe("the place", () => {
     for (const child of place.object.children) if (child instanceof Mesh) expect(compiled(child.material as MeshStandardMaterial).length).toBeGreaterThan(0);
     place.dispose();
     expect(place.object.children).toHaveLength(0);
+  });
+
+  it("builds every kind of surroundings the same way twice, and takes it down", () => {
+    for (const { surroundings } of LANDMARKS.map((one) => one.setting!)) {
+      const place = createPlace({ clear: 30, height: 60, surroundings });
+      expect(place.object.children.length, surroundings).toBeGreaterThan(0);
+      expect(state(place.object), surroundings).toBe(state(createPlace({ clear: 30, height: 60, surroundings }).object));
+      place.clearFor({ x: 0, y: 2, z: 300 });
+      for (const child of place.object.children) if (child instanceof Mesh) compiled(child.material as MeshStandardMaterial);
+      place.dispose();
+      expect(place.object.children).toHaveLength(0);
+    }
   });
 
   it("stands a low thing inland too", () => {
@@ -146,7 +158,7 @@ describe("the light in the address", () => {
   it("is read back as it was written, and what is not named is left unset", () => {
     const query = new URLSearchParams("view=right&hour=40&brightness=9&sky=snow&lights=maybe&time=noon");
     expect(readMood(query.toString())).toEqual({});
-    const mood = { time: "dusk", hour: 18.25, lamps: false, brightness: 1.2, weather: "low", alone: true } as const;
+    const mood = { time: "dusk", hour: 18.25, lamps: false, brightness: 1.2, weather: "low", surroundings: false } as const;
     writeMood(query, mood);
     expect(readMood(query.toString())).toEqual(mood);
     writeMood(query, { brightness: 1 });
