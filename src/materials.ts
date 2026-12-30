@@ -97,6 +97,7 @@ export const MATERIALS = {
   obeliskBand: of("#dbc8a5", 0.7),
   obeliskLower: of("#e9e0cd", 0.7),
   lamp: of("#c8392e", 0.5),
+  glassSage: of("#858e88", 0.34, 0.6),
   pyramidShadow: of("#64533c", 1),
   pyramidDust: of("#e0bd87", 1),
   pyramidJoint: of("#ae8d59", 1),

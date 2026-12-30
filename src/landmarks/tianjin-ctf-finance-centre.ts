@@ -1,25 +1,40 @@
-// Tianjin CTF Finance Centre: a full foot, a long narrow waist and a rounded, open crown. Two silver lines on each face draw together
-// above the entrances, spread apart and cross high in the screen. The outline, columns, dark plant floors and arches are traced from
-// photographs, scaled to the published height and the mapped footprint.
+// Tianjin CTF Finance Centre. The ribs follow the folds of the curtain wall all the way into the open petals.
 import { Builder, type Mesh } from "../mesh.ts";
-import { striped, type Far } from "../parts/facade.ts";
+import { striped } from "../parts/facade.ts";
 import type { Point } from "../parts/plan.ts";
 import type { Detail, Landmark } from "../types.ts";
-import { add, hash, scale, sub, type Vec3 } from "../vec.ts";
+import { add, cross, hash, scale, sub, unit, type Vec3 } from "../vec.ts";
 
-const [HIGHEST, SCREEN, ROOF, CROSSING, TOP] = [439.4, 470, 480, 505, 530.4];
-const WIDTH: readonly Point[] = [
-  [0, 70], [29, 69.5], [59, 69], [88, 67], [117, 65], [146, 62.5], [176, 59], [205, 53.5],
-  [234, 48], [264, 45], [322, 43], [381, 42], [431, 40], [469, 33.5], [498, 27], [523, 20.5], [TOP, 18],
-];
-const COLUMN: readonly Point[] = [
-  [0, 0.7], [15, 0.66], [59, 0.48], [90, 0.32], [117, 0.2], [150, 0.18], [200, 0.38],
-  [240, 0.5], [300, 0.6], [380, 0.55], [430, 0.4], [470, 0.25], [CROSSING, 0], [TOP, -0.55],
-];
+const HIGHEST = 439.4;
+const TOP = 530.4;
+const ROOF = 468;
+const OPEN = 454.5;
+const SCREEN = 486;
+const BAYS = 32;
 const PLANT = [30, 92, 163, 243, 311, 381, 441];
+const HALF: readonly Point[] = [
+  [0, 36.6], [40, 36.2], [90, 35.7], [130, 34.9], [150, 33.6], [175, 31.2], [200, 29],
+  [225, 27.1], [250, 26.5], [275, 26.3], [300, 26.2], [325, 25.9], [350, 25.3], [375, 24.3],
+  [400, 23.2], [420, 22.2], [440, 21], [460, 19.1], [475, 17.9], [490, 16.3], [505, 14.9],
+  [515, 14.4], [522, 12.6], [527, 10.8], [TOP, 9],
+];
+const VALLEY: readonly Point[] = [[0, 1], [130, 2], [250, 1.4], [400, 1.2], [505, 0.5]];
+const MIDDLE: readonly Point[] = [[0, 0.8], [130, 2.2], [250, 1.2], [400, 1.4], [505, 0.5]];
+const CORNER: readonly Point[] = [[0, 0], [130, 0.8], [250, 0.6], [400, 0.5], [505, 0.3]];
+
+// Two rounded petals a face, parted by a notch where the ribs cross.
+const rim = (u: number): number => TOP - (Math.abs(u) < 0.5 ? 7 : 3) * (1 - 2 * Math.abs(u)) ** 2;
+const CROSSING = rim(0) - 0.4;
+const END = rim(0.3) - 0.25;
+const COLUMN: readonly Point[] = [
+  [0, 0.85], [40, 0.72], [90, 0.62], [130, 0.6], [175, 0.54], [200, 0.45], [225, 0.37],
+  [250, 0.3], [300, 0.28], [345, 0.33], [400, 0.47], [440, 0.65], [475, 0.95],
+  [490, 0.82], [505, 0.55], [517, 0.18], [CROSSING, 0], [525.6, -0.12], [END, -0.3],
+];
 
 /** Cubic through the readings, with a level tangent wherever the curve turns back. */
 function curve(points: readonly Point[], y: number): number {
+  if (y >= points[points.length - 1]![0]) return points[points.length - 1]![1];
   const slope = (i: number): number => {
     const [a, b] = [points[i]!, points[i + 1]!];
     return (b[1] - a[1]) / (b[0] - a[0]);
@@ -37,205 +52,239 @@ function curve(points: readonly Point[], y: number): number {
   return a + (b - a) * t * t * (3 - 2 * t) + (hi - lo) * t * (1 - t) * ((1 - t) * tangent(i) - t * tangent(i + 1));
 }
 
-// Two tangent arcs from the middle to the diagonal, in units of half the width.
-const TURN = 0.06;
-const CORNER = 0.4;
-const CENTRE = (1 - CORNER) / (1 + Math.tan(TURN / 2));
-const BELLY = CORNER + CENTRE / Math.sin(TURN);
-const LENGTH = BELLY * TURN + CORNER * (Math.PI / 4 - TURN);
-
 function rotate(face: number, x: number, y: number, z: number): Vec3 {
   for (let i = 0; i < face; i++) [x, z] = [z, -x];
   return [x, y, z];
 }
 
-/** u runs from -1 to 1 between the two corners, with zero at the centre of the entrance. */
-function pos(face: number, u: number, y: number, off = 0): Vec3 {
-  const half = curve(WIDTH, y) / 2;
-  const d = Math.abs(u) * LENGTH;
-  const round = d > BELLY * TURN;
-  const angle = round ? TURN + (d - BELLY * TURN) / CORNER : d / BELLY;
-  const r = half * (round ? CORNER : BELLY) + off;
-  const x = (round ? CENTRE * half : 0) + r * Math.sin(angle);
-  const z = (round ? CENTRE : 1 - BELLY) * half + r * Math.cos(angle);
-  return rotate(face, Math.sign(u) * x, y, z);
-}
+const mix = (a: Vec3, b: Vec3, t: number): Vec3 => add(a, scale(sub(b, a), t));
+const up: Vec3 = [0, 1, 0];
 
-function normal(face: number, u: number): Vec3 {
-  return sub(pos(face, u, 0, 1), pos(face, u, 0));
-}
-
-/** Four lobby tiers and 93 further floors, with the plant bands fitted between their own floor lines. */
-function levels(): number[] {
-  const ys = [0, 7.2, 11.5, 15.75, 20];
-  const rise = (to: number, count: number): void => {
-    const from = ys[ys.length - 1]!;
-    for (let i = 1; i <= count; i++) ys.push(from + ((to - from) * i) / count);
+// Half a face is a straight radius followed by one eighth of a circle of the same radius.
+function section(y: number): (face: number, u: number, off?: number) => Vec3 {
+  const r = curve(HALF, y) / 2;
+  const uc = Math.abs(curve(COLUMN, y));
+  const depth = curve(VALLEY, y);
+  const middle = curve(MIDDLE, y);
+  const corner = curve(CORNER, y);
+  return (face: number, u: number, off = 0): Vec3 => {
+    const t = Math.abs(u);
+    const length = t * (1 + Math.PI / 4);
+    const angle = Math.max(0, length - 1);
+    const span = t < uc ? uc : 1 - uc;
+    const lobe = (t < uc ? middle : corner) * Math.sin((t - uc) * Math.PI / (2 * span)) ** 2;
+    const distance = (t - uc) / 0.1;
+    const hollow = depth * Math.exp(-distance * distance);
+    const radius = r + lobe * Math.min(1, span / 0.15) - hollow + off;
+    const x = r * Math.min(length, 1) + radius * Math.sin(angle);
+    return rotate(face, Math.sign(u) * x, y, r + radius * Math.cos(angle));
   };
-  const runs = [2, 13, 15, 17, 14, 14];
-  runs.forEach((count, i) => {
-    rise(PLANT[i]! - 2.5, count);
-    ys.push(PLANT[i]! + 2.5);
-  });
-  rise(HIGHEST, 12);
-  ys.push(443.5);
-  rise(SCREEN, 6);
-  return ys;
 }
 
-function plantWidth(y: number): number {
-  return Math.max(0.22, curve(COLUMN, y) - 0.025);
+function ring(y: number): Vec3[] {
+  const at = section(y);
+  return Array.from({ length: 4 * BAYS }, (_, i) => at(Math.floor(i / BAYS), 2 * (i % BAYS) / BAYS - 1));
 }
 
-function skin(out: Builder, face: number, ys: readonly number[]): void {
-  const bays = 30;
-  for (let f = 0; f + 1 < ys.length; f++) {
-    const [low, high] = [ys[f]!, ys[f + 1]!];
-    const head = high - (low < 20 ? 0.24 : 0.16);
-    const mid = (low + high) / 2;
-    const plant = PLANT.some((y) => Math.abs(mid - y) < 1);
-    const lobby = low < 20;
-    for (let i = 0; i < bays; i++) {
-      const [u, v] = [(2 * i) / bays - 1, (2 * (i + 1)) / bays - 1];
-      const a = pos(face, u, low), b = pos(face, v, low);
-      const c = pos(face, v, head), d = pos(face, u, head);
-      const left = pos(face, u, high), right = pos(face, v, high);
-      const centre = (u + v) / 2;
-      const vent = plant && Math.abs(centre) < plantWidth(mid);
-      if (vent) {
-        out.quad("louvre", a, b, c, d);
-        for (let j = 1; j <= 6; j++) {
-          const y = low + ((head - low) * j) / 7;
-          out.quad("steelShade", pos(face, u, y, 0.12), pos(face, v, y, 0.12), pos(face, v, y + 0.22, -0.02), pos(face, u, y + 0.22, -0.02));
-        }
-      } else {
-        // Centre the slight excess width at the head of each pane behind the two mullions.
-        const rise = scale(add(sub(d, a), sub(c, b)), 0.5);
-        const glass = lobby ? "glassSlate" : "glassPale";
-        const shade = (lobby ? 0.68 : 0.91) + 0.09 * hash(face + 17, i, f);
-        out.pane(glass, a, sub(b, a), rise, shade);
-      }
-      out.quad("aluminium", d, c, right, left, 0.9);
-      const foot = Math.max(low, 0.01);
-      if (lobby || vent || (f + i) % 2 === 0) {
-        out.rib(lobby || vent ? "stainless" : "aluminium", pos(face, u, foot), left, lobby ? 0.15 : 0.105, lobby ? 0.27 : 0.17, normal(face, u));
-      } else {
-        const w = 0.08 / (LENGTH * curve(WIDTH, mid));
-        out.quad("cladding", pos(face, u - w, low, -0.01), pos(face, u + w, low, 0.06), pos(face, u + w, high, 0.06), pos(face, u - w, high, -0.01));
-      }
-      if (lobby) out.rib("aluminium", pos(face, centre, foot), pos(face, centre, high), 0.085, 0.15, normal(face, centre));
+function floors(out: Builder): void {
+  let base = ring(0);
+  for (let f = 0; f < OPEN / 4.5; f++) {
+    const low = f * 4.5, high = low + 4.5;
+    const lobby = low < 18;
+    const plant = PLANT.some((y) => y >= low && y < high);
+    const head = ring(high - 0.6), top = ring(high);
+    const limit = curve(COLUMN, low + 2.25);
+    if (!plant) {
+      out.skin("glassSage", [base, head], {
+        shade: (_, i) => (lobby ? 0.74 : 0.97) + 0.03 * hash(17, i, f),
+      });
     }
+    out.skin("cladding", [head, top], { shade: () => 0.9 });
+    for (let i = 0; i < base.length; i++) {
+      const j = (i + 1) % base.length;
+      const vent = plant && Math.abs((2 * (i % BAYS) + 1) / BAYS - 1) < limit;
+      const a = base[i]!, b = base[j]!, c = head[j]!, d = head[i]!;
+      if (plant) out.quad(vent ? "cladding" : "glassSage", a, b, c, d, vent ? 0.82 : 0.98);
+
+      const tangent = unit(sub(b, a));
+      const normal = cross(tangent, up);
+      const close = lobby || vent;
+      const t = close || f % 2 === 0 ? 0 : 0.5;
+      const foot = mix(a, b, t), end = mix(d, c, t);
+      if (close || (i + Math.floor(f / 2)) % 2 === 0) {
+        const start = mix(foot, end, low === 0 ? 0.01 : 0);
+        out.rib("cladding", start, end, close ? 0.12 : 0.1, close ? 0.21 : 0.14, normal);
+      } else {
+        out.pane("cladding", foot, add(scale(tangent, 0.09), scale(normal, 0.065)), sub(end, foot));
+      }
+      if (close) {
+        const centre = mix(a, b, 0.5), upper = mix(d, c, 0.5);
+        out.rib("cladding", mix(centre, upper, low === 0 ? 0.01 : 0), upper, 0.095, 0.15, normal);
+      }
+    }
+    base = top;
   }
 }
+
+const LIGHT_BAYS = 12;
+const LIGHT_LEVELS = [
+  0, 18, 40, 90, 130, 150, 175, 200, 225, 250, 275, 300, 325, 345, 350, 375, 400, 420, 440, OPEN,
+];
 
 function far(out: Builder, face: number): void {
-  const ys = [0, 20, 59, 117, 176, 205, 234, 264, 322, 431, SCREEN, ...PLANT.flatMap((y) => [y - 2.5, y + 2.5])].sort((a, b) => a - b);
-  for (let i = 0; i < 6; i++) {
-    const [u, v] = [i / 3 - 1, (i + 1) / 3 - 1];
-    for (let j = 0; j + 1 < ys.length; j++) {
-      const [low, high] = [ys[j]!, ys[j + 1]!];
-      const mid = (low + high) / 2;
-      const band = PLANT.includes(mid);
-      const dark = low === 0 || (band && Math.abs((u + v) / 2) < plantWidth(mid));
-      const colours: Far = dark ? { glass: "farSlate", line: "farSlateLine" } : { glass: "farSage", line: "farSageLine" };
-      const wall = [pos(face, u, low), pos(face, v, low), pos(face, v, high), pos(face, u, high)] as const;
-      striped(out, wall, { ...colours, share: 0.16 }, Math.round((high - low) / 27), 0, dark ? 0.78 : 0.96);
+  for (let j = 1; j < LIGHT_LEVELS.length; j++) {
+    const low = LIGHT_LEVELS[j - 1]!, high = LIGHT_LEVELS[j]!;
+    const bottom = section(low), top = section(high);
+    for (let i = 0; i < LIGHT_BAYS; i++) {
+      const u = 2 * i / LIGHT_BAYS - 1, v = 2 * (i + 1) / LIGHT_BAYS - 1;
+      const wall = [bottom(face, u), bottom(face, v), top(face, v), top(face, u)] as const;
+      striped(out, wall, { glass: "farSage", line: "farSageLine", share: 0.13 }, 1, 0, low === 0 ? 0.76 : 1);
     }
   }
 }
 
-const crest = (u: number): number => TOP - 8.4 * Math.sin((Math.PI * u) / 2) ** 2;
+function crown(out: Builder, face: number, full: boolean): void {
+  const bays = full ? BAYS : LIGHT_BAYS;
+  const metal = full ? "aluminium" : "farSageLine";
+  const roof = section(ROOF);
+  const tiers = full ? [OPEN, 459, 463.5, ROOF, 472.5, 477, 481.5, SCREEN] : [OPEN, 460, ROOF, 475, SCREEN];
+  const rings = full ? [490.5, 495, 499.5, 504, 508.5, 513, 517.5, 522, 526.5] : [490, 505, 515];
+  const stops = full ? [...tiers, ...rings, TOP] : [SCREEN, ...rings, 522, 527, TOP];
+  for (let i = 0; i < bays; i++) {
+    const u = 2 * i / bays - 1, v = 2 * (i + 1) / bays - 1;
+    out.tri(full ? "roof" : "farSage", [0, ROOF, 0], roof(face, u), roof(face, v));
 
-function columns(out: Builder, face: number, full: boolean): void {
-  for (const sign of [-1, 1]) {
-    const at = (h: number): Vec3 => {
-      const u = sign * curve(COLUMN, h);
-      // Above the crossing the last run ends against the arch at the local height of the rim.
-      const y = h <= CROSSING ? h : CROSSING + ((h - CROSSING) * (crest(0.55) - 0.35 - CROSSING)) / (TOP - CROSSING);
-      return pos(face, u, Math.max(0.12, y), full && h >= SCREEN ? 0.22 : -0.09);
-    };
-    for (let i = 0; i + 1 < COLUMN.length; i++) {
-      const [lo, hi] = [COLUMN[i]![0], COLUMN[i + 1]![0]];
-      const steps = Math.ceil((hi - lo) / (full ? 10 : 37));
-      for (let j = 0; j < steps; j++) {
-        const a = lo + ((hi - lo) * j) / steps, b = lo + ((hi - lo) * (j + 1)) / steps;
-        const facing = normal(face, sign * curve(COLUMN, (a + b) / 2));
-        if (a >= SCREEN && full) out.stick("stainless", at(a), at(b), 0.68, sign > 0 ? 0.8 : 0.68, facing);
-        else out.rib("white", at(a), at(b), full ? 0.82 - 0.00035 * a : 1.05, 0.66, facing);
+    // Each pair of half-bays opens from the middle, leaving the glass against the posts.
+    for (let k = 1; k < tiers.length; k++) {
+      const low = tiers[k - 1]!, high = tiers[k]!;
+      const gap = 0.55 * ((low + high) / 2 - OPEN) / (SCREEN - OPEN);
+      const foot = section(low), head = section(high - (0.82 - 0.62 * gap)), top = section(high);
+      const a = foot(face, u), b = foot(face, v), c = head(face, v), d = head(face, u);
+      const left = i % 2 === 0 ? 0 : gap, right = i % 2 === 0 ? 1 - gap : 1;
+      out.quad(full ? "glassSage" : "farSage", mix(a, b, left), mix(a, b, right), mix(d, c, right), mix(d, c, left));
+      out.quad(metal, d, c, top(face, v), top(face, u));
+      if (full) out.quad("stainless", head(face, v, -0.08), head(face, u, -0.08), top(face, u, -0.08), top(face, v, -0.08));
+    }
+
+    const tip = rim(u) - 0.26;
+    // Narrow lights between the posts carry the skin on up to the rim.
+    for (let y = SCREEN; full && y < tip - 0.5; y += 4.5) {
+      const high = Math.min(y + 3.7, Math.min(tip, rim(v) - 0.26));
+      if (high <= y) break;
+      const foot = section(y), head = section(high);
+      const a = foot(face, u), b = foot(face, v), c = head(face, v), d = head(face, u);
+      out.quad("glassSage", mix(a, b, 0.3), mix(a, b, 0.7), mix(d, c, 0.7), mix(d, c, 0.3));
+      out.quad("glassSage", mix(a, b, 0.7), mix(a, b, 0.3), mix(d, c, 0.3), mix(d, c, 0.7));
+    }
+    if (!full || i % 2 === 0) {
+      for (let k = 1; k < stops.length; k++) {
+        const low = stops[k - 1]!;
+        if (low >= tip) break;
+        const foot = section(low), head = section(Math.min(tip, stops[k]!));
+        if (full) {
+          const facing = sub(foot(face, u, 1), foot(face, u));
+          out.stick("aluminium", foot(face, u), head(face, u), 0.19, 0.24, facing);
+        } else {
+          const w = 0.034;
+          const left = Math.max(-1, u - w), right = Math.min(1, u + w);
+          out.quad(metal, foot(face, left), foot(face, right), head(face, right), head(face, left));
+        }
       }
     }
+    for (const y of rings) {
+      const half = full ? 0.105 : 0.32;
+      const cut = y < rim(0) ? 0 : (1 - Math.sqrt((TOP - y) / 7)) / 2;
+      const left = u < 0 ? u : Math.max(u, cut), right = v > 0 ? v : Math.min(v, -cut);
+      if (right <= left) continue;
+      const foot = section(y - half), head = section(y + half);
+      out.quad(metal, foot(face, left), foot(face, right), head(face, right), head(face, left));
+      if (full) out.quad("stainless", foot(face, right, -0.08), foot(face, left, -0.08), head(face, left, -0.08), head(face, right, -0.08));
+    }
+
+    const edge = (t: number, down: number, off: number): Vec3 => section(rim(t) - down)(face, t, off);
+    const a = edge(u, 0, 0.17), b = edge(v, 0, 0.17), c = edge(v, 0, -0.17), d = edge(u, 0, -0.17);
+    const e = edge(u, 0.5, 0.17), f = edge(v, 0.5, 0.17), g = edge(v, 0.5, -0.17), h = edge(u, 0.5, -0.17);
+    out.quad(full ? "stainless" : metal, e, f, b, a);
+    out.quad(metal, a, b, c, d);
+    out.quad(metal, g, h, d, c);
+    out.quad(metal, h, g, f, e);
   }
 }
 
-/** A recessed drum closes the roof behind the first two tiers of the open screen. */
-function crown(out: Builder, face: number, full: boolean): void {
-  const bays = full ? 16 : 6;
-  const rings = full ? [475, 480, 485, 490, 495, 500, 505, 510, 515, 520] : [486, 505];
-  for (let i = 0; i < bays; i++) {
-    const [u, v] = [(2 * i) / bays - 1, (2 * (i + 1)) / bays - 1];
-    const p = (y: number, off = 0): Vec3 => pos(face, u, y, off);
-    const q = (y: number, off = 0): Vec3 => pos(face, v, y, off);
-    const inset = -2.2;
-    out.quad("roof", p(SCREEN), q(SCREEN), q(SCREEN, inset), p(SCREEN, inset));
-    out.quad("louvre", p(SCREEN, inset), q(SCREEN, inset), q(ROOF, inset), p(ROOF, inset));
-    out.tri("roof", [0, ROOF, 0], p(ROOF, inset), q(ROOF, inset));
-
-    const [a, b] = [crest(u), crest(v)];
-    const stops = full ? [SCREEN, ROOF, 498, 513, a - 0.48] : [SCREEN, 498, a - 0.48];
-    for (let j = 1; j < stops.length; j++) {
-      const low = p(stops[j - 1]!), high = p(stops[j]!);
-      if (full) out.stick(i % 2 === 0 ? "aluminium" : "cladding", low, high, 0.22, 0.38, normal(face, u));
-      else out.rib("cladding", low, high, 0.52, 0.32, normal(face, u));
+function columns(out: Builder, face: number, full: boolean): void {
+  const heights: number[] = [];
+  if (full) {
+    for (let i = 1; i < COLUMN.length; i++) {
+      const low = COLUMN[i - 1]![0], high = COLUMN[i]![0];
+      const steps = Math.ceil((high - low) / (low >= 520 ? 0.22 : low >= 440 ? 2.5 : 4.5));
+      for (let j = 0; j < steps; j++) heights.push(low + (high - low) * j / steps);
     }
-    for (const y of rings) {
-      if (full) out.stick("cladding", p(y), q(y), 0.32, 0.21);
-      else out.quad("farSilverLine", p(y), q(y), q(y + 0.75), p(y + 0.75));
+    heights.push(END);
+  } else {
+    heights.push(...LIGHT_LEVELS, 460, ROOF, 475, 483, 490, 498, 505, 512, 517, 520, CROSSING, 525.6, 527, END);
+  }
+  const bays = full ? BAYS : LIGHT_BAYS;
+  for (const sign of [-1, 1]) {
+    let previous: Vec3 | undefined;
+    for (const height of heights) {
+      const y = Math.max(0.12, height);
+      const u = sign * curve(COLUMN, y);
+      const at = section(y);
+      const facing = sub(at(face, u, 1), at(face, u));
+      // Seat the edge on the chord of the actual bay, even on the coarser distant skin.
+      const index = (u + 1) * bays / 2;
+      const left = Math.floor(index) * 2 / bays - 1;
+      const point = mix(at(face, left), at(face, left + 2 / bays), index - Math.floor(index));
+      const p = add(point, scale(facing, full ? -0.035 : -0.06));
+      if (previous) out.rib(full ? "stainless" : "farSageLine", previous, p, full ? 0.7 : 0.9, full ? 0.55 : 0.6, facing);
+      previous = p;
+      if (height === 475) {
+        out.rib(full ? "stainless" : "farSageLine", p, at(face, sign), full ? 0.7 : 0.9, 0.5, facing);
+      }
     }
-    if (full) out.stick("aluminium", p(a - 3), q(b - 3), 0.36, 0.25);
-    out.quad("stainless", p(a - 0.85, 0.36), q(b - 0.85, 0.36), q(b, 0.36), p(a, 0.36));
-    out.quad("aluminium", p(a, 0.36), q(b, 0.36), q(b, -0.48), p(a, -0.48));
-    out.quad("cladding", q(b - 0.85, -0.48), p(a - 0.85, -0.48), p(a, -0.48), q(b, -0.48));
-    out.quad("steelShade", p(a - 0.85, -0.48), q(b - 0.85, -0.48), q(b - 0.85, 0.36), p(a - 0.85, 0.36));
   }
 }
 
 function entrance(out: Builder, face: number, full: boolean): void {
-  const parts = full ? 18 : 6;
-  const edge = (t: number, y: number): Vec3 => pos(face, 0.57 * t, y, 1.2 + 6.2 * (1 - t * t));
+  if (face !== 0) return;
+  const parts = full ? 20 : 8;
+  const point = (t: number, front: boolean, down = 0): Vec3 => {
+    const arch = 1 - t * t;
+    const y = 13 + 1.6 * arch - down;
+    return section(y)(face, 0.64 * t, front ? 3 + 6 * arch : -0.12);
+  };
   for (let i = 0; i < parts; i++) {
-    const [s, t] = [(2 * i) / parts - 1, (2 * (i + 1)) / parts - 1];
-    const a = edge(s, 7.2), b = edge(t, 7.2);
+    const s = 2 * i / parts - 1, t = 2 * (i + 1) / parts - 1;
+    const a = point(s, true), b = point(t, true);
+    const c = point(t, false), d = point(s, false);
+    const e = point(s, true, 0.35), f = point(t, true, 0.35);
+    out.quad(full ? "stainless" : "farSage", a, b, c, d, full ? 0.92 : 1);
+    out.quad(full ? "stainless" : "farSageLine", e, f, b, a);
     if (full) {
-      const back = rotate(face, 0, 0, -(1.6 + 6.2 * (1 - Math.min(s * s, t * t))));
-      out.pane("glassPearl", a, sub(b, a), back);
-      out.pane("glassPearl", add(a, [0, -0.08, 0]), back, sub(b, a), 0.74);
-      out.stick("stainless", a, b, 0.25, 0.34);
-      out.stick("steel", pos(face, 0.57 * s, 7.05, -0.1), edge(s, 7.05), 0.14, 0.3);
-      if (i % 2 === 1) out.stick("steel", pos(face, 0.57 * s, 5.8), edge(s, 7.05), 0.12);
-    } else {
-      out.quad("farPearl", a, b, pos(face, 0.57 * t, 7.2, -0.2), pos(face, 0.57 * s, 7.2, -0.2));
-      out.quad("aluminium", edge(s, 6.6), edge(t, 6.6), b, a);
+      out.quad("glassSage", e, point(s, false, 0.35), point(t, false, 0.35), f, 0.88);
+      if (i > 0) out.stick("aluminium", point(s, false, 0.16), point(s, true, 0.16), 0.075, 0.32);
+      if (i % 4 === 2) out.stick("steel", section(9.5)(face, 0.64 * s, -0.1), e, 0.3);
     }
   }
   if (!full) return;
-  for (let i = -4; i <= 4; i++) {
-    const u = i / 20;
-    const a = pos(face, u, 0), b = pos(face, u, 3.6);
-    out.rib("stainless", pos(face, u, 0.01), b, 0.14, 0.45, normal(face, u));
-    if (i === 4) break;
-    const next = pos(face, u + 0.05, 0);
-    out.pane("glassTeal", add(a, rotate(face, 0, 0, 0.31)), sub(next, a), sub(b, a), 0.82);
-    out.stick("aluminium", pos(face, u, 3.6, 0.22), pos(face, u + 0.05, 3.6, 0.22), 0.5, 0.18);
+  const sill = section(0), jamb = section(0.04), lintel = section(9);
+  for (let i = -6; i <= 6; i++) {
+    const u = i / 16;
+    const top = lintel(face, u, 0.23);
+    out.rib("steel", jamb(face, u), top, 0.5, 0.45, rotate(face, 0, 0, 1));
+    if (i === 6) break;
+    const v = (i + 1) / 16;
+    out.quad("glassSage", sill(face, u, 0.23), sill(face, v, 0.23), lintel(face, v, 0.23), top, 0.45);
+    out.stick("aluminium", top, lintel(face, v, 0.23), 0.52, 0.16);
   }
 }
 
 function build(detail: Detail): Mesh {
   const out = new Builder();
   const full = detail === "full";
-  const ys = levels();
+  if (full) floors(out);
   for (let face = 0; face < 4; face++) {
-    if (full) skin(out, face, ys);
-    else far(out, face);
+    if (!full) far(out, face);
     columns(out, face, full);
     crown(out, face, full);
     entrance(out, face, full);
