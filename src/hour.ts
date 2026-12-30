@@ -1,0 +1,13 @@
+// What the sky tells everything else about the hour. The sky sets these and every shader that cares reads them, so one change of hour reaches all of them.
+import { Color, Vector3 } from "three";
+
+export const HOUR = {
+  /** Toward the sun (at night, the moon), in the world, of length 1. */
+  sun: { value: new Vector3(-0.45, 0.66, 0.6).normalize() },
+  /** Its light, linear. */
+  light: { value: new Color(1, 0.9, 0.76) },
+  /** How dark it is: 0 by day, about 0.6 at dusk, 1 at night. */
+  night: { value: 0 },
+  /** Whether the lamps are on: 0 off, 1 on. Lit rooms, crowns and warning lamps go by this, and may be on by day. */
+  lamps: { value: 0 },
+};
