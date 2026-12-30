@@ -243,6 +243,8 @@ export const empireStateBuilding: Landmark = {
   height: 443.2,
   heights: { architectural: 381, floor: 373.1 },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 381 m architectural, 443.2 m to the tip, highest floor 373.1 m", ja: "高層ビル・都市居住協議会（CTBUH）：建築上の高さ381m、先端まで443.2m、最上階373.1m" },
+  at: { lon: -73.9860, lat: 40.7485 },
+  turn: 209,
   shape: {
     licence: { en: "Made for this package (MIT), traced from the architects' drawing and photographs", ja: "設計図と写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: { en: "Isometric drawing by Shreve, Lamb & Harmon; photographs by Jiuguang Wang and Sam Valadi (all public domain), Wikimedia Commons", ja: "設計事務所Shreve, Lamb & Harmonの立体図、Jiuguang WangとSam Valadiの写真（すべてパブリックドメイン、ウィキメディア・コモンズ）" },

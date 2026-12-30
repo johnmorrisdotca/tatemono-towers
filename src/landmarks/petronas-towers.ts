@@ -221,6 +221,8 @@ export const petronasTowers: Landmark = {
   height: 451.9,
   heights: { architectural: 451.9, floor: 375 },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 451.9 m to the tip, highest floor 375 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで451.9m、最上階375m" },
+  at: { lon: 101.7118, lat: 3.1579 },
+  turn: 319,
   shape: {
     licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: {

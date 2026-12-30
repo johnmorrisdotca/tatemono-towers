@@ -437,6 +437,8 @@ export const tokyoTower: Landmark = {
   year: 1958,
   height: HEIGHT,
   heightSource: { en: "Tokyo Tower's operator: 333 m", ja: "東京タワーの公式サイト：333m" },
+  at: { lon: 139.7455, lat: 35.6586 },
+  turn: 304,
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {

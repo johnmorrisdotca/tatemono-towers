@@ -244,6 +244,20 @@ console.log(`${name.en}: ${shape.credit.en}. ${shape.licence.en}.`);
 console.log(`${name.ja}：${shape.credit.ja}。`);
 ```
 
+### Where it stands / 建っている場所
+
+Every real building carries `at`, the middle of its foot in degrees of WGS 84, and `turn`, the compass bearing its front (+z) really looks, in degrees clockwise from north. To stand a model on a map, put it at `at` and turn its +z towards `turn`. The ten-storey building and the person have neither.
+
+実在する建物には、足元の中心の経度と緯度（WGS 84、度）を表す `at` と、模型の正面（+z）が実際に向いている方角を北から時計回りの度で表す `turn` があります。地図に置くときは、`at` の位置に置いて、+z を `turn` の方角に向けます。10階建てのビルと人物にはありません。
+
+```js
+import { landmarkOf } from "@johnmorrisdotca/tatemono-towers";
+
+const { at, turn } = landmarkOf("washington-monument");
+console.log(at.lon, at.lat); // -77.0353 38.8894
+console.log(turn); // 90: its front, +z, looks due east
+```
+
 ### The size of a mesh / メッシュの大きさ
 
 ```js

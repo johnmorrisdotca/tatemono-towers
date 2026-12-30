@@ -205,6 +205,8 @@ export const tokyoSkytree: Landmark = {
   height: 634,
   heights: { architectural: 634, roof: 495 },
   heightSource: { en: "Tokyo Skytree's official site: 634 m in all; Wikipedia: the roof at 495.2 m", ja: "東京スカイツリー公式サイト：全高634m。屋根495.2mはウィキペディア英語版の記事「Tokyo Skytree」" },
+  at: { lon: 139.8107, lat: 35.7101 },
+  turn: 355,
   shape: {
     licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: { en: "Photographs by Kakidai and Alexey laa (CC BY-SA 3.0), Wikimedia Commons", ja: "写真（ウィキメディア・コモンズ）：Kakidai、Alexey laa（CC BY-SA 3.0）" },
