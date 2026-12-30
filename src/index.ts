@@ -57,7 +57,7 @@ export type { Detail, Landmark, Words } from "./types.ts";
 export { type Angle, drawMesh, type Drawing, type Placing, type ViewName, VIEWS };
 
 /**
- * Every landmark, shortest first.
+ * Every landmark, shortest first by the height it is known by: to its architectural top, where it has one.
  *
  * @example
  * ```ts
@@ -66,7 +66,7 @@ export { type Angle, drawMesh, type Drawing, type Placing, type ViewName, VIEWS 
  * for (const one of LANDMARKS) console.log(one.id, one.height);
  * ```
  */
-export const LANDMARKS: readonly Landmark[] = [tenStorey, wuhanGreenlandCenter, centralParkTower, spaceNeedle, internationalCommerceCentre, tianjinCtfFinanceCentre, washingtonMonument, leaningTowerOfPisa, greatPyramid, liberty, elizabethTower, eiffel, tokyoTower, burjKhalifa, cnTower, tokyoSkytree, willisTower, oneWorldTradeCenter, empireStateBuilding, taipei101, petronasTowers, orientalPearlTower, shanghaiWorldFinancialCenter, makkahClockRoyalTower, cantonTower, shanghaiTower, merdeka118, lotteWorldTower, pingAnFinanceCenter, ostankinoTower, lakhtaCenter, citicTower, guangzhouCtfFinanceCentre, goldenGateBridge, tajMahal, colosseum, sagradaFamilia, sydneyOperaHouse, saintBasilsCathedral, marinaBaySands, hagiaSophia, parthenon, elCastillo, stPetersBasilica, brandenburgGate, petraTreasury, chryslerBuilding].sort((a, b) => a.height - b.height);
+export const LANDMARKS: readonly Landmark[] = [tenStorey, wuhanGreenlandCenter, centralParkTower, spaceNeedle, internationalCommerceCentre, tianjinCtfFinanceCentre, washingtonMonument, leaningTowerOfPisa, greatPyramid, liberty, elizabethTower, eiffel, tokyoTower, burjKhalifa, cnTower, tokyoSkytree, willisTower, oneWorldTradeCenter, empireStateBuilding, taipei101, petronasTowers, orientalPearlTower, shanghaiWorldFinancialCenter, makkahClockRoyalTower, cantonTower, shanghaiTower, merdeka118, lotteWorldTower, pingAnFinanceCenter, ostankinoTower, lakhtaCenter, citicTower, guangzhouCtfFinanceCentre, goldenGateBridge, tajMahal, colosseum, sagradaFamilia, sydneyOperaHouse, saintBasilsCathedral, marinaBaySands, hagiaSophia, parthenon, elCastillo, stPetersBasilica, brandenburgGate, petraTreasury, chryslerBuilding].sort((a, b) => (a.heights?.architectural ?? a.height) - (b.heights?.architectural ?? b.height));
 
 /**
  * A 1.8 m person to stand beside them for scale: not a landmark, but built and drawn the same way.
