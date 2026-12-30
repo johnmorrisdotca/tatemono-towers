@@ -496,6 +496,10 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   glassAzure: glass(0.001, 0.05, true),
   mbsGlass: glass(0.09, 0.08),
   mbsGlassDark: glass(0.06, 0.07),
+  jeddahTowerGlass: GLASS,
+  jeddahTowerSky: GLASS,
+  jeddahTowerBay: GLASS,
+  jeddahTowerSpandrel: GLASS,
 };
 
 const OWN_UNIFORMS = `

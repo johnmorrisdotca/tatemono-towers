@@ -260,6 +260,10 @@ The place of each landmark (`at`) is from its page on [Wikipedia](https://www.wi
 
 **ノートルダム大聖堂。** [P e z i](https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris_2013-07-24.jpg)（CC BY-SA 3.0）、[Benh LIEU SONG](https://commons.wikimedia.org/wiki/File:Notre_Dame_Paris_front_facade_lower.jpg)（CC BY-SA 3.0）、[Georges Redon](https://commons.wikimedia.org/wiki/File:The_Rooftops_of_Notre_Dame.jpg)（パブリックドメイン）、[Mbzt](https://commons.wikimedia.org/wiki/File:P1180494_Paris_IV_Notre-Dame_d%C3%A9tail_sud_rwk.jpg)（CC BY-SA 3.0）、[cjuneau](https://commons.wikimedia.org/wiki/File:Spire_of_Notre-Dame_de_Paris,_September_2013.jpg)（CC BY 2.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Notre-Dame_de_Paris)によります。彫刻は浮き彫りの形で表し、広場は省いています。
 
+**Jeddah Tower.** Traced from photographs by [Ammar shaker](https://commons.wikimedia.org/wiki/File:Jeddah_Tower_Building_Progress_as_of_13-Jul-2016_004.jpg) (CC BY-SA 4.0), [Xtremez21](https://commons.wikimedia.org/wiki/File:Jeddah_Tower_2025.jpg) (CC BY-SA 4.0). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/Jeddah_Tower)'s. 
+
+**ジッダ・タワー。** [Ammar shaker](https://commons.wikimedia.org/wiki/File:Jeddah_Tower_Building_Progress_as_of_13-Jul-2016_004.jpg)（CC BY-SA 4.0）、[Xtremez21](https://commons.wikimedia.org/wiki/File:Jeddah_Tower_2025.jpg)（CC BY-SA 4.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Jeddah_Tower)によります。
+
 ## Also looked at / ほかに参考にした写真
 
 These photographs, on Wikimedia Commons, were looked at to judge how each thing looks. Nothing was traced or measured from them.

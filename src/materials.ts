@@ -425,6 +425,19 @@ export const MATERIALS = {
   ndmRidge: of("#555352", 0.58, 0.34),
   ndmCopper: of("#69aa93", 0.78, 0.18),
   ndmGilt: of("#d5a65b", 0.4, 0.63),
+  jeddahTowerGlass: of("#749da5", 0.14, 0.37),
+  jeddahTowerSky: of("#a3bcc2", 0.15, 0.38),
+  jeddahTowerBay: of("#41616c", 0.16, 0.31),
+  jeddahTowerSpandrel: of("#466570", 0.24, 0.34),
+  jeddahTowerSilver: of("#d8e0df", 0.25, 0.59),
+  jeddahTowerFrame: of("#93aab2", 0.32, 0.56),
+  jeddahTowerJoint: of("#293f4d", 0.41, 0.29),
+  jeddahTowerRail: of("#a5c7cb", 0.12, 0.25),
+  jeddahTowerPaving: of("#d6cbb8", 0.73),
+  jeddahTowerSoffit: of("#b7ad9c", 0.45, 0.32),
+  jeddahTowerCladding: of("#c4cec9", 0.34, 0.43),
+  jeddahTowerPodium: of("#93afad", 0.21, 0.32),
+  jeddahTowerReveal: of("#273e43", 0.51, 0.19),
 } as const satisfies Record<string, Material>;
 
 /**
