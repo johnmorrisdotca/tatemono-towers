@@ -31,8 +31,10 @@ export interface PlaceChoice {
  * A square, streets and a skyline around the middle of a scene.
  *
  * @example
- * ```ts
+ * ```ts no-run
  * import { createPlace, type Place } from "@johnmorrisdotca/tatemono-towers/three";
+ *
+ * declare const scene: import("three").Scene;
  *
  * const place: Place = createPlace({ clear: 40, height: 540 });
  * scene.add(place.object);
@@ -408,7 +410,7 @@ const paint = [0xc8c8c2, 0x66737c, 0x3b434a, 0x86544c, 0xa6a7a5, 0x526779];
  * @param choice - The room to leave in the middle, the height of what stands there, and whether there is water.
  * @returns The group to add, and `dispose`.
  * @example
- * ```ts
+ * ```ts no-run
  * import { createPlace } from "@johnmorrisdotca/tatemono-towers/three";
  *
  * const place = createPlace({ clear: 40, height: 540, water: true });

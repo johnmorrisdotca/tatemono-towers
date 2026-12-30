@@ -5,8 +5,10 @@ import { Color, Vector3 } from "three";
  * The hour as every shader sees it: the sun, its light, how dark it is and whether the lamps are on. A sky sets these.
  *
  * @example
- * ```ts
+ * ```ts no-run
  * import { HOUR } from "@johnmorrisdotca/tatemono-towers/three";
+ *
+ * declare const material: import("three").Material;
  *
  * material.onBeforeCompile = (shader) => {
  *   shader.uniforms.lamps = HOUR.lamps;

@@ -74,7 +74,7 @@ export const PHOTO_SKIES: Readonly<Record<PhotoName, PhotoSkyKind>> = {
  * One sky's two pictures, loaded.
  *
  * @example
- * ```ts
+ * ```ts no-run
  * import { loadPhotoSky, type PhotoSky } from "@johnmorrisdotca/tatemono-towers/three";
  *
  * const photo: PhotoSky = await loadPhotoSky("/skies", "clear");
@@ -95,7 +95,7 @@ export interface PhotoSky {
  * @param bytes - The whole file.
  * @returns A texture of it.
  * @example
- * ```ts
+ * ```ts no-run
  * import { readHdr } from "@johnmorrisdotca/tatemono-towers/three";
  *
  * const map = readHdr(new Uint8Array(await (await fetch("/skies/clear.hdr")).arrayBuffer()));
@@ -148,8 +148,10 @@ export function readHdr(bytes: Uint8Array): DataTexture {
  * @param name - Which of the six.
  * @returns The two pictures, ready for `sky.set({ photo })`.
  * @example
- * ```ts
+ * ```ts no-run
  * import { createSky, loadPhotoSky } from "@johnmorrisdotca/tatemono-towers/three";
+ *
+ * declare const renderer: import("three").WebGLRenderer;
  *
  * const sky = createSky(renderer);
  * sky.set({ photo: await loadPhotoSky("/skies", "clouds") });
@@ -182,7 +184,7 @@ export async function loadPhotoSky(folder: string, name: PhotoName): Promise<Pho
  * @param hour - The hour of the day, 0 to 24.
  * @returns Which of the six to load.
  * @example
- * ```ts
+ * ```ts no-run
  * import { HOURS, loadPhotoSky, photoFor } from "@johnmorrisdotca/tatemono-towers/three";
  *
  * const photo = await loadPhotoSky("/skies", photoFor("clouds", HOURS.dusk));
