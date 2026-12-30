@@ -142,12 +142,12 @@ export const MATERIALS = {
   christGranite: of("#5d5857", 0.3, 0.1),
   christCap: of("#d9d7d0", 0.7),
   // the Sydney Opera House: its two tiles, its ribs, the pink granite of the podium and the bronze-tinted glass
-  operaTile: of("#f4ecd8", 0.3),
+  operaTile: of("#f5ead0", 0.3),
   operaMatte: of("#e3d7bc", 0.65),
   operaRib: of("#b9ad99", 0.8),
   operaGranite: of("#b89a82", 0.8),
   operaQuay: of("#a68d76", 0.85),
-  operaGlass: of("#6f6458", 0.1, 0.6),
+  operaGlass: of("#5d666d", 0.08, 0.7),
   operaBronze: of("#5c4535", 0.45, 0.5),
   // Saint Basil's: its red brick and white stone, green copper roofs, gilding and painted domes
   basilBrick: of("#b4513c", 0.85),
