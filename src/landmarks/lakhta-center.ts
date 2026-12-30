@@ -198,6 +198,8 @@ export const lakhtaCenter: Landmark = {
   height: TOP,
   heights: { architectural: TOP, floor: 357 },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 462 m to the tip, observation deck and highest floor 357 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで462m、展望台と最上階は357m" },
+  at: { lon: 30.1781, lat: 59.9870 },
+  turn: 183,
   shape: {
     licence: { en: "Made for this package (MIT), traced from the engineers' paper and photographs", ja: "技術者の論文と写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {

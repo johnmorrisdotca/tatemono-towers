@@ -84,6 +84,9 @@ In a page, without a build:
 | `citic-tower` | 527.7 m | CITIC Tower | 中信タワー |
 | `taipei-101` | 508 m | Taipei 101 | 台北101 |
 | `shanghai-world-financial-center` | 492 m (tip 494.3 m) | Shanghai World Financial Center | 上海環球金融中心 |
+| `international-commerce-centre` | 484 m | International Commerce Centre | 環球貿易広場 |
+| `wuhan-greenland-center` | 475.6 m | Wuhan Greenland Center | 武漢グリーンランドセンター |
+| `central-park-tower` | 472.4 m | Central Park Tower | セントラルパークタワー |
 | `oriental-pearl-tower` | 468 m | Oriental Pearl Tower | 東方明珠電視塔 |
 | `lakhta-center` | 462 m | Lakhta Center | ラフタ・センター |
 | `petronas-towers` | 451.9 m | Petronas Towers | ペトロナスツインタワー |
@@ -91,6 +94,8 @@ In a page, without a build:
 | `empire-state-building` | 381 m (tip 443.2 m) | Empire State Building | エンパイアステートビル |
 | `tokyo-tower` | 333 m | Tokyo Tower | 東京タワー |
 | `eiffel-tower` | 330 m | Eiffel Tower | エッフェル塔 |
+| `golden-gate-bridge` | 227.4 m | Golden Gate Bridge | ゴールデン・ゲート・ブリッジ |
+| `space-needle` | 184.4 m | Space Needle | スペースニードル |
 | `sagrada-familia` | 172.5 m | Sagrada Família | サグラダ・ファミリア |
 | `washington-monument` | 169.05 m | Washington Monument | ワシントン記念塔 |
 | `great-pyramid` | 138.5 m | Great Pyramid of Giza | ギザの大ピラミッド |
@@ -244,6 +249,20 @@ import { landmarkOf } from "@johnmorrisdotca/tatemono-towers";
 const { name, shape } = landmarkOf("statue-of-liberty");
 console.log(`${name.en}: ${shape.credit.en}. ${shape.licence.en}.`);
 console.log(`${name.ja}：${shape.credit.ja}。`);
+```
+
+### Where it stands / 建っている場所
+
+Every real building carries `at`, the middle of its foot in degrees of WGS 84, and `turn`, the compass bearing its front (+z) really looks, in degrees clockwise from north. To stand a model on a map, put it at `at` and turn its +z towards `turn`. The ten-storey building and the person have neither.
+
+実在する建物には、足元の中心の経度と緯度（WGS 84、度）を表す `at` と、模型の正面（+z）が実際に向いている方角を北から時計回りの度で表す `turn` があります。地図に置くときは、`at` の位置に置いて、+z を `turn` の方角に向けます。10階建てのビルと人物にはありません。
+
+```js
+import { landmarkOf } from "@johnmorrisdotca/tatemono-towers";
+
+const { at, turn } = landmarkOf("washington-monument");
+console.log(at.lon, at.lat); // -77.0353 38.8894
+console.log(turn); // 90: its front, +z, looks due east
 ```
 
 ### The size of a mesh / メッシュの大きさ

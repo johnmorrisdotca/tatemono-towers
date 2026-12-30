@@ -12,8 +12,15 @@
 - The Colosseum as it stands, with the surviving outer wall, its brick buttresses, the inner arcades, the broken seating and the passages under the arena.
 - The Sagrada Família as it stood in August 2026, with its finished central tower and cross, the Nativity façade and the nave.
 - The Sydney Opera House, with its tiled shells cut from one sphere, its glass mouths and the granite podium on the water.
+- The International Commerce Centre in Hong Kong, with its four separate glass faces and the flared foot.
+- The Wuhan Greenland Center, with its three silver columns, waving floor edges and open floors.
+- Central Park Tower in New York, with its steps, its cantilever, three louvred bands and pale crown.
+- The Space Needle, with its three sweeping legs, the six-sided lower level and the ringed saucer.
+- The Golden Gate Bridge, its whole suspension span: two towers, both cables and their hangers, the deck truss and the arch at the south end.
+- Every real landmark says where it stands (`at`) and which way it faces (`turn`), so it can be set on a map.
 - `svgOf` and `svgGroupOf` draw the light model unless `detail: "full"` is asked for, so a copied example gets a small drawing (Burj Khalifa at 1 pixel to a metre: about 155 kB, not 1.7 MB).
 - Smaller SVG drawings, identical on screen: the common stroke width is written once.
+- The clouds mirrored in glass are softer, so a glass wall seen from below reads as one sheet.
 
 ## [0.1.0] - 2026-12-29
 

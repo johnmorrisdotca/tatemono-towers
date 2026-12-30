@@ -141,6 +141,8 @@ export const burjKhalifa: Landmark = {
   height: 829.8,
   heights: { architectural: 828, floor: 584.5 },
   heightSource: { en: "Council on Tall Buildings and Urban Habitat: 828 m to the architectural top, 829.8 m to the tip", ja: "高層ビル・都市居住協議会（CTBUH）：建築上の高さ828m、先端まで829.8m" },
+  at: { lon: 55.2742, lat: 25.1972 },
+  turn: 127,
   shape: {
     licence: { en: "Made for this package (MIT), traced from a diagram and photographs", ja: "比較図と写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: { en: "Height diagram by Astronaut (CC BY-SA 3.0); photographs by Essam2K6 (CC BY-SA 4.0), Vincent Eisfeld and Donaldytong (CC BY-SA 3.0)", ja: "高さの比較図：Astronaut（CC BY-SA 3.0）。写真：Essam2K6（CC BY-SA 4.0）、Vincent Eisfeld、Donaldytong（CC BY-SA 3.0）" },

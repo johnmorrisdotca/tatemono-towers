@@ -186,6 +186,8 @@ export const citicTower: Landmark = {
   height: TOP,
   heights: { architectural: TOP, floor: HIGHEST },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: architectural height 527.7 m, the same to the tip, highest floor 515.5 m", ja: "高層ビル・都市居住協議会（CTBUH）：建築上の高さ527.7m（先端まで同じ）、最上階515.5m" },
+  at: { lon: 116.4603, lat: 39.9114 },
+  turn: 180,
   shape: {
     licence: { en: "Made for this package (MIT), traced from the engineers' paper and photographs", ja: "技術者の論文と写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {

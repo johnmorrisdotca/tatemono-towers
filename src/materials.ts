@@ -105,6 +105,8 @@ export const MATERIALS = {
   pyramidSlopeDark: of("#b89058", 0.95),
   casing: of("#cbbc9c", 0.6),
   enamelGreen: of("#2f6b4c", 0.45, 0.1),
+  // International Orange, the paint of the Golden Gate Bridge
+  bridgeOrange: of("#c0362c", 0.55, 0.15),
   // the two colours of a tower painted for aircraft to see
   towerOrange: of("#f4500c", 0.55, 0.05),
   towerWhite: of("#e4e5e2", 0.5, 0.15),
@@ -164,6 +166,11 @@ export const MATERIALS = {
   gaudiCypress: of("#918f6b", 0.9),
   gaudiWhite: of("#eceae2", 0.3, 0.1),
   gaudiStar: of("#9fc0b4", 0.15, 0.7),
+  glassCyan: of("#86b4cc", 0.04, 0.9),
+  // even glass that takes the blue of a clear sky
+  glassAzure: of("#62a8f0", 0.04, 0.85),
+  // glass set back in a fold, grey-blue and even, holding little of the sky
+  glassDusk: of("#47535f", 0.32, 0.5),
   // the light forms: flat colours, matched to what the full faces look like from far off
   farBronze: of("#4a4540", 0.8),
   farBronzeLine: of("#91867b", 0.8),
@@ -171,6 +178,8 @@ export const MATERIALS = {
   farWindow: of("#7c7f88", 0.8),
   farSky: of("#7f98c1", 0.8),
   farSkyLine: of("#8ea7d0", 0.8),
+  farAzure: of("#4f84bc", 0.8),
+  farAzureLine: of("#9dbbdc", 0.8),
   farSlate: of("#697283", 0.8),
   farSlateLine: of("#a5acb9", 0.8),
   farSilver: of("#666e7f", 0.8),
@@ -189,6 +198,8 @@ export const MATERIALS = {
   farPetrol: of("#3a5965", 0.8),
   farPearl: of("#a3b5c8", 0.8),
   farPearlLine: of("#d3dce6", 0.8),
+  farCyan: of("#85aac2", 0.8),
+  farCyanLine: of("#c2d6e2", 0.8),
 } as const satisfies Record<string, Material>;
 
 /**

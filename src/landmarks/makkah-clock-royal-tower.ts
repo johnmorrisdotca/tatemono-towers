@@ -651,6 +651,8 @@ export const makkahClockRoyalTower: Landmark = {
   height: 601,
   heights: { architectural: 601, floor: 494.4 },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 601 m to the tip, highest floor 494.4 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで601m、最上階494.4m" },
+  at: { lon: 39.8264, lat: 21.4189 },
+  turn: 0,
   shape: {
     licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: {

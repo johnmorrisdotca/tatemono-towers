@@ -125,6 +125,8 @@ export const washingtonMonument: Landmark = {
     en: "National Geodetic Survey, 2013–14: 169.046 m (554 ft 7 11/32 in), as given by English Wikipedia",
     ja: "アメリカ国立測地測量局の2013〜14年の測量：169.046m（554フィート7と11/32インチ）。ウィキペディア英語版によります",
   },
+  at: { lon: -77.0353, lat: 38.8894 },
+  turn: 90,
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
