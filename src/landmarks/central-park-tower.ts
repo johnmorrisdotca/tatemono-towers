@@ -33,7 +33,7 @@ function wall(out: Builder, detail: Detail, face: Face, a: Point, b: Point, low:
     const far: Far = east ? { glass: "farSilver", line: "farSlateLine" }
       : shop ? { glass: "farCyan", line: "farCyanLine" }
       : recess ? { glass: "farPearl", line: "farPearlLine" }
-      : { glass: "farNavyLine", line: "farSkyLine" };
+      : { glass: "farAzure", line: "farAzureLine" };
     const vertical = east || shop;
     striped(out, [at(0, low), at(length, low), at(length, high), at(0, high)],
       { ...far, share: vertical ? 0.23 : west ? 0.06 : 0.11 }, vertical ? 0 : Math.ceil(rows / 2),
@@ -58,11 +58,11 @@ function wall(out: Builder, detail: Detail, face: Face, a: Point, b: Point, low:
   };
   for (let r = 0; r < rows; r++) {
     const y = low + r * height;
-    const open = hash(seed, r, 1) < 0.72 ? Math.floor(hash(seed, r, 2) * bays) : -1;
+    const open = hash(seed, r, 1) < 0.2 ? Math.floor(hash(seed, r, 2) * bays) : -1;
     for (let j = 0; j < bays; j++) {
       const s = joint(j);
       const w = joint(j + 1) - s;
-      const shade = 0.91 + 0.13 * hash(seed, j, r);
+      const shade = 1;
       const pane = (start: number, width: number, material: MaterialName): void =>
         out.pane(material, at(start, y), scale(along, width), [0, height, 0], shade);
       if (east) {
@@ -70,11 +70,10 @@ function wall(out: Builder, detail: Detail, face: Face, a: Point, b: Point, low:
         pane(s + w * 0.58, w * 0.12, "louvre");
         pane(s + w * 0.7, w * 0.3, "glassSlate");
       } else if (west) {
-        pane(s, w, "glassDeep");
+        pane(s, w, "glassAzure");
       } else {
         const tint = hash(seed + 19, j, r);
-        const glass = shop ? "glassCyan" : recess ? "glassPearl"
-          : tint < 0.02 ? "glassSlate" : tint < 0.35 ? "glassBlue" : "glassDeep";
+        const glass = shop ? "glassCyan" : recess ? "glassCyan" : tint < 0.02 ? "glassPearl" : "glassAzure";
         if (j === open && face === "blue") {
           pane(s, w - 0.58, glass);
           pane(s + w - 0.58, 0.58, "glassPearl");
@@ -113,7 +112,7 @@ function shaft(out: Builder, detail: Detail, low: number, high: number): void {
   const right = upper ? 9 : 14;
   const back = upper ? -11 : -13;
   const front = upper ? 14 : 16;
-  const step = low >= 217;
+  const step = low >= 214;
   const end = step ? 6 : right;
   wall(out, detail, "blue", [left, front], [end, front], low, high);
   if (step) {
@@ -134,7 +133,7 @@ function slots(out: Builder, detail: Detail, a: Point, b: Point, low: number, hi
       { glass: "blackMetal", line: "louvre", share: 0.33 }, 0, Math.ceil(count / 2));
     return;
   }
-  out.quad("blackMetal", at(0, low), at(length, low), at(length, high), at(0, high));
+  out.quad("louvre", at(0, low), at(length, low), at(length, high), at(0, high));
   const height = (high - low) / rows;
   for (let r = 0; r < rows; r++) {
     const y = low + r * height;
@@ -152,7 +151,7 @@ function slots(out: Builder, detail: Detail, a: Point, b: Point, low: number, hi
 }
 
 function plant(out: Builder, detail: Detail, low: number, high: number, rows: number): void {
-  const step = low >= 217;
+  const step = low >= 214;
   const side = step ? 11 : 13;
   const path: Point[] = [[-24, 13], [-23.4, 13], [-23.4, 15.4]];
   if (step) path.push([5.4, 15.4], [5.4, 13.4]);
@@ -171,14 +170,18 @@ function plant(out: Builder, detail: Detail, low: number, high: number, rows: nu
     if (side < 13) out.quad("aluminium", [x, y0, side], [x, y0, 13], [x, y1, 13], [x, y1, side]);
   };
   // The second shelf carries the terrace where the west end of the north wall steps back.
-  const head = high === 218 ? 217 : high;
+  const head = high;
   ledge(low, low + 0.48, 0.48, step);
   ledge(head - 1, head - 0.32, 0.06, step);
   ledge(head - 0.32, head, 1.2, step, true);
-  if (high === 218) ledge(217, 218, 0.45, true);
+  if (high === 214) ledge(214, 214.6, 0.45, true);
   for (let i = 1; i < path.length; i++) slots(out, detail, path[i - 1]!, path[i]!, low + 0.48, head - 1, rows);
   wall(out, detail, "east", [-24, -13], [-24, 13], low, high);
-  wall(out, detail, "blue", [14, -13], [-24, -13], low, high);
+  for (const [y0, y1, out1] of [[low, low + 0.48, 0.48], [head - 0.32, head, 1.2]] as const) {
+    out.box("aluminium", [-24, y0, -13 - out1], [14, y1, -13], 1, "+z -y");
+    out.quad("blackMetal", [-24, y0, -13 - out1], [14, y0, -13 - out1], [14, y0, -13], [-24, y0, -13]);
+  }
+  slots(out, detail, [14, -13.1], [-24, -13.1], low + 0.48, head - 0.32, rows);
   if (low < 120) wall(out, detail, "west", [14, side], [14, 12], low, 120);
   wall(out, detail, "west", [14, side], [14, -13], Math.max(120, low), high);
 }
@@ -278,7 +281,8 @@ function crown(out: Builder, detail: Detail): void {
       const y = levels[r - 1]!;
       const h = levels[r]! - y;
       if (x === 5.5 && y === 460) continue;
-      out.pane(full ? "glassPearl" : "farPearl", [x, y, 14], [width, 0, 0], [0, h, 0], j % 2 ? 0.93 : 1);
+      out.pane("farCyan", [x, y, 14], [width, 0, 0], [0, h, 0], j % 2 ? 1.08 : 1.14);
+      if (full && width > 1) out.quad("farAzure", [x + 0.4, y + 0.7, 14.02], [x + 1.05, y + 0.7, 14.02], [x + 1.05, y + h - 0.6, 14.02], [x + 0.4, y + h - 0.6, 14.02], 1.2);
       if (full) out.rib("white", [x, y + 0.075, 14], [x + width, y + 0.075, 14], 0.15, 0.12, NORTH);
     }
     if (full || x === 5.5) out.rib("white", [x, 427, 14], [x, TOP, 14], x === 5.5 ? 0.36 : 0.14, 0.24, NORTH);
@@ -301,17 +305,17 @@ function build(detail: Detail): Mesh {
   out.quad("cladding", [-24, 89, -13], [-16, 89, -13], [-16, 89, 16], [-24, 89, 16]);
   shaft(out, detail, 89, 114);
   plant(out, detail, 114, 122, 2);
-  shaft(out, detail, 122, 201);
-  plant(out, detail, 201, 218, 2);
-  shaft(out, detail, 218, 301);
-  plant(out, detail, 301, 319, 3);
-  shaft(out, detail, 319, 330);
+  shaft(out, detail, 122, 205);
+  plant(out, detail, 205, 214, 2);
+  shaft(out, detail, 214, 306);
+  plant(out, detail, 306, 315, 2);
+  shaft(out, detail, 315, 330);
   out.quad("roof", [-24, 330, 16], [6, 330, 16], [6, 330, 14], [-24, 330, 14]);
   out.quad("roof", [-24, 330, 14], [14, 330, 14], [14, 330, -13], [-24, 330, -13]);
   shaft(out, detail, 330, 427);
   // The stainless corner wraps onto the west face and follows both setbacks.
-  out.box("stainless", [13, 38, 15], [14.24, 217, 16.24]);
-  out.box("stainless", [13, 217, 13], [14.24, 330, 14.24]);
+  out.box("stainless", [13, 38, 15], [14.24, 214, 16.24]);
+  out.box("stainless", [13, 214, 13], [14.24, 330, 14.24]);
   out.box("stainless", [8, 330, 13], [9.24, 427, 14.24]);
   crown(out, detail);
   return out.done();
