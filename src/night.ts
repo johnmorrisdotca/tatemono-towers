@@ -6,6 +6,7 @@ import type { Mesh } from "./mesh.ts";
 
 const RED = [1, 0.06, 0.03] as const;
 const WHITE = [1, 0.95, 0.9] as const;
+const SODIUM = [1, 0.66, 0.28] as const;
 
 // the points of a mesh furthest to each of the four sides, about one height
 function sides(mesh: Mesh, y: number): [number, number, number][] {
@@ -27,11 +28,11 @@ function sides(mesh: Mesh, y: number): [number, number, number][] {
 }
 
 /**
- * The warning lamps of a tall landmark as points of light that keep their size however far off they are.
+ * The lamps of a landmark as points of light that keep their size however far off they are: warning lamps on a tall one, road lamps along a bridge.
  *
  * @param mesh - The landmark's mesh.
  * @param id - Which landmark it is.
- * @returns The lamps, or `undefined` for a low one or a bridge.
+ * @returns The lamps, or `undefined` for a low landmark that is no bridge, or a bridge with no lamps in this mesh.
  * @example
  * ```ts
  * import { meshOf } from "@johnmorrisdotca/tatemono-towers";
@@ -42,7 +43,8 @@ function sides(mesh: Mesh, y: number): [number, number, number][] {
  */
 export function warningLamps(mesh: Mesh, id: string): Points | undefined {
   const landmark = landmarkOf(id);
-  if (landmark.height < 150 || landmark.tags.includes("bridge")) return;
+  if (landmark.tags.includes("bridge")) return roadLamps(mesh);
+  if (landmark.height < 150) return;
   const own = landmark.setting;
   let tip: [number, number, number] = [0, -Infinity, 0];
   for (const { positions, copies } of mesh.groups)
@@ -54,10 +56,28 @@ export function warningLamps(mesh: Mesh, id: string): Points | undefined {
       places.push(place);
       colours.push(...RED);
     }
+  return lamps(places, colours, 3.5);
+}
+
+// one lamp for each stretch of road on each side, where the mesh has its lamp heads
+function roadLamps(mesh: Mesh): Points | undefined {
+  const found = new Map<string, [number, number, number]>();
+  for (const { material, positions, copies } of mesh.groups) {
+    if (material !== "steelWarm") continue;
+    const [from, step, at] = copies ? [copies, 13, 9] : [positions, 3, 0];
+    for (let i = 0; i < from.length; i += step) {
+      const [x, y, z] = [from[i + at]!, from[i + at + 1]!, from[i + at + 2]!];
+      found.set(`${Math.round(x / 20)}:${Math.sign(z)}`, [x, y, z]);
+    }
+  }
+  if (found.size) return lamps([...found.values()], [...found].flatMap(() => [...SODIUM]), 3);
+}
+
+function lamps(places: [number, number, number][], colours: number[], size: number): Points {
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new BufferAttribute(new Float32Array(places.flat()), 3));
   geometry.setAttribute("color", new BufferAttribute(new Float32Array(colours), 3));
-  const material = new PointsMaterial({ size: 3.5, sizeAttenuation: false, vertexColors: true, toneMapped: false });
+  const material = new PointsMaterial({ size, sizeAttenuation: false, vertexColors: true, toneMapped: false });
   material.onBeforeCompile = (shader) => {
     shader.uniforms.lampsOn = HOUR.lamps;
     shader.uniforms.blink = HOUR.blink;

@@ -242,7 +242,7 @@ uniform float glassLamps;
 uniform vec3 glassSun;
 uniform vec3 glassLight;
 // no floor to sit in above this, so the glass there only mirrors
-uniform float glassTop;
+uniform float glassTop, glassBusy;
 
 float resolved(float span) { return 1.0 - smoothstep(0.22, 0.55, span); }
 
@@ -334,7 +334,7 @@ const LAMPS = `
   float run = hashAt(vec3(floor(sill / 4.2 / 6.0 + site * 9.0), site, 41.0));
   float runs = run < 0.3 ? 0.12 : run > 0.78 ? 2.1 : 0.9;
   float highUp = glassTop < 1e5 ? mix(1.12, 0.55, smoothstep(0.3, 0.95, sill / glassTop)) : 1.0;
-  litShare *= runs * highUp;
+  litShare *= runs * highUp * glassBusy;
   float activity = litShare * (0.18 + 1.64 * tenancy);
   float occupied = smoothstep(-0.025, 0.025, activity - hashAt(lease));
   float dimmer = hashAt(lease + 71.0);
@@ -419,6 +419,8 @@ const GOLD: Surface = { lit: "diffuseColor.rgb * vec3(1.0, 0.8, 0.5) * (0.2 + 0.
 
 const SURFACES: Readonly<Record<string, Surface>> = {
   lamps: STRIP,
+  // its panes are too small for rooms behind them: some simply stay lit
+  chryslerGlass: { lit: "vec3(1.0, 0.64, 0.28) * step(0.46, hashAt(floor(vec3((vAt.x + vAt.z) / 2.4, vAt.y / 3.4, (vAt.x - vAt.z) / 7.0)))) * (0.25 + 0.85 * hashAt(floor(vAt * 0.4)))" },
   spireFar: FLOODED,
   gilt: GOLD,
   pyramid: STONE,
@@ -508,11 +510,13 @@ const CROWN = `
   float relief = .16 + 1.62 * tone + .43 * max(0., -face.y);
   float direction = .45 + .55 * abs(dot(face, vec3(.54, -.31, .78)));
   float pool = .68 + .88 * exp(-max(above, 0.) * .035) + .41 * line;
-  float wash = .12 + .13 * rise + .24 * smoothstep(.85, 1., rise) + .46 * max(0., -face.y);
+  float wash = .34 + .12 * rise + .4 * exp(-rise * 4.5) + .24 * smoothstep(.85, 1., rise) + .46 * max(0., -face.y);
   float violet = smoothstep(.16, .32, lampColour.r - lampColour.g) * smoothstep(.28, .5, lampColour.b - lampColour.r);
   float finial = violet * smoothstep(.58, .76, level);
   vec3 tint = mix(lampColour, vec3(1., .46, .056), finial);
-  outgoingLight += lampsOn * tint * direction * relief * start * mix(pool, wash, fullWash) * (1. + .9 * finial);
+  // a red shaft turns violet as it climbs
+  if (lampColour.r - lampColour.g > .8) tint = mix(lampColour, vec3(.32, .07, 1.), smoothstep(.2, .72, rise));
+  outgoingLight += lampsOn * tint * direction * start * mix(pool * relief, wash * max(relief, .75), fullWash) * (1. + .9 * finial);
 `;
 
 // Grazing light reaches the underside of a ledge and leaves its top in shade.
@@ -584,6 +588,7 @@ export function dress(material: MeshStandardMaterial, name: string, top = 1e6, o
       shader.uniforms.glassSun = HOUR.sun;
       shader.uniforms.glassLight = HOUR.light;
       shader.uniforms.glassTop = { value: top };
+      shader.uniforms.glassBusy = { value: own?.setting.offices ?? 1 };
     }
     if (surface.lit) shader.uniforms.glassLamps = HOUR.lamps;
     let added = "";

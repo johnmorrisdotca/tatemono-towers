@@ -514,6 +514,6 @@ export const goldenGateBridge: Landmark = {
     },
   },
   tags: ["bridge", "steel"],
-  setting: { surroundings: "water", light: "lattice", lamp: "#d8602c" },
+  setting: { surroundings: "water", light: "lattice", lamp: "#ff8a34" },
   build,
 };

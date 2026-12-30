@@ -64,6 +64,8 @@ export interface Setting {
   rings?: readonly number[];
   /** The lamp at the tip, where it is white rather than red. */
   tip?: "white";
+  /** How many times the usual share of offices are lit: unset, 1. */
+  offices?: number;
 }
 
 /**
