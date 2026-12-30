@@ -20,6 +20,7 @@
 - Every real landmark says where it stands (`at`) and which way it faces (`turn`), so it can be set on a map.
 - Saint Basil's Cathedral in Moscow, with its patterned onion domes, the central tent roof, the galleries, porches and bell tower.
 - Marina Bay Sands in Singapore, with its three curved hotel towers, the SkyPark's hull and garden, and the infinity pool.
+- Hagia Sophia in Istanbul, with its great lead dome, the buttress towers and arched south wall, four minarets and three tombs.
 - `svgOf` and `svgGroupOf` draw the light model unless `detail: "full"` is asked for, so a copied example gets a small drawing (Burj Khalifa at 1 pixel to a metre: about 155 kB, not 1.7 MB).
 - Smaller SVG drawings, identical on screen: the common stroke width is written once.
 - The clouds mirrored in glass are softer, so a glass wall seen from below reads as one sheet.
