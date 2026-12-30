@@ -936,7 +936,7 @@ export const hogwarts: Landmark = {
   heights: { architectural: height },
   heightSource: { en: "Our estimate", ja: "独自の推定値" },
   shape: {
-    licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
+    licence: { en: "Drawn for this package (MIT) from the written description", ja: "文章の説明をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Our own model, not connected with or approved by the owners of the work",
       ja: "独自に作ったモデルです。作品の権利者とは関係がなく、承認も受けていません",

@@ -17,12 +17,10 @@
 - The Chicago Spire, the 610 m twisting glass tower whose work stopped at the foundations in 2008.
 - Avengers Tower from the Marvel stories, our own model from the written description: a glass tower with two lower ones beside it and the observatory on the roof.
 - The Sky Tower in Auckland, 328 m high, with its ribbed shaft, ringed decks and stepped mast.
-- Hassan II Mosque, Morocco.
-- Machu Picchu, Peru.
-- Chicago Spire.
-- Avengers Tower.
-- Sky Tower, New Zealand.
-- Ryugyong Hotel.
+- The Ryugyong Hotel in Pyongyang, three glass wings and a banded cone, finished outside in 2011 and never opened.
+- Tatlin's Tower, the 400 m red spiral drawn in 1919 and never built, with its four glass rooms inside.
+- Emerald City from The Wonderful Wizard of Oz, our own model from the book: green walls, a yellow brick road and a domed palace.
+- The Kuwait Towers, with their blue and green tiled spheres and the slender third tower.
 
 ## [0.5.0] - 2026-12-30
 

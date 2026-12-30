@@ -102,6 +102,7 @@ In a page, without a build:
 | `petronas-towers` | 451.9 m | Petronas Towers | ペトロナスツインタワー |
 | `willis-tower` | 442.1 m (tip 527 m) | Willis Tower | ウィリス・タワー |
 | `avengers-tower` | 424 m | Avengers Tower | アベンジャーズ・タワー |
+| `tatlins-tower` | 400 m | Tatlin's Tower | タトリンの塔 |
 | `empire-state-building` | 381 m (tip 443.2 m) | Empire State Building | エンパイアステートビル |
 | `tokyo-tower` | 333 m | Tokyo Tower | 東京タワー |
 | `ryugyong-hotel` | 330.02 m | Ryugyong Hotel | 柳京ホテル |
@@ -115,12 +116,14 @@ In a page, without a build:
 | `marina-bay-sands` | 207 m | Marina Bay Sands | マリーナベイ・サンズ |
 | `gateway-arch` | 192 m | Gateway Arch | ゲートウェイ・アーチ |
 | `calgary-tower` | 190.8 m | Calgary Tower | カルガリータワー |
+| `kuwait-towers` | 187 m | Kuwait Towers | クウェート・タワー |
 | `space-needle` | 184.4 m | Space Needle | スペースニードル |
 | `sagrada-familia` | 172.5 m | Sagrada Família | サグラダ・ファミリア |
 | `washington-monument` | 169.05 m | Washington Monument | ワシントン記念塔 |
 | `great-pyramid` | 138.5 m | Great Pyramid of Giza | ギザの大ピラミッド |
 | `hogwarts` | 138 m | Hogwarts | ホグワーツ |
 | `st-peters-basilica` | 133.3 m | St. Peter's Basilica | サン・ピエトロ大聖堂 |
+| `emerald-city` | 108 m | Emerald City | エメラルドの都 |
 | `elizabeth-tower` | 96 m | Elizabeth Tower (Big Ben) | エリザベス・タワー（ビッグ・ベン） |
 | `notre-dame` | 96 m | Notre-Dame de Paris | パリのノートルダム大聖堂 |
 | `statue-of-liberty` | 92.99 m | Statue of Liberty | 自由の女神像 |
