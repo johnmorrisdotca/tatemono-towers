@@ -246,5 +246,6 @@ export const gatewayArch: Landmark = {
     },
   },
   tags: ["monument", "arch", "st-louis", "united-states"],
+  setting: { surroundings: "grass", light: "flood", lamp: "#ffe3b5" },
   build,
 };

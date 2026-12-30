@@ -605,5 +605,6 @@ export const kamakuraBuddha: Landmark = {
     },
   },
   tags: ["monument", "statue", "kamakura", "japan"],
+  setting: { surroundings: "garden", light: "flood", lamp: "#ffc070" },
   build,
 };

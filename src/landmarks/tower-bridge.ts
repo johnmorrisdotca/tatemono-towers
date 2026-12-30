@@ -978,5 +978,6 @@ export const towerBridge: Landmark = {
     },
   },
   tags: ["monument", "bridge", "london", "united-kingdom"],
+  setting: { surroundings: "water", light: "flood", lamp: "#ffe0a8" },
   build,
 };
