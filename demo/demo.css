@@ -89,7 +89,9 @@ pre code { font-size: inherit; background: none; padding: 0; }
   .light { grid-template-columns: auto minmax(0, 1fr); }
   .light .named-by-choices { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .named-by-choices + .light-row { grid-column: 1 / -1; }
-  .light-pair { margin-left: 0; }
+  /* Lights and Surroundings take a line each. */
+  .light-row:has(.light-pair), .light-pair { display: contents; }
+  #lamps, #around { justify-self: start; }
   #times, #skies { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
   #times button, #skies button { padding-inline: 2px; font-size: .8rem; line-height: 1.15; }
 }
