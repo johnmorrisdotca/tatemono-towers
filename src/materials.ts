@@ -122,6 +122,8 @@ export const MATERIALS = {
   glassTeal: of("#2b535e", 0.025, 0.93),
   glassPearl: of("#b6c5d4", 0.04, 0.9),
   glassCyan: of("#86b4cc", 0.04, 0.9),
+  // even glass that takes the blue of a clear sky
+  glassAzure: of("#62a8f0", 0.04, 0.85),
   // glass set back in a fold, grey-blue and even, holding little of the sky
   glassDusk: of("#47535f", 0.32, 0.5),
   // the light forms: flat colours, matched to what the full faces look like from far off
@@ -131,6 +133,8 @@ export const MATERIALS = {
   farWindow: of("#7c7f88", 0.8),
   farSky: of("#7f98c1", 0.8),
   farSkyLine: of("#8ea7d0", 0.8),
+  farAzure: of("#4f84bc", 0.8),
+  farAzureLine: of("#9dbbdc", 0.8),
   farSlate: of("#697283", 0.8),
   farSlateLine: of("#a5acb9", 0.8),
   farSilver: of("#666e7f", 0.8),
