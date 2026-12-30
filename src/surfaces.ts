@@ -142,6 +142,97 @@ const ASHLAR: Surface = {
 }`,
 };
 
+// the white marble of Agra: blocks a little warmer, greyer or paler than their neighbours, faintly veined
+const MAKRANA: Surface = {
+  colour: `{
+  float course = vAt.y / 0.55;
+  float along = (vAt.x + vAt.z) / 1.25 + hashAt(vec3(floor(course), 5.0, 2.0)) * 3.0;
+  float foot = max(fwidth(course), fwidth(along));
+  float near = 1.0 - smoothstep(0.25, 0.9, foot);
+  float tone = hashAt(vec3(floor(course), floor(along), 3.0)) - 0.5;
+  float warm = hashAt(vec3(floor(along), floor(course), 11.0)) - 0.5;
+  float joint = max(1.0 - smoothstep(0.0, max(0.05, fwidth(course)), 0.5 - abs(fract(course) - 0.5)),
+                    1.0 - smoothstep(0.0, max(0.025, fwidth(along)), 0.5 - abs(fract(along) - 0.5))) * near;
+  float vein = smoothstep(0.56, 0.8, fine(vec3(vAt.x * 0.7, vAt.y * 1.9, vAt.z * 0.7)));
+  diffuseColor.rgb *= 1.0 + tone * 0.17 * near + (fine(vAt * 0.21) - 0.5) * 0.13 - joint * 0.1 - vein * 0.07;
+  diffuseColor.rgb *= mix(vec3(1.0), vec3(1.03, 0.99, 0.91), clamp(warm * near + fine(vAt * 0.09 + 5.0) - 0.3, 0.0, 1.0));
+}`,
+};
+
+// the Colosseum's ledges stand at these heights, and the rain that runs off them leaves the wall below each one darker
+const LEDGE = `
+  float below = vAt.y < 10.5 ? 10.5 - vAt.y : vAt.y < 22.3 ? 22.3 - vAt.y : vAt.y < 33.9 ? 33.9 - vAt.y : 48.0 - vAt.y;
+  float stain = (1.0 - smoothstep(0.5, 3.6, below)) * smoothstep(0.36, 0.74, fine(vec3(vAt.x * 0.9, vAt.y * 0.07, vAt.z * 0.9)));`;
+
+// Roman brickwork and its patching: thin courses, each a little its own tone, in soft patches from rose to buff
+const BRICK: Surface = {
+  colour: `{${LEDGE}
+  float course = vAt.y / 0.3;
+  float foot = fwidth(course);
+  float line = (1.0 - smoothstep(0.0, max(0.12, foot), 0.5 - abs(fract(course) - 0.5))) * min(1.0, 0.18 / max(foot, 0.001));
+  float patches = fine(vAt * 0.23) - 0.5;
+  float grit = fine(vAt * 1.9) - 0.5;
+  float run = fine(vec3(vAt.x * 0.17, vAt.y * 1.6, vAt.z * 0.17)) - 0.5;
+  float buff = smoothstep(0.5, 0.78, fine(vec3(vAt.x * 0.11, vAt.y * 0.19, vAt.z * 0.11)));
+  diffuseColor.rgb *= 1.0 + patches * 0.2 + grit * 0.18 + run * 0.24 - line * 0.22 - stain * 0.24;
+  diffuseColor.rgb *= mix(vec3(1.0), vec3(1.09, 1.11, 1.1), buff);
+}`,
+};
+
+// travertine: one warm stone, finely pitted in level beds, its blocks parted by thin joints and hardly differing from each other
+const TRAVERTINE: Surface = {
+  colour: `{${LEDGE}
+  float patches = fine(vAt * 0.13) - 0.5;
+  float grit = fine(vAt * 2.2) - 0.5;
+  float beds = smoothstep(0.66, 0.84, fine(vec3(vAt.x * 0.9, vAt.y * 3.4, vAt.z * 0.9)));
+  diffuseColor.rgb *= 1.0 + patches * 0.24 + grit * 0.22 - beds * 0.12 - stain * 0.24;
+  if (vPane.x >= 0.0) {
+    diffuseColor.rgb *= 0.95 + 0.1 * hashAt(vCorner * 0.73 + 2.0);
+    float edge = 1.0 - smoothstep(0.0, max(0.035, fwidth(vPane.x)), min(vPane.x, 1.0 - vPane.x));
+    float joint = 1.0 - smoothstep(0.0, max(0.05, fwidth(vPane.y)), min(vPane.y, 1.0 - vPane.y));
+    diffuseColor.rgb *= 1.0 - max(edge, joint) * 0.2 * (1.0 - smoothstep(0.3, 0.8, fwidth(vPane.y)));
+  }
+}`,
+};
+
+// Gaudí's stonework: rough courses of small blocks, each its own tone, a shadow under each course
+const GAUDI: Surface = {
+  colour: `{
+  float course = vAt.y / 0.62 + (noiseAt(vAt * 0.9) - 0.5) * 0.3;
+  float along = (vAt.x + vAt.z * 0.81) / 0.95 + hashAt(vec3(floor(course), 7.0, 1.0)) * 5.0;
+  float foot = fwidth(course);
+  float near = 1.0 - smoothstep(0.3, 1.0, foot);
+  float block = hashAt(vec3(floor(course), floor(along), 2.0)) - 0.5;
+  float joint = (1.0 - smoothstep(0.0, max(0.16, foot), fract(course))) * near;
+  float soot = smoothstep(0.5, 0.82, fine(vec3(vAt.x * 0.35, vAt.y * 0.06, vAt.z * 0.35)));
+  diffuseColor.rgb *= 1.0 + block * 0.34 * near + (fine(vAt * 1.6) - 0.5) * 0.3 + (fine(vAt * 0.16) - 0.5) * 0.16 - joint * 0.3 - soot * 0.14;
+}`,
+};
+
+// the Opera House's podium: tall granite panels side by side, each a little its own tone, fine grained
+const PANELLED: Surface = {
+  colour: `{
+  float along = (vAt.x + vAt.z) / 1.25;
+  float foot = fwidth(along);
+  float near = 1.0 - smoothstep(0.25, 0.8, foot);
+  float joint = (1.0 - smoothstep(0.0, max(0.03, foot), 0.5 - abs(fract(along) - 0.5))) * near;
+  float panel = hashAt(vec3(floor(along), floor(vAt.y / 4.2), 9.0)) - 0.5;
+  diffuseColor.rgb *= 1.0 + panel * 0.13 * near + (fine(vAt * 3.1) - 0.5) * 0.2 + (fine(vAt * 0.11) - 0.5) * 0.1 - joint * 0.28;
+}`,
+};
+
+// small red bricks in fine courses, pale in the joints, a little uneven from brick to brick
+const SMALL_BRICK: Surface = {
+  colour: `{
+  float course = vAt.y / 0.14;
+  float foot = fwidth(course);
+  float near = 1.0 - smoothstep(0.25, 0.7, foot);
+  float joint = (1.0 - smoothstep(0.0, max(0.1, foot), 0.5 - abs(fract(course) - 0.5))) * near;
+  float brick = hashAt(vec3(floor(course), floor((vAt.x + vAt.z) / 0.3 + floor(course) * 0.5), 4.0)) - 0.5;
+  diffuseColor.rgb *= 1.0 + brick * 0.24 * near + (fine(vAt * 0.3) - 0.5) * 0.18 + (fine(vAt * 2.0) - 0.5) * 0.12 + joint * 0.3;
+}`,
+};
+
 const WINDOWS = `
 flat varying vec3 vBase;
 uniform float glassNight;
@@ -336,6 +427,31 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   marbleColumn: MARBLE,
   marbleWall: GALLERY_WALL,
   obelisk: ASHLAR,
+  operaGranite: PANELLED,
+  operaQuay: PANELLED,
+  basilBrick: SMALL_BRICK,
+  basilTent: SMALL_BRICK,
+  hagiaBrick: SMALL_BRICK,
+  hagiaPink: DUST,
+  hagiaRed: DUST,
+  hagiaStone: DUST,
+  parthenonWall: ASHLAR,
+  castilloStone: DUST,
+  castilloPale: DUST,
+  castilloTemple: DUST,
+  castilloRubble: DUST,
+  parthenonRock: DUST,
+  parthenonEarth: DUST,
+  gaudiOld: GAUDI,
+  gaudiStone: GAUDI,
+  gaudiPale: GAUDI,
+  travertine: TRAVERTINE,
+  travertineShade: TRAVERTINE,
+  romanBrick: BRICK,
+  romanBrickDark: BRICK,
+  tufa: DUST,
+  tajMarble: MAKRANA,
+  tajShade: MAKRANA,
   obeliskBand: ASHLAR,
   obeliskLower: ASHLAR,
   copper: PATINA,
@@ -368,6 +484,8 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   glassSage: glass(0.001, 0.05),
   glassCyan: glass(0.001, 0.05),
   glassAzure: glass(0.001, 0.05, true),
+  mbsGlass: glass(0.09, 0.08),
+  mbsGlassDark: glass(0.06, 0.07),
 };
 
 // a lit crown or mast, its floor lines still showing

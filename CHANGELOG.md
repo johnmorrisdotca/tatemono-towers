@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.3.0] - 2026-12-29
+
+- The Taj Mahal, with its onion dome, four chhatris, inlaid arches and four minarets on the marble plinth.
+- The Colosseum as it stands, with the surviving outer wall, its brick buttresses, the inner arcades, the broken seating and the passages under the arena.
+- The Sagrada Família as it stood in August 2026, with its finished central tower and cross, the Nativity façade and the nave.
+- The Sydney Opera House, with its tiled shells cut from one sphere, its glass mouths and the granite podium on the water.
+- Saint Basil's Cathedral in Moscow, with its patterned onion domes, the central tent roof, the galleries, porches and bell tower.
+- Marina Bay Sands in Singapore, with its three curved hotel towers, the SkyPark's hull and garden, and the infinity pool.
+- Hagia Sophia in Istanbul, with its great lead dome, the buttress towers and arched south wall, four minarets and three tombs.
+- El Castillo at Chichén Itzá, with its nine terraces, four stairs, serpent heads and the temple on top.
+- St. Peter's Basilica, with its facade and statues, the great ribbed dome and lantern, the two chapel domes and the square-side steps.
+- The Brandenburg Gate, with its twelve fluted columns, carved frieze, stepped attic, the quadriga of Victory and the two gatehouses.
+- The Parthenon on its own steps, with the bare rock and the loose marble blocks round it.
+- The Treasury at Petra, carved into its rose sandstone cliff.
+- The Chrysler Building, with its stainless steel crown, eagles and winged radiator caps.
+- `LANDMARKS` and the grid run by the height each is known by (to its architectural top, where it has one), not by the tip of its antenna.
+- A drawing keeps one colour for one material: glass or stone no longer turns from green to grey between one face and the next.
+
 ## [0.2.0] - 2026-12-29
 
 - Tokyo Tower, with its lattice, two decks, antenna and bands of orange and white.

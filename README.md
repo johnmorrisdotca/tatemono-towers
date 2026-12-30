@@ -94,14 +94,27 @@ In a page, without a build:
 | `empire-state-building` | 381 m (tip 443.2 m) | Empire State Building | エンパイアステートビル |
 | `tokyo-tower` | 333 m | Tokyo Tower | 東京タワー |
 | `eiffel-tower` | 330 m | Eiffel Tower | エッフェル塔 |
+| `chrysler-building` | 319 m | Chrysler Building | クライスラービル |
 | `golden-gate-bridge` | 227.4 m | Golden Gate Bridge | ゴールデン・ゲート・ブリッジ |
+| `marina-bay-sands` | 207 m | Marina Bay Sands | マリーナベイ・サンズ |
 | `space-needle` | 184.4 m | Space Needle | スペースニードル |
+| `sagrada-familia` | 172.5 m | Sagrada Família | サグラダ・ファミリア |
 | `washington-monument` | 169.05 m | Washington Monument | ワシントン記念塔 |
 | `great-pyramid` | 138.5 m | Great Pyramid of Giza | ギザの大ピラミッド |
+| `st-peters-basilica` | 133.3 m | St. Peter's Basilica | サン・ピエトロ大聖堂 |
 | `elizabeth-tower` | 96 m | Elizabeth Tower (Big Ben) | エリザベス・タワー（ビッグ・ベン） |
 | `statue-of-liberty` | 92.99 m | Statue of Liberty | 自由の女神像 |
+| `taj-mahal` | 73 m | Taj Mahal | タージ・マハル |
+| `sydney-opera-house` | 67 m | Sydney Opera House | シドニー・オペラハウス |
+| `saint-basils-cathedral` | 65 m | Saint Basil's Cathedral | 聖ワシリイ大聖堂 |
+| `hagia-sophia` | 60 m | Hagia Sophia | アヤソフィア |
 | `leaning-tower-of-pisa` | 56.67 m | Leaning Tower of Pisa | ピサの斜塔 |
+| `colosseum` | 48 m | Colosseum | コロッセオ |
+| `petra-treasury` | 39.1 m | The Treasury at Petra | ペトラの宝物殿 |
 | `ten-storey-building` | 30 m | Ten-storey building | 10階建てのビル |
+| `el-castillo` | 30 m | El Castillo | エル・カスティーヨ |
+| `brandenburg-gate` | 26 m | Brandenburg Gate | ブランデンブルク門 |
+| `parthenon` | 18 m | Parthenon | パルテノン神殿 |
 | `person` | 1.8 m | Person | 人 |
 
 A height is the official one. Where antennas reach higher, the tip is given too, and the model and drawing stand to the tip.

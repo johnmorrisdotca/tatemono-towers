@@ -96,7 +96,7 @@ describe.each(ALL)("$id", (landmark) => {
 
 describe("the list", () => {
   it("runs from the shortest to the tallest", () => {
-    const heights = LANDMARKS.map((one) => one.height);
+    const heights = LANDMARKS.map((one) => one.heights?.architectural ?? one.height);
     expect(heights).toEqual([...heights].sort((a, b) => a - b));
   });
 
