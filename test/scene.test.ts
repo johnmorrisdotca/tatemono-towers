@@ -51,7 +51,7 @@ describe("the sky", () => {
       for (const time of TIMES) {
         above.set({ weather, time });
         expect(HOUR.sun.value.length()).toBeCloseTo(1);
-        expect(HOUR.lamps.value).toBe(time === "day" || time === "golden" ? 0 : expect.any(Number));
+        expect(HOUR.lamps.value).toEqual(time === "day" || time === "golden" ? 0 : expect.any(Number));
       }
     above.set({ time: "night", lamps: false, brightness: 5 });
     expect(HOUR.lamps.value).toBe(0);
@@ -104,7 +104,7 @@ describe("the place", () => {
     place.clearFor({ x: 0, y: 2, z: 600 });
     expect(state(place.object)).not.toBe(built);
     // and puts it all back when the viewer is far above
-    place.clearFor({ x: 0, y: 5000, z: 9000 });
+    place.clearFor({ x: 0, y: 100_000, z: 9000 });
     expect(state(place.object)).toBe(built);
     for (const child of place.object.children) if (child instanceof Mesh) expect(compiled(child.material as MeshStandardMaterial).length).toBeGreaterThan(0);
     place.dispose();
@@ -158,7 +158,9 @@ describe("after dark", () => {
       for (const child of objectOf(id, "light").children) if (child instanceof Mesh) compiled(child.material as MeshStandardMaterial);
     }
     expect(warningLamps(meshOf("ten-storey-building", "light"), "ten-storey-building")).toBeUndefined();
+    // a bridge has road lamps where its mesh has lamp heads, which the light one leaves out
     expect(warningLamps(meshOf("golden-gate-bridge", "light"), "golden-gate-bridge")).toBeUndefined();
+    expect(warningLamps(meshOf("golden-gate-bridge", "full"), "golden-gate-bridge")!.geometry.getAttribute("position").count).toBeGreaterThan(50);
   });
 });
 
