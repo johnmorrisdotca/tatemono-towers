@@ -3,6 +3,7 @@
 ## [0.4.0] - not yet released
 
 - The Shard in London, with its eight glass faces, the narrow gaps between them and the sharp blades of glass at the top.
+- Burj Al Arab in Dubai, the sail: two steel bows meeting a tall mast, the ribbed fabric wall, the helipad and the sky restaurant.
 
 ## [0.3.0] - 2026-12-29
 
