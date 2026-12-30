@@ -1,6 +1,18 @@
 // What the sky tells everything else about the hour. The sky sets these and every shader that cares reads them, so one change of hour reaches all of them.
 import { Color, Vector3 } from "three";
 
+/**
+ * The hour as every shader sees it: the sun, its light, how dark it is and whether the lamps are on. A sky sets these.
+ *
+ * @example
+ * ```ts
+ * import { HOUR } from "@johnmorrisdotca/tatemono-towers/three";
+ *
+ * material.onBeforeCompile = (shader) => {
+ *   shader.uniforms.lamps = HOUR.lamps;
+ * };
+ * ```
+ */
 export const HOUR = {
   /** Toward the sun (at night, the moon), in the world, of length 1. */
   sun: { value: new Vector3(-0.45, 0.66, 0.6).normalize() },
