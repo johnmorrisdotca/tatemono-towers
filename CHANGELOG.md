@@ -9,6 +9,7 @@
 - The Washington Monument, with its two shades of marble, the windows of its pyramid and the ring of flags.
 - The Tianjin CTF Finance Centre, with its eight curving columns and open crown.
 - The International Commerce Centre in Hong Kong, with its four separate glass faces and the flared foot.
+- The Wuhan Greenland Center, with its three silver columns, waving floor edges and open floors.
 - `svgOf` and `svgGroupOf` draw the light model unless `detail: "full"` is asked for, so a copied example gets a small drawing (Burj Khalifa at 1 pixel to a metre: about 155 kB, not 1.7 MB).
 - Smaller SVG drawings, identical on screen: the common stroke width is written once.
 - The clouds mirrored in glass are softer, so a glass wall seen from below reads as one sheet.

@@ -85,6 +85,7 @@ In a page, without a build:
 | `taipei-101` | 508 m | Taipei 101 | 台北101 |
 | `shanghai-world-financial-center` | 492 m (tip 494.3 m) | Shanghai World Financial Center | 上海環球金融中心 |
 | `international-commerce-centre` | 484 m | International Commerce Centre | 環球貿易広場 |
+| `wuhan-greenland-center` | 475.6 m | Wuhan Greenland Center | 武漢グリーンランドセンター |
 | `oriental-pearl-tower` | 468 m | Oriental Pearl Tower | 東方明珠電視塔 |
 | `lakhta-center` | 462 m | Lakhta Center | ラフタ・センター |
 | `petronas-towers` | 451.9 m | Petronas Towers | ペトロナスツインタワー |
