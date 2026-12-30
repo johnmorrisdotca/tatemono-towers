@@ -813,6 +813,6 @@ export const saintBasilsCathedral: Landmark = {
     },
   },
   tags: ["monument", "church", "russia"],
-  setting: { surroundings: "plaza", light: "flood", lamp: "#fff0d2" },
+  setting: { surroundings: "plaza", light: "flood", lamp: "#fff9ec" },
   build,
 };

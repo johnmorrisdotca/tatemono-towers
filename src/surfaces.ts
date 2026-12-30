@@ -161,8 +161,9 @@ const MAKRANA: Surface = {
 };
 
 // the Colosseum's ledges stand at these heights, and the rain that runs off them leaves the wall below each one darker
-const LEDGE = `
-  float below = vAt.y < 10.5 ? 10.5 - vAt.y : vAt.y < 22.3 ? 22.3 - vAt.y : vAt.y < 33.9 ? 33.9 - vAt.y : 48.0 - vAt.y;
+const TO_LEDGE = `
+  float below = vAt.y < 10.5 ? 10.5 - vAt.y : vAt.y < 22.3 ? 22.3 - vAt.y : vAt.y < 33.9 ? 33.9 - vAt.y : 48.0 - vAt.y;`;
+const LEDGE = TO_LEDGE + `
   float stain = (1.0 - smoothstep(0.5, 3.6, below)) * smoothstep(0.36, 0.74, fine(vec3(vAt.x * 0.9, vAt.y * 0.07, vAt.z * 0.9)));`;
 
 // Roman brickwork and its patching: thin courses, each a little its own tone, in soft patches from rose to buff
@@ -491,33 +492,78 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   mbsGlassDark: glass(0.06, 0.07),
 };
 
-// a lit crown or mast, its floor lines still showing
-const CROWN_UNIFORMS = "\nuniform float crownFrom;\nuniform vec3 crownColour;";
+const OWN_UNIFORMS = `
+uniform float lampsOn, lampNight, lampHeight;
+uniform vec3 lampColour;
+`;
+
 const CROWN = `
-{
+  float above = vAt.y - crownFrom;
+  float blur = max(.3, .55 * fwidth(vAt.y));
+  float start = smoothstep(-blur, blur, above);
+  float fullWash = 1. - smoothstep(0., .5, crownFrom / lampHeight);
+  float level = clamp(above / max(1., lampHeight - crownFrom), 0., 1.);
   float storey = vAt.y / 4.2;
-  float line = mix(smoothstep(0.12, 0.3, abs(fract(storey) - 0.5)), 0.6, clamp(fwidth(storey) * 3.0 - 0.3, 0.0, 1.0));
-  outgoingLight += lampsOn * crownColour * step(crownFrom, vAt.y) * (0.4 + line);
-}`;
-const OWN_UNIFORMS = "\nuniform float lampsOn;\nuniform float lampNight;\nuniform vec3 lampColour;\nuniform float lampReach;";
+  float line = mix(smoothstep(.15, .38, abs(fract(storey) - .5)), .47, smoothstep(.12, .62, fwidth(storey)));
+  float relief = .16 + 1.62 * tone + .43 * max(0., -face.y);
+  float direction = .45 + .55 * abs(dot(face, vec3(.54, -.31, .78)));
+  float pool = .68 + .88 * exp(-max(above, 0.) * .035) + .41 * line;
+  float wash = .12 + .13 * rise + .24 * smoothstep(.85, 1., rise) + .46 * max(0., -face.y);
+  float violet = smoothstep(.16, .32, lampColour.r - lampColour.g) * smoothstep(.28, .5, lampColour.b - lampColour.r);
+  float finial = violet * smoothstep(.58, .76, level);
+  vec3 tint = mix(lampColour, vec3(1., .46, .056), finial);
+  outgoingLight += lampsOn * tint * direction * relief * start * mix(pool, wash, fullWash) * (1. + .9 * finial);
+`;
 
-// stone lit from below: brightest at its foot, still there at the top, weaker on what faces the sky, in the uneven pools lamps throw
+// Grazing light reaches the underside of a ledge and leaves its top in shade.
 const FLOOD = `
-{
-  vec3 face = normalize(normal * mat3(viewMatrix));
-  float rise = 0.3 + 0.7 * exp(-max(vAt.y, 0.0) / lampReach);
-  float pools = 0.7 + 0.6 * fine(vAt * 0.09);
-  outgoingLight += lampsOn * smoothstep(0.2, 0.8, lampNight) * diffuseColor.rgb * lampColour * rise * pools * (1.0 - 0.7 * max(face.y, 0.0)) * 1.15;
-}`;
+  float outward = dot(face.xz, vAt.xz) / max(1., length(vAt.xz));
+  float ledge = max(0., -face.y);
+  float skyward = max(0., face.y);
+  float aim = .29 + .83 * smoothstep(-.25, .96, outward) + 1.27 * ledge;
+  float spread = clamp(lampHeight * .19, 5., 24.);
+  float beam = fine(vAt * vec3(1., .26, 1.) / spread);
+  float pools = .62 + .76 * smoothstep(.16, .86, beam);
+  float intensity = max(lampColour.r, max(lampColour.g, lampColour.b));
+  float reach = mix(.105, .52, smoothstep(.18, .85, intensity));
+  float falloff = .33 * intensity + 1.22 * exp(-rise / reach);
+  float steel = smoothstep(.37, .76, metalness);
+  float reflection = pow(abs(dot(face, normalize(vec3(.68, -.19, .71)))), 9.);
+  float sheen = .19 + 1.86 * reflection + .84 * ledge;
+  vec3 stone = mix(pigment, vec3(tone), .26);
+  float direct = aim * pools * falloff * (1. - .76 * skyward);
+  vec3 flood = stone * lampColour * mix(direct, sheen * (.79 + .42 * beam), steel);
+`;
 
-// an open frame with lamps all through it glows of itself, whatever it is painted
+const ARCADE = `
+  ${TO_LEDGE}
+  float detail = 1. - smoothstep(1., 5., fwidth(vAt.y));
+  float band = mix(.1, 1. - smoothstep(.1, 2.2, abs(below)), detail);
+  float vault = (1. - smoothstep(.8, 1., outward)) * (1. - skyward);
+  float recess = 1. - smoothstep(.18, .46, tone);
+  float gallery = (1. - smoothstep(32., 34., vAt.y)) * mix(.76, smoothstep(.45, 4., 11. - below), detail);
+  flood *= .68 + .69 * band;
+  flood += vec3(1., .39, .085) * gallery * (.05 + .43 * recess + 1.6 * vault + .84 * ledge)
+    * (.35 + beam) * smoothstep(.012, .13, tone);
+`;
+
 const LATTICE = `
-{
-  float depth = sqrt(dot(diffuseColor.rgb, vec3(0.21, 0.72, 0.07)));
-  float pools = 0.65 + 0.7 * fine(vAt * 0.12);
-  float rise = 0.72 + 0.28 * exp(-max(vAt.y, 0.0) / lampReach);
-  outgoingLight += lampsOn * smoothstep(0.2, 0.8, lampNight) * lampColour * (0.16 + 0.55 * depth) * rise * pools;
-}`;
+  vec3 tint = lampColour;
+  float power = .78 + .31 * rise;
+  if (lampColour.b > lampColour.r && lampColour.g < .35) {
+    float purple = .5 + .5 * cos(18. * rise + .34);
+    tint = mix(tint, vec3(.95, .15, 1.), max(.52 * purple, smoothstep(.79, .94, rise)));
+    float decks = smoothstep(.48, .57, rise) * (1. - smoothstep(.71, .82, rise));
+    power *= 1. - .83 * decks;
+  } else if (lampColour.r > .8 && lampColour.b > .24 && lampColour.g < .23) {
+    float phase = 6.283 * (.15 - 2.62 * rise + .18 * (vAt.x + vAt.z) / lampHeight);
+    vec3 spectrum = .5 + .5 * cos(phase + vec3(0., -2.094, 2.094));
+    tint = mix(.09 + spectrum * spectrum, vec3(1., .97, .86), smoothstep(.75, .79, rise));
+  }
+  float beam = .66 + .79 * fine(vAt * vec3(.038, .022, .038));
+  float relief = .27 + .92 * sqrt(max(0., tone)) + .29 * max(0., -face.y);
+  outgoingLight += lampsOn * smoothstep(.2, .8, lampNight) * tint * beam * power * relief;
+`;
 
 /**
  * Gives a material the detail its name calls for, if any. `top` is the height of the highest floor, in metres above the ground: glass higher than it
@@ -545,18 +591,26 @@ export function dress(material: MeshStandardMaterial, name: string, top = 1e6, o
     if (own && light !== "offices") {
       shader.uniforms.lampsOn = HOUR.lamps;
       shader.uniforms.lampNight = HOUR.night;
-      const colour = new Color(own.setting.lamp);
+      shader.uniforms.lampColour = { value: new Color(own.setting.lamp) };
+      shader.uniforms.lampHeight = { value: Math.max(1, own.height) };
+      added = OWN_UNIFORMS;
+      // The mirror pass can replace the glass colour with white.
+      shine += `\nif (lampsOn > 0.) {
+        vec3 pigment = ${surface.windows ? "diffuse" : "diffuseColor.rgb"};
+        float tone = max(0., dot(pigment, vec3(.21, .72, .07)));
+        vec3 face = normalize(normal * mat3(viewMatrix));
+        float rise = clamp(vAt.y / lampHeight, 0., 1.);
+      `;
       if (light === "crown") {
         shader.uniforms.crownFrom = { value: own.setting.from ?? own.height * 0.9 };
-        shader.uniforms.crownColour = { value: colour.multiplyScalar(0.38) };
-        added = "\nuniform float lampsOn;" + CROWN_UNIFORMS;
+        added += "uniform float crownFrom;\n";
         shine += CROWN;
-      } else {
-        shader.uniforms.lampColour = { value: colour };
-        shader.uniforms.lampReach = { value: Math.max(12, own.height * 0.4) };
-        added = OWN_UNIFORMS;
-        shine += light === "flood" ? FLOOD : LATTICE;
-      }
+      } else if (light === "flood") {
+        shine += FLOOD;
+        if (surface === TRAVERTINE || surface === BRICK) shine += ARCADE;
+        shine += "outgoingLight += lampsOn * smoothstep(.2, .8, lampNight) * flood;";
+      } else shine += LATTICE;
+      shine += "\n}";
     }
     const lit = !surface.windows && surface.lit ? "uniform float glassLamps;" : "";
     let fragment = shader.fragmentShader.replace("#include <common>", `#include <common>\n${VARYINGS}${NOISE}${surface.windows ? WINDOWS : lit}${added}`);

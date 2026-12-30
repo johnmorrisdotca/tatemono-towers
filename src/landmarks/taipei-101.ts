@@ -266,6 +266,6 @@ export const taipei101: Landmark = {
     basedOn: { en: "The outline, levels and ornaments from photographs, scaled to the published heights", ja: "輪郭、階の高さ、装飾は写真から取り、公表されている高さに合わせています" },
   },
   tags: ["skyscraper", "glass", "asia"],
-  setting: { surroundings: "city", light: "crown", lamp: "#ffd36a" },
+  setting: { surroundings: "city", light: "crown", lamp: "#ad54ff", from: 438 },
   build,
 };
