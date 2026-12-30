@@ -24,6 +24,28 @@ function face(x: number, z: number, angle: number) {
 
 type Face = ReturnType<typeof face>;
 
+const scatter = (n: number): number => Math.abs(Math.sin(n * 91.73) * 43758.55) % 1;
+
+// Old coats of plaster show through in patches, and rain has left streaks under the ledges.
+function weather(out: Builder, at: Face, left: number, right: number, low: number, high: number, seed: number, count: number): void {
+  for (let i = 0; i < count; i++) {
+    const r = (k: number) => scatter(seed * 17 + i * 7 + k);
+    const wide = 0.35 + r(1) * r(2) * 1.5, tall = 0.3 + r(3) * 1.3;
+    const u = left + wide + r(4) * Math.max(0, right - left - 2 * wide);
+    const y = low + tall + r(5) * Math.max(0, high - low - 2 * tall);
+    const material = r(6) < 0.45 ? "hagiaCream" : r(6) < 0.8 ? "hagiaRose" : "hagiaWeather";
+    const rim = Array.from({ length: 7 }, (_, k) => {
+      const a = (k + r(7 + k) * 0.8) * PI * 2 / 7, reach = 0.55 + r(14 + k) * 0.45;
+      return at(u + Math.cos(a) * wide * reach, y + Math.sin(a) * tall * reach, 0.015 + i * 0.001);
+    });
+    for (let k = 0; k < 7; k++) out.tri(material, at(u, y, 0.015 + i * 0.001), rim[k]!, rim[(k + 1) % 7]!);
+    if (i % 3 === 0) {
+      const x = left + 0.2 + r(21) * (right - left - 0.4), w = 0.07 + r(22) * 0.16, drop = 0.8 + r(23) * 3.4;
+      out.quad("hagiaWeather", at(x - w * 0.4, high - drop, 0.06), at(x + w * 0.4, high - drop, 0.06), at(x + w, high, 0.06), at(x - w, high, 0.06));
+    }
+  }
+}
+
 // The grilles follow the round heads all the way up to the keystone.
 function windowBay(out: Builder, at: Face, sill: number, width: number, height: number, trim: MaterialName = stone, bars = 4): void {
   const r = width / 2;
@@ -281,6 +303,8 @@ function greatArch(out: Builder, side: number, detail: Detail): void {
     out.prism(pink, rect(4, 8, x, side * 30), 31.1, 33, { top: lead });
     vault(out, end, 2, 33, 2, 8, full);
     if (!full) continue;
+    weather(out, end, -3.45, 3.45, 16, 30.8, x + side * 40, 16);
+    for (const flank of [-1, 1]) weather(out, face(x + flank * 3.5, side * 28, flank * PI / 2), -5.8, 5.8, 20, 30.8, x + side * 50 + flank, 9);
     roundel(out, end, 32.83, 1.5);
     for (const y of [21.2, 24.2, 27.2, 30.05]) {
       const u = y < 29 ? 0.63 * sign * side : 0;
