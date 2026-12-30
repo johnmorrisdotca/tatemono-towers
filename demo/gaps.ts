@@ -44,9 +44,9 @@ void main() {
     float a = turn + float(i) * 2.3999632;
     vec3 v = place(at + vec2(cos(a), sin(a)) * far * wide * px) - p;
     float len = length(v) + 1e-4;
-    hidden += max(0.0, dot(n, v) / len - 0.12) * (1.0 - smoothstep(reach * 0.6, reach * 2.0, len));
+    hidden += max(0.0, dot(n, v) / len - 0.18) * (1.0 - smoothstep(reach * 0.6, reach * 2.0, len));
   }
-  gl_FragColor = vec4(vec3(mix(1.0, clamp(1.0 - hidden * 0.13, 0.35, 1.0), worth)), 1.0);
+  gl_FragColor = vec4(vec3(mix(1.0, clamp(1.0 - hidden * 0.075, 0.35, 1.0), worth)), 1.0);
 }`;
 
 export function gaps(scene: THREE.Scene): Gaps {
