@@ -278,7 +278,7 @@ The colours are in `MATERIALS`, one for each surface. A drawing is filled paths 
 
 - Fine carving, most lettering, logos and the buildings around each one are simplified or left out. / 細かい彫刻、ほとんどの文字、ロゴ、周りの建物は、簡単にするか省いています。
 - The shapes are drawings for comparing and looking, not surveys. / 形は比べたり眺めたりするためのもので、測量図ではありません。
-- A drawing in `full` detail can be several megabytes. Left out, `detail` is `full` for a thing drawn over 700 pixels high and `light` below that; ask for `light` for anything small. / `full` の図は数MBになることがあります。`detail` を指定しないと、高さが700ピクセルを超えるときは `full`、それ以下は `light` になります。小さく見せるときは `light` を指定してください。
+- A drawing is made from the `light` model unless you ask for `detail: "full"`, which has every bar and pane and can be several megabytes. / 図は `light` のモデルから作ります。`detail: "full"` を指定すると、骨組みや窓の一つ一つまで描きますが、数MBになることがあります。
 - The tower's night lighting is a protected work and is not modelled. / エッフェル塔の夜のライトアップは著作権で保護されているため、再現していません。
 
 ## Accessibility / アクセシビリティ
