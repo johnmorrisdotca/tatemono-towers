@@ -242,7 +242,7 @@ function border(out: Builder, f: Wall): void {
   for (const s of sides) {
     panel(out, f, marble, s * 8.86 - 0.7, s * 8.86 + 0.7, 8.1, 29.05, 0.015, 0.64);
     for (const [x, top] of [[8.16, 29.05], [9.56, 30.45]] as const) {
-      panel(out, f, ink, s * x - 0.04, s * x + 0.04, 8.1, top, 0.038);
+      panel(out, f, "tajScript", s * x - 0.04, s * x + 0.04, 8.1, top, 0.038);
     }
     frame(out, f, s * 9, 3.22, 6.28, 7.95, 0.03, 0.09, shade);
   }
@@ -263,7 +263,7 @@ function border(out: Builder, f: Wall): void {
         const phase = i * 2.39 + row * 4.1;
         const y = row * 0.41, tilt = 0.42 * Math.sin(phase);
         const h = 0.2 + 0.086 * Math.cos(phase * 1.7);
-        stroke(out, f, at(i + 0.5 - tilt, y - h), at(i + 0.5 + tilt, y + h * 0.91), 0.055, 0.055, ink, 1.02);
+        stroke(out, f, at(i + 0.5 - tilt, y - h), at(i + 0.5 + tilt, y + h * 0.91), 0.05, 0.055, "tajScript");
         if ((i + row) % 2 === 0) {
           stroke(out, f, at(i, y + 0.05), at(i + 1.15, y - h * 0.6), 0.075, 0.063, ink, 0.54);
         }

@@ -126,6 +126,7 @@ export const MATERIALS = {
   tajShade: of("#d3cab6", 0.7),
   tajInlay: of("#8d8779", 0.6),
   tajBronze: of("#5f543c", 0.45, 0.5),
+  tajScript: of("#a8a69e", 0.6),
   // the Colosseum's travertine, its brick and tufa, what is left of its white seats and the boards over part of its arena
   travertine: of("#dfbc98", 0.9),
   travertineShade: of("#ab8a6e", 0.95),
@@ -134,6 +135,16 @@ export const MATERIALS = {
   tufa: of("#8b7b69", 1),
   romanSeat: of("#d9d3c6", 0.8),
   arenaBoards: of("#b39a72", 0.9),
+  // the Sagrada Familia: the old weathered Nativity stone, the newer stone and the newest, and the glazed pinnacles, crosses and star
+  gaudiOld: of("#8b7355", 0.95),
+  gaudiDeep: of("#5e4d3b", 1),
+  gaudiStone: of("#b7a688", 0.9),
+  gaudiPale: of("#d8cdb5", 0.85),
+  gaudiRed: of("#a8412f", 0.45, 0.1),
+  gaudiGold: of("#d9a83c", 0.35, 0.45),
+  gaudiGreen: of("#5f7f4e", 0.7),
+  gaudiWhite: of("#eceae2", 0.3, 0.1),
+  gaudiStar: of("#9fc0b4", 0.15, 0.7),
   // the light forms: flat colours, matched to what the full faces look like from far off
   farBronze: of("#4a4540", 0.8),
   farBronzeLine: of("#91867b", 0.8),
