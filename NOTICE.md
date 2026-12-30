@@ -264,6 +264,10 @@ The place of each landmark (`at`) is from its page on [Wikipedia](https://www.wi
 
 **ジッダ・タワー。** [Ammar shaker](https://commons.wikimedia.org/wiki/File:Jeddah_Tower_Building_Progress_as_of_13-Jul-2016_004.jpg)（CC BY-SA 4.0）、[Xtremez21](https://commons.wikimedia.org/wiki/File:Jeddah_Tower_2025.jpg)（CC BY-SA 4.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Jeddah_Tower)によります。
 
+**The Illinois.** Traced from a rendering by [Milkomède](https://commons.wikimedia.org/wiki/File:The_Illinois.png) (CC BY-SA 4.0). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/The_Illinois)'s. 
+
+**ザ・イリノイ。** [Milkomède](https://commons.wikimedia.org/wiki/File:The_Illinois.png)（CC BY-SA 4.0）の完成予想図をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/The_Illinois)によります。
+
 ## Also looked at / ほかに参考にした写真
 
 These photographs, on Wikimedia Commons, were looked at to judge how each thing looks. Nothing was traced or measured from them.

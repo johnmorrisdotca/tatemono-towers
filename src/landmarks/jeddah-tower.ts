@@ -368,7 +368,7 @@ function build(detail: Detail): Mesh {
 export const jeddahTower: Landmark = {
   id: "jeddah-tower",
   name: { en: "Jeddah Tower", ja: "ジッダ・タワー" },
-  place: { en: "SA", ja: "サウジアラビア" },
+  place: { en: "Jeddah, Saudi Arabia", ja: "サウジアラビア・ジッダ" },
   year: 2028,
   height,
   heights: { architectural: height },
