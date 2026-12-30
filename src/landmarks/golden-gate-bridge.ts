@@ -499,18 +499,18 @@ export const goldenGateBridge: Landmark = {
   place: { en: "San Francisco, United States", ja: "アメリカ・サンフランシスコ" },
   year: 1937,
   height: HEIGHT,
-  heightSource: { en: "English Wikipedia: the towers stand 746 ft (227.4 m) above the water", ja: "英語版ウィキペディア：主塔は水面から746フィート（227.4m）" },
+  heightSource: { en: "English Wikipedia: the towers stand 746 ft (227.4 m) above the water", ja: "ウィキペディア英語版：主塔の高さは水面から746フィート（227.4m）" },
   at: { lon: -122.4786, lat: 37.8197 },
   turn: 83,
   shape: {
     licence: { en: "Made for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from photographs by Jet Lowe for the Historic American Engineering Record (public domain) and Frank Schulenburg (CC BY-SA 4.0), Wikimedia Commons; no image is included",
-      ja: "アメリカ歴史的工学記録のJet Lowe（パブリックドメイン）とFrank Schulenburg（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません",
+      ja: "Jet Lowe（アメリカ歴史的工学記録、パブリックドメイン）とFrank Schulenburg（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません",
     },
     basedOn: {
       en: "The towers, deck, cables and pylons from photographs, scaled to the published spans and heights. The paint is International Orange (#c0362c), drawn a little duller, as it looks in daylight",
-      ja: "主塔、桁、ケーブル、パイロンは写真から取り、公表されている支間と高さに合わせています。塗装はインターナショナルオレンジ（#c0362c）で、日中の見え方に合わせて少し落ち着いた色で描いています",
+      ja: "主塔、橋桁、ケーブル、コンクリートの塔（パイロン）は写真から取り、公表されているスパンと高さに合わせています。塗装の色はインターナショナルオレンジ（#c0362c）ですが、日中の見え方に合わせて、少し落ち着いた色で描いています",
     },
   },
   tags: ["bridge", "steel"],

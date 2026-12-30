@@ -135,7 +135,7 @@ export const washingtonMonument: Landmark = {
     },
     basedOn: {
       en: "A shaft 16.8 m square at the foot and 10.5 m at the top, the two shades of marble, the east screening room and the fifty flags",
-      ja: "下が16.8m角、上が10.5m角の塔身、2色の大理石、東側の検査用の建物、50本の星条旗",
+      ja: "下が16.8m四方、上が10.5m四方の塔身、2色の大理石、東側の保安検査所、50本の星条旗",
     },
   },
   tags: ["monument", "obelisk", "washington"],
