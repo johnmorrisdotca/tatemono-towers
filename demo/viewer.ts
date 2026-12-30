@@ -84,7 +84,7 @@ function made(mesh: Mesh, detail: Built["detail"], id: string): Built {
     points = [];
     for (const { positions } of flat.groups) for (let i = 0; i < positions.length; i += 3 * 7) points.push(positions[i]!, positions[i + 1]!, positions[i + 2]!);
   }
-  const glass = mesh.groups.some((part) => hasWindows(part.material));
+  const glass = landmarkOf(id).setting?.show !== false && mesh.groups.some((part) => hasWindows(part.material));
   return { id, object: groupOf(mesh, id), glass, centre, size, reach, points, detail };
 }
 
