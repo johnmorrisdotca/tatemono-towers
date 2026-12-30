@@ -1107,7 +1107,7 @@ export const machuPicchu: Landmark = {
       ja: "写真には、ワイナ・ピチュのふもとの尾根に段々畑と屋根のない石の家が並ぶ様子が写っています。",
     },
   },
-  tags: ["inca", "ruins", "terraces", "peru"],
+  tags: ["monument", "inca", "ruins", "terraces", "peru"],
   setting: { surroundings: "grass", light: "flood", lamp: "#ffd395" },
   build,
 };

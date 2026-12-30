@@ -946,7 +946,7 @@ export const hogwarts: Landmark = {
       ja: "ローリングが語った、たくさんの塔とぎざぎざの城壁が入り組んだ、大きくて少し怖いお城をもとにしました。",
     },
   },
-  tags: ["castle", "school", "fantasy", "fictional"],
+  tags: ["monument", "castle", "school", "fantasy", "fictional"],
   setting: { surroundings: "rock", light: "flood", lamp: "#ffc98a" },
   build,
 };

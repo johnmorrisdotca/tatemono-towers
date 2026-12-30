@@ -671,7 +671,7 @@ export const hassanIiMosque: Landmark = {
       ja: "写真を見ながら、礼拝堂の屋根とアーチ、四角い塔のタイルの模様と、塔の上の小さなドームをなぞりました。",
     },
   },
-  tags: ["mosque", "minaret", "casablanca", "morocco"],
+  tags: ["monument", "mosque", "minaret", "casablanca", "morocco"],
   setting: { surroundings: "waterfront", light: "flood", lamp: "#ffda99", show: false },
   build,
 };
