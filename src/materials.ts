@@ -412,6 +412,19 @@ export const MATERIALS = {
   lvpWater: of("#506665", 0.075, 0.54),
   lvpRail: of("#b2986e", 0.23, 0.63),
   lvpLamp: of("#f6ead4", 0.26),
+  ndmStone: of("#dfcfb2", 0.93),
+  ndmEdge: of("#f1e3c9", 0.88),
+  ndmCarving: of("#cbb592", 0.95),
+  ndmReveal: of("#97836a", 0.98),
+  ndmOak: of("#402e27", 0.83),
+  ndmIron: of("#28252a", 0.56, 0.36),
+  ndmGlass: of("#252534", 0.32, 0.14),
+  ndmBlue: of("#29354e", 0.29, 0.15),
+  ndmVoid: of("#121219", 1),
+  ndmLead: of("#989591", 0.66, 0.26),
+  ndmRidge: of("#555352", 0.58, 0.34),
+  ndmCopper: of("#69aa93", 0.78, 0.18),
+  ndmGilt: of("#d5a65b", 0.4, 0.63),
 } as const satisfies Record<string, Material>;
 
 /**
