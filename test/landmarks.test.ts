@@ -76,6 +76,10 @@ describe.each(ALL)("$id", (landmark) => {
     expect(drawing.height).toBeLessThanOrEqual(Math.ceil(landmark.height * 2) + 1);
   });
 
+  it("falls under one of the kinds the page filters by, unless it is there for scale", () => {
+    expect(landmark.tags.some((tag) => ["tower", "skyscraper", "monument", "scale"].includes(tag))).toBe(true);
+  });
+
   it("has its place on the Earth and the way it faces, unless it is no one real place", () => {
     const { at, turn, year, status } = landmark;
     if (year === 0 && (status !== "cancelled" || !at)) {
