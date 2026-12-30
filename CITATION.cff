@@ -8,7 +8,7 @@ authors:
   - family-names: Morris
     given-names: John
 license: MIT
-version: "0.3.0"
+version: "0.4.0"
 date-released: "2026-12-29"
 repository-code: "https://github.com/johnmorrisdotca/tatemono-towers"
 url: "https://johnmorrisdotca.github.io/tatemono-towers/"
@@ -37,12 +37,12 @@ keywords:
   - "scale-drawing"
   - "size-comparison"
   - "colosseum"
-  - "big-ben"
+  - "skyline"
   - "世界遺産"
   - "tokyo-tower"
   - "typescript"
   - "zero-dependencies"
-  - "japanese"
+  - "夜景"
   - "建物"
   - "タワー"
   - "超高層ビル"

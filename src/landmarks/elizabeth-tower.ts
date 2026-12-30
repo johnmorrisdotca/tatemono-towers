@@ -468,5 +468,6 @@ export const elizabethTower: Landmark = {
     },
   },
   tags: ["tower", "clock", "london"],
+  setting: { surroundings: "waterfront", light: "flood", lamp: "#ffb866" },
   build,
 };

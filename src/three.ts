@@ -1,12 +1,18 @@
 // The landmarks as three.js objects. `three` is an optional peer: only this entry imports it.
 import { BufferAttribute, BufferGeometry, Color, DoubleSide, Group, InstancedMesh, Matrix4, Mesh as ThreeMesh, MeshStandardMaterial } from "three";
-import { meshOf } from "./index.ts";
+import { landmarkOf, meshOf } from "./index.ts";
 import { MATERIALS } from "./materials.ts";
 import type { Mesh } from "./mesh.ts";
+import { warningLamps } from "./night.ts";
 import { dress } from "./surfaces.ts";
 import type { Detail } from "./types.ts";
 
+export { HOUR } from "./hour.ts";
+export { loadPhotoSky, PHOTO_SKIES, photoFor, readHdr, type PhotoName, type PhotoSky, type PhotoSkyKind } from "./photosky.ts";
+export { warningLamps } from "./night.ts";
+export { createPlace, type Place, type PlaceChoice } from "./place.ts";
 export { surroundings } from "./surroundings.ts";
+export { createSky, HOURS, TIMES, WEATHERS, type Sky, type SkyChoice, type Time, type Weather } from "./weather.ts";
 
 function repeated(geometry: BufferGeometry, surface: MeshStandardMaterial, copies: ArrayLike<number>): InstancedMesh {
   const count = copies.length / 13;
@@ -25,6 +31,7 @@ function repeated(geometry: BufferGeometry, surface: MeshStandardMaterial, copie
  * A three.js group for a mesh: one child for each material, and an `InstancedMesh` for each repeated part, with shadows on. Its own geometries and materials, so it can be disposed of on its own.
  *
  * @param mesh - The mesh to show.
+ * @param id - The landmark it is, so that no room is lit above its highest floor.
  * @returns A group with one mesh for each material.
  * @example
  * ```ts
@@ -34,8 +41,10 @@ function repeated(geometry: BufferGeometry, surface: MeshStandardMaterial, copie
  * console.log(groupOf(meshOf("ten-storey-building", "light")).children.length);
  * ```
  */
-export function groupOf(mesh: Mesh): Group {
+export function groupOf(mesh: Mesh, id?: string): Group {
   const group = new Group();
+  const landmark = id === undefined ? undefined : landmarkOf(id);
+  const own = landmark?.setting && { setting: landmark.setting, height: landmark.height };
   for (const part of mesh.groups) {
     const geometry = new BufferGeometry();
     geometry.setAttribute("position", new BufferAttribute(new Float32Array(part.positions), 3));
@@ -48,7 +57,7 @@ export function groupOf(mesh: Mesh): Group {
     const { color, roughness, metalness } = MATERIALS[part.material];
     // many walls and skins are single sheets: both sides must cast, or light leaks through them
     const surface = new MeshStandardMaterial({ color, roughness, metalness, vertexColors: true, shadowSide: DoubleSide });
-    dress(surface, part.material);
+    dress(surface, part.material, landmark?.heights?.floor, own);
     const child = part.copies ? repeated(geometry, surface, part.copies) : new ThreeMesh(geometry, surface);
     child.name = part.material;
     // a rib: a part repeated with three sides, too fine to shade its neighbours
@@ -57,6 +66,8 @@ export function groupOf(mesh: Mesh): Group {
     child.receiveShadow = true;
     group.add(child);
   }
+  const lamps = id === undefined ? undefined : warningLamps(mesh, id);
+  if (lamps) group.add(lamps);
   return group;
 }
 
@@ -74,7 +85,7 @@ export function groupOf(mesh: Mesh): Group {
  * ```
  */
 export function objectOf(id: string, detail: Detail = "full"): Group {
-  const group = groupOf(meshOf(id, detail));
+  const group = groupOf(meshOf(id, detail), id);
   group.name = id;
   return group;
 }

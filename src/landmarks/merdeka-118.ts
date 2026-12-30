@@ -76,11 +76,12 @@ function facet(out: Builder, a0: Vec3, b0: Vec3, a1: Vec3, b1: Vec3, seed: numbe
 /** The glass, and far off the flat blue that stands for it. */
 const glassOf = (detail: Detail): "glassDeep" | "farNavy" => (detail === "full" ? "glassDeep" : "farNavy");
 
-/** A seam along the edge of a facet, standing out of it: the fine lines that draw the diamonds. */
-function seam(out: Builder, a: Vec3, b: Vec3, detail: Detail, width = 0.34): void {
+/** A seam along the edge of a facet, standing out of it: the fine lines that draw the diamonds. Those along the edges of the corners carry the lamps. */
+function seam(out: Builder, a: Vec3, b: Vec3, detail: Detail, width = 0.34, material: "louvre" | "lamps" = "louvre"): void {
   const way = unit([(a[0] + b[0]) / 2, 0, (a[2] + b[2]) / 2]);
   // a seam that starts on the ground starts a little above it, so that its slanting end does not go under
-  if (detail === "full") out.rib("louvre", a[1] ? a : mix(a, b, 0.01), b, width, 0.2, way);
+  // the lamps show from far off, so the light model keeps them, broader
+  if (detail === "full" || material === "lamps") out.rib(material, a[1] ? a : mix(a, b, 0.01), b, detail === "full" ? width : 2 * width, 0.2, way);
 }
 
 function shaft(out: Builder, detail: Detail): void {
@@ -91,8 +92,8 @@ function shaft(out: Builder, detail: Detail): void {
       // the face after this corner, then the corner itself
       facet(out, low[k]![1], low[next]![0], high[k]![1], high[next]![0], 500 + j * 9 + k, detail, k % 2 ? 0.88 : 0.96);
       facet(out, low[k]![0], low[k]![1], high[k]![0], high[k]![1], 560 + j * 9 + k, detail, 1.04);
-      seam(out, low[k]![0], high[k]![0], detail);
-      seam(out, low[k]![1], high[k]![1], detail);
+      seam(out, low[k]![0], high[k]![0], detail, 0.55, "lamps");
+      seam(out, low[k]![1], high[k]![1], detail, 0.55, "lamps");
       // and the long diagonal that crosses the face
       if ((j + k) % 2) seam(out, low[k]![1], high[next]![0], detail, 0.24);
       else seam(out, low[next]![0], high[k]![1], detail, 0.24);
@@ -126,8 +127,8 @@ function crown(out: Builder, detail: Detail): void {
     facet(out, foot[0], foot[1], head[k]!, head[next]!, 640 + k, detail, k % 2 ? 0.9 : 0.98);
     // the corner closes to a point under the box
     out.tri(glassOf(detail), base[k]![0], base[k]![1], head[k]!, 0.86);
-    seam(out, base[k]![1], head[k]!, detail);
-    seam(out, base[k]![0], head[k]!, detail);
+    seam(out, base[k]![1], head[k]!, detail, 0.55, "lamps");
+    seam(out, base[k]![0], head[k]!, detail, 0.55, "lamps");
     out.stick("cladding", head[k]!, head[next]!, full ? 0.6 : 1.2);
   }
   out.quad("roof", head[0]!, head[1]!, head[2]!, head[3]!);
@@ -140,7 +141,7 @@ function crown(out: Builder, detail: Detail): void {
     [head[0]!, low],
   ] as const)
     out.tri(glassOf(detail), a, b, point, 0.74);
-  for (const from of [low, high, head[0]!]) seam(out, from, point, detail, 0.4);
+  for (const from of [low, high, head[0]!]) seam(out, from, point, detail, 0.55, "lamps");
   // the observation window that juts from the front face
   const [a, b] = [base[3]![1], base[0]![0]];
   const faceOut = unit(cross(sub(b, a), [0, 1, 0]));
@@ -178,8 +179,9 @@ function spire(out: Builder, detail: Detail): void {
     // wound so that it faces away from the axis
     const n = cross(sub(b, a), sub(c, a));
     const from: Vec3 = [(a[0] + b[0] + c[0]) / 3 - x, 0, (a[2] + b[2] + c[2]) / 3 - z];
-    if (dot(n, from) >= 0) out.tri(glassOf(detail), a, b, c, shade);
-    else out.tri(glassOf(detail), a, c, b, shade);
+    const glass = detail === "full" ? "glassSpire" : "spireFar";
+    if (dot(n, from) >= 0) out.tri(glass, a, b, c, shade);
+    else out.tri(glass, a, c, b, shade);
   };
   for (let i = 0; i + 1 < stages.length; i++) {
     const [low, high] = [ringAt(i), ringAt(i + 1)];
@@ -248,5 +250,6 @@ export const merdeka118: Landmark = {
     basedOn: { en: "The facets, zone levels, crown and spire from photographs, scaled to the published heights", ja: "切子状の面、区画の高さ、最上部、尖塔は写真から取り、公表されている高さに合わせています" },
   },
   tags: ["skyscraper", "glass", "asia"],
+  setting: { surroundings: "city", light: "offices", lamp: "#dfe8ff" },
   build,
 };

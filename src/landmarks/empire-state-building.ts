@@ -251,5 +251,6 @@ export const empireStateBuilding: Landmark = {
     basedOn: { en: "The massing and levels from the architects' drawing, the windows and mast from photographs", ja: "全体の形と階の高さは設計図、窓とマストは写真" },
   },
   tags: ["skyscraper", "stone", "art-deco", "new-york"],
+  setting: { surroundings: "city", light: "crown", lamp: "#fffcf4", from: 270, offices: 3 },
   build,
 };

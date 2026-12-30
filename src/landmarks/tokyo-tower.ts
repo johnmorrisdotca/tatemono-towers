@@ -451,5 +451,6 @@ export const tokyoTower: Landmark = {
     },
   },
   tags: ["tower", "lattice", "tokyo"],
+  setting: { surroundings: "city", light: "lattice", lamp: "#ff6410" },
   build,
 };

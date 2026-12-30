@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.4.0] - not yet released
+## [0.5.0] - 2026-12-30
 
 - The Shard in London, with its eight glass faces, the narrow gaps between them and the sharp blades of glass at the top.
 - Burj Al Arab in Dubai, the sail: two steel bows meeting a tall mast, the ribbed fabric wall, the helipad and the sky restaurant.
@@ -10,6 +10,16 @@
 - Tower Bridge in London: the two Gothic towers, the high walkways, the lifting span and the blue chains.
 - The Great Buddha of Kamakura, seated in weathered bronze on its stone base.
 - Stonehenge as it stands today, stone by stone from the plan: the sarsen ring with its lintels, the trilithons, the bluestones and the fallen stones.
+- Each of the eight has its own surroundings and night lighting.
+
+## [0.4.0] - 2026-12-29
+
+- Photographed skies behind the demo, and a sky of its own in `/three`: clear, clouds, low cloud and overcast, at any hour from day through golden hour and dusk to night.
+- Glass that mirrors the sky, with rooms behind it that light up after dark.
+- Each landmark says what stands around it and how it is lit (`setting`): office windows, floodlit stone, a lit frame or a lit crown, in the colour of its night photographs, with red warning lamps on the tall ones.
+- Surroundings for every landmark: a city, a city by the water, a paved square, a garden with a pool, lawn and trees, desert, rock or open water.
+- The demo has controls for the time of day, the lights, brightness, the sky and the surroundings, all kept in the address.
+- The demo shows the Golden Gate Bridge at a slant from close by, with its road lamps lit after dark, and different clouds behind each landmark.
 
 ## [0.3.0] - 2026-12-29
 
