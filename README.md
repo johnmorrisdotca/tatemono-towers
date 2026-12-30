@@ -100,6 +100,7 @@ In a page, without a build:
 | `sagrada-familia` | 172.5 m | Sagrada Família | サグラダ・ファミリア |
 | `washington-monument` | 169.05 m | Washington Monument | ワシントン記念塔 |
 | `great-pyramid` | 138.5 m | Great Pyramid of Giza | ギザの大ピラミッド |
+| `st-peters-basilica` | 133.3 m | St. Peter's Basilica | サン・ピエトロ大聖堂 |
 | `elizabeth-tower` | 96 m | Elizabeth Tower (Big Ben) | エリザベス・タワー（ビッグ・ベン） |
 | `statue-of-liberty` | 92.99 m | Statue of Liberty | 自由の女神像 |
 | `taj-mahal` | 73 m | Taj Mahal | タージ・マハル |
