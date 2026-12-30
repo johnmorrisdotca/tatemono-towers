@@ -480,6 +480,16 @@ export const MATERIALS = {
   avengersTowerGranite: of("#827f80", 0.76, 0.06),
   avengersTowerRoof: of("#586471", 0.89, 0.05),
   avengersTowerShadow: of("#101e2c", 0.62, 0.12),
+  skyTowerAucklandConcrete: of("#d4cec2", 0.92),
+  skyTowerAucklandReveal: of("#8d8982", 0.87),
+  skyTowerAucklandSilver: of("#d3d3d0", 0.34, 0.39),
+  skyTowerAucklandEdge: of("#f1eee5", 0.28, 0.32),
+  skyTowerAucklandSteel: of("#8793a0", 0.39, 0.49),
+  skyTowerAucklandFrame: of("#485564", 0.42, 0.36),
+  skyTowerAucklandGlass: of("#284451", 0.15, 0.33),
+  skyTowerAucklandBelt: of("#303643", 0.29, 0.22),
+  skyTowerAucklandLift: of("#192531", 0.21, 0.19),
+  skyTowerAucklandBeacon: of("#ed5433", 0.27, 0.13),
 } as const satisfies Record<string, Material>;
 
 /**
