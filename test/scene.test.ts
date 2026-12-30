@@ -115,6 +115,14 @@ describe("the place", () => {
     for (const { surroundings } of LANDMARKS.map((one) => one.setting!)) {
       const place = createPlace({ clear: 30, height: 60, surroundings });
       expect(place.object.children.length, surroundings).toBeGreaterThan(0);
+      // a phone draws all of it, so it keeps to its budget
+      let triangles = 0;
+      place.object.traverse((part) => {
+        if (!(part instanceof Mesh)) return;
+        const points = part.geometry.index ?? part.geometry.getAttribute("position");
+        triangles += (points.count / 3) * (part instanceof InstancedMesh ? part.count : 1);
+      });
+      expect(triangles, surroundings).toBeLessThan(60_000);
       expect(state(place.object), surroundings).toBe(state(createPlace({ clear: 30, height: 60, surroundings }).object));
       place.clearFor({ x: 0, y: 2, z: 300 });
       for (const child of place.object.children) if (child instanceof Mesh) compiled(child.material as MeshStandardMaterial);
