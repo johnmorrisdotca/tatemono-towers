@@ -122,6 +122,7 @@ In a page, without a build:
 | `brandenburg-gate` | 26 m | Brandenburg Gate | ブランデンブルク門 |
 | `parthenon` | 18 m | Parthenon | パルテノン神殿 |
 | `kamakura-buddha` | 13.35 m | Great Buddha of Kamakura | 鎌倉大仏 |
+| `stonehenge` | 7.3 m | Stonehenge | ストーンヘンジ |
 | `person` | 1.8 m | Person | 人 |
 
 A height is the official one. Where antennas reach higher, the tip is given too, and the model and drawing stand to the tip.
