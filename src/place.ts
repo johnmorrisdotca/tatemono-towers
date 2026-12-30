@@ -1,34 +1,35 @@
-// A still city in metres. The inner blocks carry the rooflines and street life.
-// Beyond them the lots widen and the windows merge into the colour of the wall.
+// A still landscape in metres. The ground carries the small patterns, while
+// solid streets, trees and ridges give each setting its profile at eye level.
 import {
-  AdditiveBlending, BoxGeometry, BufferAttribute, BufferGeometry, Color, ConeGeometry,
-  CylinderGeometry, Group, IcosahedronGeometry, InstancedBufferAttribute, InstancedMesh,
-  Matrix4, MeshStandardMaterial, PlaneGeometry, ShaderMaterial, Vector4,
+  AdditiveBlending, Box3, BoxGeometry, BufferAttribute, BufferGeometry, Color, ConeGeometry,
+  CylinderGeometry, FramebufferTexture, Group, IcosahedronGeometry, InstancedBufferAttribute, InstancedMesh,
+  Matrix4, MeshStandardMaterial, PlaneGeometry, ShaderMaterial, SphereGeometry, Vector2, Vector4,
 } from "three";
 import { HOUR } from "./hour.ts";
+import type { Surroundings } from "./types.ts";
 
 /**
  * What kind of ground a thing stands on.
  *
  * @example
- * ```ts
+ * ```ts no-run
  * import type { PlaceChoice } from "@johnmorrisdotca/tatemono-towers/three";
  *
- * const choice: PlaceChoice = { clear: 40, height: 540, water: true };
+ * const choice: PlaceChoice = { clear: 40, height: 540, surroundings: "waterfront" };
  * ```
  */
 export interface PlaceChoice {
-  /** Half the width and depth reserved at the centre, in metres. */
+  /** Half the greater of the subject’s width and depth, in metres. */
   clear: number;
   /** Height in metres of the subject at the centre. */
   height: number;
-  /** Put the waterfront on the positive z side. */
-  water?: boolean;
+  /** The setting, defaulting to a city. Water along a shore or in a pool lies towards +z. */
+  surroundings?: Surroundings;
   seed?: number;
 }
 
 /**
- * A square, streets and a skyline around the middle of a scene.
+ * The ground, water and skyline around a subject at the origin.
  *
  * @example
  * ```ts no-run
@@ -53,7 +54,8 @@ varying vec3 localPoint;
 uniform float nightAmount, lampAmount;
 uniform vec3 skyDirection, skyLight;
 uniform vec2 squareSize;
-uniform float waterfront;
+uniform float waterfront, shore, haze;
+uniform vec4 basin;
 `;
 
 const filters = `
@@ -73,10 +75,10 @@ float repeatBand(float phase, float radius, float pixel) {
 }
 `;
 
-
 const air = `
   float rangeToEdge = length(site.xz);
-  float veil = 1. - exp(-.00052 * max(0., rangeToEdge - 230.));
+  float veil = 1. - exp(-haze * max(0., rangeToEdge - 160.));
+  veil = mix(veil, 1., smoothstep(2600., 3800., rangeToEdge * min(1., haze / .00052)));
   float towards = max(0., dot(normalize(-vViewPosition), mat3(viewMatrix) * skyDirection));
   vec3 horizon = mix(vec3(.42, .52, .66), vec3(.014, .016, .028), 1. - (1. - nightAmount) * (1. - nightAmount));
   horizon += .12 * skyLight * towards * towards * (1. - nightAmount);
@@ -206,7 +208,7 @@ const pavement = `
   float apron = 1. - smoothstep(plaza - 4., plaza + 1., radius);
   float verge = exp(-.19 * abs(crossRoad - 9.));
   float avenuePool = band(avenue - 13., 8., dx) * repeatBand(site.z / 20., .32, pixel.y / 20.);
-  float quayPool = band(site.z - (plaza + 256.), 5., pixel.y)
+  float quayPool = band(site.z - (shore - 4.), 5., pixel.y)
     * repeatBand(site.x / 18., .34, pixel.x / 18.) * waterfront;
   totalEmissiveRadiance += lightsOn * vec3(1., .56, .225)
     * (.36 * pool * pool + .023 * apron + .042 * verge + .097 * (avenuePool + quayPool));
@@ -222,20 +224,20 @@ float swell(vec2 p) {
 }
 `;
 
-
-// Project the reflected ray onto the quay and six actual groups of buildings.
-// Broad swells bend their images even where the little wavelets average out.
 const waterFragment = `
   uniform vec4 skyline[6];
-  uniform float shore;
+  uniform float shore, extent;
   varying vec3 site;
   varying vec3 ray;
-  uniform float night, lamps;
+  varying vec3 mirror;
+  uniform float night, lamps, captured;
+  uniform sampler2D picture;
   uniform vec3 sun, light;
   ${filters}
   ${ripples}
   void main() {
     vec3 view = normalize(ray);
+    #ifdef HARBOUR
     float inland = max(.08, -view.z);
     float front = smoothstep(.02, .5, -view.z);
     float distanceToBank = site.z - shore;
@@ -247,12 +249,24 @@ const waterFragment = `
     float chop = swell(site.xz * vec2(.63, 2.7) + wash);
     float ripple = .58 * swellA + .74 * swellB + .52 * chop;
     float bend = (2. + min(24., distanceToBank * .053)) * ripple;
+    #else
+    vec2 p = site.xz;
+    #ifdef POOL
+    p *= 2.7;
+    #else
+    p *= .083;
+    #endif
+    float swellB = swell(p * vec2(.31, .67));
+    float ripple = .78 * swellB + .64 * swell(p * vec2(.73, 2.6)) + .45 * swell(p * vec2(2., 9.));
+    #endif
     vec3 normalWater = normalize(vec3(.095 * swellB, 1., .16 * ripple));
     vec3 reflected = reflect(view, normalWater);
     float sunlit = max(0., dot(reflected, sun));
-    vec3 daylight = mix(vec3(.041, .081, .101), vec3(.119, .178, .247), 1. - abs(view.y));
-    daylight *= 1. + .56 * ripple;
+    float grazing = 1. - abs(view.y);
+    vec3 daylight = mix(vec3(.026, .088, .097), vec3(.131, .211, .302), grazing * grazing);
+    daylight *= 1. + .57 * ripple;
     daylight += light * (.38 * pow(sunlit, 48.) + 1.4 * pow(sunlit, 180.));
+    #ifdef HARBOUR
     float quayside = bank + bend;
     float pixel = fwidth(bank);
     float shine = repeatBand(quayside / 18., .072, pixel / 18.);
@@ -272,12 +286,141 @@ const waterFragment = `
       streaks += tint * column * column * reach * .39;
     }
     daylight *= 1. - .46 * min(1., shade * front);
-    vec3 water = mix(daylight, vec3(.006, .0065, .009) * (1. + .54 * ripple), night);
+    #endif
+    vec3 water = mix(daylight, vec3(.006, .009, .016) * (1. + .54 * ripple), night);
+    #ifdef HARBOUR
     water += lamps * smoothstep(.27, .95, night) * front * streaks * max(.04, .65 + 1.42 * ripple);
-    gl_FragColor = vec4(water, 1.);
+    #endif
+    float radius = length(site.xz) / extent;
+    float haze = smoothstep(.32, .96, radius);
+    vec3 horizon = mix(vec3(.42, .52, .66), vec3(.014, .016, .028), night * (2. - night));
+    gl_FragColor = vec4(mix(water, horizon, haze), 1. - smoothstep(.78, .99, radius));
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
+
+    // The picture has already been exposed and converted for the screen.
+    vec2 uv = .5 + .5 * mirror.xy / max(.0001, mirror.z);
+    #ifdef POOL
+    float blur = .002;
+    float strength = .66;
+    #else
+    float blur = .005;
+    float strength = .47;
+    #endif
+    uv += blur * vec2(2.4 * swellB, 8. * ripple);
+    vec2 rim = min(uv, 1. - uv);
+    float visible = captured * step(.001, mirror.z) * smoothstep(0., .055, min(rim.x, rim.y));
+    visible *= 1. - smoothstep(.01, .09, length(fwidth(uv)));
+    if (visible > 0.) {
+      vec2 dx = vec2(blur, 0.);
+      vec2 dy = vec2(0., 1.5 * blur);
+      vec3 colour = .36 * texture2D(picture, uv).rgb;
+      colour += .16 * (texture2D(picture, uv - dx).rgb + texture2D(picture, uv + dx).rgb
+        + texture2D(picture, uv - dy).rgb + texture2D(picture, uv + dy).rgb);
+      gl_FragColor.rgb = mix(gl_FragColor.rgb, colour * vec3(.81, .9, .95),
+        visible * strength * (1. - haze) * (.58 + .42 * grazing));
+    }
   }
+`;
+
+const setts = `
+  vec2 p = site.xz;
+  vec2 cell = p / vec2(.31, .18);
+  vec2 pixel = fwidth(cell);
+  cell.x += .5 * mod(floor(cell.y), 2.);
+  float course = repeatBand(cell.y, .034, pixel.y);
+  float joint = mix(repeatBand(cell.x, .023, pixel.x), .046, smoothstep(.3, .95, pixel.y));
+  float detail = 1. - smoothstep(.3, 1., max(pixel.x, pixel.y));
+  float block = (sampleLot(floor(cell)) - .5) * detail;
+  vec2 grid = p / 9.;
+  vec2 width = fwidth(grid);
+  float border = max(repeatBand(grid.x, .034, width.x), repeatBand(grid.y, .034, width.y));
+  float inlay = max(repeatBand(grid.x, .009, width.x), repeatBand(grid.y, .009, width.y));
+  float radius = max(abs(p.x), abs(p.y));
+  float distanceToRim = radius - squareSize.x;
+  float rim = band(distanceToRim, 1.4, fwidth(radius));
+  vec3 stone = mix(vec3(.295, .259, .222), vec3(.51, .46, .37), border);
+  stone *= 1. - .43 * inlay - .31 * max(course, joint) + .28 * block + .12 * swell(p * .45);
+  diffuseColor.rgb = mix(stone, vec3(.14, .126, .114), .61 * rim);
+  float t = min(abs(p.x), abs(p.y));
+  vec2 toLamp = vec2(distanceToRim + 1.1, mod(t, squareSize.y) - .5 * squareSize.y);
+  float glow = 1. / (1. + .065 * dot(toLamp, toLamp));
+  totalEmissiveRadiance += lightsOn * vec3(.72, .39, .15) * (.025 + glow * glow);
+`;
+
+const meadow = `
+  vec2 p = site.xz;
+  float dry = .44 + .63 * swell(p * .039) + .42 * swell(p * .28);
+  float tuft = swell(p * vec2(2.3, 4.)) + .54 * swell(p * 17.);
+  diffuseColor.rgb = mix(vec3(.046, .119, .026), vec3(.244, .27, .076), dry);
+  diffuseColor.rgb *= 1. + .4 * tuft;
+`;
+
+const parterre = meadow + `
+  float stripe = p.x / 5.;
+  diffuseColor.rgb *= .75 + .11 * repeatBand(stripe, .25, fwidth(stripe));
+  vec2 dx = fwidth(p);
+  float axis = abs(p.x);
+  float path = band(axis - basin.x - 2.8, 2.55, dx.x);
+  float returnPath = repeatBand((p.y - basin.y) / 48., .043, dx.y / 48.);
+  float outside = band(axis - basin.w - 28., 2.2, dx.x);
+  float terrace = band(max(axis, abs(p.y)) - basin.y + 3.5, 3.5, max(dx.x, dx.y));
+  float gravel = max(max(path, outside), max(terrace, returnPath));
+  vec3 grit = vec3(.485, .396, .278) * (1. + .21 * tuft + .1 * swell(p * 1.3));
+  float edge = max(axis - basin.x, max(basin.y - p.y, p.y - basin.z));
+  float lip = band(edge - .36, .38, fwidth(edge));
+  diffuseColor.rgb = mix(mix(diffuseColor.rgb, grit, gravel), vec3(.63, .57, .46), lip);
+  float shade = band(axis - basin.w, 2.1, dx.x);
+  diffuseColor.rgb *= 1. - .25 * shade;
+  totalEmissiveRadiance += lightsOn * vec3(.057, .033, .016) * exp(-.081 * max(edge, 0.));
+`;
+
+const sandFloor = `
+  vec2 p = site.xz;
+  float drift = swell(p * .032);
+  float phase = 2.1 * p.y + .48 * p.x + 1.3 * swell(p * .49) + 2.9 * drift;
+  float wave = sin(6.283 * phase) * (1. - smoothstep(.18, .72, fwidth(phase)));
+  float grit = swell(p * 7.);
+  diffuseColor.rgb = mix(vec3(.49, .298, .133), vec3(.73, .551, .301), .5 + drift);
+  diffuseColor.rgb *= (1. + .073 * wave + .16 * grit + .135 * swell(p * .43)) * (1. - .69 * nightAmount);
+  vec2 toLight = abs(p) - (squareSize.x - 31.);
+  float radius = max(abs(p.x), abs(p.y)) - squareSize.x + 31.;
+  float t = min(abs(p.x), abs(p.y));
+  float spill = exp(-.003 * dot(toLight, toLight)) + exp(-.003 * radius * radius - .0016 * t * t);
+  totalEmissiveRadiance += lightsOn * vec3(.47, .205, .051) * spill;
+`;
+
+const bedrock = `
+  vec2 p = site.xz;
+  float seam = p.x * .44 + p.y * .13 + swell(p * .72) + swell(p * .24);
+  float split = repeatBand(seam, .032, fwidth(seam));
+  float dust = swell(p * .08) + .42 * swell(p * .6);
+  diffuseColor.rgb = mix(vec3(.23, .159, .11), vec3(.527, .384, .26), .5 + dust);
+  diffuseColor.rgb *= 1. - .38 * split + .24 * swell(p * 5.7);
+`;
+
+const oldWalls = `
+  vec2 p = vec2(site.x + site.z, site.y) / vec2(2.74, 3.27);
+  vec2 pixel = fwidth(p);
+  float reveal = repeatBand(p.x, .208, pixel.x) * repeatBand(p.y - .52, .299, pixel.y);
+  float sill = repeatBand(p.y - .2, .034, pixel.y);
+  float shutters = repeatBand(p.x, .322, pixel.x) * repeatBand(p.y - .5, .27, pixel.y);
+  float detail = 1. - smoothstep(.26, .88, max(pixel.x, pixel.y));
+  float tenant = mix(.5, sampleLot(floor(p + vec2(.5, 0.))), detail);
+  float eave = smoothstep(.28, .52, localPoint.y);
+  float brick = repeatBand(site.y / .25, .048, pixel.y * 13.);
+  diffuseColor.rgb *= (.72 + .26 * smoothstep(0., 6., site.y)) * (1. - .33 * shutters
+    - .4 * eave + .23 * sill - .16 * brick + .1 * swell(p));
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.046, .04, .035) * (.42 + tenant), reveal);
+  totalEmissiveRadiance += lightsOn * vec3(.85, .435, .16) * reveal
+    * mix(.32, smoothstep(.57, .75, tenant), detail);
+`;
+
+const tiles = `
+  float row = site.y / .18;
+  float ridge = (site.x + site.z) / .21;
+  diffuseColor.rgb *= .91 + .19 * repeatBand(ridge, .19, fwidth(ridge))
+    - .29 * repeatBand(row, .053, fwidth(row)) + .19 * swell(site.xz * .53);
 `;
 
 const headlights = `
@@ -288,8 +431,7 @@ const headlights = `
   totalEmissiveRadiance += lightsOn * lens * bulb * endFace * (1. - smoothstep(.6, 2., max(pixel.x, pixel.y)));
 `;
 
-
-function surface(kind: string, colour: string, plaza: number, stride: number, water: boolean): MeshStandardMaterial {
+function surface(kind: string, colour: string, plaza: number, stride: number, waterfront: boolean, shore: number, pool: Vector4, haze: number): MeshStandardMaterial {
   const building = kind === "buildings";
   const material = new MeshStandardMaterial({
     roughness: .84,
@@ -302,7 +444,10 @@ function surface(kind: string, colour: string, plaza: number, stride: number, wa
     shader.uniforms.skyDirection = HOUR.sun;
     shader.uniforms.skyLight = HOUR.light;
     shader.uniforms.squareSize = { value: [plaza, stride] };
-    shader.uniforms.waterfront = { value: Number(water) };
+    shader.uniforms.waterfront = { value: Number(waterfront) };
+    shader.uniforms.shore = { value: shore };
+    shader.uniforms.basin = { value: pool };
+    shader.uniforms.haze = { value: haze };
     const shared = coordinates + (building ? "varying vec4 wall; varying vec2 address;\n" : "");
     shader.vertexShader = shader.vertexShader
       .replace("#include <common>", "#include <common>\n" + shared + (building ? "attribute vec4 profile;\n" : ""))
@@ -311,13 +456,13 @@ function surface(kind: string, colour: string, plaza: number, stride: number, wa
         site = (instanceMatrix * vec4(position, 1.)).xyz;
         ${building ? wallVertex : ""}`);
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", "#include <common>\n" + shared + filters)
+      .replace("#include <common>", "#include <common>\n" + shared + filters + ripples)
       .replace("#include <color_fragment>", `#include <color_fragment>
         {
           float lightsOn = lampAmount * smoothstep(.24, .95, nightAmount);
           ${colour}
         }`)
-      .replace("#include <opaque_fragment>", `${building || kind === "ground" || kind === "far" || kind === "roof" ? air : ""}
+      .replace("#include <opaque_fragment>", `${air}
         #include <opaque_fragment>`);
   };
   return material;
@@ -407,22 +552,32 @@ const paint = [0xc8c8c2, 0x66737c, 0x3b434a, 0x86544c, 0xa6a7a5, 0x526779];
 /**
  * Make a still neighbourhood centred on the origin, with the ground at 0.
  *
- * @param choice - The room to leave in the middle, the height of what stands there, and whether there is water.
+ * @param choice - The subject’s size, its surroundings and an optional seed.
  * @returns The group to add, and `dispose`.
  * @example
  * ```ts no-run
  * import { createPlace } from "@johnmorrisdotca/tatemono-towers/three";
  *
- * const place = createPlace({ clear: 40, height: 540, water: true });
+ * const place = createPlace({ clear: 40, height: 540, surroundings: "waterfront" });
  * place.dispose();
  * ```
  */
-export function createPlace({ clear, height, water = false, seed = 17 }: PlaceChoice): Place {
+export function createPlace({ clear, height, surroundings = "city", seed = 17 }: PlaceChoice): Place {
   const object = new Group();
-  const plaza = Math.max(0, clear) + 24;
+  const water = surroundings === "waterfront";
+  const city = surroundings === "city" || water;
+  const garden = surroundings === "garden";
+  const sea = surroundings === "water";
+  const sand = surroundings === "desert";
+  const rock = surroundings === "rock";
+  const plaza = Math.max(0, clear) + (city ? 24 : 34);
+  const poolStart = clear + 7;
+  const poolEnd = poolStart + Math.min(900, Math.max(280, height * 2.5));
+  const poolHalf = Math.min(11, Math.max(4, clear * .12));
+  const pool = new Vector4(poolHalf, poolStart, poolEnd, poolHalf + 7);
   const centre = plaza + 7;
-  const edge = centre + 3840;
-  const shore = water ? plaza + 260 : edge;
+  const edge = sea ? Math.max(9000, 8 * clear) : centre + 3840;
+  const shore = water ? plaza + (height < 100 ? 18 : 260) : edge;
   const pairs = Math.min(7, Math.max(1, Math.round(plaza / 26)));
   const stride = plaza / pairs;
   let state = seed >>> 0;
@@ -437,12 +592,28 @@ export function createPlace({ clear, height, water = false, seed = 17 }: PlaceCh
   const transform = new Matrix4();
   const tint = new Color();
   const box = new BoxGeometry();
+  const road = new PlaneGeometry().rotateX(-Math.PI / 2);
+  const pieces: { mesh: InstancedMesh; at: number; built: Matrix4 }[] = [];
+  const stands: { first: number; end: number; bounds: Box3; hidden: boolean }[] = [];
+  const bounds = new Box3();
+  function together(first: number) {
+    const extent = new Box3();
+    for (let i = first; i < pieces.length; i++) {
+      const { mesh, built } = pieces[i]!;
+      const shape = mesh.geometry;
+      if (!shape.boundingBox) shape.computeBoundingBox();
+      extent.union(bounds.copy(shape.boundingBox!).applyMatrix4(built));
+    }
+    const stand = { first, end: pieces.length, bounds: extent, hidden: false };
+    stands.push(stand);
+    return stand;
+  }
   function finish(kind: string, colour = ""): MeshStandardMaterial {
-    const material = surface(kind, colour, plaza, stride, water);
+    const material = surface(kind, colour, plaza, stride, water, shore, pool, sea ? .00016 : garden ? .0018 : city ? .00052 : .001);
     materials.add(material);
     return material;
   }
-  function batch(shape: BufferGeometry, material: MeshStandardMaterial | ShaderMaterial, limit: number, near = true) {
+  function batch(shape: BufferGeometry, material: MeshStandardMaterial | ShaderMaterial, limit: number, near = true, fixed = false) {
     const mesh = new InstancedMesh(shape, material, limit);
     mesh.count = 0;
     mesh.receiveShadow = mesh.castShadow = near;
@@ -454,33 +625,71 @@ export function createPlace({ clear, height, water = false, seed = 17 }: PlaceCh
       transform.set(c * w, 0, s * d, x, 0, h, 0, y, -s * w, 0, c * d, z, 0, 0, 0, 1);
       mesh.setMatrixAt(mesh.count, transform);
       mesh.setColorAt(mesh.count, tint.setHex(colour));
+      if (!fixed) pieces.push({ mesh, at: mesh.count, built: transform.clone() });
       return mesh.count++;
     };
     return Object.assign(put, { mesh });
   }
-  const ground = finish("ground", pavement);
-  const apron = batch(box, ground, 1);
-  apron(0, -.1, 0, 2 * plaza, .2, 2 * plaza, 0xffffff);
-  const reach = centre + 320;
-  const nearEnd = Math.min(reach, shore);
-  const road = new PlaneGeometry().rotateX(-Math.PI / 2);
-  const nearRoad = batch(road, ground, 4);
-  const farRoad = batch(road, ground, 4, false);
-  nearRoad(0, -.15, -(reach + plaza) / 2, 2 * reach, 1, reach - plaza, 0xffffff);
-  nearRoad(0, -.15, (nearEnd + plaza) / 2, 2 * reach, 1, nearEnd - plaza, 0xffffff);
-  farRoad(0, -.15, -(edge + reach) / 2, 2 * edge, 1, edge - reach, 0xffffff);
-  if (!water) farRoad(0, -.15, (edge + reach) / 2, 2 * edge, 1, edge - reach, 0xffffff);
-  for (const side of [-1, 1]) {
-    nearRoad(side * (reach + plaza) / 2, -.15, 0, reach - plaza, 1, 2 * plaza, 0xffffff);
-    farRoad(side * (edge + reach) / 2, -.15, (nearEnd - reach) / 2, edge - reach, 1, reach + nearEnd, 0xffffff);
+  const solid = finish("solid");
+  const lamps = city ? 125 : surroundings === "plaza" ? 56 : 0;
+  const trees = city ? 184 : garden ? 156 : surroundings === "grass" ? 140 : 0;
+  const fittings = batch(box, solid, trees + lamps);
+  const lots: { x: number; z: number; w: number; stand: ReturnType<typeof together> }[] = [];
+  const skyline = Array.from({ length: 6 }, () => new Vector4(0, 0, 0, 1));
+
+  let frame: FramebufferTexture | undefined;
+  function waterSurface(y: number, start: number, end: number, half: number): void {
+    const size = new Vector2(), allocated = new Vector2();
+    const picture = { value: null as FramebufferTexture | null };
+    const captured = { value: 0 };
+    const material = new ShaderMaterial({
+      defines: water ? { HARBOUR: 1 } : garden ? { POOL: 1 } : {},
+      transparent: true,
+      uniforms: { ...HOUR, shore: { value: shore }, skyline: { value: skyline }, picture, captured, extent: { value: edge } },
+      vertexShader: `
+        varying vec3 ray, site, mirror;
+        void main() {
+          vec4 point = instanceMatrix * vec4(position, 1.);
+          site = point.xyz;
+          ray = site - cameraPosition;
+          gl_Position = projectionMatrix * modelViewMatrix * point;
+          // Intersect the reflected ray with a vertical plane through the
+          // subject. Keep the denominator until after interpolation.
+          vec2 axis = cameraPosition.xz / max(length(cameraPosition.xz), .001);
+          #if !defined(POOL) && !defined(HARBOUR)
+          if (abs(axis.y) > .35) axis = vec2(0., sign(axis.y));
+          #endif
+          float distanceToPlane = dot(site.xz, axis);
+          float approach = -dot(ray.xz, axis);
+          vec4 hit = point * approach + vec4(ray.x, -ray.y, ray.z, 0.) * distanceToPlane;
+          mirror = (projectionMatrix * modelViewMatrix * hit).xyw;
+        }
+      `,
+      fragmentShader: waterFragment,
+    });
+    materials.add(material);
+    const sheet = batch(road, material, 1, false, true);
+    sheet(0, y, (start + end) / 2, 2 * half, 1, end - start, 0xffffff);
+    sheet.mesh.renderOrder = -1;
+    sheet.mesh.onBeforeRender = (renderer, scene) => {
+      captured.value = 0;
+      if (scene.overrideMaterial || renderer.getRenderTarget()) return;
+      renderer.getDrawingBufferSize(size);
+      if (!frame || !allocated.equals(size)) {
+        allocated.copy(size);
+        frame?.dispose();
+        frame = new FramebufferTexture(size.x, size.y);
+        picture.value = frame;
+      }
+      renderer.copyFramebufferToTexture(frame);
+      captured.value = 1;
+    };
   }
 
-  const solid = finish("solid");
-  const fittings = batch(box, solid, 184 + 125);
   const lamp = batch(box, finish("lamps", `
     float lens = 1. - smoothstep(-.38, .28, localPoint.y);
     totalEmissiveRadiance += lightsOn * lens * vec3(5., 3.65, 1.94);
-  `), 125);
+  `), lamps);
   const bloom = new ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -509,12 +718,14 @@ export function createPlace({ clear, height, water = false, seed = 17 }: PlaceCh
     `,
   });
   materials.add(bloom);
-  const halo = batch(new PlaneGeometry(), bloom, 125, false);
+  const halo = batch(new PlaneGeometry(), bloom, lamps, false);
   function lantern(x: number, y: number, z: number, turn: number): void {
+    const first = pieces.length;
     fittings(x, y + 3.2, z, .135, 6.4, .135, 0x444849);
     const u = x + .61 * Math.sin(turn), v = z + .61 * Math.cos(turn);
     lamp(u, y + 6.42, v, .46, .25, 1.58, 0x818787, turn);
     halo(u, y + 6.32, v, 6, 6, 6, 0xffffff);
+    together(first);
   }
 
   const foliage = new IcosahedronGeometry(1, 0);
@@ -526,10 +737,11 @@ export function createPlace({ clear, height, water = false, seed = 17 }: PlaceCh
     vertices.setXYZ(i, x * r + .13 * y, y * r, z * r);
   }
   const crown = batch(foliage, finish("leaves", `
-    diffuseColor.rgb *= .83 + .38 * localPoint.y;
+    diffuseColor.rgb *= .83 + .38 * localPoint.y + .36 * swell(site.xz * .64 + site.y * .8);
     totalEmissiveRadiance += lightsOn * vec3(.011, .006, .001) * (1. - localPoint.y);
-  `), 184 * 3);
+  `), trees * 3 + (garden ? 152 : 0));
   function tree(x: number, z: number, y: number, size: number): void {
+    const first = pieces.length;
     const height = size * (.79 + random() * .85);
     const top = y + 2.05 + height;
     const bark = .086 * size;
@@ -544,313 +756,560 @@ export function createPlace({ clear, height, water = false, seed = 17 }: PlaceCh
         z + side * size * .63 * Math.sin(angle), r, height * (.49 + .36 * random()), .92 * r,
         random() < .68 ? green : pick(greens), angle);
     }
+    together(first);
   }
 
-  const skyline = Array.from({ length: 6 }, () => new Vector4(0, 0, 0, 1));
-  if (water) {
-    const river = new ShaderMaterial({
-      uniforms: { ...HOUR, shore: { value: shore }, skyline: { value: skyline } },
-      vertexShader: `
-        varying vec3 ray;
-        varying vec3 site;
-        void main() {
-          vec4 point = instanceMatrix * vec4(position, 1.);
-          site = point.xyz;
-          vec4 seen = modelViewMatrix * point;
-          ray = seen.xyz * mat3(modelViewMatrix);
-          gl_Position = projectionMatrix * seen;
-        }
-      `,
-      fragmentShader: waterFragment,
-    });
-    materials.add(river);
-    batch(road, river, 1, false)(0, -1.35, (shore + edge) / 2, 2 * edge, 1, edge - shore, 0xffffff);
-    batch(box, solid, 1, false)(0, -.8, shore - .45, 2 * edge, 1.52, .9, 0x737679);
-    for (let i = -22; i <= 22; i++) lantern(i * 18, -.15, shore - 4, 0);
-    for (let i = 0; i < 12; i++) {
-      const x = (i - 5.5) * 56 + 24 * (random() - .5);
-      for (let j = -1; j <= 1; j++) {
-        tree(x + j * (4 + 4 * random()), shore - 6 - 3 * random(), -.15, 2.8 + 2.5 * random());
-      }
-    }
-  }
-  const avenue = -centre - 80;
-  for (const side of [-1, 1]) {
-    for (let i = -6; i < 6; i++) {
-      lantern(avenue + side * 13, -.15, i * 20, -side * Math.PI / 2);
-    }
-    for (let i = -8; i < 8; i++) {
-      if (random() < .24) continue;
-      tree(avenue + side * 14, i * 18 + random() * 9, -.15, 2.8 + random() * 1.72);
-    }
-  }
-  const park = batch(road, solid, 2);
-  const roof = finish("roof");
-  const plant = batch(box, roof, 240 * 4 + 64);
-  const tanks = batch(new CylinderGeometry(.5, .5, 1, 8), roof, 16);
-  const lids = batch(new ConeGeometry(.5, 1, 8), roof, 16);
-  function slope(top: number) {
-    const shape = new BoxGeometry();
-    const vertices = shape.getAttribute("position");
+  function oldTown(): void {
+    const cap = Math.min(30, height);
+    const rows = garden ? 1 : 2;
+    const count = garden ? 36 : 24;
+    const lots = 4 * rows * count;
+    const walls = batch(box, finish("masonry", oldWalls), lots);
+    const tile = finish("tile", tiles);
+    const hip = new BoxGeometry();
+    const vertices = hip.getAttribute("position");
     for (let i = 0; i < vertices.count; i++) {
       if (vertices.getY(i) < 0) continue;
-      vertices.setX(i, vertices.getX(i) * top);
-      vertices.setZ(i, vertices.getZ(i) * (top > .1 ? .78 : 1));
+      vertices.setX(i, vertices.getX(i) * .61);
+      vertices.setZ(i, vertices.getZ(i) * .025);
     }
-    shape.computeVertexNormals();
-    return batch(shape, roof, 240);
-  }
-  const gable = slope(.005), mansard = slope(.68);
-  const buildings = finish("buildings", facade);
-  function streets(limit: number, near: boolean) {
-    const shape = new BoxGeometry();
-    const profile = new InstancedBufferAttribute(new Float32Array(limit * 4), 4);
-    shape.setAttribute("profile", profile);
-    const put = batch(shape, buildings, limit, near);
-    return Object.assign(put, { profile });
-  }
-  // At most 240 inner lots with seven boxes each, including setbacks
-  // and plant. Tank legs and the two round pieces are budgeted separately.
-  const close = streets(240 * 3, true);
-  const middle = streets(336, false);
-  const distant = batch(box, finish("far", `
-    diffuseColor.rgb *= .39 + .27 * smoothstep(0., 90., site.y);
-    totalEmissiveRadiance += vec3(.024, .017, .01) * lightsOn;
-  `), 416 + 152 + 504, false);
-  type Part = { mesh: InstancedMesh; at: number; built: Matrix4 };
-  const lots: {
-    mesh: InstancedMesh; at: number; x: number; z: number; h: number;
-    w: number; d: number; stood: number; top: number; parts: Part[];
-  }[] = [];
-
-  function develop(x: number, z: number, w: number, d: number, ring: number, pitch: number): void {
-    const near = pitch === 80 && ring <= 5;
-    const range = Math.hypot(x, z);
-    const cluster = .5 + .25 * Math.sin(.016 * x + .007 * z) + .25 * Math.cos(.018 * z - .006 * x);
-    const roll = random();
-    const tall = pitch === 80 && ring > 1 && roll < .025 + .19 * cluster ** 2;
-    const mid = !tall && roll < .23 + .43 * cluster;
-    const styles = tall ? [7, 8, 9, 10, 11] : mid ? [2, 3, 4, 4, 7, 8, 10] : [0, 0, 1, 2, 4, 5, 6];
-    const kind = pick(styles);
-    const colour = pick(districts[kind]!);
-    const floor = kind === 1 ? 4.55 : kind === 4 || kind === 0 ? 3.16 : 3.86;
-    const scale = Math.min(650, Math.max(48, height));
-    const peak = tall ? scale * (.245 + .23 * random()) : mid ? scale * (.064 + .147 * random()) : 10 + 23 * random();
-    const taper = pitch === 80 ? 1 : Math.min(1, 1100 / range);
-    const storeys = Math.max(2, Math.round(Math.min(scale * .48, peak) * taper / floor));
-    const stepped = near && (kind === 7 || kind === 11) && storeys >= 10;
-    const h = floor * (stepped ? Math.round(storeys * .72) : storeys);
-    const code = random() * 901;
-    const parts: Part[] = [];
-    let top = h;
-    function attach(put: typeof plant, at: number, high: number): void {
-      const built = new Matrix4();
-      put.mesh.getMatrixAt(at, built);
-      parts.push({ mesh: put.mesh, at, built });
-      top = Math.max(top, high);
-    }
-    function section(put: typeof close, base: number, height: number, width: number, depth: number): number {
-      const at = put(x, base + height / 2 - .15, z, width, height, depth, colour);
-      put.profile.setXYZW(at, kind, bayWidths[kind]!, floor, code + base);
-      return at;
-    }
-    const walls = near ? close : middle;
-    const mesh = pitch === 80 ? walls.mesh : distant.mesh;
-    const at = pitch === 80 ? section(walls, 0, h, w, d) : distant(x, h / 2 - .15, z, w, h, d, colour);
-
-    if (near) {
-      function block(dx: number, dz: number, base: number, width: number, height: number, depth: number, tint: number): void {
-        attach(plant, plant(x + dx, base + height / 2 - .15, z + dz, width, height, depth, tint), base + height);
-      }
-      if (stepped) {
-        const neck = Math.round(storeys * .91) * floor;
-        attach(close, section(close, h, neck - h, .8 * w, .84 * d), neck);
-        attach(close, section(close, neck, storeys * floor - neck, .59 * w, .61 * d), storeys * floor);
-      }
-      if (kind === 5 || kind === 6) {
-        const shape = kind === 5 ? gable : mansard;
-        const rise = Math.min(.26 * w, 6.1);
-        attach(shape, shape(x, h + rise / 2 - .15, z, w + .62, rise, d + .56, pick([0x454954, 0x63443d, 0x48595a])), h + rise);
-        block(.21 * w, -.18 * d, h, 1.25, rise + .82, 1.3, 0x754d41);
-      } else {
-        const base = top;
-        if (kind === 2 || kind === 7 || kind === 0) {
-          block(0, 0, h - .39, w + .99, .76, d + .99, kind === 0 ? 0x674f46 : 0xb4a993);
-        }
-        const cap = Math.min(5, 1.6 + h * .038);
-        block(-.09 * w, -.07 * d, base, .29 * w, cap, .25 * d, 0x707677);
-        block(.13 * w, .06 * d, base, .19 * w, cap * .42, 1.46, 0x9b9b92);
-        if (kind < 3 && tanks.mesh.count < 16 && random() < .36) {
-          const u = .26 * w, v = -.22 * d;
-          for (const a of [-1, 1]) {
-            for (const b of [-1, 1]) block(u + a * 1.09, v + b * 1.09, base, .23, 2.48, .23, 0x38363a);
-          }
-          attach(tanks, tanks(x + u, base + 4.35, z + v, 4.3, 4.1, 4.3, 0x715541), base + 6.55);
-          attach(lids, lids(x + u, base + 6.95, z + v, 4.67, 1.1, 4.67, 0x46454a), base + 7.65);
-        } else if (random() < (tall ? .76 : .18)) {
-          block(-.1 * w, 0, base + cap, .26, 3.6 + 9 * random(), .26, 0x495056);
-        }
-      }
-    }
-    lots.push({ mesh, at, x, z, h, w, d, stood: top, parts, top });
-  }
-
-  function district(first: number, last: number, pitch: number): void {
-    function start(i: number): number {
-      return i === 0 ? -centre : i > 0 ? centre + (i - 1) * pitch : -centre + i * pitch;
-    }
-    for (let i = -last; i <= last; i++) {
-      for (let j = -last; j <= last; j++) {
-        const ring = Math.max(Math.abs(i), Math.abs(j));
-        if (ring <= first) continue;
-        const left = start(i), back = start(j);
-        const right = left + (i === 0 ? 2 * centre : pitch);
-        const x0 = left + (i === -2 && pitch === 80 ? 18 : 10), z0 = back + 10;
-        const width = right - (i === -1 && pitch === 80 ? 18 : 10) - x0;
-        const depth = Math.min(back + (j === 0 ? 2 * centre : pitch) - 10, shore - 11) - z0;
-        if (depth < 18) continue;
-        if (pitch === 80 && ((i === 1 && j === -2) || (i === -2 && j === 1))) {
-          park(x0 + width / 2, -.11, z0 + depth / 2, width, 1, depth, 0x536540);
-          for (let group = 0; group < 6; group++) {
-            const x = x0 + (.12 + .76 * random()) * width;
-            const z = z0 + (.12 + .76 * random()) * depth;
-            for (let n = 0; n < 5; n++) {
-              tree(x + 13 * (random() - .5), z + 13 * (random() - .5), -.11, 2.5 + 3.36 * random());
+    hip.computeVertexNormals();
+    const roofs = batch(hip, tile, lots);
+    const trim = batch(box, solid, lots * 2);
+    const drum = batch(new CylinderGeometry(.45, .5, 1, 12), solid, 8);
+    const dome = batch(new SphereGeometry(.5, 12, 5, 0, 2 * Math.PI, 0, Math.PI / 2), solid, 8);
+    const spire = batch(new ConeGeometry(.72, 1, 4), tile, 8);
+    for (let side = 0; side < 4; side++) {
+      const turn = side * Math.PI / 2;
+      const c = Math.cos(turn), s = Math.sin(turn);
+      for (let layer = 0; layer < rows; layer++) {
+        const radius = garden ? Math.max(490, poolEnd + 42) : plaza + 19 + 32 * layer;
+        const pitch = 2 * radius / count;
+        for (let i = 0; i < count; i++) {
+          if (i === count / 2 || i === 0) continue;
+          const first = pieces.length;
+          const t = (i + .5) * pitch;
+          const r = radius + random() * 4;
+          const x = (t - radius) * c + r * s;
+          const z = r * c - (t - radius) * s;
+          const church = i === 5 + side * 2;
+          const bell = i === count - 5 - side;
+          const w = Math.min(pitch - .35, bell ? 6 : pitch * (.8 + .18 * random()));
+          const d = bell || church ? w : 11 + random() * 9;
+          const h = cap * (church ? .56 : bell ? .74 : .25 + random() * .31);
+          const rise = Math.min(.17 * cap, .27 * d, .35 * w);
+          const stone = pick([0xb6997f, 0xcbb28e, 0x975d4e, 0xd2c2a7, 0xb88866, 0x998b7c]);
+          const clay = pick([0x994f36, 0x834836, 0xb76842, 0x79443a, 0x684239]);
+          walls(x, h / 2, z, w, h, d, stone, turn);
+          trim(x, h, z, w + .42, .44, d + .42, 0xd3bf9e, turn);
+          if (church) {
+            const span = Math.min(w, cap * .53);
+            drum(x, h + cap * .07, z, span, cap * .14, span, 0xb69d7e);
+            dome(x, h + cap * .14, z, span, cap * .46, span, pick([0x607871, 0x776861, 0x586064]));
+            trim(x, .962 * cap, z, .32, .072 * cap, .32, 0x766650);
+          } else if (bell) {
+            trim(x, h - cap * .13, z, w + .35, .39, d + .35, 0xcebc9f);
+            spire(x, h + .11 * cap, z, w, .22 * cap, d, clay, turn + Math.PI / 4);
+          } else {
+            roofs(x, h + rise / 2, z, w + .62, rise, d + .62, clay, turn);
+            if (random() < .57) {
+              trim(x + .27 * w * c, h + .56 * rise, z - .27 * w * s, .73, rise * 1.36, .82, 0x865544);
             }
           }
-          continue;
-        }
-        const split = pitch === 80 || (pitch === 160 && ring <= 8);
-        const across = width > depth || (width === depth && random() < .5);
-        const dx = split && across ? width / 2 : width;
-        const dz = split && !across ? depth / 2 : depth;
-        for (let k = 0; k < (split ? 2 : 1); k++) {
-          if (random() < (pitch === 80 ? .089 : .038)) continue;
-          const w = dx * (.68 + .29 * random()), d = dz * (.68 + .29 * random());
-          const x = x0 + (across ? k * dx : 0) + w / 2 + (dx - w) * random();
-          const z = z0 + (across ? 0 : k * dz) + d / 2 + (dz - d) * random();
-          develop(x, z, w, d, ring, pitch);
+          together(first);
         }
       }
     }
   }
-  district(0, 8, 80);
-  district(4, 10, 160);
-  district(5, 12, 320);
 
-  const walker = batch(silhouette("people"), finish("people"), 64);
-  const traffic = finish("traffic", headlights);
-  const car = batch(silhouette("car"), traffic, 32);
-  const bus = batch(silhouette("bus"), traffic, 2);
-  for (let side = 0; side < 4; side++) {
-    const turn = side * Math.PI / 2;
-    const c = Math.cos(turn), s = Math.sin(turn);
-    function at(put: typeof car, t: number, y: number, r: number, w: number, h: number, d: number, colour: number, angle = 0): void {
-      put(c * t + s * r, y, c * r - s * t, w, h, d, colour, turn + angle);
+  function square(): void {
+    oldTown();
+    const bollard = batch(new CylinderGeometry(.1, .14, 1, 6), solid, 4 * 48);
+    const walkers = batch(silhouette("people"), finish("people"), 32);
+    const posts = Math.min(24, Math.ceil(plaza / 4));
+    for (let side = 0; side < 4; side++) {
+      const turn = side * Math.PI / 2;
+      const c = Math.cos(turn), s = Math.sin(turn);
+      for (let i = -pairs; i < pairs; i++) {
+        const t = (i + .5) * stride, r = plaza - 1.1;
+        lantern(c * t + s * r, 0, c * r - s * t, turn);
+      }
+      for (let i = -posts; i < posts; i++) {
+        const t = (i + .5) * (plaza - 4) / posts, r = plaza - 3.6;
+        if (Math.abs(t) < 5) continue;
+        bollard(c * t + s * r, .45, c * r - s * t, 1, .9, 1, 0x464342);
+        together(pieces.length - 1);
+      }
+      for (let i = 0; i < 4; i++) {
+        const t = (random() - .5) * 1.8 * plaza;
+        const r = clear + 5 + 19 * random();
+        const visitors = random() < .48 ? 2 : 1;
+        for (let j = 0; j < visitors; j++) {
+          const size = .86 + .21 * random();
+          walkers(c * t + s * r + j * .83, 0, c * r - s * t + j * .45, size, size, size, pick(coats), 6.28 * random());
+          together(pieces.length - 1);
+        }
+      }
     }
-    for (let i = -pairs; i < pairs; i++) {
-      const t = (i + .5) * stride;
-      lantern(c * t + s * (plaza - 1.1), 0, c * (plaza - 1.1) - s * t, turn);
-      if (random() < .18) continue;
-      const trunk = t + (random() - .5) * 8;
-      const r = plaza - 6 - random() * 2;
-      tree(c * trunk + s * r, c * r - s * trunk, 0, 2.22 + random() * 1.82);
+  }
+
+  function parkland(): void {
+    const hedge = garden ? batch(box, finish("hedge", `
+      diffuseColor.rgb *= .89 + .52 * localPoint.y + .23 * swell(site.xz * 4.);
+    `), 152) : undefined;
+    if (hedge) {
+      oldTown();
+      for (const side of [-1, 1]) {
+        const count = Math.min(76, Math.round((poolEnd - poolStart) / 12));
+        const step = (poolEnd - poolStart) / count;
+        for (let i = 0; i < count; i++) {
+          const z = poolStart + (i + .5) * step;
+          const x = side * pool.w;
+          hedge(x, .54, z, 1.5, 1.08, step - (i % 4 === 0 || i % 4 === 3 ? 2.5 : 0), 0x3e5828);
+          together(pieces.length - 1);
+          const h = 4.4 + random() * 1.6;
+          crown(x, h * .86, z, 1.43, h, 1.4, pick([0x25432a, 0x36502a, 0x244035]), random() * 6);
+          together(pieces.length - 1);
+          if (i % 2 === 0) tree(side * (pool.w + 33), z, 0, 3.4 + random() * 1.3);
+        }
+      }
     }
-    const groups = Math.min(8, pairs + 2);
+    const groups = garden ? 16 : 28;
     for (let i = 0; i < groups; i++) {
-      const t = ((i + .23 + .54 * random()) / groups * 2 - 1) * plaza;
-      const r = plaza - 11 - 7 * random();
-      const people = random() < .48 ? 2 : 1;
-      for (let j = 0; j < people; j++) {
-        const scale = .88 + .2 * random();
-        at(walker, t + j * .78, 0, r + j * .38, scale, scale, scale, pick(coats), random() * 6.28);
+      const angle = (i + random()) * 2 * Math.PI / groups;
+      const range = clear + 26 + random() * (garden ? 155 : 98);
+      for (let j = 0; j < 5; j++) {
+        const x = Math.sin(angle) * range + 23 * (random() - .5);
+        const z = Math.cos(angle) * range + 19 * (random() - .5);
+        if (Math.max(Math.abs(x), Math.abs(z)) < clear + 10) continue;
+        if (garden && z > poolStart - 9 && Math.abs(x) < pool.w + 42) continue;
+        const size = 2.8 + 3.3 * random();
+        if (i % 4 === 0) {
+          crown(x, .85 * size, z, .51 * size, 1.27 * size, .56 * size, pick(greens), random() * 6);
+          together(pieces.length - 1);
+        } else tree(x, z, 0, size);
       }
     }
-    const slots = Math.min(4, Math.floor(plaza / 12));
-    for (const lane of [-1, 1]) {
-      for (let i = 0; i < slots; i++) {
-        const t = ((i + .35 + .3 * random()) / slots * 2 - 1) * plaza;
-        const r = centre + lane * (random() < .55 ? 1.74 : 5.1);
-        const angle = lane * Math.PI / 2;
-        if (side % 2 === 0 && lane === -1 && i === 0) {
-          at(bus, t, -.15, r, 1.34, 1.31, 2.56, 0xb6b6a9, angle);
-        } else {
-          at(car, t, -.15, r, 1, .94 + .17 * random(), .94 + .13 * random(), pick(paint), angle);
+    const belt = batch(foliage, finish("wood", `
+      diffuseColor.rgb *= .68 + .46 * localPoint.y + .27 * swell(site.xz * .67);
+    `), 520, false);
+    for (let i = 0; i < 520; i++) {
+      const a = i * 2 * Math.PI / 520;
+      const r = clear + 207 + 34 * Math.sin(5 * a) + 58 * random();
+      const x = Math.sin(a) * r, z = Math.cos(a) * r;
+      if (garden && z > 0 && Math.abs(x) < pool.w + 44) continue;
+      const h = 4 + random() * 7 + 2 * Math.cos(17 * a);
+      const w = 4 + random() * 6;
+      belt(x, .51 * h, z, w, h, .91 * w, pick(greens), 6.28 * random());
+      together(pieces.length - 1);
+    }
+  }
+
+  function ridges(): void {
+    const shape = new PlaneGeometry(1, 1, 16, 8).rotateX(-Math.PI / 2);
+    const v = shape.getAttribute("position");
+    for (let i = 0; i < v.count; i++) {
+      const x = 2 * v.getX(i), z = 2 * v.getZ(i);
+      const crest = .21 * Math.sin(x * 4) - .13;
+      const across = (z - crest) / (1 - Math.sign(z - crest) * crest);
+      const fall = Math.max(0, 1 - Math.abs(across));
+      const profile = Math.max(0, 1 - x * x) * fall ** (across > 0 ? 1.67 : .87);
+      const rough = sand ? .052 : .48;
+      const high = profile * (.89 + .16 * Math.sin(8 * x + z) + rough * (random() - .5));
+      v.setY(i, high - .058);
+    }
+    shape.computeVertexNormals();
+    const slope = finish("ridge-" + surroundings, sea ? `
+      float trees = swell(site.xz * .064) + .4 * swell(site.xz * .34);
+      float coast = smoothstep(3., 29., site.y + 16. * trees);
+      diffuseColor.rgb = mix(vec3(.115, .099, .081), diffuseColor.rgb, coast) * (1. + .63 * trees);
+    ` : sand ? `
+      diffuseColor.rgb *= .86 + .27 * localPoint.y + .15 * swell(site.xz * .016);
+    ` : `
+      float tier = site.y * .37 + .34 * swell(site.xz * .14);
+      diffuseColor.rgb *= .85 + .32 * swell(site.xz * .4) - .22 * repeatBand(tier, .061, fwidth(tier));
+    `);
+    const hill = batch(shape, slope, 56, false);
+    const woods = sea ? batch(foliage, finish("headland", `
+      diffuseColor.rgb *= .72 + .37 * localPoint.y + swell(site.xz * .16) * .56;
+    `), 28 * 24, false) : undefined;
+    const distance = sea ? Math.max(3500, clear * 3.15) : clear + (sand ? 427 : 173);
+    for (let i = 0; i < 56; i++) {
+      const a = (i + .37 * random()) * Math.PI / 28;
+      const outer = i % 2 === 0;
+      const r = distance * ((outer ? 1.48 : 1) + random() * .22);
+      const x = r * Math.sin(a), z = r * Math.cos(a);
+      const w = r * (.33 + .46 * random());
+      const d = r * (.21 + .24 * random());
+      const high = sea ? r * (.016 + .056 * random()) * (.46 + .54 * Math.abs(Math.sin(a * 2)))
+        : sand ? r * (.024 + .045 * random()) : r * (.065 + .108 * random());
+      const colour = sea ? pick([0x354d3c, 0x4c633b, 0x30463a]) : sand ? pick([0xd0a56a, 0xe6c08b, 0xdcb17a])
+        : pick([0x99816d, 0x866e57, 0xb69a77]);
+      const turn = a + Math.PI + (random() - .5) * .85;
+      const first = pieces.length;
+      hill(x, 0, z, w, high, d, colour, turn);
+      if (woods && !outer) {
+        const c = Math.cos(turn), s = Math.sin(turn);
+        for (let j = 0; j < 24; j++) {
+          const u = (j - 11.5) * w * .029;
+          const v = d * (.23 + .08 * random());
+          const h = 8 + 19 * random();
+          woods(x + u * c + v * s, h * .42, z + v * c - u * s, w * .024, h, 34, pick(greens), turn);
         }
+      }
+      together(first);
+    }
+  }
+
+  function stones(): void {
+    const shape = new IcosahedronGeometry(1, 0);
+    const v = shape.getAttribute("position");
+    for (let i = 0; i < v.count; i++) {
+      const x = v.getX(i), y = v.getY(i), z = v.getZ(i);
+      const cut = .74 + .23 * Math.sin(4 * x - 6 * y + 13 * z);
+      v.setXYZ(i, x + .21 * y, Math.min(.56 + .18 * x, y * cut), z * cut - .09 * x);
+    }
+    shape.computeVertexNormals();
+    const boulder = batch(shape, finish("boulder", `
+      float seam = site.y * 5.4 - .62 * site.x + .77 * swell(site.xz * 1.32);
+      diffuseColor.rgb *= .82 + .36 * localPoint.y + .27 * swell(site.xz * 3.)
+        - .19 * repeatBand(seam, .069, fwidth(seam));
+    `), 700);
+    const scrub = rock ? batch(foliage, finish("scrub", `
+      diffuseColor.rgb *= .72 + .35 * localPoint.y + .37 * swell(site.xz * 7.);
+    `), 210) : undefined;
+    const palette = sand ? [0xb99669, 0x957252, 0x735438] : [0x826956, 0xb39277, 0xc5aa8f, 0x8b7566];
+    const clumps = sand ? 38 : 70;
+    for (let i = 0; i < clumps; i++) {
+      const angle = i * 2.4;
+      const r = (clear + 6 + 86 * random() ** 2) / Math.max(Math.abs(Math.sin(angle)), Math.abs(Math.cos(angle)));
+      const x = Math.sin(angle) * r, z = Math.cos(angle) * r;
+      const large = rock && i % 3 === 0;
+      const size = large ? 2.8 + 4.3 * random() : .25 + 1.49 * random();
+      for (let j = 0; j < 10; j++) {
+        const w = size * (j === 0 ? 1 : .056 + random() ** 3 * .65);
+        const h = w * (large ? 1.25 : .49 + .44 * random());
+        const u = x + (random() - .5) * 11, v = z + (random() - .5) * 10;
+        if (Math.max(Math.abs(u), Math.abs(v)) < clear + 1.5 * w) continue;
+        boulder(u, .14 * h, v, w, h, w * (.55 + .42 * random()), pick(palette), 6.28 * random());
+        together(pieces.length - 1);
+      }
+      if (scrub) {
+        for (let j = 0; j < 3; j++) {
+          scrub(x + random() * 4, .27, z - random() * 4, .64, .32 + .54 * random(), .67, pick([0x747141, 0x706237, 0x535c38]), angle);
+          together(pieces.length - 1);
+        }
+      }
+    }
+    if (sand) {
+      const people = batch(silhouette("people"), finish("people"), 12);
+      for (let i = 0; i < 12; i++) {
+        const a = Math.floor(i / 3) * Math.PI / 2 + .76;
+        const r = (clear + 13) / Math.cos(.76);
+        const size = .9 + .19 * random();
+        people(r * Math.sin(a) + (i % 3) * 1.6, 0, r * Math.cos(a) + random() * 2, size, size, size, pick(coats), a);
+        together(pieces.length - 1);
       }
     }
   }
 
-  const small = [crown, lamp, halo, walker, fittings, car, bus].map(({ mesh }) => ({
-    mesh, built: Float32Array.from(mesh.instanceMatrix.array), hidden: new Uint8Array(mesh.count),
-  }));
-  // A view can be cleared before the first draw. Keep bounds for the full city.
-  for (const mesh of instances) mesh.computeBoundingSphere();
+  if (city) {
+    const ground = finish("ground", pavement);
+    const apron = batch(box, ground, 1, true, true);
+    apron(0, -.1, 0, 2 * plaza, .2, 2 * plaza, 0xffffff);
+    const reach = centre + 320;
+    const nearEnd = Math.min(reach, shore);
+    const nearRoad = batch(road, ground, 4, true, true);
+    const farRoad = batch(road, ground, 4, false, true);
+    nearRoad(0, -.15, -(reach + plaza) / 2, 2 * reach, 1, reach - plaza, 0xffffff);
+    nearRoad(0, -.15, (nearEnd + plaza) / 2, 2 * reach, 1, nearEnd - plaza, 0xffffff);
+    farRoad(0, -.15, -(edge + reach) / 2, 2 * edge, 1, edge - reach, 0xffffff);
+    if (!water) farRoad(0, -.15, (edge + reach) / 2, 2 * edge, 1, edge - reach, 0xffffff);
+    for (const side of [-1, 1]) {
+      nearRoad(side * (reach + plaza) / 2, -.15, 0, reach - plaza, 1, 2 * plaza, 0xffffff);
+      farRoad(side * (edge + reach) / 2, -.15, (nearEnd - reach) / 2, edge - reach, 1, reach + nearEnd, 0xffffff);
+    }
 
+    if (water) {
+      waterSurface(-1.35, shore, edge, edge);
+      batch(box, solid, 1, false, true)(0, -.8, shore - .45, 2 * edge, 1.52, .9, 0x737679);
+      for (let i = -22; i <= 22; i++) lantern(i * 18, -.15, shore - 4, 0);
+      for (let i = 0; i < 12; i++) {
+        const x = (i - 5.5) * 56 + 24 * (random() - .5);
+        for (let j = -1; j <= 1; j++) {
+          tree(x + j * (4 + 4 * random()), shore - 6 - 3 * random(), -.15, 2.8 + 2.5 * random());
+        }
+      }
+    }
+    const avenue = -centre - 80;
+    for (const side of [-1, 1]) {
+      for (let i = -6; i < 6; i++) {
+        if (i * 20 > shore - 2) continue;
+        lantern(avenue + side * 13, -.15, i * 20, -side * Math.PI / 2);
+      }
+      for (let i = -8; i < 8; i++) {
+        if (i * 18 > shore - 16 || random() < .24) continue;
+        tree(avenue + side * 14, i * 18 + random() * 9, -.15, 2.8 + random() * 1.72);
+      }
+    }
+    const park = batch(road, solid, 2, true, true);
+    const roof = finish("roof");
+    const plant = batch(box, roof, 240 * 4 + 64);
+    const tanks = batch(new CylinderGeometry(.5, .5, 1, 8), roof, 16);
+    const lids = batch(new ConeGeometry(.5, 1, 8), roof, 16);
+    function slope(top: number) {
+      const shape = new BoxGeometry();
+      const vertices = shape.getAttribute("position");
+      for (let i = 0; i < vertices.count; i++) {
+        if (vertices.getY(i) < 0) continue;
+        vertices.setX(i, vertices.getX(i) * top);
+        vertices.setZ(i, vertices.getZ(i) * (top > .1 ? .78 : 1));
+      }
+      shape.computeVertexNormals();
+      return batch(shape, roof, 240);
+    }
+    const gable = slope(.005), mansard = slope(.68);
+    const buildings = finish("buildings", facade);
+    function streets(limit: number, near: boolean) {
+      const shape = new BoxGeometry();
+      const profile = new InstancedBufferAttribute(new Float32Array(limit * 4), 4);
+      shape.setAttribute("profile", profile);
+      const put = batch(shape, buildings, limit, near);
+      return Object.assign(put, { profile });
+    }
+    // At most 240 inner lots with seven boxes each, including setbacks
+    // and plant. Tank legs and the two round pieces are budgeted separately.
+    const close = streets(240 * 3, true);
+    const middle = streets(336, false);
+    const distant = batch(box, finish("far", `
+      diffuseColor.rgb *= .39 + .27 * smoothstep(0., 90., site.y);
+      totalEmissiveRadiance += vec3(.024, .017, .01) * lightsOn;
+    `), 416 + 152 + 504, false);
+    function develop(x: number, z: number, w: number, d: number, ring: number, pitch: number): void {
+      const near = pitch === 80 && ring <= 5;
+      const range = Math.hypot(x, z);
+      const cluster = .5 + .25 * Math.sin(.016 * x + .007 * z) + .25 * Math.cos(.018 * z - .006 * x);
+      const roll = random();
+      const tall = pitch === 80 && ring > 1 && roll < .025 + .19 * cluster ** 2;
+      const mid = !tall && roll < .23 + .43 * cluster;
+      const styles = tall ? [7, 8, 9, 10, 11] : mid ? [2, 3, 4, 4, 7, 8, 10] : [0, 0, 1, 2, 4, 5, 6];
+      const kind = pick(styles);
+      const colour = pick(districts[kind]!);
+      const floor = kind === 1 ? 4.55 : kind === 4 || kind === 0 ? 3.16 : 3.86;
+      const scale = Math.min(650, Math.max(48, height));
+      const peak = tall ? scale * (.245 + .23 * random()) : mid ? scale * (.064 + .147 * random()) : 10 + 23 * random();
+      const taper = pitch === 80 ? 1 : Math.min(1, 1100 / range);
+      const storeys = Math.max(2, Math.round(Math.min(scale * .48, peak) * taper / floor));
+      const stepped = near && (kind === 7 || kind === 11) && storeys >= 10;
+      const h = floor * (stepped ? Math.round(storeys * .72) : storeys);
+      const code = random() * 901;
+      const first = pieces.length;
+      let top = h;
+      function section(put: typeof close, base: number, height: number, width: number, depth: number): void {
+        const at = put(x, base + height / 2 - .15, z, width, height, depth, colour);
+        put.profile.setXYZW(at, kind, bayWidths[kind]!, floor, code + base);
+      }
+      const walls = near ? close : middle;
+      if (pitch === 80) section(walls, 0, h, w, d);
+      else distant(x, h / 2 - .15, z, w, h, d, colour);
+
+      if (near) {
+        function block(dx: number, dz: number, base: number, width: number, height: number, depth: number, tint: number): void {
+          plant(x + dx, base + height / 2 - .15, z + dz, width, height, depth, tint);
+        }
+        if (stepped) {
+          const neck = Math.round(storeys * .91) * floor;
+          section(close, h, neck - h, .8 * w, .84 * d);
+          top = storeys * floor;
+          section(close, neck, top - neck, .59 * w, .61 * d);
+        }
+        if (kind === 5 || kind === 6) {
+          const shape = kind === 5 ? gable : mansard;
+          const rise = Math.min(.26 * w, 6.1);
+          shape(x, h + rise / 2 - .15, z, w + .62, rise, d + .56, pick([0x454954, 0x63443d, 0x48595a]));
+          block(.21 * w, -.18 * d, h, 1.25, rise + .82, 1.3, 0x754d41);
+        } else {
+          const base = top;
+          if (kind === 2 || kind === 7 || kind === 0) {
+            block(0, 0, h - .39, w + .99, .76, d + .99, kind === 0 ? 0x674f46 : 0xb4a993);
+          }
+          const cap = Math.min(5, 1.6 + h * .038);
+          block(-.09 * w, -.07 * d, base, .29 * w, cap, .25 * d, 0x707677);
+          block(.13 * w, .06 * d, base, .19 * w, cap * .42, 1.46, 0x9b9b92);
+          if (kind < 3 && tanks.mesh.count < 16 && random() < .36) {
+            const u = .26 * w, v = -.22 * d;
+            for (const a of [-1, 1]) {
+              for (const b of [-1, 1]) block(u + a * 1.09, v + b * 1.09, base, .23, 2.48, .23, 0x38363a);
+            }
+            tanks(x + u, base + 4.35, z + v, 4.3, 4.1, 4.3, 0x715541);
+            lids(x + u, base + 6.95, z + v, 4.67, 1.1, 4.67, 0x46454a);
+          } else if (random() < (tall ? .76 : .18)) {
+            block(-.1 * w, 0, base + cap, .26, 3.6 + 9 * random(), .26, 0x495056);
+          }
+        }
+      }
+      const stand = together(first);
+      if (water) lots.push({ x, z, w, stand });
+    }
+
+    function district(first: number, last: number, pitch: number): void {
+      function start(i: number): number {
+        return i === 0 ? -centre : i > 0 ? centre + (i - 1) * pitch : -centre + i * pitch;
+      }
+      for (let i = -last; i <= last; i++) {
+        for (let j = -last; j <= last; j++) {
+          const ring = Math.max(Math.abs(i), Math.abs(j));
+          if (ring <= first) continue;
+          const left = start(i), back = start(j);
+          const right = left + (i === 0 ? 2 * centre : pitch);
+          const x0 = left + (i === -2 && pitch === 80 ? 18 : 10), z0 = back + 10;
+          const width = right - (i === -1 && pitch === 80 ? 18 : 10) - x0;
+          const depth = Math.min(back + (j === 0 ? 2 * centre : pitch) - 10, shore - 11) - z0;
+          if (depth < 18) continue;
+          if (pitch === 80 && ((i === 1 && j === -2) || (i === -2 && j === 1))) {
+            park(x0 + width / 2, -.11, z0 + depth / 2, width, 1, depth, 0x536540);
+            for (let group = 0; group < 6; group++) {
+              const x = x0 + (.12 + .76 * random()) * width;
+              const z = z0 + (.12 + .76 * random()) * depth;
+              for (let n = 0; n < 5; n++) {
+                tree(x + 13 * (random() - .5), z + 13 * (random() - .5), -.11, 2.5 + 3.36 * random());
+              }
+            }
+            continue;
+          }
+          const split = pitch === 80 || (pitch === 160 && ring <= 8);
+          const across = width > depth || (width === depth && random() < .5);
+          const dx = split && across ? width / 2 : width;
+          const dz = split && !across ? depth / 2 : depth;
+          for (let k = 0; k < (split ? 2 : 1); k++) {
+            if (random() < (pitch === 80 ? .089 : .038)) continue;
+            const w = dx * (.68 + .29 * random()), d = dz * (.68 + .29 * random());
+            const x = x0 + (across ? k * dx : 0) + w / 2 + (dx - w) * random();
+            const z = z0 + (across ? 0 : k * dz) + d / 2 + (dz - d) * random();
+            develop(x, z, w, d, ring, pitch);
+          }
+        }
+      }
+    }
+    district(0, 8, 80);
+    district(4, 10, 160);
+    district(5, 12, 320);
+
+    const walker = batch(silhouette("people"), finish("people"), 64);
+    const traffic = finish("traffic", headlights);
+    const car = batch(silhouette("car"), traffic, 32);
+    const bus = batch(silhouette("bus"), traffic, 2);
+    for (let side = 0; side < 4; side++) {
+      const turn = side * Math.PI / 2;
+      const c = Math.cos(turn), s = Math.sin(turn);
+      function at(put: typeof car, t: number, y: number, r: number, w: number, h: number, d: number, colour: number, angle = 0): void {
+        put(c * t + s * r, y, c * r - s * t, w, h, d, colour, turn + angle);
+        together(pieces.length - 1);
+      }
+      for (let i = -pairs; i < pairs; i++) {
+        const t = (i + .5) * stride;
+        lantern(c * t + s * (plaza - 1.1), 0, c * (plaza - 1.1) - s * t, turn);
+        if (random() < .18) continue;
+        const trunk = t + (random() - .5) * 8;
+        const r = plaza - 6 - random() * 2;
+        tree(c * trunk + s * r, c * r - s * trunk, 0, 2.22 + random() * 1.82);
+      }
+      const groups = Math.min(8, pairs + 2);
+      for (let i = 0; i < groups; i++) {
+        const t = ((i + .23 + .54 * random()) / groups * 2 - 1) * plaza;
+        const r = plaza - 11 - 7 * random();
+        const people = random() < .48 ? 2 : 1;
+        for (let j = 0; j < people; j++) {
+          const scale = .88 + .2 * random();
+          at(walker, t + j * .78, 0, r + j * .38, scale, scale, scale, pick(coats), random() * 6.28);
+        }
+      }
+      const slots = Math.min(4, Math.floor(plaza / 12));
+      for (const lane of [-1, 1]) {
+        for (let i = 0; i < slots; i++) {
+          const t = ((i + .35 + .3 * random()) / slots * 2 - 1) * plaza;
+          const r = centre + lane * (random() < .55 ? 1.74 : 5.1);
+          const angle = lane * Math.PI / 2;
+          if (side % 2 === 0 && lane === -1 && i === 0) {
+            at(bus, t, -.15, r, 1.34, 1.31, 2.56, 0xb6b6a9, angle);
+          } else {
+            at(car, t, -.15, r, 1, .94 + .17 * random(), .94 + .13 * random(), pick(paint), angle);
+          }
+        }
+      }
+    }
+  } else if (sea) {
+    waterSurface(0, -edge, edge, edge);
+    ridges();
+  } else {
+    const colour = garden ? parterre : sand ? sandFloor : rock ? bedrock : surroundings === "grass" ? meadow : setts;
+    const land = batch(road, finish(surroundings, colour), 4, true, true);
+    land.mesh.castShadow = false;
+    if (garden) {
+      land(0, 0, (poolStart - edge) / 2, 2 * edge, 1, edge + poolStart, 0xffffff);
+      land(0, 0, (poolEnd + edge) / 2, 2 * edge, 1, edge - poolEnd, 0xffffff);
+      for (const side of [-1, 1]) {
+        land(side * (edge + poolHalf) / 2, 0, (poolStart + poolEnd) / 2, edge - poolHalf, 1, poolEnd - poolStart, 0xffffff);
+      }
+      waterSurface(0, poolStart, poolEnd, poolHalf);
+    } else land(0, 0, 0, 2 * edge, 1, 2 * edge, 0xffffff);
+    if (garden || surroundings === "grass") parkland();
+    else if (sand || rock) {
+      ridges();
+      stones();
+    } else square();
+  }
+
+  for (const mesh of instances) {
+    if (mesh.count) mesh.computeBoundingSphere();
+    else object.remove(mesh);
+  }
   function reflections(): void {
     for (const point of skyline) point.set(0, 0, 0, 1);
     for (const lot of lots) {
-      if (lot.z < -280 || Math.abs(lot.x) >= 330 || lot.stood <= 0) continue;
+      const stood = lot.stand.hidden ? 0 : lot.stand.bounds.max.y;
+      if (lot.z < -280 || Math.abs(lot.x) >= 330 || stood <= 0) continue;
       const point = skyline[Math.floor((lot.x + 330) / 110)]!;
-      if (lot.stood + .16 * lot.z > point.w + .16 * point.y) {
-        point.set(lot.x, lot.z, Math.min(33, lot.w * .51), lot.stood);
+      if (stood + .16 * lot.z > point.w + .16 * point.y) {
+        point.set(lot.x, lot.z, Math.min(33, lot.w * .51), stood);
       }
     }
   }
   if (water) reflections();
-  const step = (a: number, b: number, v: number): number => {
-    const t = Math.max(0, Math.min(1, (v - a) / (b - a)));
-    return t * t * (3 - 2 * t);
-  };
 
+  // At fraction t from the square to the eye, the sight lines to its
+  // four corners enclose a square of half-width (1 - t) * clear.
   function clearFor(eye: { x: number; y: number; z: number }): void {
-    const away = Math.hypot(eye.x, eye.z);
-    const ax = away > 0 ? eye.x / away : 0;
-    const az = away > 0 ? eye.z / away : 1;
-    const share = .06 + .22 * step(1.5 * height, Math.max(1, 5 * height), away);
-    const width = Math.max(1, clear + Math.min(86, .045 * away));
     const dirty = new Set<InstancedMesh>();
-    for (const lot of lots) {
-      const along = lot.x * ax + lot.z * az;
-      const radius = (lot.w * Math.abs(ax) + lot.d * Math.abs(az)) / 2 + .5;
-      const off = Math.abs(lot.x * az - lot.z * ax) - (lot.w * Math.abs(az) + lot.d * Math.abs(ax)) / 2 - .5;
-      let allowed = lot.top;
-      if (away > 0 && along + radius > 0 && along - radius < away && off < 1.5 * width) {
-        const edge = along + (eye.y < share * height ? radius : -radius);
-        const t = Math.max(0, Math.min(1, edge / away));
-        const sight = Math.max(0, share * height * (1 - t) + eye.y * t);
-        if (sight < allowed) {
-          const crop = sight - Math.min(.25 * sight, allowed - sight) * Math.abs(Math.sin(lot.x + lot.z));
-          allowed = crop + step(width, 1.5 * width, off) * (allowed - crop);
-        }
-      }
-      const dx = Math.max(0, Math.abs(lot.x - eye.x) - lot.w / 2);
-      const dz = Math.max(0, Math.abs(lot.z - eye.z) - lot.d / 2);
-      if (Math.hypot(dx, dz) < 70 && eye.y < lot.top + 40) allowed = 0;
-      if (allowed < lot.top) allowed = Math.min(allowed, lot.h);
-      if (allowed === lot.stood) continue;
-      lot.stood = allowed;
-      const h = Math.min(allowed, lot.h);
-      transform.makeScale(lot.w, h, lot.d).setPosition(lot.x, h / 2 - .15, lot.z);
-      if (h === 0) transform.makeScale(0, 0, 0);
-      lot.mesh.setMatrixAt(lot.at, transform);
-      dirty.add(lot.mesh);
-      for (const part of lot.parts) {
-        part.mesh.setMatrixAt(part.at, allowed === lot.top ? part.built : transform.makeScale(0, 0, 0));
-        dirty.add(part.mesh);
-      }
+    const margin = Math.max(1.5, Math.hypot(eye.x, eye.y, eye.z) * .006);
+    const width = clear + .35;
+    let first = 0, last = 1;
+    function clip(rate: number, limit: number): void {
+      if (rate > 0) last = Math.min(last, limit / rate);
+      else if (rate < 0) first = Math.max(first, limit / rate);
+      else if (limit < 0) last = -1;
     }
-    if (water && dirty.size) reflections();
-    for (const { mesh, built, hidden } of small) {
-      for (let i = 0; i < mesh.count; i++) {
-        const offset = 16 * i;
-        const near = Number(Math.hypot(built[offset + 12]! - eye.x, built[offset + 13]! - eye.y, built[offset + 14]! - eye.z) < 80);
-        if (near === hidden[i]) continue;
-        hidden[i] = near;
-        mesh.setMatrixAt(i, near ? transform.makeScale(0, 0, 0) : transform.fromArray(built, offset));
+    for (const stand of stands) {
+      const { min, max } = stand.bounds;
+      first = 0;
+      last = 1;
+      clip(eye.x + width, max.x + width);
+      clip(-eye.x + width, -min.x + width);
+      clip(eye.z + width, max.z + width);
+      clip(-eye.z + width, -min.z + width);
+      clip(eye.y, max.y + .2);
+      const inside = eye.x >= min.x - margin && eye.x <= max.x + margin
+        && eye.z >= min.z - margin && eye.z <= max.z + margin && eye.y <= max.y + margin;
+      const hidden = inside || first <= last;
+      if (hidden === stand.hidden) continue;
+      stand.hidden = hidden;
+      for (let i = stand.first; i < stand.end; i++) {
+        const { mesh, at, built } = pieces[i]!;
+        mesh.setMatrixAt(at, hidden ? transform.makeScale(0, 0, 0) : built);
         dirty.add(mesh);
       }
     }
+    if (water && dirty.size) reflections();
     for (const mesh of dirty) mesh.instanceMatrix.needsUpdate = true;
   }
   return {
@@ -858,6 +1317,7 @@ export function createPlace({ clear, height, water = false, seed = 17 }: PlaceCh
     clearFor,
     dispose() {
       object.removeFromParent();
+      frame?.dispose();
       for (const mesh of instances) mesh.dispose();
       for (const shape of geometry) shape.dispose();
       for (const material of materials) material.dispose();

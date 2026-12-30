@@ -5,6 +5,7 @@ import { groupOf } from "../src/three.ts";
 import { gaps } from "../demo/gaps.ts";
 import { light, stage } from "../demo/stage.ts";
 import { createPlace } from "../src/place.ts";
+import type { Surroundings } from "../src/types.ts";
 import { loadPhotoSky, photoFor } from "../src/photosky.ts";
 import { createSky, HOURS, type SkyChoice } from "../src/weather.ts";
 
@@ -34,7 +35,7 @@ interface Shot {
   /** The drawn sky, where the photographed one would be used. */
   drawn?: boolean;
   /** Stand it in a street, or on a shore with water toward +z. */
-  place?: { water?: boolean; seed?: number };
+  place?: { surroundings?: Surroundings; seed?: number };
 }
 
 declare global {
