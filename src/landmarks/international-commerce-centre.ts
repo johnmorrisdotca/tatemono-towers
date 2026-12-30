@@ -68,21 +68,21 @@ type Section = ReturnType<typeof section>;
 type Slot = "blackMetal" | "louvre";
 const up: Vec3 = [0, 1, 0];
 
-function groove(out: Builder, low: Section, high: Section, full: boolean, band = false, slot = false): void {
+function groove(out: Builder, low: Section, high: Section, full: boolean, band = false): void {
   const lower = low.y < 110;
   const a = low.corner(lower), b = high.corner(lower);
   for (let i = 0; i + 1 < a.length; i++) {
     const j = Math.min(i, a.length - 2 - i);
     const l = a[i]!, r = a[i + 1]!, s = b[i + 1]!, t = b[i]!;
     const shade = j === (lower ? 2 : 1) ? 0.72 : 0.86;
-    if (low.y === 299.4 || (slot && j === 2)) {
+    if (low.y === 299.4) {
       out.quad(full ? "blackMetal" : "farSlateLine", l, r, s, t, 0.72);
     } else if (!full) {
       out.quad("farSlate", l, r, s, t, shade);
     } else if (band) {
       out.quad("aluminium", l, r, s, t, shade * 0.8);
     } else if (lower) {
-      out.quad("glassSlate", l, r, s, t, shade);
+      out.quad("glassDusk", l, r, s, t);
     } else {
       out.pane("glassSlate", l, sub(r, l), sub(t, l), shade);
     }
@@ -113,38 +113,37 @@ function glazing(out: Builder, low: Section, high: Section, half: number, bays: 
 }
 
 function storey(out: Builder, face: number, low: Section, high: Section, vent: Slot | undefined): void {
-  const head = section(face, high.y - 0.26);
+  const head = section(face, high.y - 0.6);
   const half = (low.p + head.p) / 2;
   const bays = 2 * Math.round(half / 2.2);
   const wing = Math.round(bays * 0.12);
   const outside = rotate(face, 0, 0, 1);
-  const wedge = low.y >= 25 && low.y < 90 && Math.round((low.y - 20) / 4.5) % 2 === 0;
   const middle = (low.y + high.y) / 2;
   const sill = section(face, middle - 1.15), lintel = section(face, middle + 1.15);
-  if (vent || wedge) {
+  if (vent) {
     glazing(out, low, sill, half, bays);
-    glazing(out, sill, lintel, half, bays, !!vent);
+    glazing(out, sill, lintel, half, bays, true);
     glazing(out, lintel, head, half, bays);
     groove(out, low, sill, true);
-    groove(out, sill, lintel, true, false, wedge);
+    groove(out, sill, lintel, true);
     groove(out, lintel, head, true);
   } else {
     glazing(out, low, head, half, bays);
     groove(out, low, head, true);
   }
-  const bottom = vent || wedge ? sill : low, top = vent || wedge ? lintel : head;
+  const bottom = vent ? sill : low, top = vent ? lintel : head;
   const mid = (u: number): Vec3 =>
     add(bottom.at(u), scale(sub(top.at(u), bottom.at(u)), (middle - bottom.y) / (top.y - bottom.y)));
   if (vent) {
-    out.rib("cladding", mid(-1), mid(-0.76), 0.11, 0.07, outside);
-    out.rib("cladding", mid(0.76), mid(1), 0.11, 0.07, outside);
+    out.rib("cladding", mid(-1), mid(-0.76), 0.08, 0.05, outside);
+    out.rib("cladding", mid(0.76), mid(1), 0.08, 0.05, outside);
     const a = sill.at(-0.76), b = sill.at(0.76), c = lintel.at(0.76), d = lintel.at(-0.76);
     out.quad(vent, a, b, c, d, vent === "louvre" ? 1 : 0.86);
     for (let i = 1; i <= 5; i++) {
       out.rib(vent, add(a, scale(sub(d, a), i / 6)), add(b, scale(sub(c, b), i / 6)), 0.11, 0.14, outside);
     }
   } else {
-    out.rib("cladding", mid(-1), mid(1), 0.11, 0.07, outside);
+    out.rib("cladding", mid(-1), mid(1), 0.08, 0.05, outside);
   }
   for (let i = 0; i <= bays; i += 2) {
     const edge = i === 0 || i === bays;
@@ -159,7 +158,8 @@ function storey(out: Builder, face: number, low: Section, high: Section, vent: S
   }
   groove(out, head, high, true, true);
   out.quad("aluminium", head.at(-1), head.at(1), high.at(1), high.at(-1));
-  out.rib("aluminium", head.at(-1), head.at(1), 0.1, 0.16, outside);
+  // each floor shows as a pale band with the shadow of its ledge under it
+  out.rib("louvre", head.at(-1), head.at(1), 0.32, 0.22, outside);
 }
 
 function far(out: Builder, low: Section, high: Section, vent: Slot | undefined): void {
@@ -299,15 +299,14 @@ function tail(out: Builder, face: number, full: boolean): void {
     return [rotate(face, 25.6, y, 25.6), rotate(face, inner, y, r),
       rotate(face, r, y, r), rotate(face, r, y, inner)];
   };
-  const glass = full ? "glassSlate" : "farSlate";
-  const slot = full ? "louvre" : "farSlateLine";
+  const glass = full ? "glassDusk" : "farSlate";
   const tip = rotate(face, 25.6, 60, 25.6);
   let a = row(0);
-  const band = (y: number, material: typeof glass | typeof slot | "cladding"): void => {
+  const band = (y: number, material: typeof glass | "cladding"): void => {
     const b = row(y);
     for (let j = 0; j < 4; j++) {
       const k = (j + 1) % 4;
-      out.quad(material, a[j]!, a[k]!, b[k]!, b[j]!, j === 0 || j === 3 ? 0.62 : 0.74);
+      out.quad(material, a[j]!, a[k]!, b[k]!, b[j]!, j === 0 || j === 3 ? 0.9 : 1);
     }
     a = b;
   };
@@ -318,10 +317,6 @@ function tail(out: Builder, face: number, full: boolean): void {
       band(y, "cladding");
     } else {
       band(y, glass);
-    }
-    if ((y - 2) % 9 === 0) {
-      band(y + 1.1, glass);
-      band(y + 3.4, slot);
     }
   }
   for (let i = 0; i < 4; i++) out.tri(glass, a[i]!, a[(i + 1) % 4]!, tip);
