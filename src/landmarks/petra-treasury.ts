@@ -98,9 +98,9 @@ function beds(low: number, high: number, spacing: number, breaks: number[]): Pai
 }
 
 function fold(x: number, h: number, z: number): number {
-  return 1.57 * sin(0.36 * x + 0.17 * z - 0.073 * h)
-    + 1.07 * noise(x * 0.32, h * 0.107, z * 0.23)
-    + 0.31 * noise(x * 0.91, h * 0.21, z * 0.64)
+  return 0.34 * sin(0.36 * x + 0.17 * z - 0.073 * h)
+    + 0.31 * noise(x * 0.32, h * 0.107, z * 0.23)
+    + 0.15 * noise(x * 0.91, h * 0.21, z * 0.64)
     + 0.087 * noise(x * 2.41, h * 0.54, z * 1.44);
 }
 
@@ -120,28 +120,29 @@ function rockSheet(out: Builder, rows: Vec3[][], levels: Pair[] | undefined,
     const up = sub(rows[i + 1]?.[j] ?? p, rows[i - 1]?.[j] ?? p);
     const normal = unit(flip ? cross(up, across) : cross(across, up));
     const curl = noise(x * 0.42, y * 0.28, z * 0.36);
-    const bed = h + 0.41 * curl + 0.16 * noise(x * 0.92, y * 0.65, z * 0.84);
-    const mineral = noise(x * 0.115, bed * 0.83, z * 0.12)
-      + 0.45 * noise(x * 0.23, bed * 1.83, z * 0.21) + 0.23 * curl;
+    // the back of the niche was dressed flat, so its bands lie level there
+    const bed = niche ? h : h + 0.035 * x + 0.14 * curl;
+    const [east, south] = niche ? [0, 0] : [x, z];
+    const mineral = noise(east * 0.017, bed * 1.45, south * 0.022)
+      + 0.45 * noise(east * 0.04, bed * 3.1, south * 0.05) + (niche ? 0 : 0.08 * curl);
     const run = noise(x * 1.52 + 0.33 * curl, y * 0.099, z * 1.38)
       + 0.52 * noise(x * 4.7 + curl, y * 0.21, z * 3.9);
     const stain = clamp((y - 23) / 14 + 0.39 * curl) * clamp(0.38 + run);
     const grit = noise(x * 5.7, y * 7.4, z * 5.3);
-    const recess = niche ? 1.43 - 0.55 * clamp((y - 31.6 + 0.43 * curl) / 3.55)
+    const recess = niche ? 1.7 - 0.55 * clamp((y - 31.6 + 0.43 * curl) / 3.55)
       : face === "soffit" ? 0.93 + 0.13 * clamp((z + 2) / 7)
       : 1.02 - 0.17 * clamp(5.9 - z) * clamp((abs(x) - 13.65) * 2) * clamp(z - 3.4);
-    const shade = recess * (1 + 0.127 * curl + 0.105 * grit + 0.085 * noise(x * 1.82, y * 2.73, z * 1.65)
-      - 0.38 * stain + 0.2 * (levels?.[i]?.[1] ?? 0));
+    const shade = recess * (1 + (niche ? 0.03 : 0.065) * curl + 0.095 * grit + 0.05 * noise(x * 1.82, y * 2.73, z * 1.65)
+      - 0.22 * stain + 0.2 * (levels?.[i]?.[1] ?? 0));
     return { p, normal, mineral, stain, shade };
   }));
   type Point = (typeof grid)[number][number];
-  const triangle = (a: Point, b: Point, c: Point): void => {
-    const ore = (a.mineral + b.mineral + c.mineral) / 3;
+  const triangle = (a: Point, b: Point, c: Point, ore: number): void => {
     const wet = (a.stain + b.stain + c.stain) / 3;
-    const m = wet > 0.78 ? "petraRockUmber" : wet > 0.57 && !niche ? "petraRockViolet"
+    const m = wet > 0.82 ? "petraRockUmber" : wet > 0.62 && !niche ? "petraRockViolet"
       : ore < -0.66 ? (niche ? "petraRockRose" : "petraRockViolet")
-      : ore < -0.31 ? (niche ? "petraRockRose" : "petraRockMauve")
-      : ore < 0.05 ? (niche ? "petraRockSalmon" : "petraRockRose")
+      : ore < -0.31 ? (niche ? "petraRockSalmon" : "petraRockMauve")
+      : ore < 0.05 ? (niche ? "petraRockBlush" : "petraRockRose")
       : ore < 0.29 ? (niche ? "petraRockBlush" : rock)
       : ore < 0.53 ? "petraRockSalmon" : ore < 0.82 ? "petraRockCream" : "petraRockSalmon";
     const group = out.group(m);
@@ -163,8 +164,10 @@ function rockSheet(out: Builder, rows: Vec3[][], levels: Pair[] | undefined,
       const forward = abs(a.mineral - c.mineral) <= abs(b.mineral - d.mineral);
       const l = forward ? a : b, r = forward ? c : d;
       const u = forward ? b : c, v = forward ? d : a;
-      triangle(l, flip ? r : u, flip ? u : r);
-      triangle(l, flip ? v : r, flip ? r : v);
+      // one colour to a four-cornered face, or the bands come out saw-toothed
+      const ore = (a.mineral + b.mineral + c.mineral + d.mineral) / 4;
+      triangle(l, flip ? r : u, flip ? u : r, ore);
+      triangle(l, flip ? v : r, flip ? r : v, ore);
     }
   }
 }
@@ -1079,6 +1082,48 @@ function tholos(d: Draw): void {
     (i === 3 || i === 13 ? 0.84 : 1.1) + 0.15 * grain(k * 0.7, i * 0.61, 3) : undefined);
 }
 
+// Damp rises into the foot of the front, and the rain never washes under the cornices.
+function weather(mesh: Mesh): Mesh {
+  const red = (x: number, y: number): number => Math.max(
+    clamp((5.8 + 2.2 * grain(x * 0.7, y * 0.6, 71) - y) / 4.6),
+    0.55 * clamp(1 - abs(y - 12.4) / 1.3), 0.45 * clamp(1 - abs(y - 25.1) / 1.2));
+  const steps: [number, Mesh["groups"][number]][] = [0.75, 0.48, 0.22].map((from, i) =>
+    [from, { material: ["petraFoot", "petraFootMid", "petraFootFaint"][i] as MaterialName, positions: [], normals: [], shades: [], indices: [] }]);
+  const out: Mesh = { groups: [] };
+  for (const group of mesh.groups) {
+    if (group.material !== stone && group.material !== pale) {
+      out.groups.push(group);
+      continue;
+    }
+    if (group.copies) {
+      for (let i = 0; i < group.copies.length; i += 13) group.copies[i + 12]! *= 1 - 0.1 * red(group.copies[i + 9]!, group.copies[i + 10]!);
+      out.groups.push(group);
+      continue;
+    }
+    const kept: number[] = [];
+    for (let t = 0; t < group.indices.length; t += 3) {
+      const three = group.indices.slice(t, t + 3);
+      const x = three.reduce((sum, i) => sum + group.positions[i * 3]!, 0) / 3;
+      const y = three.reduce((sum, i) => sum + group.positions[i * 3 + 1]!, 0) / 3;
+      const amount = abs(x) < 13.5 ? red(x, y) + 0.16 * grain(x * 2.3, y * 1.7, 72) : 0;
+      const into = steps.find(([from]) => amount > from)?.[1];
+      if (!into) {
+        kept.push(...three);
+        continue;
+      }
+      for (const i of three) {
+        into.indices.push(into.shades.length);
+        into.positions.push(...group.positions.slice(i * 3, i * 3 + 3));
+        into.normals.push(...group.normals.slice(i * 3, i * 3 + 3));
+        into.shades.push(group.shades[i]!);
+      }
+    }
+    out.groups.push({ ...group, indices: kept });
+  }
+  out.groups.push(...steps.map(([, group]) => group).filter((group) => group.indices.length));
+  return out;
+}
+
 function build(detail: Detail): Mesh {
   const d: Draw = { out: new Builder(), full: detail === "full" };
   cliff(d);
@@ -1095,7 +1140,7 @@ function build(detail: Detail): Mesh {
       group.shades = group.shades.map((shade) => shade < 0.73 ? 0.62 : shade < 0.92 ? 0.85 : 1);
     }
   }
-  return mesh;
+  return d.full ? weather(mesh) : mesh;
 }
 
 export const petraTreasury: Landmark = {
