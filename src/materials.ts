@@ -121,6 +121,19 @@ export const MATERIALS = {
   glassSlate: of("#617188", 0.03, 0.92),
   glassTeal: of("#2b535e", 0.025, 0.93),
   glassPearl: of("#b6c5d4", 0.04, 0.9),
+  // the Taj Mahal's white Makrana marble, its recesses, the dark stone inlaid in it and its bronze finials
+  tajMarble: of("#ebe4d4", 0.55),
+  tajShade: of("#cdc6b8", 0.7),
+  tajInlay: of("#8d8779", 0.6),
+  tajBronze: of("#5f543c", 0.45, 0.5),
+  // the Colosseum's travertine, its brick and tufa, what is left of its white seats and the boards over part of its arena
+  travertine: of("#cdb596", 0.9),
+  travertineShade: of("#a58d70", 0.95),
+  romanBrick: of("#aa785b", 0.95),
+  romanBrickDark: of("#80594a", 0.95),
+  tufa: of("#8b7b69", 1),
+  romanSeat: of("#d9d3c6", 0.8),
+  arenaBoards: of("#b39a72", 0.9),
   // the light forms: flat colours, matched to what the full faces look like from far off
   farBronze: of("#4a4540", 0.8),
   farBronzeLine: of("#91867b", 0.8),
