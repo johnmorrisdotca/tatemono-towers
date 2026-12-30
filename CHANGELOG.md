@@ -7,6 +7,7 @@
 - The Great Pyramid of Giza, with its 203 stone courses, both entrances and the last casing stones.
 - The Leaning Tower of Pisa, tipped as it stands, with its arcades, galleries and bells.
 - The Washington Monument, with its two shades of marble, the windows of its pyramid and the ring of flags.
+- The Tianjin CTF Finance Centre, with its eight curving columns and open crown.
 - Smaller SVG drawings, identical on screen: the common stroke width is written once.
 
 ## [0.1.0] - 2026-12-29

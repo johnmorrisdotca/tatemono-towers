@@ -80,6 +80,7 @@ In a page, without a build:
 | `one-world-trade-center` | 541.3 m (tip 546.2 m) | One World Trade Center | ワン・ワールドトレードセンター |
 | `ostankino-tower` | 540.1 m | Ostankino Tower | オスタンキノ・タワー |
 | `guangzhou-ctf-finance-centre` | 530 m | Guangzhou CTF Finance Centre | 広州周大福金融中心 |
+| `tianjin-ctf-finance-centre` | 530 m (tip 530.4 m) | Tianjin CTF Finance Centre | 天津周大福金融中心 |
 | `citic-tower` | 527.7 m | CITIC Tower | 中信タワー |
 | `taipei-101` | 508 m | Taipei 101 | 台北101 |
 | `shanghai-world-financial-center` | 492 m (tip 494.3 m) | Shanghai World Financial Center | 上海環球金融中心 |
