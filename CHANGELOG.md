@@ -8,6 +8,7 @@
 - The Arc de Triomphe in Paris, with its four vaults, sculpture groups, friezes and the shields of the attic.
 - Himeji Castle: the white main keep with its five curving roofs and gables, the three small keeps and the curved stone base.
 - Tower Bridge in London: the two Gothic towers, the high walkways, the lifting span and the blue chains.
+- The Great Buddha of Kamakura, seated in weathered bronze on its stone base.
 
 ## [0.3.0] - 2026-12-29
 
