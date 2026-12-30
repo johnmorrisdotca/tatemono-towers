@@ -78,6 +78,7 @@ In a page, without a build:
 | `merdeka-118` | 678.9 m (tip 680.5 m) | Merdeka 118 | ムルデカ118 |
 | `tokyo-skytree` | 634 m | Tokyo Skytree | 東京スカイツリー |
 | `shanghai-tower` | 632 m | Shanghai Tower | 上海タワー |
+| `chicago-spire` | 610 m | Chicago Spire | シカゴ・スパイア |
 | `canton-tower` | 604 m | Canton Tower | 広州塔 |
 | `makkah-clock-royal-tower` | 601 m | Makkah Clock Royal Tower | マッカ・ロイヤル・クロックタワー |
 | `ping-an-finance-center` | 599.1 m | Ping An Finance Center | 平安国際金融センター |
