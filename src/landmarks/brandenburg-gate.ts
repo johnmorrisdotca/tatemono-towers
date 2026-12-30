@@ -163,11 +163,13 @@ function circle(out: Builder, mat: MaterialName, p: Face, x: number, y: number, 
 }
 
 // In the attic procession, children bend towards the wheel below the standing figures.
-function carving(out: Builder, p: Face, x: number, y: number, h: number, pose: number): void {
+function carving(out: Builder, p: Face, x: number, y: number, h: number, pose: number, flat = 1): void {
   const s = pose % 2 ? 1 : -1;
   const lean = (pose % 3 - 1) * 0.075;
-  const at = (u: number, v: number, d = 0.088) => p(x + h * s * u, y + v * h, d);
-  const limb = (a: Vec3, b: Vec3, w: number) => out.tube(stone, a, b, h * w, 1.05);
+  const at = (u: number, v: number, d = 0.088) => p(x + h * s * u, y + v * h, d * flat);
+  const normal: Vec3 = [p(0, 0, 1)[0] - p(0, 0, 0)[0], 0, p(0, 0, 1)[2] - p(0, 0, 0)[2]];
+  // a low relief has flat limbs
+  const limb = (a: Vec3, b: Vec3, w: number) => (flat < 1 ? out.rib(stone, a, b, h * w, 0.03, normal) : out.tube(stone, a, b, h * w, 1.05));
   const shoulder = at(lean, 0.76);
   const waist = at(0, 0.49);
   limb(waist, shoulder, 0.19);
@@ -182,7 +184,7 @@ function carving(out: Builder, p: Face, x: number, y: number, h: number, pose: n
     }
   }
   limb(shoulder, at(lean + 0.024, 0.93), 0.09);
-  oval(out, stone, at(lean + 0.036, 0.92, 0.12), h * 0.072, h * 0.086, 0.078, 5, 1.06);
+  oval(out, stone, at(lean + 0.036, 0.92, 0.12), h * 0.072, h * 0.086, 0.078 * flat, 5, 1.06);
   for (const side of sides) {
     const elbow = at(lean + side * 0.16, side === 1 && pose % 3 === 0 ? 0.85 : 0.57, 0.14);
     limb(shoulder, elbow, 0.067);
@@ -195,7 +197,7 @@ function carving(out: Builder, p: Face, x: number, y: number, h: number, pose: n
     for (let i = -2; i <= 2; i++) {
       const a = at(i * 0.029, 0.55, 0.145);
       const b = at(i * 0.063 - 0.04, 0.05 + (i + 2) * 0.029, 0.135);
-      out.rib(stone, a, b, 0.048 * h, 0.036, [p(0, 0, 1)[0] - p(0, 0, 0)[0], 0, p(0, 0, 1)[2] - p(0, 0, 0)[2]]);
+      out.rib(stone, a, b, 0.048 * h, 0.036 * flat, normal);
     }
   }
 }
@@ -275,13 +277,18 @@ function pier({ out, full }: Work, x: number): void {
     for (const k of sides) {
       reliefBlock(out, p, stone, 3.43 * k, 0.69, 0.55, 11.9, 0.135, 0.87);
       reliefBlock(out, p, ochre, k * 2.92, 0.15, 0.56, 11.84, 0.085);
-      circle(out, ochre, p, k * 2.12, 10.11, 0.094, 0.64, 0.105, 16);
-      oval(out, stone, p(k * 2.12, 10.11, 0.04), 0.46, 0.48, 0.46, 7, 0.85);
-      reliefBlock(out, p, stone, k * 2.7, 0.11, 6.39, 8.27, 0.14);
+      circle(out, ochre, p, k * 2.12, 10.11, 0.012, 0.64, 0.05, 16);
+      // a shallow boss, raised only a little from the wall
+      const boss = (i: number, r: number, d: number): Vec3 => p(k * 2.12 + r * Math.cos((tau * i) / 12), 10.11 + r * Math.sin((tau * i) / 12), d);
+      for (let i = 0; i < 12; i++) {
+        out.quad(stone, boss(i, 0.48, 0.01), boss(i + 1, 0.48, 0.01), boss(i + 1, 0.3, 0.1), boss(i, 0.3, 0.1), 0.9);
+        out.tri(stone, boss(i, 0.3, 0.1), boss(i + 1, 0.3, 0.1), p(k * 2.12, 10.11, 0.12), 0.95);
+      }
+      reliefBlock(out, p, stone, k * 2.7, 0.11, 6.39, 8.27, 0.035);
     }
-    for (const y of [6.33, 8.21]) reliefBlock(out, p, stone, 0, 5.52, y, y + 0.12, 0.16);
+    for (const y of [6.33, 8.21]) reliefBlock(out, p, stone, 0, 5.52, y, y + 0.12, 0.04);
     panel(out, p, ochre, 0, 5.28, 6.45, 8.21, 0.02, 0.7);
-    for (let i = 0; i < 5; i++) carving(out, p, i * 1.02 - 2.04, 6.48, 1.5 - (i % 2) * 0.25, i);
+    for (let i = 0; i < 5; i++) carving(out, p, i * 1.02 - 2.04, 6.48, 1.5 - (i % 2) * 0.25, i, 0.25);
     reliefBlock(out, p, ochre, 0, 3.35, 0.55, 5.69, 0.041, 0.73);
     reliefBlock(out, p, stone, 0, 3.04, 0.63, 5.52, 0.068, 0.87);
   }
