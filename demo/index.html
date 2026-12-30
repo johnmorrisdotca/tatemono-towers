@@ -12,6 +12,54 @@
       <!--family:tabs-->
       <!--tab:browse-->
       <h2 class="fam-sr" data-say="choose">Choose a landmark</h2>
+      <div id="filter-bar">
+        <div class="search-row">
+          <input class="fam-field" autocomplete="off" type="search" id="find" data-say-label="find" data-say-placeholder="searchExample" aria-label="Search towers and buildings" />
+          <button type="button" class="fam-button" id="filters" aria-controls="filter-panel" aria-expanded="false">Filters</button>
+          <span id="result-count" role="status"></span>
+          <span id="none" hidden data-say="none">No towers match.</span>
+          <button type="button" class="fam-button" id="clear-filters" data-say="clearFilters">Clear</button>
+        </div>
+        <div id="kind" role="group" data-say-label="kind"></div>
+        <div id="active-filters" hidden></div>
+        <div id="filter-panel" hidden>
+          <div class="filter-row" role="group" data-say-label="status">
+            <span class="fam-label" data-say="status">Status</span>
+            <div id="status"></div>
+          </div>
+          <div class="filter-row" role="group" data-say-label="continent">
+            <span class="fam-label" data-say="continent">Continent</span>
+            <div id="continent"></div>
+          </div>
+          <div class="filter-row" role="group" data-say-label="heightLabel">
+            <span class="fam-label" data-say="heightLabel">Height</span>
+            <div id="height">
+              <span class="from-to">
+                <label><span data-say="minHeight">From (m)</span><input class="fam-field" autocomplete="off" type="number" id="height-from" min="0" step="any" /></label>
+                <label><span data-say="maxHeight">To (m)</span><input class="fam-field" autocomplete="off" type="number" id="height-to" min="0" step="any" /></label>
+              </span>
+            </div>
+          </div>
+          <div class="filter-row" role="group" data-say-label="built">
+            <span class="fam-label" data-say="built">Built</span>
+            <div id="built">
+              <span class="from-to">
+                <label><span data-say="minYear">From year</span><input class="fam-field" autocomplete="off" type="number" id="built-from" /></label>
+                <label><span data-say="maxYear">To year</span><input class="fam-field" autocomplete="off" type="number" id="built-to" /></label>
+              </span>
+            </div>
+          </div>
+          <div class="filter-row" role="group" data-say-label="sort">
+            <span class="fam-label" data-say="sort">Sort</span>
+            <div id="sort">
+              <button type="button" class="fam-button" data-value="height" data-say="heightLabel" data-label-ja="高さ">Height</button>
+              <button type="button" class="fam-button" data-value="year" data-say="year" data-label-ja="年">Year</button>
+              <button type="button" class="fam-button" data-value="name" data-say="sortName" data-label-ja="名前">Name</button>
+              <button type="button" class="fam-button" id="reverse"></button>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="browse">
         <section class="fam-panel stage" aria-labelledby="facts-name">
           <div class="views">
@@ -59,30 +107,6 @@
         </section>
         <aside class="fam-panel chooser" aria-labelledby="choose-h">
           <h3 class="fam-sr" id="choose-h" data-say="choose">Choose a landmark</h3>
-          <kazoku-search-box id="find" per-group="6" preview="off"></kazoku-search-box>
-          <kazoku-choice-buttons id="kind" no-label label="Kind">
-            <option value="all" data-label-ja="すべて">All</option>
-            <option value="towers" data-label-ja="塔">Towers</option>
-            <option value="skyscrapers" data-label-ja="超高層ビル">Skyscrapers</option>
-            <option value="monuments" data-label-ja="モニュメント">Monuments</option>
-          </kazoku-choice-buttons>
-          <kazoku-choice-buttons id="status" no-label label="Status">
-            <option value="all" data-label-ja="すべて">All</option>
-            <option value="real" data-label-ja="実在">Real</option>
-            <option value="future" data-label-ja="計画中・建設中">Future</option>
-            <option value="cancelled" data-label-ja="中止">Cancelled</option>
-            <option value="fictional" data-label-ja="架空">Fictional</option>
-          </kazoku-choice-buttons>
-          <kazoku-choice-buttons id="continent" no-label label="Continent">
-            <option value="all" data-label-ja="すべて">All</option>
-            <option value="africa" data-label-ja="アフリカ">Africa</option>
-            <option value="asia" data-label-ja="アジア">Asia</option>
-            <option value="europe" data-label-ja="ヨーロッパ">Europe</option>
-            <option value="northAmerica" data-label-ja="北アメリカ">North America</option>
-            <option value="southAmerica" data-label-ja="南アメリカ">South America</option>
-            <option value="oceania" data-label-ja="オセアニア">Oceania</option>
-          </kazoku-choice-buttons>
-          <p id="none" data-say="none" hidden>Nothing here yet.</p>
           <div class="cards" id="cards" role="group" data-say-label="choose">{{CARDS}}</div>
         </aside>
       </div>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { continentOf } from "../demo/continents.ts";
+import { continentOf } from "../src/continents.ts";
 import { boundsOf, flatten, LANDMARKS, landmarkOf, type Mesh, meshOf, PERSON, svgGroupOf, svgOf, triangleCount } from "../src/index.ts";
 import { objectOf } from "../src/three.ts";
 
