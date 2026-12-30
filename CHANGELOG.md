@@ -14,6 +14,7 @@
 - Hassan II Mosque in Casablanca, with its 210 m minaret, carved plaster, green tiles and arcades by the sea.
 - Hassan II Mosque, Morocco.
 - Hogwarts from the Harry Potter stories, our own model of a castle on two crags: the great hall, the covered bridges and a crowd of slate spires.
+- Machu Picchu, Peru.
 
 ## [0.5.0] - 2026-12-30
 

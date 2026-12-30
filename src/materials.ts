@@ -491,6 +491,19 @@ export const MATERIALS = {
   hogwartsGlassWine: of("#783d40", 0.23, 0.16),
   hogwartsOak: of("#513729", 0.89),
   hogwartsIron: of("#24232a", 0.47, 0.5),
+  machuPicchuGranite: of("#b7ab95", 0.97),
+  machuPicchuQuartz: of("#c8bca4", 0.96),
+  machuPicchuGrey: of("#a39f92", 0.98),
+  machuPicchuJoint: of("#564e40", 1),
+  machuPicchuRock: of("#817e70", 1),
+  machuPicchuEarth: of("#b59c73", 1),
+  machuPicchuTurf: of("#a5b432", 1),
+  machuPicchuGrass: of("#879e2c", 1),
+  machuPicchuMoss: of("#697324", 1),
+  machuPicchuScrub: of("#435222", 1),
+  machuPicchuLichen: of("#98957b", 1),
+  machuPicchuFoliage: of("#78852c", 1),
+  machuPicchuDarkRock: of("#625f52", 1),
 } as const satisfies Record<string, Material>;
 
 /**
