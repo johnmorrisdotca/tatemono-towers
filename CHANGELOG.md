@@ -6,6 +6,7 @@
 - Burj Al Arab in Dubai, the sail: two steel bows meeting a tall mast, the ribbed fabric wall, the helipad and the sky restaurant.
 - The Gateway Arch in St. Louis, a tapering triangle of stainless steel on the true weighted catenary.
 - The Arc de Triomphe in Paris, with its four vaults, sculpture groups, friezes and the shields of the attic.
+- Himeji Castle: the white main keep with its five curving roofs and gables, the three small keeps and the curved stone base.
 
 ## [0.3.0] - 2026-12-29
 

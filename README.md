@@ -114,6 +114,7 @@ In a page, without a build:
 | `leaning-tower-of-pisa` | 56.67 m | Leaning Tower of Pisa | ピサの斜塔 |
 | `arc-de-triomphe` | 49.54 m | Arc de Triomphe | 凱旋門 |
 | `colosseum` | 48 m | Colosseum | コロッセオ |
+| `himeji-castle` | 46.4 m | Himeji Castle | 姫路城 |
 | `petra-treasury` | 39.1 m | The Treasury at Petra | ペトラの宝物殿 |
 | `ten-storey-building` | 30 m | Ten-storey building | 10階建てのビル |
 | `el-castillo` | 30 m | El Castillo | エル・カスティーヨ |

@@ -330,6 +330,19 @@ export const MATERIALS = {
   arcRecess: of("#b29a80", 0.94),
   arcJoint: of("#89735f", 0.96),
   arcTerrace: of("#c4b39e", 0.93),
+  himPlaster: of("#faf9f3", 0.88),
+  himLime: of("#fffef9", 0.82),
+  himSoffit: of("#dad7ce", 0.87),
+  himTile: of("#687581", 0.52, 0.08),
+  himRoll: of("#abb3ba", 0.58),
+  himRidge: of("#394450", 0.47, 0.12),
+  himIron: of("#222c37", 0.44, 0.21),
+  himShadow: of("#191f28", 0.92),
+  himReveal: of("#858787", 0.91),
+  himGranite: of("#a39c89", 0.97),
+  himBuff: of("#b7a689", 0.96),
+  himGrey: of("#858681", 0.96),
+  himJoint: of("#554f46", 0.98),
 } as const satisfies Record<string, Material>;
 
 /**
