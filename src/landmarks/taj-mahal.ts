@@ -240,7 +240,7 @@ function niche(out: Builder, f: Wall, span: number, width: number, high: boolean
 // The broad inlaid border follows three sides of the great portal.
 function border(out: Builder, f: Wall): void {
   for (const s of sides) {
-    panel(out, f, marble, s * 8.86 - 0.7, s * 8.86 + 0.7, 8.1, 29.05, 0.015, 0.64);
+    panel(out, f, marble, s * 8.86 - 0.7, s * 8.86 + 0.7, 8.1, 29.05, 0.015, 0.95);
     for (const [x, top] of [[8.16, 29.05], [9.56, 30.45]] as const) {
       panel(out, f, "tajScript", s * x - 0.04, s * x + 0.04, 8.1, top, 0.038);
     }
@@ -265,7 +265,7 @@ function border(out: Builder, f: Wall): void {
         const h = 0.2 + 0.086 * Math.cos(phase * 1.7);
         stroke(out, f, at(i + 0.5 - tilt, y - h), at(i + 0.5 + tilt, y + h * 0.91), 0.05, 0.055, "tajScript");
         if ((i + row) % 2 === 0) {
-          stroke(out, f, at(i, y + 0.05), at(i + 1.15, y - h * 0.6), 0.075, 0.063, ink, 0.54);
+          stroke(out, f, at(i, y + 0.05), at(i + 1.15, y - h * 0.6), 0.055, 0.063, "tajScript", 0.86);
         }
       }
     }
