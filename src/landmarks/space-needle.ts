@@ -1,7 +1,7 @@
 // Space Needle: three pairs of sweeping steel legs close around the lift shaft, then fork under the fluted bowl.
 // The legs, the hexagonal Skyline level and the open sunshade around the saucer are traced from photographs (NOTICE.md).
 import type { MaterialName } from "../materials.ts";
-import { Builder, type Mesh } from "../mesh.ts";
+import { Builder, extensions, type Mesh } from "../mesh.ts";
 import { striped } from "../parts/facade.ts";
 import type { Detail, Landmark } from "../types.ts";
 import { add, scale, sub, type Vec3 } from "../vec.ts";
@@ -211,7 +211,13 @@ function glassRing(out: Builder, full: boolean, n: number, r: number, bottom: nu
       const sill = sub(q, p);
       out.pane("glassDusk", p, sill, sub(u, p), shade);
       // A flared bay is a trapezoid. Close the widening beside the rectangular pane.
-      if (lean > 0) out.tri("glassDusk", q, v, add(u, sill), shade);
+      if (lean > 0) {
+        const group = out.group("glassDusk");
+        const extra = extensions.get(group) ?? [];
+        extra.push({ first: group.indices.length, centre: between(q, u, 0.5), rise: top - bottom });
+        extensions.set(group, extra);
+        out.tri("glassDusk", q, v, add(u, sill), shade);
+      }
     }
   }
 }

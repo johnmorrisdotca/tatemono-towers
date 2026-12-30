@@ -1,8 +1,8 @@
 // The landmarks as three.js objects. `three` is an optional peer: only this entry imports it.
-import { BufferAttribute, BufferGeometry, Color, DoubleSide, Group, InstancedMesh, Matrix4, Mesh as ThreeMesh, MeshStandardMaterial, type Texture } from "three";
+import { BufferAttribute, BufferGeometry, Color, DoubleSide, Group, InstancedBufferAttribute, InstancedMesh, Matrix4, Mesh as ThreeMesh, MeshStandardMaterial, type Texture } from "three";
 import { landmarkOf, meshOf } from "./index.ts";
 import { MATERIALS } from "./materials.ts";
-import type { Group as Part, Mesh } from "./mesh.ts";
+import { type Group as Part, type Mesh, sheets } from "./mesh.ts";
 import { warningLamps } from "./night.ts";
 import { dress, hasWindows, type WindowLight } from "./surfaces.ts";
 import type { Detail } from "./types.ts";
@@ -19,10 +19,15 @@ interface WindowPart {
   material: MeshStandardMaterial;
   geometry: BufferGeometry;
   light: WindowLight;
-  centres?: BufferAttribute;
+  attribute?: BufferAttribute;
 }
 
-const lights = new WeakMap<Group, { mesh: Mesh; top?: number; parts: Map<Part, WindowPart>; windows: WindowLight }>();
+const lights = new WeakMap<Group, { mesh: Mesh; parts: Map<Part, WindowPart>; windows: WindowLight }>();
+
+// The Space Needle's upper deck rises above the last office floor.
+function pictureTop(id?: string): number {
+  return id === undefined || id === "space-needle" ? Infinity : landmarkOf(id).heights?.floor ?? Infinity;
+}
 
 /**
  * The picture size for the full mesh, with one column per window on the widest floor.
@@ -37,7 +42,7 @@ const lights = new WeakMap<Group, { mesh: Mesh; top?: number; parts: Map<Part, W
  * ```
  */
 export function windowsOf(id: string): { columns: number; floors: number; height: number } | undefined {
-  return measureWindows(meshOf(id), landmarkOf(id).heights?.floor);
+  return measureWindows(meshOf(id), pictureTop(id));
 }
 
 /**
@@ -63,21 +68,32 @@ export function lightWindows(group: Group, picture: Texture | null, options?: { 
   if (!light) return false;
   const { windows, parts } = light;
   if (picture && !windows.height.value) {
-    const size = measureWindows(light.mesh, light.top, (part, centres) => {
+    const size = measureWindows(light.mesh, windows.top.value, (part, centres) => {
       const pane = parts.get(part)!;
-      pane.centres = new BufferAttribute(centres, 3);
+      pane.attribute = new BufferAttribute(centres, 4);
       pane.light.boxes = true;
     });
     if (!size) return false;
     windows.height.value = size.height;
+    windows.top.value = Math.min(windows.top.value, size.height);
+    for (const [part, pane] of parts) {
+      const marked = sheets.get(part);
+      if (!part.copies || (!marked && part.indices.length === 6)) continue;
+      const flags = new Float32Array(part.copies.length / 13);
+      if (part.indices.length !== 6) flags.fill(1);
+      else for (const index of marked!) flags[index] = 1;
+      pane.attribute = new InstancedBufferAttribute(flags, 1);
+      pane.light.sheets = true;
+    }
   }
   const change = Boolean(windows.picture.value) !== Boolean(picture);
   windows.picture.value = picture;
   windows.strength.value = Math.max(0, options?.strength ?? 1);
-  if (change) for (const { material, geometry, centres } of parts.values()) {
-    if (centres) {
-      if (picture) geometry.setAttribute("windowCentre", centres);
-      else geometry.deleteAttribute("windowCentre");
+  if (change) for (const { material, geometry, attribute, light: pane } of parts.values()) {
+    if (attribute) {
+      const name = pane.boxes ? "windowCentre" : "windowSheet";
+      if (picture) geometry.setAttribute(name, attribute);
+      else geometry.deleteAttribute(name);
     }
     material.needsUpdate = true;
   }
@@ -116,7 +132,7 @@ export function groupOf(mesh: Mesh, id?: string): Group {
   const landmark = id === undefined ? undefined : landmarkOf(id);
   const own = landmark?.setting && { setting: landmark.setting, height: landmark.height };
   const parts = new Map<Part, WindowPart>();
-  const windows: WindowLight = { picture: { value: null }, strength: { value: 1 }, height: { value: 0 } };
+  const windows: WindowLight = { picture: { value: null }, strength: { value: 1 }, height: { value: 0 }, top: { value: pictureTop(id) } };
   for (const part of mesh.groups) {
     const geometry = new BufferGeometry();
     geometry.setAttribute("position", new BufferAttribute(new Float32Array(part.positions), 3));
@@ -140,7 +156,7 @@ export function groupOf(mesh: Mesh, id?: string): Group {
     child.receiveShadow = true;
     group.add(child);
   }
-  if (mesh.groups.some((part) => hasWindows(part.material))) lights.set(group, { mesh, top: landmark?.heights?.floor, parts, windows });
+  if (mesh.groups.some((part) => hasWindows(part.material))) lights.set(group, { mesh, parts, windows });
   const lamps = id === undefined ? undefined : warningLamps(mesh, id);
   if (lamps) group.add(lamps);
   return group;

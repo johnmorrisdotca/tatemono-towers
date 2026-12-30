@@ -2,6 +2,7 @@
 // as the worker has it. Behind it is the sky asked for, photographed once that has arrived, and under it, unless it stands on its own, a square and a city.
 import * as THREE from "three";
 import { boundsOf, flatten, landmarkOf, type Mesh, meshOf } from "../src/index.ts";
+import { extensions, sheets } from "../src/mesh.ts";
 import { hasWindows } from "../src/surfaces.ts";
 import { createPlace, createSky, groupOf, HOUR, lightWindows, loadPhotoSky, type PhotoName, type PhotoSky, photoFor, type Place, type Weather } from "../src/three.ts";
 import { gaps, quick } from "./gaps.ts";
@@ -288,7 +289,12 @@ export function viewer(canvas: HTMLCanvasElement, showWindows: (glass: boolean) 
     ask();
   };
   const worker = new Worker(new URL("worker.js", document.baseURI), { type: "module" });
-  worker.onmessage = (event: MessageEvent<Mesh & { id: string }>): void => {
+  worker.onmessage = (event: MessageEvent<Mesh & { id: string; layout: { sheets?: number[]; extensions?: NonNullable<ReturnType<typeof extensions.get>> }[] }>): void => {
+    event.data.groups.forEach((group, i) => {
+      const layout = event.data.layout[i]!;
+      if (layout.sheets) sheets.set(group, layout.sheets);
+      if (layout.extensions) extensions.set(group, layout.extensions);
+    });
     const old = built.get(event.data.id)!;
     const next = made(event.data, "full", event.data.id);
     built.set(event.data.id, next);
