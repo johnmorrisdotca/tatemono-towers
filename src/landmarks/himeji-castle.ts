@@ -649,7 +649,7 @@ function build(detail: Detail): Mesh {
 export const himejiCastle: Landmark = {
   id: "himeji-castle",
   name: { en: "Himeji Castle", ja: "姫路城" },
-  place: { en: "Himeji, Japan", ja: "兵庫県姫路市" },
+  place: { en: "Himeji, Japan", ja: "日本・兵庫県姫路市" },
   year: 1609,
   height: 46.4,
   heights: { architectural: 46.4 },

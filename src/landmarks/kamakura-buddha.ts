@@ -586,7 +586,7 @@ function build(detail: Detail): Mesh {
 export const kamakuraBuddha: Landmark = {
   id: "kamakura-buddha",
   name: { en: "Great Buddha of Kamakura", ja: "鎌倉大仏" },
-  place: { en: "Kamakura, Japan", ja: "神奈川県鎌倉市" },
+  place: { en: "Kamakura, Japan", ja: "日本・神奈川県鎌倉市" },
   year: 1252,
   height: 13.35,
   heights: { architectural: 13.35 },
@@ -601,7 +601,7 @@ export const kamakuraBuddha: Landmark = {
     },
     basedOn: {
       en: "I followed the rows of curls, lowered eyelids, touching thumbs and folds of the robe across the knees in the photographs.",
-      ja: "写真を見ながら、並んだ巻き毛、伏せたまぶた、先を合わせた親指、ひざにかかる衣のひだをなぞりました。",
+      ja: "写真を見ながら、並んだ螺髪（らほつ）、伏せたまぶた、先を合わせた親指、ひざにかかる衣のひだをなぞりました。",
     },
   },
   tags: ["monument", "statue", "kamakura", "japan"],
