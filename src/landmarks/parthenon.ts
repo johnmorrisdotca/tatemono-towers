@@ -1,24 +1,14 @@
 import type { MaterialName } from "../materials.ts";
 import { Builder, type Mesh, type Vec3 } from "../mesh.ts";
 import { column } from "../parts/column.ts";
-import { figure } from "../parts/monument.ts";
 import type { Detail, Landmark } from "../types.ts";
 import { hash } from "../vec.ts";
 
 const marble = "parthenonMarble";
 const shade = "parthenonMarbleShade";
-const wall = "parthenonWall";
 const rock = "parthenonRock";
-const earth = "parthenonEarth";
-const dark = "parthenonDark";
-const pine = "parthenonTree";
-const scrub = "parthenonScrub";
 const sides = [-1, 1] as const;
 const tau = Math.PI * 2;
-
-function between(a: Vec3, b: Vec3, t: number): Vec3 {
-  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-}
 
 function crown(out: Builder, material: MaterialName, centre: Vec3, rx: number, ry: number, rz: number, seed: number, tone: number, n = 5): void {
   const [x, y, z] = centre;
@@ -40,282 +30,6 @@ function crown(out: Builder, material: MaterialName, centre: Vec3, rx: number, r
     out.tri(material, low[i]!, low[j]!, high[i]!, light * 0.87);
     out.tri(material, low[j]!, high[j]!, high[i]!, light);
     out.tri(material, high[i]!, high[j]!, tip, light * 1.09);
-  }
-}
-
-// Wall crest, height of the exposed bedrock, and the foot of the slope, clockwise from the gate.
-const rim = [
-  [-76, 100, 35, 22, -92, 145],
-  [-56, 100, 36.5, 22, -59, 160],
-  [-31, 104, 35, 22, -23, 148],
-  [-19, 92, 35, 23, 10, 130],
-  [8, 75, 35, 22, 47, 110],
-  [20, 50, 36, 23, 71, 74],
-  [28, 0, 37, 24, 84, 11],
-  [33, -40, 37, 23, 82, -33],
-  [44, -90, 35, 22, 86, -78],
-  [60, -130, 33, 24, 92, -136],
-  [42, -135, 34, 22.5, 56, -162],
-  [14, -133, 35, 21, 14, -171],
-  [-13, -124, 35.5, 25, -23, -158],
-  [-39, -108, 36, 24, -58, -140],
-  [-58, -87, 35, 25, -84, -110],
-  [-70, -58, 36, 22, -102, -72],
-  [-76, -25, 36, 23, -109, -34],
-  [-83, 6, 35, 24, -110, 4],
-  [-81, 37, 36, 20, -115, 40],
-  [-85, 66, 35, 23, -119, 77],
-  [-84, 85, 34, 21, -114, 108],
-] as const;
-
-function limestone(out: Builder, centre: Vec3, nx: number, nz: number, seed: number, width: number, dip: number, chip: boolean): void {
-  const [x, y, z] = centre;
-  const h = width * (0.15 + 0.74 * hash(seed, 1, 23));
-  const depth = width * (0.24 + 0.52 * hash(seed, 2, 23));
-  const at = (u: number, v: number, d: number): Vec3 => [
-    x + nz * u * width + nx * d * depth,
-    y + v * h + u * width * dip,
-    z - nx * u * width + nz * d * depth,
-  ];
-  const stone = hash(seed, 3, 23);
-  const material = stone < (chip ? 0.52 : 0.21) ? shade : stone < 0.72 ? rock : wall;
-  const tone = 0.77 + 0.36 * hash(seed, 4, 23);
-  const a = at(-0.51, 0.24, 0.13 + 0.58 * hash(seed, 5, 23));
-  const b = at(0.46, 0.14 + 0.32 * hash(seed, 6, 23), 0.22 + 0.46 * hash(seed, 7, 23));
-  if (chip) {
-    const back = at(hash(seed, 8, 23) - 0.5, 0.53, -0.6);
-    const root = at(0.14, -0.64, -0.11);
-    out.tri(material, a, b, back, tone * 1.09);
-    out.tri(material, root, b, a, tone * 0.8);
-    out.tri(rock, root, a, back, tone * 0.65);
-    out.tri(rock, root, back, b, tone * 0.78);
-    return;
-  }
-  const l = at(-0.38, 0.46, -0.61);
-  const r = at(0.59, 0.32, -0.5);
-  const lip = at(0.58 * hash(seed, 8, 23) - 0.29, 0.09 + 0.23 * hash(seed, 9, 23), 0.94);
-  const lean = 0.46 * (hash(seed, 10, 23) - 0.5);
-  const p = at(lean - 0.42, -0.29 - 0.54 * hash(seed, 11, 23), 0.16);
-  const q = at(lean + 0.29, -0.67, 0.28 + 0.49 * hash(seed, 12, 23));
-  out.tri(material, a, lip, l, tone);
-  out.tri(material, lip, r, l, tone * 1.1);
-  out.tri(material, lip, b, r, tone * 1.04);
-  out.tri(material, p, lip, a, tone * 0.86);
-  out.tri(material, p, q, lip, tone * 0.72);
-  out.tri(material, q, b, lip, tone * 0.95);
-  out.tri(rock, l, p, a, tone * 0.56);
-  out.tri(rock, q, r, b, tone * 0.69);
-  out.quad(rock, l, r, q, p, tone * 0.43);
-}
-
-function acropolis(out: Builder, full: boolean): void {
-  const top = rim.map(([x, z, y]): Vec3 => [x, y, z]);
-  const base = rim.map(([x, z, , foot, u, v]): Vec3 => {
-    const k = 2.1 / Math.hypot(u - x, v - z);
-    return [x + (u - x) * k, foot, z + (v - z) * k];
-  });
-  const toe = rim.map(([, , , , x, z]): Vec3 => [x, 0, z]);
-  const centre: Vec3 = [-20, 37.5, 0];
-  const inner = top.map(([x, , z]): Vec3 => [0.79 * x - 4.2, 36.6, 0.79 * z]);
-  for (let k = 0; k < rim.length; k++) {
-    const next = (k + 1) % rim.length;
-    const a = top[k]!;
-    const b = top[next]!;
-    const c = base[k]!;
-    const d = base[next]!;
-    const length = Math.hypot(b[0] - a[0], b[2] - a[2]);
-    const nx = (a[2] - b[2]) / length;
-    const nz = (b[0] - a[0]) / length;
-    const face = (u: number, t: number, lift: number): Vec3 => {
-      const p = between(between(c, d, u), between(a, b, u), t);
-      return [p[0] + lift * nx, p[1], p[2] + lift * nz];
-    };
-    out.tri(earth, centre, inner[k]!, inner[next]!, 0.96);
-    out.quad(earth, a, b, inner[next]!, inner[k]!, 0.89);
-    // the backing sits well behind the blocks, or it flickers through them seen from far off
-    if (full) out.quad(wall, face(0, 0, -0.45), face(1, 0, -0.45), face(1, 1, -0.45), face(0, 1, -0.45), 0.56);
-    else out.quad(wall, c, d, b, a, 0.92);
-    if (full) {
-      const south = k >= 4 && k <= 8;
-      const courses = Math.round((a[1] + b[1] - c[1] - d[1]) / (south ? 1.32 : 1.55));
-      const bed = (row: number, u: number): number => {
-        if (!row || row === courses) return row / courses;
-        return (row + 0.32 * (hash(k, row, 13) - 0.5) + 0.12 * Math.sin(13 * u + row * 1.3)) / courses;
-      };
-      for (let row = 0; row < courses; row++) {
-        let u = 0;
-        for (let i = 0; u < 1; i++) {
-          const width = i === 0 && row % 2 ? 0.94 : 1.19 + 1.82 * hash(k, row, i);
-          const v = Math.min(1, u + width / length);
-          const r = v - Math.min((v - u) / 3, 0.027 / length);
-          const lift = 0.019 + 0.013 * hash(i, k, row);
-          const stain = Math.sin(0.49 * length * u + k + row * 0.14) + Math.sin(0.72 * row - 0.19 * length * u);
-          const tone = (row < 3 ? 0.76 : 0.82) + 0.24 * hash(row, i, k) - 0.06 * Math.max(0, stain - 0.56);
-          const gap = 0.043 / courses;
-          out.quad(wall, face(u, bed(row, u), lift), face(r, bed(row, r), lift),
-            face(r, bed(row + 1, r) - gap, lift), face(u, bed(row + 1, u) - gap, lift), tone);
-          u = v;
-        }
-      }
-      out.stick(wall, a, b, 1.05, 0.29, [0, 1, 0], 1.03);
-      if (k >= 4 && k <= 6) {
-        // The older courses project successively farther over the south cliff.
-        const rows = k === 4 ? 5 : 8;
-        for (let j = 0; j < rows; j++) {
-          const t = j * 0.047;
-          const high = t + 0.047;
-          const lift = 0.2 + (rows - j) * 0.14;
-          const start = k === 4 ? 0.25 + j * 0.072 : 0;
-          const end = k === 6 ? 0.94 - j * 0.024 : 1;
-          const count = Math.ceil((end - start) * length / 2.55);
-          for (let i = 0; i < count; i++) {
-            const u = start + (end - start) * i / count;
-            const v = start + (end - start) * (i + 1) / count;
-            const tone = 0.74 + 0.2 * hash(k, j, i);
-            out.quad(wall, face(u, t, lift), face(v, t, lift), face(v, high, lift), face(u, high, lift), tone);
-          }
-          const back = j === rows - 1 ? -0.1 : lift - 0.21;
-          out.quad(wall, face(start, high, lift), face(end, high, lift), face(end, high, back), face(start, high, back), 0.94);
-          out.quad(wall, face(start, t, 0), face(start, t, lift), face(start, high, lift), face(start, high, 0), 0.71);
-          out.quad(wall, face(end, t, lift), face(end, t, 0), face(end, high, 0), face(end, high, lift), 0.79);
-        }
-      }
-      if (south) {
-        for (let i = 3; i < length; i += 7.3) {
-          const u = i / length;
-          out.quad(dark, face(u, 0.75, 0.085), face(u + 0.32 / length, 0.75, 0.085), face(u + 0.32 / length, 0.79, 0.085), face(u, 0.79, 0.085), 0.8);
-        }
-      }
-    }
-    const piers = k === 8 ? 6 : k === 7 ? 3 : k >= 4 && k <= 6 || (full && k >= 15) ? 1 : 0;
-    for (let i = 0; i < piers; i++) {
-      const u = k === 6 ? 0.84 : k === 5 ? 0.32 : (i + 0.31 + 0.29 * hash(k, i, 3)) / piers;
-      const w = (k === 8 ? 0.56 : 0.72) * (1 + 1.12 * hash(k, i, 4)) / length;
-      const depth = (k >= 7 && k <= 8 ? 3.3 : 2.1) + 1.63 * hash(k, i, 5);
-      const h = 0.86 + 0.14 * hash(k, i, 1);
-      const left = face(u - w, -0.16, depth);
-      const right = face(u + w, -0.16, depth);
-      const l = face(u - w * 0.68, h, 0.62);
-      const r = face(u + w * 0.68, h, 0.62);
-      const lb = face(u - w, -0.16, -0.5);
-      const rb = face(u + w, -0.16, -0.5);
-      const lt = face(u - w * 0.68, h, -0.4);
-      const rt = face(u + w * 0.68, h, -0.4);
-      out.quad(wall, left, right, r, l, 0.98);
-      out.quad(wall, lb, left, l, lt, 0.74);
-      out.quad(wall, right, rb, rt, r, 0.85);
-      out.quad(wall, l, r, rt, lt);
-      if (full) {
-        for (let j = 1; j < 12; j++) {
-          const t = j / 12;
-          const p = between(left, l, t);
-          const q = between(right, r, t);
-          out.pane(wall, [p[0] + nx * 0.025, p[1], p[2] + nz * 0.025], [q[0] - p[0], q[1] - p[1], q[2] - p[2]], [0, 0.055, 0], 0.58);
-        }
-      }
-    }
-
-    const count = full ? Math.ceil(length / (k < 10 ? 1.34 : 1.95)) : 1;
-    const section = (i: number): Vec3[] => {
-      const seam = i === 0 || i === count;
-      const seed = i === count ? next * 100 : k * 100 + i;
-      const u = (i + (seam ? 0 : 0.54 * (hash(seed, 0, 2) - 0.5))) / count;
-      const from = between(c, d, u);
-      const end = between(toe[k]!, toe[next]!, u);
-      if (!full) {
-        const p = between(from, end, 0.27 + 0.13 * hash(seed, 1, 4));
-        return [end, [p[0], 8 + 5 * hash(seed, 2, 4), p[2]], from];
-      }
-      const [x, y, z] = from;
-      const dip = Math.sin(x * 0.21 - z * 0.28) + 0.57 * Math.sin(x * 0.52 + z * 0.15);
-      const fold = 0.046 * Math.sin(x * 0.31 + z * 0.19) + 0.024 * Math.sin(x * 0.74 - z * 0.49);
-      const cleft = hash(seed, 2, 7) < 0.14 ? -0.103 : 0.044 * (hash(seed, 3, 7) - 0.5);
-      const chute = Math.max(0, Math.sin(x * 0.28 - z * 0.21) + 0.38 * Math.cos(z * 0.55 + x * 0.19) - 0.39);
-      const ledge = (j: number, run: number, rise: number, relief: number): Vec3 => {
-        const shift = seam ? 0 : (hash(seed, j, 2) - 0.5) * 0.38;
-        const v = u + shift / count;
-        const t = run + chute * (0.87 * (1 - rise) - run) * relief + relief * (fold + cleft)
-          + (hash(seed, j, 0) - 0.5) * (j < 4 ? 0.092 : 0.042);
-        const p = between(between(c, d, v), between(toe[k]!, toe[next]!, v), t);
-        const h = y * rise + relief * (1.65 * dip + 0.79 * Math.sin(z * 0.46 + j * 0.57)) + (hash(seed, j, 1) - 0.5) * 1.13;
-        return [p[0], h, p[2]];
-      };
-      return [end, ledge(1, 0.83, 0.13, 0.28), ledge(2, 0.65, 0.26, 0.58),
-        ledge(3, 0.49, 0.37, 0.84), ledge(4, 0.35, 0.46, 1), ledge(5, 0.37, 0.61, 1),
-        ledge(6, 0.306, 0.65, 1), ledge(7, 0.208, 0.71, 0.96), ledge(8, 0.226, 0.85, 0.84),
-        ledge(9, 0.135, 0.91, 0.59), ledge(10, 0.062, 0.98, 0.31), from];
-    };
-    let left = section(0);
-    for (let i = 1; i <= count; i++) {
-      const right = section(i);
-      const seed = k * 100 + i;
-      for (let j = 0; j + 1 < left.length; j++) {
-        const p = left[j]!;
-        const q = right[j]!;
-        const r = right[j + 1]!;
-        const s = left[j + 1]!;
-        const patch = Math.sin(p[0] * 0.38 + p[2] * 0.17) + Math.cos(p[2] * 0.53 - p[0] * 0.14);
-        const foot = between(c, d, (i - 0.5) / count);
-        const fan = Math.sin(foot[0] * 0.28 - foot[2] * 0.21) + 0.38 * Math.cos(foot[2] * 0.55 + foot[0] * 0.19) > 0.33 + j * 0.073;
-        const shelf = j === 3 || j === 6 || j === 8 || j === 9 || j === 10;
-        const grass = shelf && !fan && patch > 0.17;
-        const material = !full ? (j === 0 ? earth : rock) : j < 3 ? scrub : grass ? earth : fan ? shade : rock;
-        const value = !full ? (j === 0 ? 0.94 : 0.83) : j < 3 ? 0.48 : grass ? 0.91 : fan ? 0.99
-          : hash(seed, 2, 7) < 0.14 || hash(seed - 1, 2, 7) < 0.14 ? 0.52 : 0.78;
-        const tone = value + patch * 0.085 + (full ? 0.28 : 0.17) * (hash(seed, j, 9) - 0.5);
-        const flip = hash(seed, j, 10) < 0.5;
-        out.tri(material, p, q, flip ? r : s, tone);
-        out.tri(material, flip ? p : q, r, s, tone * (0.93 + 0.13 * hash(seed, j, 11)));
-        if (!full) continue;
-        const t = 0.16 + 0.68 * hash(seed, j, 16);
-        const [x, y, z] = flip ? between(p, r, t) : between(q, s, t);
-        if (z > 110 && x > -84 && x < -30) continue;
-        const size = hash(seed, j, 17);
-        const id = seed * 13 + j;
-        if (j < 3) {
-          if ((i + j) % 3) continue;
-          const w = 3.85 + 3.65 * size;
-          const h = w * (0.42 + 0.32 * hash(seed, j, 18));
-          const leaves = patch + size < 0.31 ? pine : scrub;
-          const light = 0.67 + 0.33 * t;
-          crown(out, leaves, [x, y + h * 0.61, z], w, h, w * (0.8 + 0.42 * t), id, light, 4);
-          const a = tau * hash(seed, j, 19);
-          const radius = w * (0.45 + 0.37 * t);
-          crown(out, leaves, [x + w * 0.69 * Math.cos(a), y + h * 0.83, z + w * 0.69 * Math.sin(a)],
-            radius, h * 0.76, radius * 0.91, id + 7, light * 1.11, 4);
-          if (hash(seed, j, 20) < 0.12) {
-            crown(out, pine, [x - w * 0.56, y + 5, z], 1.26, 5 + 2 * size, 1.33, id, 0.85, 4);
-          }
-          continue;
-        }
-        const near = k >= 2 && k <= 8;
-        const dip = 0.34 * Math.sin(foot[0] * 0.17 - foot[2] * 0.13) + 0.28 * (t - 0.5);
-        if (!fan && hash(seed, j, 21) < (near ? 0.43 : 0.17)) {
-          limestone(out, [x, y, z], nx, nz, id, 0.72 + 4.52 * size ** 1.6, dip, false);
-        }
-        if (hash(seed, j, 22) < (near ? 0.54 : 0.21)) {
-          const pieces = fan ? 4 : 1;
-          for (let m = 0; m < pieces; m++) {
-            const start = flip ? between(p, r, hash(id, m, 1)) : between(q, s, hash(id, m, 1));
-            const pos = between(start, flip ? q : p, hash(id, m, 2) * 0.81);
-            limestone(out, pos, nx, nz, id * 5 + m, 0.21 + 1.29 * hash(id, m, 3) ** 2, dip, true);
-          }
-        }
-        if (!shelf || fan) continue;
-        if (grass && hash(seed, j, 24) < (near ? 0.45 : 0.16)) {
-          for (let m = -1; m <= 1; m++) {
-            const w = 0.18 + 0.39 * hash(id, m + 1, 4);
-            out.tri(earth, [x - nz * w, y - 0.12, z + nx * w], [x + nz * w, y - 0.12, z - nx * w],
-              [x + nz * m * w + nx * 0.21, y + w, z - nx * m * w + nz * 0.21], 0.92 + 0.13 * m);
-          }
-        }
-        if (hash(seed, j, 25) < (near ? 0.21 : 0.08)) {
-          const w = (j === 3 ? 1.15 : 0.41) + 1.52 * size;
-          crown(out, patch < -0.61 ? pine : scrub, [x, y + w * 0.17, z], w, w * 0.61, w * (0.64 + 0.61 * t), id, 0.69 + 0.35 * t, 4);
-        }
-      }
-      left = right;
-    }
   }
 }
 
@@ -364,7 +78,6 @@ function doric(out: Builder, x: number, z: number, full: boolean): void {
 }
 
 function platform(out: Builder, full: boolean): void {
-  out.box(wall, [-17.18, 34.7, -36.5], [17.18, 38.3, 36.5], 0.92, "-y");
   for (let level = 0; level < 3; level++) {
     const x = 15.43 + (2 - level) * 0.65;
     const z = 34.75 + (2 - level) * 0.65;
@@ -452,10 +165,20 @@ function entablature(out: Builder, full: boolean, nx: number, nz: number): void 
         stone(marble, u + 0.421, v - 0.421, 51.81, h - 0.09, 0.809, 0.87, tone * 0.94);
         if (end) {
           const mid = (u + v) * 0.5;
-          const lean = j % 2 ? 0.14 : -0.17;
-          const y = 52.23 + hash(j, nz + 2, 4) * 0.18;
-          out.stick(marble, at(mid - lean, y - 0.25, 0.865), at(mid + lean, y + 0.36, 0.883), 0.135, 0.3, [nz, 0, -nx], tone);
-          out.stick(marble, at(mid - 0.4, y + lean, 0.877), at(mid + 0.36, y - lean, 0.897), 0.102, 0.17, [0, 1, 0], tone * 0.97);
+          for (const k of [0, 1]) {
+            if (k && hash(j, nz + 8, 1) < 0.2) continue;
+            const lean = 0.22 * (hash(j, k, nz + 3) - 0.5) + (k ? -0.09 : 0.09);
+            const x = mid + (k ? 0.19 : -0.19) + 0.12 * (hash(j, k, nz + 5) - 0.5);
+            const hip = 52.24 + 0.16 * hash(j, k, nz + 7);
+            const limb = (u0: number, y0: number, u1: number, y1: number, width: number): void => {
+              out.stick(marble, at(u0, y0, 0.872), at(u1, y1, 0.884), width, 0.09, [nx, 0, nz], tone * (0.93 + 0.1 * hash(j, k, 6)));
+            };
+            limb(x, hip - 0.04, x + lean, hip + 0.36, 0.31);
+            limb(x - 0.04, hip + 0.02, x - 0.15 - lean, 51.86, 0.16);
+            limb(x + 0.04, hip + 0.02, x + 0.13, 51.88 + 0.12 * hash(j, k, 2), 0.15);
+            if (hash(j, k, nz + 9) < 0.7) limb(x + lean * 0.8, hip + 0.3, x + lean + (k ? -0.24 : 0.24), hip + 0.12 + 0.34 * hash(j, k, 4), 0.11);
+            if (hash(j, k, nz + 11) < 0.6) crown(out, marble, at(x + lean * 1.15, hip + 0.45, 0.885), 0.12, 0.13, 0.08, j * 7 + k + nz, tone, 5);
+          }
         }
       }
     }
@@ -648,220 +371,72 @@ function temple(out: Builder, detail: Detail): void {
   }
 }
 
-function portico(out: Builder, detail: Detail, x: number, y: number, z: number, span: number, h: number, count: number, ionic: boolean): void {
-  const radius = h * (ionic ? 0.071 : 0.094);
-  const half = span / 2 + radius * 1.2;
+// The temple's own platform starts here; everything above is measured from the rock it stands on.
+const LIFT = 38;
+
+// A small patch of the bare rock, and the marble blocks and column drums lying about on it.
+function ground(out: Builder, full: boolean): void {
+  const count = full ? 56 : 16;
+  const rings = full ? [0.6, 0.68, 0.76, 0.84, 0.92, 1] : [0.7, 1];
+  const at = (i: number, k: number): Vec3 => {
+    const n = i % count;
+    const a = ((n + (k % 2) * 0.5) * tau) / count;
+    const reach = (rings[k]! + (full && k < rings.length - 1 ? 0.05 * (hash(n, k, 3) - 0.5) : 0))
+      * (0.91 + 0.18 * hash(n, 3, 7));
+    const c = Math.cos(a);
+    const s = Math.sin(a);
+    const y = k === 0 ? 0.2 : k === rings.length - 1 ? 0 : 0.08 + 0.62 * hash(n, k, 2) ** 2;
+    return [24.5 * reach * Math.sign(s) * Math.abs(s) ** 0.6, y, 45 * reach * Math.sign(c) * Math.abs(c) ** 0.6];
+  };
   for (let i = 0; i < count; i++) {
-    const u = x - span / 2 + (span * i) / (count - 1);
-    if (detail === "light") out.turned(marble, [[radius, y], [radius * 0.83, y + h]], u, z, 4);
-    else column(out, marble, [u, y, z], h, radius, detail, { order: ionic ? "ionic" : "doric", segs: 10, flutes: 0 });
-  }
-  const top = y + h;
-  out.box(marble, [x - half, top, z - radius * 1.2], [x + half, top + h * 0.163, z + radius * 1.2], 0.94);
-  if (detail === "light") return;
-  out.box(marble, [x - half - 0.16, top + h * 0.163, z - radius * 1.5], [x + half + 0.16, top + h * 0.202, z + radius * 1.5]);
-  for (let i = 0; i < count * 2 - 1; i++) {
-    const u = x - span / 2 + (span * i) / (count * 2 - 2);
-    out.block(shade, [u - radius * 0.39, top + h * 0.082, z - radius * 1.23], [radius * 0.78, 0, 0], [0, h * 0.075, 0], [0, 0, radius * 2.46], 0.94);
-  }
-}
-
-function erechtheion(out: Builder, detail: Detail): void {
-  const full = detail === "full";
-  out.box(wall, [-64, 34.5, -5.6], [-47, 37.33, 25.2], 0.92, "-y");
-  out.box(marble, [-61.5, 37.33, -5.3], [-47.3, 37.72, 24.94], 0.91, "-y");
-  for (const x of [-61, -48.6]) {
-    out.box(marble, [x, 37.72, -0.9], [x + 0.79, 43.92, 23.5], 0.88);
-    if (full) {
-      for (let j = 0; j < 10; j++) {
-        const y = 37.73 + j * 0.62;
-        for (let i = 0; i < 12; i++) {
-          const hand = x < -55 ? -1 : 1;
-          out.pane(marble, [x + (hand > 0 ? 0.81 : -0.02), y, -0.89 + (i + (hand > 0 ? 1 : 0)) * 2.03],
-            [0, 0, -hand * 2], [0, 0.597, 0], 0.84 + 0.16 * hash(i, j, 5));
-        }
-      }
+    out.tri(rock, [0, 0.2, 0], at(i, 0), at(i + 1, 0));
+    for (let k = 1; k < rings.length; k++) {
+      out.tri(rock, at(i, k - 1), at(i, k), at(i + 1, k), 0.8 + 0.3 * hash(i, k, 4));
+      out.tri(rock, at(i, k - 1), at(i + 1, k), at(i + 1, k - 1), 0.82 + 0.28 * hash(i, k, 5));
     }
   }
-  out.box(shade, [-60.3, 37.72, -0.77], [-48.54, 43.92, 0.1], 0.77);
-  out.box(dark, [-55.82, 37.72, -0.8], [-52.7, 41.04, -0.772], 0.85);
-  out.box(marble, [-61.14, 37.72, 22.46], [-47.72, 38.91, 23.55], 0.93);
-  portico(out, detail, -54.45, 37.72, -4.4, 11.85, 6.2, 6, true);
-  portico(out, detail, -54.45, 38.91, 23.07, 12.1, 5.01, 6, true);
-  out.box(marble, [-48.2, 34.8, 13.22], [-43.95, 38.6, 21.58], 0.92);
-  out.box(marble, [-48.32, 38.6, 13], [-43.7, 38.95, 21.78], 1);
-  for (const x of [-44.45, -47.11]) {
-    for (let i = 0; i < 4; i++) {
-      if (x < -46 && (i === 1 || i === 2)) continue;
-      const z = 14.11 + i * 2.19;
-      if (full) figure(out, marble, [x, 38.95, z], 2.32, Math.PI / 2, detail);
-      else out.turned(marble, [[0.37, 38.95], [0.28, 41.27]], x, z, 4);
-      if (full) out.turned(marble, [[0.14, 41.19], [0.31, 41.3], [0.34, 41.42]], x, z, 10);
-    }
-  }
-  out.box(marble, [-48.32, full ? 41.42 : 41.27, 13.02], [-43.71, 41.94, 21.79], 0.94);
-  for (const x of [-61.15, -48.68]) {
-    out.box(marble, [x, 43.92, -1], [x + 0.98, 44.74, 23.37], 1.03, "-y");
-    if (full) out.box(marble, [x - 0.14, 44.74, -1.2], [x + 1.12, 45, 23.57]);
-  }
-  if (!full) return;
-  out.box(marble, [-48.56, 41.94, 12.82], [-43.55, 42.16, 21.91]);
-  out.box(wall, [-68.27, 34.4, 12.3], [-60.93, 37.2, 23.82], 0.94);
-  for (let i = 0; i < 4; i++) column(out, marble, [-67.48, 37.2, 13.24 + 3.14 * i], 6.94, 0.49, detail, { order: "ionic", facing: -Math.PI / 2, segs: 10 });
-  out.box(marble, [-68.21, 44.14, 12.43], [-60.72, 45.36, 23.43], 0.95);
-  out.box(marble, [-68.41, 45.36, 12.21], [-60.56, 45.62, 23.65]);
-}
-
-function gateway(out: Builder, detail: Detail): void {
-  const full = detail === "full";
-  out.box(wall, [-67.1, 15, 97], [-45.9, 37, 117.25], 0.87, "-y");
-  for (const [x, z, y, half, run, drop, landing] of [
-    [-56.5, 117.25, 37, 5.4, 6.6, 4.5, 2.65],
-    [-58.1, 126.5, 32.5, 4.65, 7, 5, 3.5],
-    [-55.6, 137, 27.5, 4.1, 6.4, 5, 2.6],
-    [-57.4, 146, 22.5, 4.6, 5.6, 4.5, 2.4],
-  ] as const) {
-    const steps = full ? Math.round(drop * 4) : 2;
-    const dz = run / steps;
-    for (let i = 0; i < steps; i++) {
-      const h = y - drop * i / steps;
-      const edge = z + dz * i;
-      const wear = hash(i, Math.round(z), 7);
-      out.box(marble, [x - half, 1, edge], [x + half, h, edge + dz], 0.68 + wear * 0.28, "-z -y");
-      if (full) out.pane(shade, [x - half + wear * 2, h + 0.008, edge + dz], [half * 0.91, 0, 0], [0, 0, -dz], 0.85);
-    }
-    out.box(wall, [x - half - 2.7, 1, z + run], [x + half + 2.7, y - drop, z + run + landing], 0.86, "-y");
-    if (!full) continue;
-    for (const s of sides) {
-      const u = x + s * (half + 0.49);
-      for (let i = 0; i < 5; i++) {
-        const edge = z + run * i / 5;
-        const h = y - drop * i / 5 + 0.35 + hash(i, Math.round(z), s + 2) * 0.68;
-        out.box(wall, [u - 0.54, 1, edge], [u + 0.54, h, edge + run / 5], 0.84, "-z -y");
-        out.box(marble, [u - 0.57, h, edge], [u + 0.57, h + 0.2, edge + run / 5 - 0.04], 0.91, "-y");
-      }
-    }
-  }
-  out.box(wall, [-80, 0, 131], [-63, 24.6, 143.5], 0.77, "-y");
-  out.box(wall, [-84, 0, 143.5], [-61.9, 17.98, 151.7], 0.85, "-y");
-  out.box(wall, [-68.4, 0, 149], [-50, 11.8, 155.2], 0.78, "-y");
-  portico(out, detail, -56.5, 37, 115.3, 18.3, 7.35, 6, false);
-  const jambs = [-66.3, -63.28, -60.04, -54.97, -51.73, -48.71];
-  const widths = [1.42, 1.12, 1.11, 1.11, 1.12, 1.43];
-  for (let j = 0; j < jambs.length; j++) {
-    const x = jambs[j]!;
-    const w = widths[j]!;
-    out.box(shade, [x, 37, 104.75], [x + w, 44.06, 106.73], 0.86);
-    if (j === 5) continue;
-    const h = [3.6, 4.62, 5.93, 4.62, 3.6][j]!;
-    out.box(marble, [x + w, 37 + h, 104.78], [jambs[j + 1]!, 44.06, 106.7], 0.84);
-  }
-  for (const x of [-66.65, -47.53]) out.box(marble, [x, 37, 98.35], [x + 1.24, 43.7, 114.8], 0.92);
-  out.box(marble, [-66.71, 44.06, 104.63], [-46.3, 45.66, 106.89], 0.92, "-y");
-  out.box(marble, [-64.75, 45.66, 104.72], [-54.3, 46.48, 106.84], 0.89, "-y");
-  if (full) {
-    portico(out, detail, -56.5, 37, 99.4, 18.3, 7.24, 6, false);
-    for (let i = 0; i < 9; i++) {
-      if (i === 2 || i === 7) continue;
-      const x = -66.45 + i * 2.2;
-      out.box(marble, [x, 45.83, 114.53], [x + 2.15, 46 + 0.66 * hash(i, 3, 2), 116.07], 0.88, "-y");
-    }
-    for (const x of [-59.55, -53.45]) {
-      out.box(shade, [x - 0.53, 43.84, 105.5], [x + 0.53, 44.69, 115.3], 0.87);
-      for (const z of [108.1, 110.83, 113.56]) column(out, shade, [x, 37, z], 6.84, 0.428, detail, { order: "ionic", segs: 10 });
-    }
-  }
-  for (const [x, z, w, h] of [[-78.5, 106, 11.45, 44.15], [-46.35, 103, 11.25, 43.65]] as const) {
-    out.box(wall, [x, 15, z - 4], [x + w, 35.18, z + 18.8], 0.91, "-y");
-    out.box(marble, [x, 35.18, z], [x + w, h, z + 12.8], 0.89);
-    out.box(marble, [x - 0.15, h, z - 0.12], [x + w + 0.15, h + 0.37, z + 13.1]);
-    out.box(dark, [x + w * 0.36, 35.19, z + 12.795], [x + w * 0.58, 39.54, z + 12.82], 0.97);
-    portico(out, detail, x + w / 2, 35.18, z + 17.32, w - 1.35, 6.37, 4, false);
-    if (full) {
-      for (let i = 0; i < 12; i++) {
-        const y0 = 16 + 1.55 * i;
-        out.pane(wall, [x, y0, z + 18.82], [w, 0, 0], [0, 1.46, 0], 0.74 + 0.25 * hash(i, w, 2));
-      }
-      for (let i = 0; i < 7; i++) {
-        if (i === 3 || i === 5) continue;
-        out.block(marble, [x + (i * w) / 7, h + 0.37, z + 11.22], [w / 7 - 0.04, 0, 0], [0, hash(i, 2, 5) * 0.84 + 0.22, 0], [0, 0, 1.51], 0.93);
-      }
-    }
-  }
-
-  out.box(wall, [-97.6, 2, 101], [-77.8, 23.5, 125.23], 0.79, "-y");
-  out.box(wall, [-97, 23.5, 101.4], [-78, 36, 120.8], 0.89);
-  out.box(marble, [-93.3, 36, 105.14], [-77.83, 41.1, 120.16], 0.78, "-y");
-  out.box(wall, [-79.4, 14, 120.7], [-74.2, 38.3, 128.4], 0.84, "-y");
-  out.box(marble, [-79.59, 38.3, 120.56], [-74.03, 38.89, 128.61], 0.9, "-y");
-  // The projecting square bastion carries the small temple of Athena Nike.
-  out.box(wall, [-48.3, 4, 118.8], [-32.5, 34.95, 135.4], 0.87, "-y");
-  out.box(marble, [-48.53, 34.95, 118.6], [-32.29, 36, 135.59], 0.94, "-y");
-  out.box(dark, [-44.3, 19.2, 135.42], [-41.43, 23.6, 135.48], 0.71);
-  if (full) {
-    for (const [x, z, w, depth, top, rows] of [[-97, 120.8, 19, 19.4, 36, 12], [-48.3, 135.4, 15.8, 16.6, 34.95, 22]] as const) {
-      for (let j = 0; j < rows; j++) {
-        const y = top - j - 1;
-        for (let i = 0; i < 9; i++) {
-          const tone = 0.69 + 0.28 * hash(i, j, 1);
-          out.pane(wall, [x + (w * i) / 9, y, z + 0.013], [w / 9 - 0.04, 0, 0], [0, 0.961, 0], tone);
-          out.pane(wall, [x + w + 0.013, y, z - (depth * i) / 9], [0, 0, 0.04 - depth / 9], [0, 0.961, 0], tone);
-        }
-      }
-    }
-    for (let i = 0; i < 9; i++) {
-      if (i === 4 || i === 6) continue;
-      const x = -93.2 + i * 1.7;
-      out.box(marble, [x, 41.1, 118.8], [x + 1.62, 41.5 + 0.85 * hash(i, 4, 9), 120.1], 0.84, "-y");
-    }
-  }
-  out.box(marble, [-45.5, 36, 120.5], [-35.5, 36.87, 133.74], 0.95, "-y");
-  out.box(shade, [-44.53, 36.87, 123.87], [-36.47, 41.34, 130.42], 0.95, "-y");
-  for (const z of [121.53, 132.73]) portico(out, detail, -40.5, 36.87, z, 7.68, 4.27, 4, true);
-  out.box(marble, [-44.98, 41.34, 121.53], [-36.02, 41.99, 132.73], 0.95);
-}
-
-function grove(out: Builder, full: boolean): void {
-  for (const [x, z, high, spread] of [[20, -46, 45.8, 1.94], [28, -66, 49, 2.55], [36, -86, 44.7, 1.42]] as const) {
-    const trunk: Vec3 = [x, high - 2, z];
-    out.stick(shade, [x, 34, z], trunk, 0.45, 0.46, undefined, 0.47);
-    const h = (high - 37) * 0.43;
-    if (!full) {
-      out.turned(pine, [[spread, high - 2 * h], [0, high]], x, z, 5);
+  const blocks = full ? 210 : 16;
+  for (let i = 0; i < blocks; i++) {
+    const a = (i * 2.399963 + 0.3 * hash(i, 1, 1)) % tau;
+    const c = Math.cos(a);
+    const s = Math.sin(a);
+    const far = 0.72 + 0.22 * hash(i, 2, 1);
+    const x = 24.5 * far * Math.sign(s) * Math.abs(s) ** 0.6;
+    const z = 45 * far * Math.sign(c) * Math.abs(c) ** 0.6;
+    const long = 0.6 + 2.5 * hash(i, 3, 1) ** 2;
+    const deep = 0.45 + 0.9 * hash(i, 4, 1);
+    const high = 0.3 + 0.75 * hash(i, 5, 1);
+    if (Math.abs(x) < 17.4 + long / 2 && Math.abs(z) < 36.8 + long / 2) continue;
+    const turn = hash(i, 6, 1) * tau;
+    const [u, v] = [Math.cos(turn), Math.sin(turn)];
+    const tone = 0.74 + 0.36 * hash(i, 7, 1);
+    if (hash(i, 8, 1) < 0.12) {
+      out.turned(marble, [[0.86, 0.2], [0.9, 0.8 + high], [0, 0.8 + high]], x, z, full ? 20 : 6, () => tone);
       continue;
     }
-    crown(out, pine, [x, high - h, z], spread, h, spread * 0.88, x, 0.88, 8);
-    for (let i = 0; i < 9; i++) {
-      const a = i * 2.4;
-      const r = spread * (1.04 - i / 14);
-      const y = high - h * (1.83 - i * 0.181);
-      const tip: Vec3 = [x + r * Math.cos(a), y + 0.72, z + r * Math.sin(a)];
-      out.stick(shade, [x, y - 0.64, z], tip, 0.17, 0.16, undefined, 0.49);
-      crown(out, pine, tip, 0.41 + r * 0.55, 0.61 + r * 0.53, 0.38 + r * 0.52, x * 17 + i, 0.81 + 0.18 * hash(x, i, 3));
+    out.block(i % 4 ? marble : shade, [x - (u * long + v * deep) / 2, 0.2, z - (v * long - u * deep) / 2],
+      [u * long, 0, v * long], [0, high, 0], [-v * deep, 0, u * deep], tone);
+    if (full && hash(i, 9, 3) < 0.3) {
+      out.block(marble, [x - 0.3, 0.2 + high, z - 0.25], [0.6 + 0.5 * u, 0, 0.2 * v], [0, 0.25 + 0.3 * hash(i, 1, 9), 0], [-0.2 * v, 0, 0.55], tone + 0.05);
     }
   }
-  if (!full) return;
-  for (const [cx, cz, width, depth, count] of [[-27, -4, 12, 61, 33], [0, -48, 35, 12, 37], [-12, 54, 33, 24, 41], [-43, 62, 18, 31, 34], [-5, -83, 42, 27, 28]] as const) {
-    for (let i = 0; i < count; i++) {
-      const x = cx + (hash(i, count, 1) - 0.5) * width;
-      const z = cz + (hash(i, count, 2) - 0.5) * depth;
-      const a = 0.18 + (hash(i, count, 3) - 0.5) * 1.7;
-      const w = 0.69 + 1.86 * hash(i, count, 4);
-      const d = 0.52 + 0.63 * hash(i, count, 5);
-      out.block(i % 4 ? marble : shade, [x, 35.4, z], [w * Math.cos(a), 0, -w * Math.sin(a)], [0, 1.84 + hash(i, count, 6) * 0.93, 0],
-        [d * Math.sin(a), 0, d * Math.cos(a)], 0.8 + 0.19 * hash(i, count, 7));
-    }
+}
+
+function lower(mesh: Mesh): Mesh {
+  for (const group of mesh.groups) {
+    if (group.copies) for (let i = 10; i < group.copies.length; i += 13) group.copies[i]! -= LIFT;
+    else for (let i = 1; i < group.positions.length; i += 3) group.positions[i]! -= LIFT;
   }
+  return mesh;
 }
 
 function build(detail: Detail): Mesh {
   const out = new Builder();
-  acropolis(out, detail === "full");
-  gateway(out, detail);
-  erechtheion(out, detail);
   temple(out, detail);
-  grove(out, detail === "full");
-  return out.done();
+  const mesh = lower(out.done());
+  const floor = new Builder();
+  ground(floor, detail === "full");
+  return { groups: [...mesh.groups, ...floor.done().groups] };
 }
 
 export const parthenon: Landmark = {
@@ -869,24 +444,24 @@ export const parthenon: Landmark = {
   name: { en: "Parthenon", ja: "パルテノン神殿" },
   place: { en: "Athens, Greece", ja: "ギリシャ・アテネ" },
   year: -432,
-  height: 56,
+  height: 18,
   heightSource: {
-    en: "English Wikipedia gives the temple as 13.72 m high; the rock below it was measured on a photograph",
-    ja: "英語版ウィキペディアによる神殿の高さは13.72m。下の岩山は写真から測定",
+    en: "English Wikipedia: 13.72 m to the top of the entablature; the steps and pediment measured on photographs",
+    ja: "英語版ウィキペディア：上の横材の上端まで13.72m。階段と三角の壁は写真から測定",
   },
   at: { lon: 23.7267, lat: 37.9715 },
   turn: 257,
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
-      en: "Traced from photographs by Jakub Hałun (CC BY 4.0), A.Savin (CC BY-SA 3.0) and George E. Koronaios (CC BY-SA 2.0), Wikimedia Commons; sizes from English Wikipedia",
-      ja: "ウィキメディア・コモンズのJakub Hałun（CC BY 4.0）、A.Savin（CC BY-SA 3.0）、George E. Koronaios（CC BY-SA 2.0）の写真をなぞって作成。寸法は英語版ウィキペディアによります",
+      en: "Traced from photographs by Jakub Hałun (CC BY 4.0), A.Savin (CC BY-SA 3.0), George E. Koronaios (CC BY-SA 2.0) and PinterPandai.com (CC BY-SA 4.0), Wikimedia Commons; sizes from English Wikipedia",
+      ja: "ウィキメディア・コモンズのJakub Hałun（CC BY 4.0）、A.Savin（CC BY-SA 3.0）、George E. Koronaios（CC BY-SA 2.0）、PinterPandai.com（CC BY-SA 4.0）の写真をなぞって作成。寸法は英語版ウィキペディアによります",
     },
     basedOn: {
-      en: "The Acropolis from the southwest, the west and east ends of the roofless Parthenon and its floor plan, with the Propylaea, the Temple of Athena Nike and the Erechtheion",
-      ja: "南西から見たアクロポリスと、屋根を失ったパルテノン神殿の西と東からの写真、平面図をもとに、前門、アテナ・ニケ神殿、エレクテイオンも描きました",
+      en: "The roofless temple on its three steps, with eight columns at each end and seventeen along each side, the broken pediments and the loose marble blocks lying on the rock round it",
+      ja: "屋根を失った神殿を3段の土台とともに描きました。正面と裏に8本、両側に17本の柱があり、欠けた三角の壁と、まわりの岩の上に残る大理石のかたまりも描いています",
     },
   },
-  tags: ["monument", "temple", "greece", "acropolis"],
+  tags: ["monument", "temple", "greece", "athens"],
   build,
 };

@@ -162,10 +162,10 @@ export const MATERIALS = {
   basilTeal: of("#3f735c", 0.55, 0.1),
   basilRose: of("#b44a3c", 0.55, 0.1),
   // Hagia Sophia: rose plaster and the red of its arches, grey stone, brick, lead and gilding
-  parthenonMarble: of("#f2e1bf", 0.8),
-  parthenonMarbleShade: of("#bfa47c", 0.85),
+  parthenonMarble: of("#f2c696", 0.8),
+  parthenonMarbleShade: of("#bd8d66", 0.85),
   parthenonWall: of("#d8bf96", 0.9),
-  parthenonRock: of("#c6b8a2", 0.95),
+  parthenonRock: of("#ae9373", 0.95),
   parthenonScrub: of("#77794a", 0.95),
   parthenonTree: of("#3f5236", 0.95),
   parthenonEarth: of("#c4ab7c", 0.95),
