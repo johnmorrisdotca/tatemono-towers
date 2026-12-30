@@ -136,11 +136,6 @@ export const MATERIALS = {
   romanSeat: of("#d9d3c6", 0.8),
   arenaBoards: of("#b39a72", 0.9),
   // the Sagrada Familia: the old weathered Nativity stone, the newer stone and the newest, and the glazed pinnacles, crosses and star
-  // Christ the Redeemer's soapstone mosaic, and the dark polished granite of its pedestal
-  christStone: of("#cfcbb2", 0.8),
-  christShade: of("#b3af98", 0.85),
-  christGranite: of("#3a3230", 0.12, 0.2),
-  christCap: of("#d9d7d0", 0.7),
   // the Sydney Opera House: its two tiles, its ribs, the pink granite of the podium and the bronze-tinted glass
   operaTile: of("#f5ead0", 0.3),
   operaMatte: of("#e3d7bc", 0.65),
