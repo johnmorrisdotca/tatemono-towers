@@ -16,8 +16,8 @@ const at = (a: number, r: number, y: number, side = 0): Vec3 => [
 type Station = readonly [number, number, number];
 const LEGS: readonly Station[] = [
   [0, 15.5, 3], [10, 14.4, 2.8], [30, 12.6, 2.5], [50, 10.6, 2.2],
-  [70, 8.7, 1.8], [90, 6.7, 1.32], [100, 5.8, 1.18], [107, 5.2, 1.15],
-  [115, 5.2, 1.15], [125, 5.8, 1.42], [135, 7, 1.85], [145, 8.8, 3], [150, 9.8, 3.6],
+  [70, 8.7, 1.85], [86, 7.1, 1.66], [100, 5.8, 1.65], [107, 5.2, 1.65],
+  [115, 5.2, 1.65], [125, 5.8, 1.75], [135, 7, 2.1], [145, 8.8, 3], [150, 9.8, 3.6],
 ];
 
 // A horizontal tangent at either end of a constant stretch keeps the waist from overshooting.
@@ -45,21 +45,21 @@ function station(y: number): Station {
 
 function web(out: Builder, a: number, rows: readonly Station[]): void {
   // The slot narrows to a point below the waist and opens on an ellipse above it.
-  const plate = rows.filter(([y]) => y >= 82 && y <= 127);
+  const plate = rows.filter(([y]) => y >= 79 && y <= 127);
   for (const sign of [-1, 1]) {
     const sections = plate.map(([y, r, s]) => {
       const gap = s - 0.85;
-      const opening = y < 89 ? 1 - ((y - 82) / 7) ** 2
+      const opening = y < 86 ? 1 - ((y - 79) / 7) ** 2
         : y > 123 ? Math.sqrt(1 - ((127 - y) / 4) ** 2) : 0;
       const x = sign * gap * opening, edge = sign * (gap + 0.06);
-      return [at(a, r - 0.65, y, x), at(a, r + 0.65, y, x),
-        at(a, r + 0.65, y, edge), at(a, r - 0.65, y, edge)] as const;
+      return [at(a, r - 0.88, y, x), at(a, r + 0.88, y, x),
+        at(a, r + 0.88, y, edge), at(a, r - 0.88, y, edge)] as const;
     });
     for (let j = 0; j < 3; j++) {
       const face = sections.map(row => [row[j]!, row[j + 1]!]);
       const draw = (part: Vec3[][]): void => out.skin("ivory", part, { closed: false, flip: sign < 0 });
       if (j === 0) {
-        draw(face.filter((_, i) => plate[i]![0] <= 89));
+        draw(face.filter((_, i) => plate[i]![0] <= 86));
         draw(face.filter((_, i) => plate[i]![0] >= 123));
       } else draw(face);
     }
@@ -68,7 +68,7 @@ function web(out: Builder, a: number, rows: readonly Station[]): void {
 
 function legs(out: Builder, full: boolean): void {
   const heights = full ? Array.from({ length: 151 }, (_, y) => y)
-    : [0, 10, 30, 50, 70, 82, 86, 89, 90, 100, 107, 115, 123, 124, 125, 127, 135, 145, 150];
+    : [0, 10, 30, 50, 70, 79, 83, 86, 100, 107, 115, 123, 124, 125, 127, 135, 145, 150];
   // Sample the nearly horizontal tangent at the bottom of the upper fork.
   if (full) heights.splice(124, 0, 123.04, 123.16, 123.36, 123.64);
   const rows = heights.map(station);
@@ -234,36 +234,46 @@ function pavilion(out: Builder, full: boolean): void {
   }
 }
 
+// Radius and height of the flared underside of the 100-foot level, from the legs out to its lip.
+const FLARE = [[6, 30.5], [8.6, 30.8], [10.8, 31.6], [12.4, 32.6], [13.5, 33.7], [14.1, 34.6]] as const;
+
 function skyline(out: Builder, full: boolean): void {
-  cap(out, "steelWarm", 11.3, 30.5, 6, false);
-  cap(out, "white", 14, 36.6, 6, true);
+  cap(out, "steelWarm", 6, 30.5, 6, false);
+  cap(out, "white", 15, 36.6, 6, true);
   for (let i = 0; i < 6; i++) {
     const a = TURN * i / 6, b = TURN * (i + 1) / 6;
+    const out6 = at((a + b) / 2, 1, 0);
     const side = (r: number, y: number, t: number): Vec3 => between(at(a, r, y), at(b, r, y), t);
-    const band = (r0: number, y0: number, r1: number, y1: number): void =>
-      out.quad("white", at(a, r0, y0), at(b, r0, y0), at(b, r1, y1), at(a, r1, y1));
-    band(11.3, 30.5, 13.83, 31.96);
-    band(13.83, 31.96, 13.83, 33.07);
-    band(13.83, 33.07, 13.6, 33.07);
-    band(13.6, 35.76, 14, 35.92);
-    band(14, 35.92, 14, 36.6);
-    const p = at(a, 13.6, 33.07), q = at(b, 13.6, 33.07);
+    const band = (r0: number, y0: number, r1: number, y1: number, shade = 1): void =>
+      out.quad("ivory", at(a, r0, y0), at(b, r0, y0), at(b, r1, y1), at(a, r1, y1), shade);
+    for (let k = 1; k < FLARE.length; k++) band(FLARE[k - 1]![0], FLARE[k - 1]![1], FLARE[k]![0], FLARE[k]![1], 0.92);
+    band(14.1, 34.6, 14.1, 35.05);
+    band(14.1, 35.05, 14.2, 35.05);
+    band(14.6, 36.05, 15, 36.2);
+    band(15, 36.2, 15, 36.6);
+    const p = at(a, 14.2, 35.05), q = at(b, 14.2, 35.05);
     if (!full) {
-      striped(out, [p, q, at(b, 13.6, 35.76), at(a, 13.6, 35.76)], { glass: "farSlate", line: "farSlateLine", share: 0.1 }, 1, 0, 0.64);
-      continue;
+      striped(out, [p, q, at(b, 14.6, 36.05), at(a, 14.6, 36.05)], { glass: "farSlate", line: "farSlateLine", share: 0.1 }, 1, 0, 0.64);
+    } else {
+      for (let j = 0; j < 10; j++) {
+        const u = side(14.2, 35.05, j / 10), v = side(14.2, 35.05, (j + 1) / 10);
+        const lean = sub(side(14.6, 36.05, j / 10), u);
+        out.pane("glassDusk", u, sub(v, u), lean, 0.82 + 0.04 * (j % 3));
+        out.rib("ivory", u, side(14.6, 36.05, j / 10), 0.09, 0.1, out6);
+      }
     }
-    for (let j = 0; j < 10; j++) {
-      const t = j / 10, u = side(13.6, 33.07, t), v = side(13.6, 33.07, t + 0.1);
-      out.pane("glassDusk", u, sub(v, u), [0, 2.69, 0], 0.82 + 0.04 * (j % 3));
-      out.rib("blackMetal", u, side(13.6, 35.76, t), 0.09, 0.1, at((a + b) / 2, 1, 0));
-      const mid = t + 0.05;
-      out.stick("ivory", side(3, 30.28, mid), side(11.3, 30.28, mid), 0.21, 0.52);
-      out.stick("ivory", side(11.3, 30.28, mid), side(13.83, 31.8, mid), 0.21, 0.52);
+    const joists = full ? 6 : 3;
+    for (let j = 0; j < joists; j++) {
+      const s = (j + 0.5) / joists;
+      for (let k = full ? 1 : 3; k < FLARE.length; k += full ? 1 : 2) {
+        const [r0, y0] = FLARE[full ? k - 1 : k - 2]!, [r1, y1] = FLARE[k]!;
+        // painted as pale as the legs, and lit from below only by the ground
+        out.stick("ivory", side(r0, y0 - 0.4, s), side(r1, y1 - 0.4, s), full ? 0.42 : 0.6, 0.9, undefined, 1.25);
+      }
     }
-    const [, r, s] = station(28.6);
+    const [, r, s] = station(27.6);
     const angle = i % 2 === 0 ? a : b;
-    out.stick("ivory", at(angle, r, 28.6, i % 2 === 0 ? s : -s), side(13.83, 32.1, 0.5), 0.76, 0.96);
-    out.stick("steelWarm", at(a, 13.84, 32.95), at(b, 13.84, 32.95), 0.13, 0.13);
+    out.stick("ivory", at(angle, r, 27.6, i % 2 === 0 ? s : -s), side(10.8, 31.4, 0.5), 0.76, 0.96);
   }
 }
 
@@ -302,8 +312,8 @@ function halo(out: Builder, full: boolean): void {
   glassRing(out, full, n, 13, 152.2, 155.6, "ivory", 0.075, 3);
   out.turned("steelWarm", [[16, 155.6], [16.3, 155.6], [16.3, 156.25], [14.9, 156.52]], 0, 0, n);
   out.turned("white", [[14.9, 156.52], [13.64, 157.82], [14.7, 157.82], [14.7, 158.1], [13.64, 158.1]], 0, 0, n);
-  out.turned("anston", [[21.5, 156.8], [21.5, 157.6]], 0, 0, n, () => 0.85);
-  out.turned("anston", [[21.5, 157.6], [20.85, 157.6], [20.85, 156.8], [21.5, 156.8]], 0, 0, n, () => 0.7);
+  out.turned("white", [[21.15, 157], [21.5, 157], [21.5, 157.5], [21.1, 157.5]], 0, 0, n);
+  out.turned("blackMetal", [[21.1, 157.5], [21.1, 156.82], [21.3, 156.82], [21.3, 157], [21.15, 157]], 0, 0, n);
   const spokes = full ? 72 : 24;
   const height = (r: number): number => 156 + (r - 16.2) * 0.25;
   for (let i = 0; i < spokes; i++) {
