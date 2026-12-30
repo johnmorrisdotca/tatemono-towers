@@ -7,6 +7,7 @@
 - Notre-Dame de Paris, with its west front, rose windows, flying buttresses and the spire.
 - Jeddah Tower.
 - Barad-dûr.
+- The Illinois.
 
 ## [0.5.0] - 2026-12-30
 

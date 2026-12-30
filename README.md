@@ -74,6 +74,7 @@ In a page, without a build:
 
 | id | Height / 高さ | English | 日本語 |
 | --- | --- | --- | --- |
+| `the-illinois` | 1758.7 m | The Illinois | ザ・イリノイ |
 | `jeddah-tower` | 1008 m | Jeddah Tower | ジッダ・タワー |
 | `burj-khalifa` | 828 m (tip 829.8 m) | Burj Khalifa | ブルジュ・ハリファ |
 | `barad-dur` | 720 m | Barad-dûr | バラド＝ドゥール |

@@ -448,6 +448,16 @@ export const MATERIALS = {
   baradDurGlass: of("#34242a", 0.14, 0.23),
   baradDurEmber: of("#e75b24", 0.21, 0.12),
   baradDurFire: of("#ffbb57", 0.17, 0.09),
+  theIllinoisGlass: of("#638092", 0.18, 0.36),
+  theIllinoisPearlGlass: of("#c3b7ac", 0.21, 0.34),
+  theIllinoisSmokeGlass: of("#605f63", 0.17, 0.4),
+  theIllinoisAluminium: of("#d7cabc", 0.32, 0.58),
+  theIllinoisSteel: of("#85939b", 0.34, 0.57),
+  theIllinoisBronze: of("#d49a54", 0.29, 0.55),
+  theIllinoisFrame: of("#343e45", 0.42, 0.48),
+  theIllinoisStone: of("#d2b399", 0.83),
+  theIllinoisPaving: of("#ac9c8f", 0.91),
+  theIllinoisBeacon: of("#ff6760", 0.21, 0.12),
 } as const satisfies Record<string, Material>;
 
 /**
