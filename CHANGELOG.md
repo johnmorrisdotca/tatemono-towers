@@ -15,6 +15,8 @@
 - The Parthenon on its own steps, with the bare rock and the loose marble blocks round it.
 - The Treasury at Petra, carved into its rose sandstone cliff.
 - The Chrysler Building, with its stainless steel crown, eagles and winged radiator caps.
+- `LANDMARKS` and the grid run by the height each is known by (to its architectural top, where it has one), not by the tip of its antenna.
+- A drawing keeps one colour for one material: glass or stone no longer turns from green to grey between one face and the next.
 
 ## [0.2.0] - 2026-12-29
 

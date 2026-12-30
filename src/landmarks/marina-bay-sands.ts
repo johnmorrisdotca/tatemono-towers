@@ -500,6 +500,11 @@ function garden(b: Builder, full: boolean): void {
 function build(detail: Detail): Mesh {
   const b = new Builder(), full = detail === "full";
   for (const tower of towers) hotel(b, tower, full);
+  // drawn small, the three fronts are lit as one flat sheet: their slight turns and curves would give each tower a different glass
+  if (!full) {
+    const { normals } = b.group("mbsGlass");
+    for (let i = 0; i < normals.length; i += 3) if (normals[i + 2]! > 0.5) normals.splice(i, 3, 0, 0, 1);
+  }
   atrium(b, towers[2]!, towers[1]!, full);
   atrium(b, towers[1]!, towers[0]!, full);
   hull(b, full);
