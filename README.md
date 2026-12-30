@@ -135,6 +135,7 @@ In a page, without a build:
 | `brandenburg-gate` | 26 m | Brandenburg Gate | ブランデンブルク門 |
 | `louvre-pyramid` | 21.6 m | Louvre Pyramid | ルーヴル・ピラミッド |
 | `parthenon` | 18 m | Parthenon | パルテノン神殿 |
+| `machu-picchu` | 16.8 m | Machu Picchu | マチュ・ピチュ |
 | `kamakura-buddha` | 13.35 m | Great Buddha of Kamakura | 鎌倉大仏 |
 | `stonehenge` | 7.3 m | Stonehenge | ストーンヘンジ |
 | `person` | 1.8 m | Person | 人 |
