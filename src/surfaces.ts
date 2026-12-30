@@ -264,6 +264,7 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   operaGranite: PANELLED,
   operaQuay: PANELLED,
   basilBrick: SMALL_BRICK,
+  basilTent: SMALL_BRICK,
   gaudiOld: GAUDI,
   gaudiStone: GAUDI,
   gaudiPale: GAUDI,
@@ -301,6 +302,8 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   glassSage: glass(0.001, 0.05),
   glassCyan: glass(0.001, 0.05),
   glassAzure: glass(0.001, 0.05),
+  mbsGlass: glass(0.09, 0.08),
+  mbsGlassDark: glass(0.06, 0.07),
 };
 
 /** Gives a material the detail its name calls for, if any. */

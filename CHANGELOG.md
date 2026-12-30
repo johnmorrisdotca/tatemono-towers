@@ -18,6 +18,7 @@
 - The Space Needle, with its three sweeping legs, the six-sided lower level and the ringed saucer.
 - The Golden Gate Bridge, its whole suspension span: two towers, both cables and their hangers, the deck truss and the arch at the south end.
 - Every real landmark says where it stands (`at`) and which way it faces (`turn`), so it can be set on a map.
+- Saint Basil's Cathedral in Moscow, with its patterned onion domes, the central tent roof, the galleries, porches and bell tower.
 - `svgOf` and `svgGroupOf` draw the light model unless `detail: "full"` is asked for, so a copied example gets a small drawing (Burj Khalifa at 1 pixel to a metre: about 155 kB, not 1.7 MB).
 - Smaller SVG drawings, identical on screen: the common stroke width is written once.
 - The clouds mirrored in glass are softer, so a glass wall seen from below reads as one sheet.
