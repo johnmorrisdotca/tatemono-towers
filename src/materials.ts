@@ -294,6 +294,16 @@ export const MATERIALS = {
   farPearlLine: of("#d3dce6", 0.8),
   farCyan: of("#85aac2", 0.8),
   farCyanLine: of("#c2d6e2", 0.8),
+  shardBlue: of("#4f85ba", 0.12, 0.32),
+  shardSky: of("#6fa3cc", 0.11, 0.3),
+  shardSlate: of("#38638f", 0.14, 0.29),
+  shardMist: of("#4a7fae", 0.13, 0.31),
+  shardJoint: of("#173b60", 0.42, 0.23),
+  shardSpandrel: of("#2c4f74", 0.24, 0.38),
+  shardRail: of("#95bad8", 0.27, 0.4),
+  shardEdge: of("#e0e6e9", 0.19, 0.58),
+  shardSteel: of("#bac5cb", 0.39, 0.37),
+  shardGrate: of("#536470", 0.52, 0.36),
 } as const satisfies Record<string, Material>;
 
 /**
