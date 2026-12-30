@@ -31,7 +31,7 @@
             <kazoku-view-controls id="turn" for="scene" tilt="0" tilt-max="60" zoom-min="0.6" zoom-max="12" layout="compact" zooming="focus"></kazoku-view-controls>
             <p class="fam-fine" data-say="turnHint">Drag to turn it. Pinch or scroll to zoom.</p>
             <div class="light" role="group" data-say-label="lightGroup">
-              <span class="fam-label" data-say="timeOfDay">Time of day</span>
+              <span class="fam-label named-by-choices" data-say="timeOfDay">Time of day</span>
               <div class="light-row">
                 <div class="fam-seg" id="times" role="group" data-say-label="timeOfDay"><button type="button" data-value="day" data-say="day">Day</button><button type="button" data-value="golden" data-say="golden">Golden hour</button><button type="button" data-value="dusk" data-say="dusk">Dusk</button><button type="button" data-value="night" data-say="night">Night</button></div>
                 <label class="slide"><input type="range" id="hour" min="0" max="24" step="0.25" data-say-label="hour" aria-label="Hour" /><output id="clock">10:00</output></label>
@@ -45,7 +45,7 @@
                 <label class="slide"><input type="range" id="bright" min="0.5" max="1.5" step="0.05" value="1" list="middle" data-say-label="brightness" aria-label="Brightness" /></label>
                 <datalist id="middle"><option value="1"></option></datalist>
               </div>
-              <span class="fam-label" data-say="sky">Sky</span>
+              <span class="fam-label named-by-choices" data-say="sky">Sky</span>
               <div class="light-row">
                 <div class="fam-seg" id="skies" role="group" data-say-label="sky"><button type="button" data-value="clear" data-say="clear">Clear</button><button type="button" data-value="clouds" data-say="clouds">Clouds</button><button type="button" data-value="low" data-say="low">Low cloud</button><button type="button" data-value="overcast" data-say="overcast">Overcast</button></div>
                 <button type="button" class="fam-button" id="alone" aria-pressed="false" data-say="alone">On its own</button>

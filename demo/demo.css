@@ -80,4 +80,9 @@ pre code { font-size: inherit; background: none; padding: 0; }
   .facts > div { grid-template-columns: 7.25rem minmax(0, 1fr); }
   #sides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #sides button { padding-inline: 2px; font-size: .85rem; white-space: nowrap; }
+  .light { grid-template-columns: auto minmax(0, 1fr); }
+  .light .named-by-choices { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .named-by-choices + .light-row { grid-column: 1 / -1; }
+  #times, #skies { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+  #times button, #skies button { padding-inline: 2px; font-size: .8rem; line-height: 1.15; }
 }
