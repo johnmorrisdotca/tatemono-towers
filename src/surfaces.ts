@@ -500,6 +500,16 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   glassAzure: glass(0.001, 0.05, true),
   mbsGlass: glass(0.09, 0.08),
   mbsGlassDark: glass(0.06, 0.07),
+  baradDurGlass: GLASS,
+  baradDurEmber: { lit: "vec3(1.05, 0.27, 0.05)" },
+  baradDurFire: { lit: "vec3(1.7, 0.95, 0.32)" },
+  theIllinoisGlass: GLASS,
+  theIllinoisPearlGlass: GLASS,
+  theIllinoisSmokeGlass: GLASS,
+  jeddahTowerGlass: GLASS,
+  jeddahTowerSky: GLASS,
+  jeddahTowerBay: GLASS,
+  jeddahTowerSpandrel: GLASS,
 };
 
 export function hasWindows(name: string): boolean {

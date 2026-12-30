@@ -5,6 +5,12 @@
 - Search, filter and sort landmarks in Browse and Line-up, share the choices in a link, or use `filterLandmarks` and `sortLandmarks` in your own page.
 - Every landmark says whether it is real, to come, cancelled or from a story, and the page sorts them by that and by continent.
 - Show a moving picture in the windows with `lightWindows`, or choose Offices, Moving colours or Off at night in the demo. The floodlights of a glass tower go down while a picture plays. / `lightWindows` で窓に動く絵を映せます。デモの夜の画面では「オフィス」「動く色」「消灯」を選べます。絵が動いている間、ガラスのタワーは外からの照明を暗くします。
+- The Calgary Tower, with its slender concrete shaft, red pod, white dome and the torch at the top.
+- The Louvre Pyramid in Paris, glass pane by pane on its steel net.
+- Notre-Dame de Paris, with its west front, rose windows, flying buttresses and the spire.
+- Jeddah Tower, 1,008 m high, as it will stand when it is finished.
+- Barad-dûr from The Lord of the Rings, our own model from the written description: the iron crown, the bridge and its fires at night.
+- The Illinois, the mile-high tower Frank Lloyd Wright drew for Chicago in 1956 and nobody built.
 
 ## [0.5.0] - 2026-12-30
 

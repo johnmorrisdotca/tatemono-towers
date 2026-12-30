@@ -55,6 +55,12 @@ import { himejiCastle } from "./landmarks/himeji-castle.ts";
 import { towerBridge } from "./landmarks/tower-bridge.ts";
 import { kamakuraBuddha } from "./landmarks/kamakura-buddha.ts";
 import { stonehenge } from "./landmarks/stonehenge.ts";
+import { calgaryTower } from "./landmarks/calgary-tower.ts";
+import { louvrePyramid } from "./landmarks/louvre-pyramid.ts";
+import { notreDame } from "./landmarks/notre-dame.ts";
+import { jeddahTower } from "./landmarks/jeddah-tower.ts";
+import { baradDur } from "./landmarks/barad-dur.ts";
+import { theIllinois } from "./landmarks/the-illinois.ts";
 import type { Mesh } from "./mesh.ts";
 import { type Angle, drawMesh, type Drawing, type Placing, type ViewName, VIEWS } from "./svg.ts";
 import type { Detail, Landmark } from "./types.ts";
@@ -76,7 +82,7 @@ export { type Angle, drawMesh, type Drawing, type Placing, type ViewName, VIEWS 
  * for (const one of LANDMARKS) console.log(one.id, one.height);
  * ```
  */
-export const LANDMARKS: readonly Landmark[] = sortLandmarks([tenStorey, wuhanGreenlandCenter, centralParkTower, spaceNeedle, internationalCommerceCentre, tianjinCtfFinanceCentre, washingtonMonument, leaningTowerOfPisa, greatPyramid, liberty, elizabethTower, eiffel, tokyoTower, burjKhalifa, cnTower, tokyoSkytree, willisTower, oneWorldTradeCenter, empireStateBuilding, taipei101, petronasTowers, orientalPearlTower, shanghaiWorldFinancialCenter, makkahClockRoyalTower, cantonTower, shanghaiTower, merdeka118, lotteWorldTower, pingAnFinanceCenter, ostankinoTower, lakhtaCenter, citicTower, guangzhouCtfFinanceCentre, goldenGateBridge, tajMahal, colosseum, sagradaFamilia, sydneyOperaHouse, saintBasilsCathedral, marinaBaySands, hagiaSophia, parthenon, elCastillo, stPetersBasilica, brandenburgGate, petraTreasury, chryslerBuilding, theShard, burjAlArab, gatewayArch, arcDeTriomphe, himejiCastle, towerBridge, kamakuraBuddha, stonehenge], "height");
+export const LANDMARKS: readonly Landmark[] = sortLandmarks([tenStorey, wuhanGreenlandCenter, centralParkTower, spaceNeedle, internationalCommerceCentre, tianjinCtfFinanceCentre, washingtonMonument, leaningTowerOfPisa, greatPyramid, liberty, elizabethTower, eiffel, tokyoTower, burjKhalifa, cnTower, tokyoSkytree, willisTower, oneWorldTradeCenter, empireStateBuilding, taipei101, petronasTowers, orientalPearlTower, shanghaiWorldFinancialCenter, makkahClockRoyalTower, cantonTower, shanghaiTower, merdeka118, lotteWorldTower, pingAnFinanceCenter, ostankinoTower, lakhtaCenter, citicTower, guangzhouCtfFinanceCentre, goldenGateBridge, tajMahal, colosseum, sagradaFamilia, sydneyOperaHouse, saintBasilsCathedral, marinaBaySands, hagiaSophia, parthenon, elCastillo, stPetersBasilica, brandenburgGate, petraTreasury, chryslerBuilding, theShard, burjAlArab, gatewayArch, arcDeTriomphe, himejiCastle, towerBridge, kamakuraBuddha, stonehenge, calgaryTower, louvrePyramid, notreDame, jeddahTower, baradDur, theIllinois], "height");
 
 /**
  * A 1.8 m person to stand beside them for scale: not a landmark, but built and drawn the same way.
