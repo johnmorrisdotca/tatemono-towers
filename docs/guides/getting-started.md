@@ -39,6 +39,18 @@ for (const one of [PERSON, ...LANDMARKS]) {
 console.log(`<svg viewBox="0 0 ${Math.ceil(x)} 350" xmlns="http://www.w3.org/2000/svg">${art}</svg>`.length);
 ```
 
+## On a map
+
+Every real building carries `at`, the middle of its foot in degrees of WGS 84, and `turn`, the compass bearing its front (+z) really looks, in degrees clockwise from north. To stand a model on a map, put it at `at` and turn its +z towards `turn`. In a three.js scene where x runs east and z runs south, that is `model.rotation.y = ((180 - turn) * Math.PI) / 180`.
+
+```js
+import { landmarkOf } from "@johnmorrisdotca/tatemono-towers";
+
+const { at, turn } = landmarkOf("washington-monument");
+console.log(at.lon, at.lat); // -77.0353 38.8894
+console.log(turn); // 90: its front, +z, looks due east
+```
+
 ## In a page without a build
 
 ```html

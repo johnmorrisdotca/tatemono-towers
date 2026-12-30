@@ -173,6 +173,8 @@ export const willisTower: Landmark = {
   height: 527,
   heights: { architectural: 442.1, roof: 442.1, floor: 412.7 },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 442.1 m to the roof, 527 m to the tip, highest floor 412.7 m", ja: "高層ビル・都市居住協議会（CTBUH）：屋根まで442.1m、先端まで527m、最上階412.7m" },
+  at: { lon: -87.6360, lat: 41.8787 },
+  turn: 270,
   shape: {
     licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: { en: "Photographs by Potro (CC BY-SA 4.0), w_lemay and Harshil Shah (CC BY-SA 2.0), Wikimedia Commons", ja: "写真（ウィキメディア・コモンズ）：Potro（CC BY-SA 4.0）、w_lemay、Harshil Shah（CC BY-SA 2.0）" },

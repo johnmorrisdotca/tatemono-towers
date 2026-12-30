@@ -343,6 +343,8 @@ export const greatPyramid: Landmark = {
   year: -2560,
   height: HEIGHT,
   heightSource: { en: "English Wikipedia: 138.5 m as it stands (146.6 m when built)", ja: "ウィキペディア英語版：現在の高さ138.5m（建設当時は146.6m）" },
+  at: { lon: 31.1342, lat: 29.9792 },
+  turn: 0,
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {

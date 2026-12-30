@@ -332,6 +332,8 @@ export const shanghaiWorldFinancialCenter: Landmark = {
   height: 494.3,
   heights: { architectural: 492, floor: 474 },
   heightSource: { en: "CTBUH: 494.3 m to the tip, architectural height 492 m, highest floor 474 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで494.3m、建築上の高さ492m、最上階474m" },
+  at: { lon: 121.5030, lat: 31.2366 },
+  turn: 310,
   shape: {
     licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: { en: "Traced from photographs by Jakub Hałun and Bechology (CC BY 4.0) and Balon Greyjoy (CC0), Wikimedia Commons; no image is included", ja: "Jakub HałunとBechology（CC BY 4.0）、Balon Greyjoy（CC0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません" },

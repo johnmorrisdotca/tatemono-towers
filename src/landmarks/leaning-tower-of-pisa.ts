@@ -146,7 +146,7 @@ function ground(d: Draw): void {
   for (const y of d.full ? [1.5, 3, 4.6, 6.2] : [3]) band(d, "marbleGrey", wall + 0.02, y, wall + 0.02, y + 0.16, d.full ? 90 : 30);
   cornice(d, GROUND, FOOT + 0.42, DRUM, 0.55);
   // the door, under its own small arch
-  const door = -((2.5 / bays) * Math.PI * 2);
+  const door = Math.PI;
   const jamb = (u: number, y: number): Vec3 => at(door + u / wall, wall + 0.05, y);
   quad(d, "opening", jamb(-0.8, 0.45), jamb(0.8, 0.45), jamb(0.8, 3.3), jamb(-0.8, 3.3));
   quad(d, "marbleShade", jamb(-1.05, 3.3), jamb(1.05, 3.3), jamb(1.05, 3.65), jamb(-1.05, 3.65));
@@ -276,6 +276,8 @@ export const leaningTowerOfPisa: Landmark = {
   year: 1372,
   height: HEIGHT,
   heightSource: { en: "English Wikipedia: 56.67 m on the high side, 55.86 m on the low side", ja: "ウィキペディア英語版：高い側56.67m、低い側55.86m" },
+  at: { lon: 10.3964, lat: 43.7231 },
+  turn: 90,
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
