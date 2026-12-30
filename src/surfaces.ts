@@ -1,5 +1,5 @@
 // Weathering and joints on solid surfaces, and the reflection and rooms seen together in a sheet of glass.
-import type { MeshStandardMaterial } from "three";
+import { type MeshStandardMaterial, Vector3 } from "three";
 import { HOUR } from "./hour.ts";
 
 const VARYINGS = `
@@ -237,11 +237,19 @@ const LAMPS = `
   // Tenants keep different hours. Each office switches on separately.
   vec3 lease = vec3(level, floor(bay / 4.0), site + faceKey + 29.0);
   float litShare = mix(0.13, 0.43, late);
+  // whole runs of floors keep the same hours, some dark and some busy, and fewer are in late high up
+  float run = hashAt(vec3(floor(sill / 4.2 / 6.0 + site * 9.0), site, 41.0));
+  float runs = run < 0.3 ? 0.12 : run > 0.78 ? 2.1 : 0.9;
+  float highUp = glassTop < 1e5 ? mix(1.12, 0.55, smoothstep(0.3, 0.95, sill / glassTop)) : 1.0;
+  litShare *= runs * highUp;
   float activity = litShare * (0.18 + 1.64 * tenancy);
   float occupied = smoothstep(-0.025, 0.025, activity - hashAt(lease));
   float dimmer = hashAt(lease + 71.0);
   float power = mix(litShare, occupied * (0.28 + 2.16 * dimmer * dimmer), roomDetail);
   float warmth = mix(0.5, hashAt(lease + 47.0), roomDetail);
+  float lobby = 1.0 - step(9.0, sill);
+  power = mix(power, 1.4, lobby);
+  warmth = mix(warmth, 0.85, lobby);
   vec3 bulb = mix(vec3(0.58, 0.80, 1.0), vec3(1.18, 0.65, 0.24), warmth);
 
   float depthSpan = 4.2 * span.y / max(abs(ray.y), 0.001);
@@ -270,7 +278,11 @@ const glass = (share: number, blind: number, blue = false): Surface => ({
   #ifdef USE_ENVMAP
     vec3 sky = reflectedLight.indirectSpecular;
     // Bright clouds and grazing reflections show the clear outer surface.
-    vec3 tint = ${blue ? "vec3(0.009, 0.055, 0.095) + coating * vec3(0.65, 1.0, 0.94)" : "vec3(0.035, 0.105, 0.14) + 0.95 * coating"};
+    // a glass that is hardly any colour of its own throws the sky back silver, a little green, not blue
+    float hue = max(coating.r, max(coating.g, coating.b));
+    float muted = 1.0 - smoothstep(0.16, 0.42, (hue - min(coating.r, min(coating.g, coating.b))) / max(hue, 0.001));
+    sky = mix(sky, dot(sky, vec3(0.21, 0.72, 0.07)) * vec3(0.95, 1.04, 0.98), 0.72 * muted);
+    vec3 tint = mix(${blue ? "vec3(0.009, 0.055, 0.095) + coating * vec3(0.65, 1.0, 0.94)" : "vec3(0.035, 0.105, 0.14) + 0.95 * coating"}, 0.04 + 1.1 * coating, muted);
     float cloud = smoothstep(0.38, 1.24, min(sky.r, sky.g));
     float horizon = 1.0 - smoothstep(0.0, 0.18, abs(reflect(-eye, wall).y));
     float sunset = horizon * twilight * (1.0 - late) * smoothstep(0.0, 0.25, sky.r - sky.b);
@@ -358,9 +370,18 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   glassAzure: glass(0.001, 0.05, true),
 };
 
+// a lit crown or mast, its floor lines still showing
+const CROWN_UNIFORMS = "\nuniform float crownFrom;\nuniform vec3 crownColour;";
+const CROWN = `
+{
+  float storey = vAt.y / 4.2;
+  float line = mix(smoothstep(0.12, 0.3, abs(fract(storey) - 0.5)), 0.6, clamp(fwidth(storey) * 3.0 - 0.3, 0.0, 1.0));
+  outgoingLight += glassLamps * crownColour * step(crownFrom, vAt.y) * (0.4 + line);
+}`;
+
 /** Gives a material the detail its name calls for, if any. `top` is the height of the highest floor, in metres above the ground: glass higher than it has no rooms behind it. */
-export function dress(material: MeshStandardMaterial, name: string, top = 1e6): void {
-  const surface = SURFACES[name] ?? (name.startsWith("far") ? FAR : undefined);
+export function dress(material: MeshStandardMaterial, name: string, top = 1e6, crown?: { from: number; colour: readonly [number, number, number] }): void {
+  const surface = SURFACES[name] ?? (name.startsWith("far") ? FAR : crown ? {} : undefined);
   if (!surface) return;
   material.onBeforeCompile = (shader) => {
     const base = surface.windows ? "flat varying vec3 vBase;" : "";
@@ -374,14 +395,20 @@ export function dress(material: MeshStandardMaterial, name: string, top = 1e6): 
       shader.uniforms.glassTop = { value: top };
     }
     if (surface.lit) shader.uniforms.glassLamps = HOUR.lamps;
-    let fragment = shader.fragmentShader.replace("#include <common>", `#include <common>\n${VARYINGS}${NOISE}${surface.windows ? WINDOWS : surface.lit ? "uniform float glassLamps;" : ""}`);
+    const own = !surface.windows && (surface.lit || crown) ? "uniform float glassLamps;" : "";
+    if (crown) {
+      shader.uniforms.glassLamps = HOUR.lamps;
+      shader.uniforms.crownFrom = { value: crown.from };
+      shader.uniforms.crownColour = { value: new Vector3(...crown.colour) };
+    }
+    let fragment = shader.fragmentShader.replace("#include <common>", `#include <common>\n${VARYINGS}${NOISE}${surface.windows ? WINDOWS : own}${crown ? CROWN_UNIFORMS : ""}`);
     if (surface.colour) fragment = fragment.replace("#include <color_fragment>", `#include <color_fragment>\n${surface.colour}`);
     if (surface.rough) fragment = fragment.replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\n${surface.rough}`);
     if (surface.lean) fragment = fragment.replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${surface.lean}`);
     if (surface.glow) fragment = fragment.replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\n${surface.glow}`);
-    const last = (surface.last ?? "") + (surface.lit ? `\noutgoingLight += glassLamps * ${surface.lit};` : "");
+    const last = (surface.last ?? "") + (surface.lit ? `\noutgoingLight += glassLamps * ${surface.lit};` : "") + (crown ? CROWN : "");
     if (last) fragment = fragment.replace("#include <opaque_fragment>", `${last}\n#include <opaque_fragment>`);
     shader.fragmentShader = fragment;
   };
-  material.customProgramCacheKey = () => name;
+  material.customProgramCacheKey = () => (crown ? `${name}+crown` : name);
 }
