@@ -50,7 +50,7 @@ describe("a picture in the windows", () => {
   it("counts the glass in the mesh and leaves a figure alone", () => {
     expect(windowsOf("person")).toBeUndefined();
     const person = objectOf("person");
-    const material = glass(person, "person");
+    const material = (person.children[0] as Mesh).material as MeshStandardMaterial;
     const version = material.version;
     expect(lightWindows(person, new Texture())).toBe(false);
     expect(lightWindows(person, null)).toBe(false);
@@ -94,6 +94,20 @@ describe("a picture in the windows", () => {
     expect(lightWindows(group, new Texture(), { strength: 0 })).toBe(true);
     expect(compiled(spire)).toBe(before);
     expect(shaderOf(glass(group, "glassDeep")).uniforms.windowHeight!.value).toBe(4.5);
+  });
+
+  it("turns down the floodlights that would wash out the picture, and brings them back", () => {
+    const towers = objectOf("petronas-towers", "light");
+    const parts = towers.children.filter((child): child is Mesh => child instanceof Mesh && (child.material as MeshStandardMaterial).isMeshStandardMaterial);
+    const lamps = () => parts.map((part) => compiled(part.material as MeshStandardMaterial)).filter((text) => text.includes("windowTop + 12."));
+    expect(lamps()).toHaveLength(0);
+    lightWindows(towers, new Texture());
+    expect(lamps().length).toBeGreaterThan(1);
+    lightWindows(towers, null);
+    expect(lamps()).toHaveLength(0);
+    const needle = objectOf("space-needle", "light");
+    lightWindows(needle, new Texture());
+    expect(needle.children.some((part) => part instanceof Mesh && compiled(part.material as MeshStandardMaterial).includes("windowTop + 12."))).toBe(false);
   });
 
   it("uses the sliding door's own height across a grid line", () => {

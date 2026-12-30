@@ -513,6 +513,8 @@ export interface WindowLight {
   strength: { value: number };
   height: { value: number };
   top: { value: number };
+  /** A tower full of glass: its floodlights go down while a picture plays, except above the windows. */
+  tall?: boolean;
   boxes?: boolean;
   sheets?: boolean;
 }
@@ -621,6 +623,8 @@ const PANE_LIGHT = `
   outgoingLight += windowColour(vec2(1.65, 4.2), windowTop, false) * facade;
 `;
 
+const DIMMED = "mix(.1, 1., smoothstep(windowTop, windowTop + 12., vAt.y))";
+
 const SMALL_LIGHT = `outgoingLight += windowColour(vec2(2.4, 3.4), windowHeight, true);`;
 
 const OWN_UNIFORMS = `
@@ -707,6 +711,8 @@ export function dress(material: MeshStandardMaterial, name: string, top = 1e6, o
   const surface = SURFACES[name] ?? (name.startsWith("far") ? FAR : light === "offices" ? undefined : {});
   if (!surface) return;
   const glass = hasWindows(name);
+  const washed = own && (light === "flood" || (light === "crown" && (own.setting.from ?? own.height * 0.9) < own.height / 2));
+  const dimmed = (): boolean => Boolean(washed && windows?.tall && windows.picture.value);
   material.onBeforeCompile = (shader) => {
     const picture = glass && windows?.picture.value ? windows : undefined;
     let base = surface.windows ? "flat varying vec3 vBase;" : "";
@@ -735,7 +741,7 @@ export function dress(material: MeshStandardMaterial, name: string, top = 1e6, o
     if (surface.lit) shader.uniforms.glassLamps = HOUR.lamps;
     let added = "";
     let shine = surface.lit ? `\noutgoingLight += glassLamps * ${surface.lit};` : "";
-    let last = !glass && windows?.picture.value ? "" : surface.last ?? "";
+    let last = name.startsWith("far") && !glass && windows?.picture.value ? "" : surface.last ?? "";
     if (picture) {
       if (surface === FAR) last = `{${FRAME}${PANE_LIGHT}}`;
       else if (surface.windows) last = last.replace(OFFICES, PANE_LIGHT);
@@ -765,6 +771,11 @@ export function dress(material: MeshStandardMaterial, name: string, top = 1e6, o
         shine += "outgoingLight += lampsOn * smoothstep(.2, .8, lampNight) * flood;";
       } else shine += LATTICE;
       shine += "\n}";
+      if (dimmed()) {
+        shader.uniforms.windowTop = windows!.top;
+        if (!picture) added += "uniform float windowTop;\n";
+        shine = shine.replace("outgoingLight += lampsOn", `outgoingLight += ${DIMMED} * lampsOn`);
+      }
     }
     const lit = !surface.windows && surface.lit ? "uniform float glassLamps;" : "";
     let fragment = shader.fragmentShader.replace("#include <common>", `#include <common>\n${VARYINGS}${NOISE}${surface.windows ? WINDOWS : lit}${added}`);
@@ -777,5 +788,5 @@ export function dress(material: MeshStandardMaterial, name: string, top = 1e6, o
     shader.fragmentShader = fragment;
   };
   const key = light === "offices" ? name : `${name}+${light}`;
-  material.customProgramCacheKey = () => windows?.picture.value ? `${key}+picture${windows.boxes ? "+boxes" : ""}${windows.sheets ? "+sheets" : ""}` : key;
+  material.customProgramCacheKey = () => windows?.picture.value ? `${key}+picture${dimmed() ? "+dimmed" : ""}${windows.boxes ? "+boxes" : ""}${windows.sheets ? "+sheets" : ""}` : key;
 }

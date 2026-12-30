@@ -77,8 +77,9 @@ export function lightWindows(group: Group, picture: Texture | null, options?: { 
     windows.height.value = size.height;
     windows.top.value = Math.min(windows.top.value, size.height);
     for (const [part, pane] of parts) {
+      pane.light.tall = size.floors >= 40;
       const marked = sheets.get(part);
-      if (!part.copies || (!marked && part.indices.length === 6)) continue;
+      if (!part.copies || !hasWindows(part.material) || (!marked && part.indices.length === 6)) continue;
       const flags = new Float32Array(part.copies.length / 13);
       if (part.indices.length !== 6) flags.fill(1);
       else for (const index of marked!) flags[index] = 1;
@@ -133,6 +134,7 @@ export function groupOf(mesh: Mesh, id?: string): Group {
   const own = landmark?.setting && { setting: landmark.setting, height: landmark.height };
   const parts = new Map<Part, WindowPart>();
   const windows: WindowLight = { picture: { value: null }, strength: { value: 1 }, height: { value: 0 }, top: { value: pictureTop(id) } };
+  const windowed = mesh.groups.some((part) => hasWindows(part.material));
   for (const part of mesh.groups) {
     const geometry = new BufferGeometry();
     geometry.setAttribute("position", new BufferAttribute(new Float32Array(part.positions), 3));
@@ -145,7 +147,7 @@ export function groupOf(mesh: Mesh, id?: string): Group {
     const { color, roughness, metalness } = MATERIALS[part.material];
     // many walls and skins are single sheets: both sides must cast, or light leaks through them
     const surface = new MeshStandardMaterial({ color, roughness, metalness, vertexColors: true, shadowSide: DoubleSide });
-    const light = hasWindows(part.material) || part.material.startsWith("far") ? { ...windows } : undefined;
+    const light = windowed ? { ...windows } : undefined;
     if (light) parts.set(part, { material: surface, geometry, light });
     dress(surface, part.material, landmark?.heights?.floor, own, light);
     const child = part.copies ? repeated(geometry, surface, part.copies) : new ThreeMesh(geometry, surface);
@@ -156,7 +158,7 @@ export function groupOf(mesh: Mesh, id?: string): Group {
     child.receiveShadow = true;
     group.add(child);
   }
-  if (mesh.groups.some((part) => hasWindows(part.material))) lights.set(group, { mesh, parts, windows });
+  if (windowed) lights.set(group, { mesh, parts, windows });
   const lamps = id === undefined ? undefined : warningLamps(mesh, id);
   if (lamps) group.add(lamps);
   return group;
