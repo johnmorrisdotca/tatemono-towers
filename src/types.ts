@@ -85,7 +85,7 @@ export interface Landmark {
   id: string;
   name: Words;
   place: Words;
-  /** The year it was opened or finished; 0 for a thing that is not one real building. */
+  /** The year it was opened or finished; 0 for one never finished, or not one real building. */
   year: number;
   /** Metres from the ground to its highest point. */
   height: number;

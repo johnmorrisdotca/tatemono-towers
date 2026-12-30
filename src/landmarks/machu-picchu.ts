@@ -1085,7 +1085,7 @@ function build(detail: Detail): Mesh {
 export const machuPicchu: Landmark = {
   id: "machu-picchu",
   name: { en: "Machu Picchu", ja: "マチュ・ピチュ" },
-  place: { en: "Machu Picchu, Peru", ja: "ペルー、マチュ・ピチュ" },
+  place: { en: "Cusco Region, Peru", ja: "ペルー・クスコ県" },
   status: "real",
   year: 1450,
   height,

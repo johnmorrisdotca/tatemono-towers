@@ -667,7 +667,7 @@ export const hassanIiMosque: Landmark = {
       ja: "ウィキメディア・コモンズのMilamber's portfolio（CC BY 2.0）、Nabil Elminaoui（CC BY-SA 3.0）、Fraguando（CC BY-SA 4.0）、Ayman.mesa25（CC BY-SA 4.0）、FuriousYogi（CC BY-SA 4.0）、Walaadari（CC BY-SA 4.0）の写真をなぞりました。寸法はウィキペディア英語版から取りました。",
     },
     basedOn: {
-      en: "I followed the roof and arches of the prayer hall, the patterned tiles on the square minaret and the small dome at the top in the photographs.",
+      en: "We followed the roof and arches of the prayer hall, the patterned tiles on the square minaret and the small dome at the top in the photographs.",
       ja: "写真を見ながら、礼拝堂の屋根とアーチ、四角い塔のタイルの模様と、塔の上の小さなドームをなぞりました。",
     },
   },

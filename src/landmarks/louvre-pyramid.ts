@@ -347,7 +347,7 @@ export const louvrePyramid: Landmark = {
       ja: "ウィキメディア・コモンズのBenh LIEU SONG (Flickr)（CC BY-SA 3.0）、Umesh Gopinath from Bangalore, India（CC BY 2.0）、Babyaimeesmom（CC BY-SA 4.0）の写真をなぞりました。寸法はウィキペディア英語版から取りました。",
     },
     basedOn: {
-      en: "I followed the rows of diamond panes, the cables behind them and the outline of the entrance in the photographs.",
+      en: "We followed the rows of diamond panes, the cables behind them and the outline of the entrance in the photographs.",
       ja: "写真を見ながら、ひし形のガラスの並び、その奥のワイヤー、入り口の形をなぞりました。",
     },
   },

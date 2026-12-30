@@ -81,6 +81,7 @@ In a page, without a build:
 | `merdeka-118` | 678.9 m (tip 680.5 m) | Merdeka 118 | ムルデカ118 |
 | `tokyo-skytree` | 634 m | Tokyo Skytree | 東京スカイツリー |
 | `shanghai-tower` | 632 m | Shanghai Tower | 上海タワー |
+| `chicago-spire` | 610 m | Chicago Spire | シカゴ・スパイア |
 | `canton-tower` | 604 m | Canton Tower | 広州塔 |
 | `makkah-clock-royal-tower` | 601 m | Makkah Clock Royal Tower | マッカ・ロイヤル・クロックタワー |
 | `ping-an-finance-center` | 599.1 m | Ping An Finance Center | 平安国際金融センター |
@@ -100,9 +101,11 @@ In a page, without a build:
 | `lakhta-center` | 462 m | Lakhta Center | ラフタ・センター |
 | `petronas-towers` | 451.9 m | Petronas Towers | ペトロナスツインタワー |
 | `willis-tower` | 442.1 m (tip 527 m) | Willis Tower | ウィリス・タワー |
+| `avengers-tower` | 424 m | Avengers Tower | アベンジャーズ・タワー |
 | `empire-state-building` | 381 m (tip 443.2 m) | Empire State Building | エンパイアステートビル |
 | `tokyo-tower` | 333 m | Tokyo Tower | 東京タワー |
 | `eiffel-tower` | 330 m | Eiffel Tower | エッフェル塔 |
+| `sky-tower-auckland` | 328 m | Sky Tower | スカイタワー |
 | `burj-al-arab` | 321 m | Burj Al Arab | ブルジュ・アル・アラブ |
 | `chrysler-building` | 319 m | Chrysler Building | クライスラービル |
 | `the-shard` | 309.6 m | The Shard | ザ・シャード |

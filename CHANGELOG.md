@@ -12,9 +12,11 @@
 - Barad-dûr from The Lord of the Rings, our own model from the written description: the iron crown, the bridge and its fires at night.
 - The Illinois, the mile-high tower Frank Lloyd Wright drew for Chicago in 1956 and nobody built.
 - Hassan II Mosque in Casablanca, with its 210 m minaret, carved plaster, green tiles and arcades by the sea.
-- Hassan II Mosque, Morocco.
 - Hogwarts from the Harry Potter stories, our own model of a castle on two crags: the great hall, the covered bridges and a crowd of slate spires.
-- Machu Picchu, Peru.
+- Machu Picchu in Peru, with its terraces, temples and 124 roofless houses on the ridge below the peak of Huayna Picchu.
+- The Chicago Spire, the 610 m twisting glass tower whose work stopped at the foundations in 2008.
+- Avengers Tower from the Marvel stories, our own model from the written description: a glass tower with two lower ones beside it and the observatory on the roof.
+- The Sky Tower in Auckland, 328 m high, with its ribbed shaft, ringed decks and stepped mast.
 
 ## [0.5.0] - 2026-12-30
 
