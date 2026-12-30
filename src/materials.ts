@@ -166,6 +166,7 @@ export const MATERIALS = {
   gaudiRed: of("#a8412f", 0.45, 0.1),
   gaudiGold: of("#d9a83c", 0.35, 0.45),
   gaudiGreen: of("#5f7f4e", 0.7),
+  gaudiCypress: of("#918f6b", 0.9),
   gaudiWhite: of("#eceae2", 0.3, 0.1),
   gaudiStar: of("#9fc0b4", 0.15, 0.7),
   // the light forms: flat colours, matched to what the full faces look like from far off

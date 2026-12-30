@@ -14,6 +14,7 @@ const red = "gaudiRed";
 const gold = "gaudiGold";
 const white = "gaudiWhite";
 const green = "gaudiGreen";
+const cypress = "gaudiCypress";
 const glass = "gaudiStar";
 const dark = "opening";
 const tau = 2 * Math.PI;
@@ -575,30 +576,30 @@ function nativity(out: Builder, detail: Detail): void {
       chip(out, old, p(u, peak - 2.7 - Math.abs(u), 0), 0.78, 4.2 - Math.abs(u), 0.95);
     }
   }
-  dome(out, old, [[2.03, 39.9], [2.47, 43.4], [1.14, 47], [1.03, 52], [2.01, 54.7]], 0, 36.9, detail, { segs: 8 });
-  const tree: Profile = [[1.74, 53.8], [2.31, 55.8], [1.81, 60], [0.94, 64.4], [0.14, 67.8]];
-  dome(out, green, tree, 0, 36.9, detail, { segs: 8 });
+  dome(out, old, [[2.03, 39.9], [2.47, 41.4], [1.14, 43.2], [1.03, 46.5], [1.45, 48.4]], 0, 36.9, detail, { segs: 8 });
+  const tree: Profile = [[1.15, 48.2], [2.05, 49.9], [1.8, 51.7], [1.27, 53.6], [1.14, 56.5], [0.88, 59], [0.14, 60.9]];
+  dome(out, cypress, tree, 0, 36.9, detail, { segs: 8 });
   if (full) {
     for (let i = 0; i < 8; i++) {
       const p = face(0, 36.9, i * tau / 8);
-      out.stick(stone, p(0, 43, 1.92), p(0, 54.4, 1.42), 0.47);
-      chip(out, old, p(0, 44.2, 1.89), 0.75, 1.62, 0.83, 1.24);
-      if (i % 2 === 0) figure(out, stone, p(0, 44.5, 2.05), 3.72, i * tau / 8, detail, "raised");
-      for (let k = 0; k < 8; k++) drip(out, p, 0, 41 + k * 0.69, 1.82, 0.53, 1.32, hash(i, k, 1));
+      out.stick(stone, p(0, 41.5, 1.92), p(0, 48.6, 1.2), 0.4);
+      chip(out, old, p(0, 42, 1.89), 0.75, 1.62, 0.83, 1.24);
+      if (i % 2 === 0) figure(out, stone, p(0, 41.2, 2.05), 3.3, i * tau / 8, detail, "raised");
+      for (let k = 0; k < 5; k++) drip(out, p, 0, 40.4 + k * 0.69, 1.82, 0.53, 1.32, hash(i, k, 1));
     }
-    for (let i = 0; i < 167; i++) {
-      const y = 54.23 + i * 0.079;
+    for (let i = 0; i < 330; i++) {
+      const y = 48.4 + i * 0.0368;
       const r = radius(tree, y) - 0.08;
       const p = face(0, 36.9, i * 2.4);
-      chip(out, green, p(0, y, r), 0.47, 0.67 + hash(i, 2, 6) * 0.58, 0.53, 0.77 + hash(i, 3, 4) * 0.48);
-      if (i % 6 === 0) {
-        chip(out, white, p(0, y, r + 0.41), 0.28, 0.18, 0.32);
-        for (const s of sides) out.stick(white, p(0, y, r + 0.41), p(0.47 * s, y + 0.31, r + 0.56), 0.14);
+      chip(out, cypress, p(0, y, r), 0.24, 0.38 + hash(i, 2, 6) * 0.34, 0.27, 0.8 + hash(i, 3, 4) * 0.4);
+      if (i % 14 === 3) {
+        chip(out, white, p(0, y, r + 0.48), 0.34, 0.26, 0.36, 1.2);
+        for (const s of sides) out.stick(white, p(0, y + 0.1, r + 0.48), p(0.6 * s, y + 0.38, r + 0.6), 0.2);
       }
     }
-    out.stick(white, [0, 66.6, 36.9], [0, 69.35, 36.9], 0.44);
-    out.stick(red, [-1.07, 68.49, 36.9], [1.07, 68.49, 36.9], 0.42);
-    out.stick(red, [0, 67.41, 37.12], [0, 69.35, 37.12], 0.24);
+    out.stick(white, [0, 60.4, 36.9], [0, 63, 36.9], 0.4);
+    out.stick(red, [-0.92, 62.15, 36.9], [0.92, 62.15, 36.9], 0.4);
+    out.stick(red, [0, 61.1, 37.12], [0, 63, 37.12], 0.24);
   }
 }
 
