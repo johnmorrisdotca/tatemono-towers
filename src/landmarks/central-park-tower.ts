@@ -161,7 +161,7 @@ function plant(out: Builder, detail: Detail, low: number, high: number, rows: nu
     const x = 6 + projection;
     const z = 14 + projection;
     const slab = (left: number, right: number, back: number, front: number, skip: string): void => {
-      out.box("aluminium", [left, y0, back], [right, y1, front], 1, soffit ? skip + " -y" : skip);
+      out.box("aluminium", [left, y0, back], [right, y1, front], 1, soffit ? `${skip} -y` : skip);
       if (soffit) out.quad("blackMetal", [left, y0, back], [right, y0, back], [right, y0, front], [left, y0, front]);
     };
     slab(-24 - projection, inset ? x : 14 + projection, 13, z + 2, inset ? "+x" : "");
