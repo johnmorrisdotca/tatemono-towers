@@ -316,6 +316,14 @@ export const MATERIALS = {
   baaDeck: of("#638d89", 0.77),
   baaBark: of("#876b4b", 0.88),
   baaPalm: of("#47744e", 0.81),
+  gwaSteel: of("#d6dfe6", 0.36, 0.32),
+  gwaSilver: of("#f4f8fa", 0.23, 0.39),
+  gwaReveal: of("#46525f", 0.41, 0.34),
+  gwaGlass: of("#142432", 0.15, 0.25),
+  gwaConcrete: of("#b5b0a8", 0.87),
+  gwaCoping: of("#b5957d", 0.79),
+  gwaWeld: of("#a5b0b9", 0.42, 0.3),
+  gwaPaving: of("#cbc9c4", 0.89),
 } as const satisfies Record<string, Material>;
 
 /**

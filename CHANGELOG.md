@@ -4,6 +4,7 @@
 
 - The Shard in London, with its eight glass faces, the narrow gaps between them and the sharp blades of glass at the top.
 - Burj Al Arab in Dubai, the sail: two steel bows meeting a tall mast, the ribbed fabric wall, the helipad and the sky restaurant.
+- The Gateway Arch in St. Louis, a tapering triangle of stainless steel on the true weighted catenary.
 
 ## [0.3.0] - 2026-12-29
 
