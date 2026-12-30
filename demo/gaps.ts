@@ -3,8 +3,8 @@ import * as THREE from "three";
 import { FullScreenQuad } from "three/addons/postprocessing/Pass.js";
 
 export interface Gaps {
-  /** Darkens the picture just drawn. `reach` is how far off, in metres, one thing shades another. */
-  draw(renderer: THREE.WebGLRenderer, camera: THREE.PerspectiveCamera, reach: number): void;
+  /** Darkens the picture just drawn. `reach` is how far off, in metres, one thing shades another. Gives back how far off each pixel is, for the air. */
+  draw(renderer: THREE.WebGLRenderer, camera: THREE.PerspectiveCamera, reach: number): THREE.DepthTexture;
 }
 
 /** Whether a graphics chip draws this page: without one the extra pass costs seconds. */
@@ -74,10 +74,10 @@ export function gaps(scene: THREE.Scene): Gaps {
       target.setSize(size.x, size.y);
       const shadows = renderer.shadowMap.autoUpdate;
       renderer.shadowMap.autoUpdate = false;
-      // the ribs are left out: the shading is for the masses and the deep places, and ribs a pixel wide would speckle it
+      // the ribs are left out: the shading is for the masses and the deep places, and ribs a pixel wide would speckle it. So is the sky, which is no distance off
       const ribs: THREE.Object3D[] = [];
       scene.traverse((child) => {
-        if (child.userData.rib && child.visible) ribs.push(child);
+        if ((child.userData.rib || child.userData.backdrop) && child.visible) ribs.push(child);
       });
       for (const rib of ribs) rib.visible = false;
       scene.overrideMaterial = flat;
@@ -96,6 +96,7 @@ export function gaps(scene: THREE.Scene): Gaps {
       quad.render(renderer);
       renderer.autoClear = auto;
       renderer.shadowMap.autoUpdate = shadows;
+      return target.depthTexture!;
     },
   };
 }

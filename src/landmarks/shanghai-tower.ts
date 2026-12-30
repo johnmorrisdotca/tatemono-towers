@@ -270,5 +270,6 @@ export const shanghaiTower: Landmark = {
     basedOn: { en: "The published plan, turn and taper, with the zone levels from the published elevation, scaled to the published heights", ja: "公表されている平面形・ねじれ・先細りと、公表されている立面図の階の区切りを使い、公表されている高さに合わせています" },
   },
   tags: ["skyscraper", "glass", "twisted", "asia"],
+  setting: { surroundings: "waterfront", light: "crown", lamp: "#4b78ff", from: 583, rings: [314, 583] },
   build,
 };

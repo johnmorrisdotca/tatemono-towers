@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/tatemono-towers",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Tatemono Towers 建物 — real towers and buildings, to scale: Burj Khalifa, Tokyo Skytree, the Eiffel Tower and more in metres, each as a 3D mesh and an SVG drawing.",
   "keywords": [
     "landmarks",
@@ -27,12 +27,12 @@
     "scale-drawing",
     "size-comparison",
     "colosseum",
-    "big-ben",
+    "skyline",
     "世界遺産",
     "tokyo-tower",
     "typescript",
     "zero-dependencies",
-    "japanese",
+    "夜景",
     "建物",
     "タワー",
     "超高層ビル",

@@ -591,5 +591,6 @@ export const tajMahal: Landmark = {
     },
   },
   tags: ["monument", "dome", "mausoleum", "india"],
+  setting: { surroundings: "garden", light: "flood", lamp: "#fff0d8" },
   build,
 };

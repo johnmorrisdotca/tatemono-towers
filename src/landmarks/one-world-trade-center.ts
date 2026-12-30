@@ -230,5 +230,6 @@ export const oneWorldTradeCenter: Landmark = {
     basedOn: { en: "The form from the published description; base, slots, ring and mast from photographs", ja: "全体の形は公開されている説明、足元・細長い開口・輪・マストは写真" },
   },
   tags: ["skyscraper", "glass", "new-york"],
+  setting: { surroundings: "waterfront", light: "crown", lamp: "#c9d8ff", from: 399, tip: "white" },
   build,
 };

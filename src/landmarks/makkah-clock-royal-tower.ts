@@ -665,5 +665,6 @@ export const makkahClockRoyalTower: Landmark = {
     },
   },
   tags: ["skyscraper", "stone", "clock", "asia"],
+  setting: { surroundings: "plaza", light: "crown", lamp: "#71ffbb", from: 396 },
   build,
 };

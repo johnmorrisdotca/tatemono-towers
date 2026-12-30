@@ -337,5 +337,6 @@ export const centralParkTower: Landmark = {
     basedOn: { en: "The steps, the cantilever, the louvred bands, the faces and the crown from photographs, scaled to the published height; the south and east faces are partly our reading", ja: "段々の形、張り出し、ルーバーの帯、壁面、頂部は写真から取り、公表されている高さに合わせています。南面と東面は一部が推定です" },
   },
   tags: ["skyscraper", "glass", "new-york"],
+  setting: { surroundings: "city", light: "offices", lamp: "#dfe8ff" },
   build,
 };

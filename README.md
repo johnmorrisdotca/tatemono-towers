@@ -20,6 +20,10 @@ Burj Khalifa, Merdeka 118, Tokyo Skytree, the CN Tower, the Eiffel Tower and mor
 <em>On a desk: choose a landmark, turn it, or see it as a drawing.</em>
 </p>
 <p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/night-desk-dark.webp"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/night-desk-light.webp" alt="One World Trade Center at night in the demo, with its office lights on and the city lit around it" width="640"></picture>
+<em>After dark: the offices light up, and each landmark has its own night lights.</em>
+</p>
+<p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/hero-phone-dark.webp"><img src="https://raw.githubusercontent.com/johnmorrisdotca/tatemono-towers/main/docs/images/hero-phone-light.webp" alt="The demo on a phone, with Burj Khalifa in 3D and its height under it" width="260"></picture>
 <em>On a phone, the model comes first and the choices follow.</em>
 </p>
@@ -63,6 +67,8 @@ In a page, without a build:
 - A [3D mesh](#in-threejs--threejs-で使う) for three.js, or the plain numbers for anything else. / three.js 用の3Dメッシュ。ほかで使うための数値データもあります。
 - Two levels of detail, `light` for a line-up and `full` for a close look. / 細かさは2段階で、並べて見る用の `light` と、近くで見る用の `full` があります。
 - Names, places, licences and credits in English and Japanese. / 名前、場所、ライセンス、クレジットは英語と日本語の両方。
+- Day, golden hour, dusk and night in three.js, with each landmark's lights after dark. / three.js では、昼、ゴールデンアワー、夕暮れ、夜を選べます。日が暮れると、建物ごとの照明がつきます。
+- Something to stand in: a city, a square, a garden, grass, sand, rock or water. / 周りの景色として、街、広場、庭、芝生、砂漠、岩場、水面の中から、建物に合うものが表示されます。
 
 ### What's in it / 入っているもの
 
@@ -319,7 +325,8 @@ The colours are in `MATERIALS`, one for each surface. A drawing is filled paths 
 - Fine carving, most lettering, logos and the buildings around each one are simplified or left out. / 細かい彫刻、ほとんどの文字、ロゴ、周りの建物は、簡単にするか省いています。
 - The shapes are drawings for comparing and looking, not surveys. / 形は比べたり眺めたりするためのもので、測量図ではありません。
 - A drawing is made from the `light` model unless you ask for `detail: "full"`, which has every bar and pane and can be several megabytes. / 図は `light` のモデルから作ります。`detail: "full"` を指定すると、骨組みや窓の一つ一つまで描きますが、数MBになることがあります。
-- The tower's night lighting is a protected work and is not modelled. / エッフェル塔の夜のライトアップは著作権で保護されているため、再現していません。
+- After dark the Eiffel Tower is a plain golden glow without the sparkle; the company that runs it claims rights over pictures of its night lighting. / このパッケージでは、夜のエッフェル塔は金色に光るだけで、点滅する演出は再現していません。塔の運営会社は、夜のライトアップの画像の権利を主張しています。
+- The surroundings are made up to suit each place; they are not a map of it. / 周りの景色はその場所らしく作ったもので、実際の地図ではありません。
 
 ## Accessibility / アクセシビリティ
 

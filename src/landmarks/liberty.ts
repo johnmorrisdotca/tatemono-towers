@@ -186,5 +186,6 @@ export const liberty: Landmark = {
     },
   },
   tags: ["statue", "monument", "new-york"],
+  setting: { surroundings: "waterfront", light: "flood", lamp: "#fff0d2" },
   build,
 };

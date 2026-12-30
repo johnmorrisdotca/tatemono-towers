@@ -575,5 +575,6 @@ export const sydneyOperaHouse: Landmark = {
     },
   },
   tags: ["monument", "opera", "australia"],
+  setting: { surroundings: "waterfront", light: "flood", lamp: "#fff9eb" },
   build,
 };
