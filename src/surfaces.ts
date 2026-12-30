@@ -265,6 +265,7 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   operaQuay: PANELLED,
   basilBrick: SMALL_BRICK,
   basilTent: SMALL_BRICK,
+  hagiaBrick: SMALL_BRICK,
   gaudiOld: GAUDI,
   gaudiStone: GAUDI,
   gaudiPale: GAUDI,
