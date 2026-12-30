@@ -21,6 +21,7 @@ const escaped = (text: string): string => text.replace(/&/g, "&amp;").replace(/"
 rmSync(at("site"), { recursive: true, force: true });
 mkdirSync(at("site"), { recursive: true });
 for (const file of ["demo.css", "embed.css", "favicon.svg"]) cpSync(at("demo", file), at("site", file));
+cpSync(at("demo/skies"), at("site/skies"), { recursive: true });
 publishThumbnails(root, at("site"));
 
 const cards = LANDMARKS.map((one) => `<button type="button" data-value="${one.id}" aria-pressed="false"><span class="thumb"></span><span class="card-name">${escaped(one.name.en)}</span><span class="card-height">${officialHeight(one)} m</span></button>`).join("");

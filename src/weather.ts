@@ -23,14 +23,78 @@ import {
   type WebGLRenderTarget,
 } from "three";
 import { HOUR } from "./hour.ts";
+import { PHOTO_SKIES, type PhotoSky } from "./photosky.ts";
 
+/**
+ * The kind of sky.
+ *
+ * @example
+ * ```ts
+ * import type { Weather } from "@johnmorrisdotca/tatemono-towers/three";
+ *
+ * const weather: Weather = "clouds";
+ * ```
+ */
 export type Weather = "clear" | "clouds" | "low" | "overcast";
+
+/**
+ * A time of day by name.
+ *
+ * @example
+ * ```ts
+ * import type { Time } from "@johnmorrisdotca/tatemono-towers/three";
+ *
+ * const time: Time = "dusk";
+ * ```
+ */
 export type Time = "day" | "golden" | "dusk" | "night";
+
+/**
+ * Every kind of sky, in the order to offer them.
+ *
+ * @example
+ * ```ts
+ * import { WEATHERS } from "@johnmorrisdotca/tatemono-towers/three";
+ *
+ * console.log(WEATHERS.join(" "));
+ * ```
+ */
 export const WEATHERS: readonly Weather[] = ["clear", "clouds", "low", "overcast"];
+
+/**
+ * Every time of day, in the order to offer them.
+ *
+ * @example
+ * ```ts
+ * import { TIMES } from "@johnmorrisdotca/tatemono-towers/three";
+ *
+ * console.log(TIMES.join(" "));
+ * ```
+ */
 export const TIMES: readonly Time[] = ["day", "golden", "dusk", "night"];
-/** The hour of the day, 0..24, that each name stands for. */
+
+/**
+ * The hour of the day, 0 to 24, that each name stands for.
+ *
+ * @example
+ * ```ts
+ * import { HOURS } from "@johnmorrisdotca/tatemono-towers/three";
+ *
+ * console.log(HOURS.dusk);
+ * ```
+ */
 export const HOURS: Readonly<Record<Time, number>> = { day: 10, golden: 17.4, dusk: 18.25, night: 22 };
 
+/**
+ * Which sky: the weather, the hour, the lamps and how brightly it is developed.
+ *
+ * @example
+ * ```ts
+ * import type { SkyChoice } from "@johnmorrisdotca/tatemono-towers/three";
+ *
+ * const choice: SkyChoice = { weather: "clear", time: "night", lamps: true };
+ * ```
+ */
 export interface SkyChoice {
   weather?: Weather;
   time?: Time;
@@ -41,8 +105,22 @@ export interface SkyChoice {
   cloudBase?: number;
   cloudTop?: number;
   seed?: number;
+  /** A photographed sky to use in place of the drawn one, from `loadPhotoSky`; `photoFor` names the one that fits. */
+  photo?: PhotoSky | undefined;
 }
 
+/**
+ * A sky in a three.js scene: add `dome`, `sun` and `sun.target`, give the scene `environment`, and call `air` after each picture.
+ *
+ * @example
+ * ```ts
+ * import { createSky, type Sky } from "@johnmorrisdotca/tatemono-towers/three";
+ *
+ * const sky: Sky = createSky(renderer, { time: "golden" });
+ * scene.add(sky.dome, sky.sun, sky.sun.target);
+ * scene.environment = sky.environment;
+ * ```
+ */
 export interface Sky {
   readonly dome: Object3D;
   readonly sun: DirectionalLight;
@@ -98,6 +176,8 @@ uniform float warmth;
 uniform float disc;
 uniform float deck;
 uniform bool low;
+uniform float photographed;
+uniform vec3 photoHorizon;
 
 vec4 noiseAt(vec2 p, float width) {
   vec2 f = fract(p);
@@ -107,6 +187,7 @@ vec4 noiseAt(vec2 p, float width) {
 }
 
 vec3 horizon(vec3 dir) {
+  if (photographed > 0.5) return photoHorizon;
   float side = smoothstep(0.04, 0.98, dot(dir.xz, sun.xz));
   vec3 noon = mix(vec3(0.28, 0.37, 0.52), vec3(0.54, 0.56, 0.61), side);
   vec3 sunset = mix(vec3(0.29, 0.32, 0.43), vec3(1.52, 0.54, 0.24), side);
@@ -162,6 +243,25 @@ vec4 mist(vec3 origin, vec3 dir, float reach, float pixel) {
 const SKY = `
 uniform bool broken;
 uniform bool reflection;
+uniform sampler2D backPicture;
+uniform sampler2D lightPicture;
+uniform float turned, held, lightScale, exposure;
+uniform vec2 fade;
+uniform vec3 tint, glow;
+uniform float lift;
+
+vec2 around(vec3 d) {
+  return vec2(atan(d.z, d.x) / 6.2831853 + 0.5 + turned, asin(clamp(d.y, -1.0, 1.0)) / 3.14159265 + 0.5);
+}
+
+// The level of the picture is chosen by hand: the angle round the sky jumps where the picture's two edges meet.
+vec3 photoBack(vec3 d, float pixel) {
+  vec2 at = around(d);
+  float level = max(0.0, log2(pixel * float(textureSize(backPicture, 0).x) / 6.2831853));
+  vec3 colour = textureLod(backPicture, vec2(at.x, (at.y + lift - 1.0 + held) / held), level).rgb * tint;
+  float up = asin(clamp(d.y, -1.0, 1.0));
+  return mix(photoHorizon, colour, smoothstep(fade.x, fade.y, up)) + glow * exp(-max(up, 0.0) * 11.0);
+}
 
 vec3 vault(vec3 d, float pixel) {
   float y = max(d.y, 0.0);
@@ -280,17 +380,24 @@ vec3 city(vec3 d, float pixel, vec3 sky) {
 void main() {
   vec3 d = normalize(ray);
   float pixel = max(length(dFdx(d)), length(dFdy(d)));
-  vec3 colour = vault(d, pixel);
+  bool photo = photographed > 0.5;
+  vec3 colour;
+  if (!photo) colour = vault(d, pixel);
+  else if (reflection) colour = min(textureLod(lightPicture, around(d), 0.0).rgb * tint * lightScale, vec3(12.0));
+  else colour = photoBack(d, pixel) * exposure;
   if (reflection) {
     if (low) {
       vec4 bank = mist(cameraPosition, d, 24000.0, pixel);
       colour = colour * (1.0 - bank.a) + bank.rgb;
     }
-    colour *= mix(vec3(1.0), vec3(0.67, 0.76, 0.90), daylight * (1.0 - deck));
+    if (!photo) colour *= mix(vec3(1.0), vec3(0.67, 0.76, 0.90), daylight * (1.0 - deck));
     if (d.y < 0.24) colour = city(d, pixel, colour);
   }
   gl_FragColor = vec4(colour, 1.0);
-  #include <tonemapping_fragment>
+  // A photograph is already developed.
+  if (!photo) {
+    #include <tonemapping_fragment>
+  }
   #include <colorspace_fragment>
 }`;
 
@@ -332,7 +439,9 @@ void main() {
   float alpha = bank.a + behind;
   if (alpha <= 0.0) discard;
   gl_FragColor = vec4((bank.rgb + behind * horizon(d)) / alpha, alpha);
-  #include <tonemapping_fragment>
+  if (photographed < 0.5) {
+    #include <tonemapping_fragment>
+  }
   #include <colorspace_fragment>
 }`;
 
@@ -341,6 +450,20 @@ function smooth(a: number, b: number, x: number): number {
   return t * t * (3 - 2 * t);
 }
 
+/**
+ * A sky with its sun, reflections, haze and clouds.
+ *
+ * @param renderer - The renderer that will draw it.
+ * @param choice - The weather and hour to start with.
+ * @returns The sky.
+ * @example
+ * ```ts
+ * import { createSky } from "@johnmorrisdotca/tatemono-towers/three";
+ *
+ * const sky = createSky(renderer, { weather: "clouds", time: "dusk" });
+ * sky.aim(centre, 300);
+ * ```
+ */
 export function createSky(renderer: WebGLRenderer, choice: SkyChoice = {}): Sky {
   const sun = new DirectionalLight();
   sun.castShadow = true;
@@ -378,6 +501,18 @@ export function createSky(renderer: WebGLRenderer, choice: SkyChoice = {}): Sky 
     low: { value: false },
     broken: { value: true },
     extinction: { value: 0 },
+    photographed: { value: 0 },
+    photoHorizon: { value: new Vector3() },
+    backPicture: { value: null as Texture | null },
+    lightPicture: { value: null as Texture | null },
+    turned: { value: 0 },
+    held: { value: 1 },
+    lightScale: { value: 1 },
+    exposure: { value: 1 },
+    fade: { value: new Vector2() },
+    tint: { value: new Vector3(1, 1, 1) },
+    glow: { value: new Vector3() },
+    lift: { value: 0 },
   };
   // The triangle has no area in a caller's override depth or picking pass.
   const geometry = new BufferGeometry();
@@ -443,10 +578,33 @@ export function createSky(renderer: WebGLRenderer, choice: SkyChoice = {}): Sky 
     uniforms.offset.value.set((seed * 17.37) % 251 - elapsed * 0.012, (seed * 41.79) % 253 + elapsed * 0.004);
   }
 
+  // A photograph fixes where the sun stands and what colour everything is; it is turned until its sun is at the bearing asked for.
+  function stand(photo: PhotoSky, bearing: number, lamps: boolean | undefined, low: boolean): void {
+    const kind = PHOTO_SKIES[photo.name];
+    const elevation = kind.sunElevation * Math.PI / 180;
+    HOUR.sun.value.set(Math.sin(bearing) * Math.cos(elevation), Math.sin(elevation), Math.cos(bearing) * Math.cos(elevation));
+    HOUR.night.value = kind.night;
+    HOUR.lamps.value = Number(lamps ?? kind.lamps);
+    HOUR.light.value.setRGB(...kind.sunColour);
+    sun.color.copy(HOUR.light.value);
+    sun.intensity = kind.sun * (low ? 0.4 : 1);
+    aim(centre, radius);
+    uniforms.daylight.value = 1 - kind.night;
+    uniforms.photoHorizon.value.set(...kind.horizon);
+    uniforms.tint.value.set(...kind.tint);
+    uniforms.glow.value.set(...kind.glow);
+    uniforms.lift.value = kind.lift / 180;
+    uniforms.lightScale.value = kind.light;
+    uniforms.held.value = photo.held;
+    uniforms.turned.value = kind.sunAt - 0.5 - (Math.PI / 2 - bearing) / (2 * Math.PI);
+    const floor = kind.floor * Math.PI / 180;
+    uniforms.fade.value.set(...(floor > 0 ? [floor - 0.04, floor + 0.2] as const : [-0.03, 0.015] as const));
+  }
+
   function set(next: SkyChoice): void {
     settings = { ...settings, ...next };
     if (next.time !== undefined && next.hour === undefined) delete settings.hour;
-    const { weather = "clouds", time = "day", hour = HOURS[time], lamps, brightness = 1, sunAzimuth, cloudBase = 420, cloudTop = 520 } = settings;
+    const { weather = "clouds", time = "day", hour = HOURS[time], lamps, brightness = 1, sunAzimuth, cloudBase = 420, cloudTop = 520, photo } = settings;
     const turn = (Math.max(0, Math.min(24, hour)) - 12) * Math.PI / 12;
     const bearing = sunAzimuth === undefined ? turn : sunAzimuth * Math.PI / 180;
     const elevation = 0.80 * Math.cos(turn);
@@ -478,9 +636,14 @@ export function createSky(renderer: WebGLRenderer, choice: SkyChoice = {}): Sky 
     uniforms.extinction.value = (low ? 0.00019 : overcast ? 0.00014 : weather === "clouds" ? 0.000095 : 0.000055) * (1 - 0.4 * night);
     drift(0);
     renderer.toneMappingExposure = Math.max(0.5, Math.min(2, brightness));
+    uniforms.exposure.value = renderer.toneMappingExposure;
+    uniforms.photographed.value = Number(photo !== undefined);
+    uniforms.backPicture.value = photo?.back ?? null;
+    uniforms.lightPicture.value = photo?.light ?? null;
+    if (photo) stand(photo, bearing, lamps, low);
 
     // Exposure is applied after lighting. Keep the texture already assigned to the scene.
-    const key = [weather, turn, bearing, HOUR.lamps.value, cloudBase, cloudTop, settings.seed ?? 7, elapsed].join("/");
+    const key = [weather, turn, bearing, photo?.name, HOUR.lamps.value, cloudBase, cloudTop, settings.seed ?? 7, elapsed].join("/");
     if (filtered && key === baked) return;
     capture.update(renderer, source);
     filtered = generator.fromCubemap(cube.texture, filtered as Parameters<PMREMGenerator["fromCubemap"]>[1]);
