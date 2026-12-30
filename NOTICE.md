@@ -130,6 +130,10 @@ CTBUHと記した高さは、データベース「The Skyscraper Center」の数
 
 **環球貿易広場。** 外形、4枚の独立した壁面とその継ぎ目、設備階、足元の角の裾とひさしは、[Ank Kumar](https://commons.wikimedia.org/wiki/File:International_Commerce_Centre_skyscraper,_in_West_Kowloon,_Hong_Kong_(Ank_Kumar)_09.jpg)と[Wikiac789](https://commons.wikimedia.org/wiki/File:Icc-sept2024.jpg)（どちらもCC BY-SA 4.0）、[Bernard Spragg](https://commons.wikimedia.org/wiki/File:Hong_Kong_International_Commerce_Centre_(15512862984)_2.jpg)（CC0）の写真をなぞりました。画像はこのパッケージに含まれません。平面の形はOpenStreetMapの建物の形から、高さは[高層ビル・都市居住協議会（CTBUH）](https://www.skyscrapercenter.com/building/international-commerce-centre/137)の数字から取っています。各階の線や細長い開口は一つ一つを写し取ったものではなく、写真の見た目に合わせてプログラムで描いています。入口と屋上の設備は簡単な形にし、低層部の建物は省いています。
 
+**Wuhan Greenland Center.** The outline, the three corner columns, the floor edges, the open floors and the top are traced from photographs by [S5A-0043](https://commons.wikimedia.org/wiki/File:%28CHN-Hubei%29_Wuhan_Greenland_Center_2024-12-01.jpg) (CC BY 4.0) and [WiNG](https://commons.wikimedia.org/wiki/File:Greenland_Wuhan_Center_by2020%289to16%29.jpg) (CC BY-SA 4.0); no part of any image is in the package. The plan is taken from the building's outline on OpenStreetMap, and the heights are from [CTBUH](https://www.skyscrapercenter.com/building/wuhan-greenland-center/33983). The entrance is a simple shape, as no photograph used shows it clear of the trees, and the lower buildings round the tower are left out.
+
+**武漢グリーンランドセンター。** 外形、3本の角の柱、各階の縁、開放された階、最上部は、[S5A-0043](https://commons.wikimedia.org/wiki/File:%28CHN-Hubei%29_Wuhan_Greenland_Center_2024-12-01.jpg)（CC BY 4.0）と[WiNG](https://commons.wikimedia.org/wiki/File:Greenland_Wuhan_Center_by2020%289to16%29.jpg)（CC BY-SA 4.0）の写真をなぞりました。画像はこのパッケージに含まれません。平面の形はOpenStreetMapの建物の形から、高さは[高層ビル・都市居住協議会（CTBUH）](https://www.skyscrapercenter.com/building/wuhan-greenland-center/33983)の数字から取っています。入口は、使った写真では木に隠れて見えないため簡単な形にしています。周りの低い建物は省いています。
+
 ## Also looked at / ほかに参考にした写真
 
 These photographs, on Wikimedia Commons, were looked at to judge how each thing looks. Nothing was traced or measured from them.
