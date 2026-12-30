@@ -457,6 +457,15 @@ export const MATERIALS = {
   machuPicchuLichen: of("#98957b", 1),
   machuPicchuFoliage: of("#78852c", 1),
   machuPicchuDarkRock: of("#625f52", 1),
+  chicagoSpireGlass: of("#699ed5", 0.13, 0.26),
+  chicagoSpireSkyGlass: of("#84b7ed", 0.12, 0.24),
+  chicagoSpireSilverGlass: of("#a4bfdb", 0.16, 0.33),
+  chicagoSpireLobbyGlass: of("#385775", 0.15, 0.32),
+  chicagoSpirePearl: of("#f4f8ff", 0.19, 0.28),
+  chicagoSpireAluminium: of("#d9e5f6", 0.24, 0.39),
+  chicagoSpireSteel: of("#8193ac", 0.38, 0.51),
+  chicagoSpireSoffit: of("#44566d", 0.53, 0.26),
+  chicagoSpireGranite: of("#a8acb5", 0.77, 0.08),
 } as const satisfies Record<string, Material>;
 
 /**
