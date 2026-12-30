@@ -74,6 +74,7 @@ In a page, without a build:
 
 | id | Height / 高さ | English | 日本語 |
 | --- | --- | --- | --- |
+| `jeddah-tower` | 1008 m | Jeddah Tower | ジッダ・タワー |
 | `burj-khalifa` | 828 m (tip 829.8 m) | Burj Khalifa | ブルジュ・ハリファ |
 | `merdeka-118` | 678.9 m (tip 680.5 m) | Merdeka 118 | ムルデカ118 |
 | `tokyo-skytree` | 634 m | Tokyo Skytree | 東京スカイツリー |
