@@ -343,6 +343,23 @@ export const MATERIALS = {
   himBuff: of("#b7a689", 0.96),
   himGrey: of("#858681", 0.96),
   himJoint: of("#554f46", 0.98),
+  twbPortland: of("#dfcfae", 0.9),
+  twbDress: of("#f7e9cd", 0.85),
+  twbGranite: of("#bda78e", 0.94),
+  twbTide: of("#625c3b", 0.97),
+  twbSlate: of("#48494a", 0.74),
+  twbLead: of("#858386", 0.51, 0.25),
+  twbGlass: of("#293946", 0.22, 0.28),
+  twbRoad: of("#56575a", 0.94),
+  twbBlue: of("#74cde1", 0.48, 0.12),
+  twbEdge: of("#329bbd", 0.45, 0.16),
+  twbRail: of("#21567d", 0.45, 0.23),
+  twbWhite: of("#f1eee1", 0.46, 0.14),
+  twbRed: of("#b82924", 0.41, 0.19),
+  twbGold: of("#e3ae47", 0.31, 0.52),
+  twbWalkGlass: of("#91acb6", 0.28, 0.12),
+  twbLeaded: of("#505050", 0.34, 0.12),
+  twbJoint: of("#86735e", 0.95),
 } as const satisfies Record<string, Material>;
 
 /**

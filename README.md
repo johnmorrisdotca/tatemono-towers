@@ -110,6 +110,7 @@ In a page, without a build:
 | `taj-mahal` | 73 m | Taj Mahal | タージ・マハル |
 | `sydney-opera-house` | 67 m | Sydney Opera House | シドニー・オペラハウス |
 | `saint-basils-cathedral` | 65 m | Saint Basil's Cathedral | 聖ワシリイ大聖堂 |
+| `tower-bridge` | 65 m | Tower Bridge | タワーブリッジ |
 | `hagia-sophia` | 60 m | Hagia Sophia | アヤソフィア |
 | `leaning-tower-of-pisa` | 56.67 m | Leaning Tower of Pisa | ピサの斜塔 |
 | `arc-de-triomphe` | 49.54 m | Arc de Triomphe | 凱旋門 |
