@@ -256,6 +256,10 @@ The place of each landmark (`at`) is from its page on [Wikipedia](https://www.wi
 
 **ルーヴル・ピラミッド。** [Benh LIEU SONG (Flickr)](https://commons.wikimedia.org/wiki/File:Louvre_Museum_Wikimedia_Commons.jpg)（CC BY-SA 3.0）、[Umesh Gopinath from Bangalore, India](https://commons.wikimedia.org/wiki/File:Hall_Napol%C3%A9on_(22158664186).jpg)（CC BY 2.0）、[Babyaimeesmom](https://commons.wikimedia.org/wiki/File:View_of_the_Louvre_Palace_from_inside_of_the_Louvre_Pyramid.jpg)（CC BY-SA 4.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Louvre_Pyramid)によります。まわりの宮殿は省いています。
 
+**Notre-Dame de Paris.** Traced from photographs by [P e z i](https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris_2013-07-24.jpg) (CC BY-SA 3.0), [Benh LIEU SONG](https://commons.wikimedia.org/wiki/File:Notre_Dame_Paris_front_facade_lower.jpg) (CC BY-SA 3.0), [Georges Redon](https://commons.wikimedia.org/wiki/File:The_Rooftops_of_Notre_Dame.jpg) (Public domain), [Mbzt](https://commons.wikimedia.org/wiki/File:P1180494_Paris_IV_Notre-Dame_d%C3%A9tail_sud_rwk.jpg) (CC BY-SA 3.0), [cjuneau](https://commons.wikimedia.org/wiki/File:Spire_of_Notre-Dame_de_Paris,_September_2013.jpg) (CC BY 2.0). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/Notre-Dame_de_Paris)'s. Carving is suggested in relief; the square is left out.
+
+**ノートルダム大聖堂。** [P e z i](https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris_2013-07-24.jpg)（CC BY-SA 3.0）、[Benh LIEU SONG](https://commons.wikimedia.org/wiki/File:Notre_Dame_Paris_front_facade_lower.jpg)（CC BY-SA 3.0）、[Georges Redon](https://commons.wikimedia.org/wiki/File:The_Rooftops_of_Notre_Dame.jpg)（パブリックドメイン）、[Mbzt](https://commons.wikimedia.org/wiki/File:P1180494_Paris_IV_Notre-Dame_d%C3%A9tail_sud_rwk.jpg)（CC BY-SA 3.0）、[cjuneau](https://commons.wikimedia.org/wiki/File:Spire_of_Notre-Dame_de_Paris,_September_2013.jpg)（CC BY 2.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Notre-Dame_de_Paris)によります。彫刻は浮き彫りの形で表し、広場は省いています。
+
 ## Also looked at / ほかに参考にした写真
 
 These photographs, on Wikimedia Commons, were looked at to judge how each thing looks. Nothing was traced or measured from them.
