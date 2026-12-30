@@ -1,10 +1,10 @@
 // One landmark in 3D on a turntable. Nothing is drawn unless something changed, and each landmark is built once: the light mesh at once, the full one as soon
-// as the worker has it.
+// as the worker has it. Behind it is the sky asked for, photographed once that has arrived, and under it, unless it stands on its own, a square and a city.
 import * as THREE from "three";
-import { boundsOf, flatten, type Mesh, meshOf } from "../src/index.ts";
-import { groupOf, surroundings } from "../src/three.ts";
+import { boundsOf, flatten, landmarkOf, type Mesh, meshOf } from "../src/index.ts";
+import { createPlace, createSky, groupOf, HOUR, loadPhotoSky, type PhotoName, type PhotoSky, photoFor, type Place, type Weather } from "../src/three.ts";
 import { gaps, quick } from "./gaps.ts";
-import { light, stage } from "./stage.ts";
+import { stage } from "./stage.ts";
 
 /** The view as `kazoku-view-controls` tells it: degrees turned and tipped, the zoom, and the move in pixels. */
 export interface View {
@@ -15,11 +15,25 @@ export interface View {
   panY: number;
 }
 
+/** The hour, the lamps, the exposure and the weather to show it in. */
+export interface Mood {
+  hour: number;
+  /** Unset, the lamps come on with the dark. */
+  lamps: boolean | undefined;
+  brightness: number;
+  weather: Weather;
+  /** With what stands around it: a city, a square, sand, water. */
+  surroundings: boolean;
+}
+
 export interface Viewer {
   show(id: string): void;
   look(view: View): void;
+  feel(mood: Mood): void;
 }
 
+// where the sun stands, turned from the front of the thing, in degrees
+const SUN = -43;
 const FOV = 30;
 // a person's eye, in metres, and the tilt at which the camera has left the street and looks at the middle of the thing
 const EYE = 2;
@@ -31,17 +45,26 @@ const FILL = 0.88;
 // how many heights a thing is measured at to frame it
 const STEPS = 400;
 const RAISED = (25 * Math.PI) / 180;
+// a thing far longer than it is high, a bridge, is first seen at a slant from nearer, above the water, and framed by what it covers from there
+const LONG = 6;
+const SLANT = (-34 * Math.PI) / 180;
+
+// degrees the clouds behind a landmark are turned, from its id, so that neighbours differ
+const spinOf = (id: string): number => ([...id].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) % 9973, 7) % 201) - 100;
 
 interface Built {
+  id: string;
   object: THREE.Object3D;
   centre: THREE.Vector3;
   size: THREE.Vector3;
   /** At each of `STEPS` heights, how far it reaches from the upright line through its middle; below 0 where nothing is. */
   reach: number[];
+  /** For a long thing, a sample of its points. */
+  points: number[] | undefined;
   detail: "light" | "full";
 }
 
-function made(mesh: Mesh, detail: Built["detail"]): Built {
+function made(mesh: Mesh, detail: Built["detail"], id: string): Built {
   const flat = flatten(mesh);
   const { min, max } = boundsOf(flat);
   const centre = new THREE.Vector3((min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2);
@@ -52,11 +75,26 @@ function made(mesh: Mesh, detail: Built["detail"]): Built {
       const at = Math.round(((positions[i + 1]! - min[1]) / size.y) * STEPS);
       reach[at] = Math.max(reach[at]!, Math.hypot(positions[i]! - centre.x, positions[i + 2]! - centre.z));
     }
-  return { object: groupOf(mesh), centre, size, reach, detail };
+  let points: number[] | undefined;
+  if (Math.max(size.x, size.z) > LONG * size.y) {
+    points = [];
+    for (const { positions } of flat.groups) for (let i = 0; i < positions.length; i += 3 * 7) points.push(positions[i]!, positions[i + 1]!, positions[i + 2]!);
+  }
+  return { id, object: groupOf(mesh, id), centre, size, reach, points, detail };
 }
 
 export function viewer(canvas: HTMLCanvasElement): Viewer {
   const set = stage(canvas, { shadows: 2048, plain: true });
+  set.scene.remove(set.sun, set.sun.target);
+  let mood: Mood = { hour: 10, lamps: undefined, brightness: 1, weather: "clouds", surroundings: true };
+  const sky = createSky(set.renderer, { sunAzimuth: SUN, weather: mood.weather, hour: mood.hour });
+  set.scene.add(sky.dome, sky.sun, sky.sun.target);
+  set.scene.environment = sky.environment;
+  set.scene.environmentIntensity = 1;
+  // the photographed skies that have arrived; each is fetched the first time it is chosen
+  const photos = new Map<PhotoName, PhotoSky | undefined>();
+  let changed = true;
+  let place: (Place & { id: string }) | undefined;
   const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 10_000);
   const built = new Map<string, Built>();
   let shown: Built | undefined;
@@ -65,6 +103,7 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
   // the dark in corners is added when the picture has stood still a moment, and never where it would be slow
   const corners = quick(set.renderer) ? gaps(set.scene) : undefined;
   let still = 0;
+  const stillness = window.matchMedia("(prefers-reduced-motion: reduce)");
   // nothing is drawn while the picture is scrolled out of sight
   let seen = true;
 
@@ -78,20 +117,21 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
     if (!seen || !shown || !width || !height) return;
     set.renderer.setPixelRatio(corners ? fineness(width, height) : Math.min(2, window.devicePixelRatio));
     set.renderer.setSize(width, height, false);
-    const az = (-view.yaw * Math.PI) / 180;
+    const az = (-view.yaw * Math.PI) / 180 + (shown.points ? SLANT : 0);
     // never from under the ground
     const el = (Math.max(0, -view.tilt) * Math.PI) / 180;
     const { centre, size } = shown;
     // the plan seen corner on is the widest it gets, so the thing keeps one size while it turns
     const across = Math.hypot(size.x, size.z);
     const half = Math.max((size.y / 2) * (height / (height - HEAD - FOOT)), (across / 2 / (width / height)) * 1.08);
-    const distance = half / Math.tan((FOV * Math.PI) / 360) + across / 2;
+    const distance = shown.points ? across * 0.66 : half / Math.tan((FOV * Math.PI) / 360) + across / 2;
+    const eye = shown.points ? size.y * 0.55 : EYE;
     camera.aspect = width / height;
     camera.near = Math.max(0.5, distance / 200);
-    camera.far = distance * 4;
+    camera.far = Math.max(distance * 4, 14_000);
     // as a person in the street sees it: the camera is level at eye height and the lens is shifted up, so that walls stand upright and glass mirrors the
     // sky and not the ground. Tilting lifts the camera until it looks at the middle
-    const aim = centre.clone().setY(EYE + (centre.y - EYE) * Math.min(1, el / RAISED));
+    const aim = centre.clone().setY(eye + (centre.y - eye) * Math.min(1, el / RAISED));
     camera.position.copy(aim).add(new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(distance));
     camera.lookAt(aim);
     // what it covers, as tangents of the angle off the lens's axis, whichever side is turned to the camera
@@ -107,12 +147,38 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
       side = Math.max(side, out / Math.sqrt((distance - up * Math.sin(el)) ** 2 - (out * Math.cos(el)) ** 2));
     });
     // pixels for each unit of tangent: the lens is chosen so the thing fills the picture and stays under the switch
-    const focal = Math.min(Math.min(FILL * height, height - HEAD - FOOT) / (top - bottom), (FILL * width) / (2 * side));
+    let focal = Math.min(Math.min(FILL * height, height - HEAD - FOOT) / (top - bottom), (FILL * width) / (2 * side));
+    let middle = 0;
+    if (shown.points) {
+      // by what it covers from here, end to end
+      camera.updateMatrixWorld();
+      const point = new THREE.Vector3();
+      let [left, right] = [Infinity, -Infinity];
+      [top, bottom] = [-Infinity, Infinity];
+      for (let i = 0; i < shown.points.length; i += 3) {
+        point.fromArray(shown.points, i).applyMatrix4(camera.matrixWorldInverse);
+        if (point.z > -1) continue;
+        const [x, y] = [point.x / -point.z, point.y / -point.z];
+        left = Math.min(left, x);
+        right = Math.max(right, x);
+        top = Math.max(top, y);
+        bottom = Math.min(bottom, y);
+      }
+      focal = Math.min((height - HEAD - FOOT) / (top - bottom), (0.97 * width) / (right - left));
+      middle = ((left + right) / 2) * focal * view.zoom;
+    }
     camera.zoom = (view.zoom * focal * Math.tan((FOV * Math.PI) / 360)) / (height / 2);
     const shift = ((top + bottom) / 2) * focal * view.zoom;
-    camera.setViewOffset(width, height, -view.panX, -view.panY - shift - (HEAD - FOOT) / 2, width, height);
-    light(set, centre, Math.max(size.x, size.y, size.z) * 0.6, az);
+    camera.setViewOffset(width, height, middle - view.panX, -view.panY - shift - (HEAD - FOOT) / 2, width, height);
+    weather();
+    ground();
+    place?.clearFor(camera.position);
+    sky.aim(centre, Math.max(size.x, size.y, size.z) * 0.6);
+    // the warning lamps blink slowly while the picture is being drawn anyway, and burn steadily when it rests
+    HOUR.blink.value = stillness.matches || performance.now() % 2400 < 1700 ? 1 : 0;
     set.renderer.render(set.scene, camera);
+    // low cloud hangs in front of the thing as well as behind it, so it cannot wait for the picture to stand still
+    if (mood.weather === "low" && corners) sky.air(set.renderer, camera, corners.draw(set.renderer, camera, Math.max(2, half * 0.02)));
     canvas.dataset.detail = shown.detail;
     clearTimeout(still);
     delete canvas.dataset.still;
@@ -120,10 +186,42 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
       still = window.setTimeout(() => {
         set.renderer.setPixelRatio(fineness(width, height));
         set.renderer.setSize(width, height, false);
+        HOUR.blink.value = 1;
         set.renderer.render(set.scene, camera);
-        corners?.draw(set.renderer, camera, Math.max(2, half * 0.02));
+        if (corners) sky.air(set.renderer, camera, corners.draw(set.renderer, camera, Math.max(2, half * 0.02)));
         canvas.dataset.still = "";
       }, 250);
+  };
+  // the sky as asked, and its photograph when it is here
+  const weather = (): void => {
+    if (!changed) return;
+    changed = false;
+    const name = photoFor(mood.weather, mood.hour);
+    if (!photos.has(name)) {
+      photos.set(name, undefined);
+      loadPhotoSky(new URL("skies", document.baseURI).href, name).then(
+        (photo) => {
+          photos.set(name, photo);
+          changed = true;
+          ask();
+        },
+        // without it the drawn sky stays
+        () => {},
+      );
+    }
+    sky.set({ weather: mood.weather, hour: mood.hour, lamps: mood.lamps, brightness: mood.brightness, photo: photos.get(name), spin: spinOf(shown!.id) });
+  };
+  const ground = (): void => {
+    const { id, size } = shown!;
+    const wanted = mood.surroundings;
+    if (place && (!wanted || place.id !== id)) {
+      set.scene.remove(place.object);
+      place.dispose();
+      place = undefined;
+    }
+    if (place || !wanted) return;
+    place = Object.assign(createPlace({ clear: Math.max(size.x, size.z) / 2, height: size.y, surroundings: landmarkOf(id).setting?.surroundings ?? "city" }), { id });
+    set.scene.add(place.object);
   };
   const ask = (): void => {
     if (waiting) return;
@@ -143,22 +241,18 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
       set.scene.remove(shown.object);
       shown.object.traverse((part) => {
         if (part instanceof THREE.InstancedMesh) part.dispose();
-        if (part instanceof THREE.Mesh) part.geometry.dispose();
+        if (part instanceof THREE.Mesh || part instanceof THREE.Points) part.geometry.dispose();
       });
     }
+    changed ||= shown?.id !== next.id;
     shown = next;
     set.scene.add(next.object);
     ask();
   };
   const worker = new Worker(new URL("worker.js", document.baseURI), { type: "module" });
-  worker.onmessage = (event: MessageEvent<(Mesh & { id: string }) | { radiance: Float32Array }>): void => {
-    if ("radiance" in event.data) {
-      set.scene.environment = surroundings({ radiance: event.data.radiance });
-      ask();
-      return;
-    }
+  worker.onmessage = (event: MessageEvent<Mesh & { id: string }>): void => {
     const old = built.get(event.data.id)!;
-    const next = made(event.data, "full");
+    const next = made(event.data, "full", event.data.id);
     built.set(event.data.id, next);
     if (shown === old) put(next);
   };
@@ -167,7 +261,7 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
     show(id) {
       let next = built.get(id);
       if (!next) {
-        next = made(meshOf(id, "light"), "light");
+        next = made(meshOf(id, "light"), "light", id);
         built.set(id, next);
         worker.postMessage(id);
       }
@@ -176,6 +270,11 @@ export function viewer(canvas: HTMLCanvasElement): Viewer {
     },
     look(next) {
       view = next;
+      ask();
+    },
+    feel(next) {
+      mood = next;
+      changed = true;
       ask();
     },
   };

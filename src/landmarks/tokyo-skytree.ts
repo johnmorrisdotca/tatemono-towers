@@ -213,5 +213,6 @@ export const tokyoSkytree: Landmark = {
     basedOn: { en: "The outline, lattice, decks and antennas from photographs", ja: "輪郭、骨組み、展望台、アンテナは写真" },
   },
   tags: ["tower", "lattice", "tokyo"],
+  setting: { surroundings: "city", light: "lattice", lamp: "#806bff" },
   build,
 };

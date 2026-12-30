@@ -30,6 +30,45 @@ export interface Words {
 }
 
 /**
+ * What stands around a landmark: a city, a city by the water, a paved square, a garden with a pool, lawn and trees, sand, rock or open water.
+ *
+ * @example
+ * ```ts
+ * import type { Surroundings } from "@johnmorrisdotca/tatemono-towers";
+ *
+ * const around: Surroundings = "desert";
+ * ```
+ */
+export type Surroundings = "city" | "waterfront" | "plaza" | "garden" | "grass" | "desert" | "rock" | "water";
+
+/**
+ * How a landmark is shown around and after dark, as photographs of it have it.
+ *
+ * @example
+ * ```ts
+ * import { landmarkOf, type Setting } from "@johnmorrisdotca/tatemono-towers";
+ *
+ * const tower: Setting | undefined = landmarkOf("tokyo-tower").setting;
+ * console.log(tower?.lamp);
+ * ```
+ */
+export interface Setting {
+  surroundings: Surroundings;
+  /** Lit office windows; stone floodlit from below, with no windows; an open frame that glows all over; or windows under a lit crown or mast. */
+  light: "offices" | "flood" | "lattice" | "crown";
+  /** The colour of that light, `#rrggbb`. */
+  lamp: string;
+  /** For a crown, the height in metres it starts at; left out, the top tenth. */
+  from?: number;
+  /** Heights of rings of red warning lamps, one on each of four sides. */
+  rings?: readonly number[];
+  /** The lamp at the tip, where it is white rather than red. */
+  tip?: "white";
+  /** How many times the usual share of offices are lit: unset, 1. */
+  offices?: number;
+}
+
+/**
  * One thing that can be built: what it is, how tall, what its shape is made from and on what terms.
  *
  * @example
@@ -58,5 +97,7 @@ export interface Landmark {
   /** What its shape is made from, and on what terms. */
   shape: { licence: Words; credit: Words; basedOn: Words };
   tags: string[];
+  /** What stands around it and how it is lit after dark. Left out, it stands in a city with office lights. */
+  setting?: Setting;
   build: (detail: Detail) => Mesh;
 }

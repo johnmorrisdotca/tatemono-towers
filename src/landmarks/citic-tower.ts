@@ -200,5 +200,6 @@ export const citicTower: Landmark = {
     },
   },
   tags: ["skyscraper", "glass", "asia"],
+  setting: { surroundings: "city", light: "crown", lamp: "#fff0d2" },
   build,
 };

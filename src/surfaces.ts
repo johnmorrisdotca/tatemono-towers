@@ -1,10 +1,15 @@
-// What a flat colour cannot say: the streaks and pour lines of concrete, the uneven shine of metal, and the dim rooms behind a pane of glass.
-import type { MeshStandardMaterial } from "three";
+// Weathering and joints on solid surfaces, and the reflection and rooms seen together in a sheet of glass.
+import { Color, type MeshStandardMaterial } from "three";
+import { HOUR } from "./hour.ts";
+import type { Setting } from "./types.ts";
 
-const NOISE = `
+const VARYINGS = `
 varying vec3 vAt;
 varying vec2 vPane;
-varying vec3 vCorner;
+flat varying vec3 vCorner;
+`;
+
+const NOISE = `
 float hashAt(vec3 p){ p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
 float noiseAt(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(hashAt(i), hashAt(i + vec3(1,0,0)), f.x), mix(hashAt(i + vec3(0,1,0)), hashAt(i + vec3(1,1,0)), f.x), f.y),
@@ -26,11 +31,14 @@ const PLACE = `#include <begin_vertex>
   vAt = (modelMatrix * at).xyz; }`;
 
 interface Surface {
+  windows?: boolean;
   colour?: string;
   rough?: string;
   lean?: string;
   glow?: string;
   last?: string;
+  /** What it gives off of itself once the lamps are on. */
+  lit?: string;
 }
 
 const CONCRETE: Surface = {
@@ -153,8 +161,9 @@ const MAKRANA: Surface = {
 };
 
 // the Colosseum's ledges stand at these heights, and the rain that runs off them leaves the wall below each one darker
-const LEDGE = `
-  float below = vAt.y < 10.5 ? 10.5 - vAt.y : vAt.y < 22.3 ? 22.3 - vAt.y : vAt.y < 33.9 ? 33.9 - vAt.y : 48.0 - vAt.y;
+const TO_LEDGE = `
+  float below = vAt.y < 10.5 ? 10.5 - vAt.y : vAt.y < 22.3 ? 22.3 - vAt.y : vAt.y < 33.9 ? 33.9 - vAt.y : 48.0 - vAt.y;`;
+const LEDGE = TO_LEDGE + `
   float stain = (1.0 - smoothstep(0.5, 3.6, below)) * smoothstep(0.36, 0.74, fine(vec3(vAt.x * 0.9, vAt.y * 0.07, vAt.z * 0.9)));`;
 
 // Roman brickwork and its patching: thin courses, each a little its own tone, in soft patches from rose to buff
@@ -226,31 +235,194 @@ const SMALL_BRICK: Surface = {
 }`,
 };
 
-/** A pane of glass, with so many of its rooms showing a blind, and how bright that blind is. */
-const glass = (share: number, blind: number): Surface => ({
-  // no two panes of a real wall lie quite flat together, so each takes a slightly different piece of the sky; where a pane is only a pixel or two
-  // across, they lie flat, or the wall would turn to speckle
-  lean: `if (vPane.x >= 0.0) {
-  float near = 1.0 - smoothstep(0.035, 0.11, max(fwidth(vPane.x), fwidth(vPane.y)));
-  vec3 upward = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
-  vec3 across = normalize(cross(upward, normal) + vec3(1e-5));
-  normal = normalize(normal + (across * (hashAt(vCorner * 0.53 + 11.0) - 0.5) + upward * (hashAt(vCorner * 0.47 + 23.0) - 0.5)) * 0.008 * near);
+const WINDOWS = `
+flat varying vec3 vBase;
+uniform float glassNight;
+uniform float glassLamps;
+uniform vec3 glassSun;
+uniform vec3 glassLight;
+// no floor to sit in above this, so the glass there only mirrors
+uniform float glassTop, glassBusy;
+
+float resolved(float span) { return 1.0 - smoothstep(0.22, 0.55, span); }
+
+// A row of fittings, tending to its area coverage as it recedes.
+float fittings(float at, float width, float span) {
+  float d = abs(fract(at) - 0.5);
+  float blur = max(0.002, span * 0.5);
+  float cover = 1.0 - smoothstep(width * 0.5 - blur, width * 0.5 + blur, d);
+  return mix(width, cover, resolved(span));
+}
+`;
+
+// Invert the pane's screen derivatives to find its axes in metres. On a continuous
+// sheet, use the longer horizontal projection so the grid also works on a round wall.
+const FRAME = `
+  vec3 wall = normalize(normal * mat3(viewMatrix));
+  vec3 eye = normalize((isOrthographic ? vec3(0.0, 0.0, 1.0) : vViewPosition) * mat3(viewMatrix));
+  vec3 rightward = abs(wall.x) > abs(wall.z) + 0.0001 ? vec3(0.0, 0.0, -sign(wall.x)) : vec3(sign(wall.z), 0.0, 0.0);
+  vec3 across = abs(wall.y) < 0.9999 ? normalize(vec3(wall.z, 0.0, -wall.x)) : vec3(1.0, 0.0, 0.0);
+  vec3 upward = cross(wall, across);
+  vec2 dx = dFdx(vPane), dy = dFdy(vPane);
+  vec3 px = dFdx(vAt), py = dFdy(vAt);
+  float det = dx.x * dy.y - dx.y * dy.x;
+  bool framed = vPane.x >= 0.0 && abs(det) > 1e-12;
+  if (framed) {
+    across = normalize((px * dy.y - py * dx.y) * sign(det));
+    upward = normalize((py * dx.x - px * dy.x) * sign(det));
+  }
+  vec3 place = vAt - vBase;
+  vec2 grid = vec2(dot(place, rightward) / 1.65, place.y / 4.2);
+  vec2 span = fwidth(grid);
+  if (framed) span = abs(dx) + abs(dy);
+  vec2 pane = framed ? vPane : fract(grid);
+  float column = framed ? floor(dot(vCorner, rightward) / 1.65 + 0.5) : floor(grid.x);
+  float sill = framed ? vCorner.y : 4.2 * floor(grid.y);
+  float level = floor(sill * 4.0 + 0.5);
+  float site = hashAt(floor(vBase * 2.0 + 0.5) + 7.0);
+  float faceKey = dot(rightward, vec3(3.0, 0.0, 7.0));
+  vec3 key = framed ? floor(vCorner * 10.0 + 0.5) : vec3(column, level, faceKey);
+  float detail = 1.0 - smoothstep(0.11, 0.42, max(span.x, span.y));
+  float floors = 1.0 - smoothstep(0.09, 0.46, span.y);
+  float facade = 1.0 - smoothstep(0.55, 0.85, abs(wall.y));
+  float facing = clamp(abs(dot(wall, eye)), 0.0, 1.0);
+  float lot = hashAt(key + 5.0);
+  float late = smoothstep(0.58, 1.0, glassNight);
+`;
+
+const REFLECTION = `
+  vec2 tilt = fract(lot * vec2(17.0, 31.0)) - 0.5;
+  vec2 slope = (tilt * 0.004 + (pane - 0.5) * 0.006) * detail * facade;
+  normal = normalize(normal + mat3(viewMatrix) * (across * slope.x + upward * slope.y));
+  #ifdef USE_ENVMAP
+    // Let the standard environment lookup handle rotation, intensity and filtering.
+    // Apply the coating and Fresnel once, after sampling it as a neutral mirror.
+    vec3 coating = mix(diffuse, diffuseColor.rgb, framed ? 0.45 * detail : 1.0);
+    diffuseColor.rgb = vec3(1.0);
+    metalnessFactor = 1.0;
+    roughnessFactor = clamp(roughnessFactor, 0.04, 0.105);
+  #endif
+`;
+
+const ROOMS = `
+  float blur = max(0.004, 0.85 * span.y);
+  float opening = smoothstep(0.07 - blur, 0.07 + blur, pane.y) * (1.0 - smoothstep(0.84 - blur, 0.84 + blur, pane.y));
+  float clearPart = mix(0.77, opening, floors);
+  float roomDetail = 1.0 - smoothstep(0.08, 0.46, max(span.x * 0.25, span.y));
+  float transmission = facade * step(sill, glassTop) * (0.32 + 0.68 * smoothstep(0.0, 0.65, facing));
+  float tenancy = hashAt(vec3(level, site, 13.0));
+  float bay = column + floor(4.0 * fract(tenancy * 11.0));
+
+  // Four bays to an office. Intersect the ray with the first side, slab or back wall.
+  vec2 ray = -vec2(dot(eye, across), dot(eye, upward)) / max(facing, 0.035);
+  vec2 start = vec2((mod(bay, 4.0) + pane.x) * 1.65, clamp(pane.y - 0.07, 0.0, 0.77) * 4.2);
+  vec2 reach = mix(start, vec2(6.6, 3.234) - start, step(vec2(0.0), ray)) / max(abs(ray), vec2(0.0001));
+  float depth = min(6.0, min(reach.x, reach.y));
+  vec2 hit = start + ray * depth;
+  float slab = step(reach.y, depth);
+  float ceiling = slab * step(0.0, ray.y);
+  float back = step(6.0, depth);
+  float shade = (0.016 + 0.012 * back + 0.028 * ceiling - 0.009 * slab) * (1.0 - 0.085 * depth);
+  float blind = step(lot, blindShare) * smoothstep(0.94 - lot * 4.8 - blur, 0.94 - lot * 4.8 + blur, pane.y) * detail;
+`;
+
+const LAMPS = `
+  // Tenants keep different hours. Each office switches on separately.
+  vec3 lease = vec3(level, floor(bay / 4.0), site + faceKey + 29.0);
+  float litShare = mix(0.13, 0.43, late);
+  // whole runs of floors keep the same hours, some dark and some busy, and fewer are in late high up
+  float run = hashAt(vec3(floor(sill / 4.2 / 6.0 + site * 9.0), site, 41.0));
+  float runs = run < 0.3 ? 0.12 : run > 0.78 ? 2.1 : 0.9;
+  float highUp = glassTop < 1e5 ? mix(1.12, 0.55, smoothstep(0.3, 0.95, sill / glassTop)) : 1.0;
+  litShare *= runs * highUp * glassBusy;
+  float activity = litShare * (0.18 + 1.64 * tenancy);
+  float occupied = smoothstep(-0.025, 0.025, activity - hashAt(lease));
+  float dimmer = hashAt(lease + 71.0);
+  float power = mix(litShare, occupied * (0.28 + 2.16 * dimmer * dimmer), roomDetail);
+  float warmth = mix(0.5, hashAt(lease + 47.0), roomDetail);
+  float lobby = 1.0 - step(9.0, sill);
+  power = mix(power, 1.4, lobby);
+  warmth = mix(warmth, 0.85, lobby);
+  vec3 bulb = mix(vec3(0.58, 0.80, 1.0), vec3(1.18, 0.65, 0.24), warmth);
+
+  float depthSpan = 4.2 * span.y / max(abs(ray.y), 0.001);
+  float rows = fittings(depth / 2.0, 0.19, depthSpan / 2.0)
+             * fittings(hit.x / 2.2, 0.65, (1.65 * span.x + abs(ray.x) * depthSpan) / 2.2);
+  float light = (0.105 + 0.08 * back + ceiling * (0.11 + 2.3 * rows)) * (1.0 - 0.12 * depth);
+  light = mix(light, 0.14, blind);
+  // When the fittings merge, keep the pool of light between the office walls.
+  float centre = start.x / 6.6 - 0.5;
+  float pool = mix(1.0, 1.5 - 6.0 * centre * centre, roomDetail);
+  float meanLight = 0.10 + 0.15 * clamp(ray.y, 0.0, 1.0);
+  light = mix(meanLight * pool, light, detail);
+  outgoingLight += bulb * (glassLamps * power * clearPart * light * transmission
+                          * (0.035 + 0.42 * glassNight + 1.15 * late));
+`;
+
+const glass = (share: number, blind: number, blue = false): Surface => ({
+  windows: true,
+  lean: FRAME + REFLECTION,
+  last: `{
+  float blindShare = ${share};
+  ${ROOMS}
+  float sunward = max(dot(wall, glassSun), 0.0);
+  float grazing = (1.0 - facing) * (1.0 - facing);
+  float twilight = smoothstep(0.16, 0.55, glassNight);
+  #ifdef USE_ENVMAP
+    vec3 sky = reflectedLight.indirectSpecular;
+    // Bright clouds and grazing reflections show the clear outer surface.
+    // a glass that is hardly any colour of its own throws the sky back silver, a little green, not blue
+    float hue = max(coating.r, max(coating.g, coating.b));
+    float muted = 1.0 - smoothstep(0.16, 0.42, (hue - min(coating.r, min(coating.g, coating.b))) / max(hue, 0.001));
+    sky = mix(sky, dot(sky, vec3(0.21, 0.72, 0.07)) * vec3(0.95, 1.04, 0.98), 0.72 * muted);
+    vec3 tint = mix(${blue ? "vec3(0.009, 0.055, 0.095) + coating * vec3(0.65, 1.0, 0.94)" : "vec3(0.035, 0.105, 0.14) + 0.95 * coating"}, 0.04 + 1.1 * coating, muted);
+    float cloud = smoothstep(0.38, 1.24, min(sky.r, sky.g));
+    float horizon = 1.0 - smoothstep(0.0, 0.18, abs(reflect(-eye, wall).y));
+    float sunset = horizon * twilight * (1.0 - late) * smoothstep(0.0, 0.25, sky.r - sky.b);
+    tint = mix(tint, vec3(0.94), max(max(cloud, 0.55 * sunset), grazing * grazing));
+    vec3 mirror = sky * tint * (0.68 + 0.54 * sunward + 0.65 * grazing) + reflectedLight.directSpecular * 0.32;
+    mirror *= mix(0.55, 1.0, smoothstep(0.0, 115.0, place.y));
+    float peak = max(mirror.r, max(mirror.g, mirror.b));
+    outgoingLight = mirror / (1.0 + (0.48 + 1.5 * late) * max(0.0, peak - 0.35));
+  #endif
+  vec3 sheen = mix(vec3(0.022, 0.044, 0.095), vec3(0.014, 0.024, 0.048), late);
+  outgoingLight += sheen * twilight * (0.65 + 0.78 * sunward + 0.9 * grazing);
+  float recess = (1.0 - smoothstep(0.0, 0.06, min(pane.x, 1.0 - pane.x))) * detail;
+  outgoingLight *= 1.0 - transmission * (0.09 * (1.0 - clearPart) + 0.07 * recess);
+  vec3 daylight = vec3(0.12, 0.23, 0.38) + 0.16 * glassLight * sunward;
+  float room = mix(0.018, shade, detail);
+  room = mix(room, ${blind}, blind);
+  outgoingLight += daylight * (room * clearPart * transmission * (1.0 - glassNight));
+  // a deep blue face turned from the sky still shows its blue, never a black panel
+  ${blue ? "outgoingLight = max(outgoingLight, diffuse * 0.45 * (1.0 - glassNight));" : ""}
+  if (glassLamps > 0.0) {
+    ${LAMPS}
+  }
 }`,
-  glow: `if (vPane.x >= 0.0) {
-  // the room behind: dark, the ceiling at the head of each floor, and here and there a blind let down
-  float lot = hashAt(vCorner * 0.37 + 5.0);
-  float far = clamp((max(fwidth(vPane.x), fwidth(vPane.y)) - 0.04) * 12.0, 0.0, 1.0);
-  vec3 room = vec3(0.010, 0.012, 0.016) * mix(0.6 + 0.8 * hashAt(vCorner * 0.61), 1.0, far);
-  room = mix(room, vec3(0.055, 0.050, 0.040), mix(smoothstep(0.80, 0.86, vPane.y), 0.17, far));
-  if (lot < ${share}) room = mix(room, vec3(${blind}, ${blind * 0.95}, ${blind * 0.86}), mix(step(1.0 - lot * 5.0, vPane.y), lot * 5.0, far));
-  totalEmissiveRadiance += room;
-} else totalEmissiveRadiance += vec3(0.012, 0.013, 0.016);`,
-  // seen almost edge on, glass would mirror the sky at its full strength and go white: held down, the clouds still show in it
-  last: "outgoingLight = mix(outgoingLight, outgoingLight * 0.85 / (1.0 + 1.1 * outgoingLight), smoothstep(0.35, 0.75, 1.0 - abs(dot(normal, normalize(vViewPosition)))));",
 });
 const GLASS = glass(0.16, 0.11);
+const FAR: Surface = {
+  windows: true,
+  last: `if (glassLamps > 0.0) {
+  ${FRAME}
+  float blindShare = 0.0;
+  ${ROOMS}
+  ${LAMPS}
+}`,
+};
+
+// lamps of the building's own, as its night photographs show them
+const STRIP: Surface = { ...METAL, lit: "vec3(6.0, 5.1, 5.5)" };
+const FLOODED: Surface = { lit: "vec3(0.14, 0.17, 0.23) * (0.5 + fine(vec3(vAt.y * 0.05)))" };
+// gilding is lit from below: bright at its foot, and still warm at the top
+const GOLD: Surface = { lit: "diffuseColor.rgb * vec3(1.0, 0.8, 0.5) * (0.2 + 0.9 * exp(-max(vAt.y - 8.0, 0.0) * 0.11))" };
 
 const SURFACES: Readonly<Record<string, Surface>> = {
+  lamps: STRIP,
+  // its panes are too small for rooms behind them: some simply stay lit
+  chryslerGlass: { lit: "vec3(1.0, 0.64, 0.28) * step(0.46, hashAt(floor(vec3((vAt.x + vAt.z) / 2.4, vAt.y / 3.4, (vAt.x - vAt.z) / 7.0)))) * (0.25 + 0.85 * hashAt(floor(vAt * 0.4)))" },
+  spireFar: FLOODED,
+  gilt: GOLD,
   pyramid: STONE,
   pyramidDark: STONE,
   pyramidPale: DUST,
@@ -297,39 +469,163 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   aluminium: METAL,
   stainless: METAL,
   louvre: METAL,
+  glass: GLASS,
+  glassLit: GLASS,
+  glassRuby: GLASS,
+  glassDusk: GLASS,
   glassSilver: GLASS,
-  glassBlue: GLASS,
+  glassBlue: glass(0.16, 0.11, true),
   glassGreen: GLASS,
   glassBronze: GLASS,
   glassAmber: GLASS,
   glassJade: GLASS,
   glassDeck: glass(0.04, 0.05),
   glassPale: glass(0.03, 0.12),
-  glassDeep: glass(0.03, 0.06),
+  glassDeep: glass(0.03, 0.06, true),
+  glassSpire: { ...glass(0.03, 0.06, true), lit: FLOODED.lit! },
   glassSmoke: glass(0.05, 0.07),
   glassSlate: glass(0.001, 0.05),
   glassTeal: glass(0.001, 0.05),
   glassPearl: glass(0.001, 0.05),
   glassSage: glass(0.001, 0.05),
   glassCyan: glass(0.001, 0.05),
-  glassAzure: glass(0.001, 0.05),
+  glassAzure: glass(0.001, 0.05, true),
   mbsGlass: glass(0.09, 0.08),
   mbsGlassDark: glass(0.06, 0.07),
 };
 
-/** Gives a material the detail its name calls for, if any. */
-export function dress(material: MeshStandardMaterial, name: string): void {
-  const surface = SURFACES[name];
+const OWN_UNIFORMS = `
+uniform float lampsOn, lampNight, lampHeight;
+uniform vec3 lampColour;
+`;
+
+const CROWN = `
+  float above = vAt.y - crownFrom;
+  float blur = max(.3, .55 * fwidth(vAt.y));
+  float start = smoothstep(-blur, blur, above);
+  float fullWash = 1. - smoothstep(0., .5, crownFrom / lampHeight);
+  float level = clamp(above / max(1., lampHeight - crownFrom), 0., 1.);
+  float storey = vAt.y / 4.2;
+  float line = mix(smoothstep(.15, .38, abs(fract(storey) - .5)), .47, smoothstep(.12, .62, fwidth(storey)));
+  float relief = .16 + 1.62 * tone + .43 * max(0., -face.y);
+  float direction = .45 + .55 * abs(dot(face, vec3(.54, -.31, .78)));
+  float pool = .68 + .88 * exp(-max(above, 0.) * .035) + .41 * line;
+  float wash = .34 + .12 * rise + .4 * exp(-rise * 4.5) + .24 * smoothstep(.85, 1., rise) + .46 * max(0., -face.y);
+  float violet = smoothstep(.16, .32, lampColour.r - lampColour.g) * smoothstep(.28, .5, lampColour.b - lampColour.r);
+  float finial = violet * smoothstep(.58, .76, level);
+  vec3 tint = mix(lampColour, vec3(1., .46, .056), finial);
+  // a red shaft turns violet as it climbs
+  if (lampColour.r - lampColour.g > .8) tint = mix(lampColour, vec3(.32, .07, 1.), smoothstep(.2, .72, rise));
+  outgoingLight += lampsOn * tint * direction * start * mix(pool * relief, wash * max(relief, .75), fullWash) * (1. + .9 * finial);
+`;
+
+// Grazing light reaches the underside of a ledge and leaves its top in shade.
+const FLOOD = `
+  float outward = dot(face.xz, vAt.xz) / max(1., length(vAt.xz));
+  float ledge = max(0., -face.y);
+  float skyward = max(0., face.y);
+  float aim = .29 + .83 * smoothstep(-.25, .96, outward) + 1.27 * ledge;
+  float spread = clamp(lampHeight * .19, 5., 24.);
+  float beam = fine(vAt * vec3(1., .26, 1.) / spread);
+  float pools = .62 + .76 * smoothstep(.16, .86, beam);
+  float intensity = max(lampColour.r, max(lampColour.g, lampColour.b));
+  float reach = mix(.105, .52, smoothstep(.18, .85, intensity));
+  float falloff = .33 * intensity + 1.22 * exp(-rise / reach);
+  float steel = smoothstep(.37, .76, metalness);
+  float reflection = pow(abs(dot(face, normalize(vec3(.68, -.19, .71)))), 9.);
+  float sheen = .19 + 1.86 * reflection + .84 * ledge;
+  vec3 stone = mix(pigment, vec3(tone), .26);
+  float direct = aim * pools * falloff * (1. - .76 * skyward);
+  vec3 flood = stone * lampColour * mix(direct, sheen * (.79 + .42 * beam), steel);
+`;
+
+const ARCADE = `
+  ${TO_LEDGE}
+  float detail = 1. - smoothstep(1., 5., fwidth(vAt.y));
+  float band = mix(.1, 1. - smoothstep(.1, 2.2, abs(below)), detail);
+  float vault = (1. - smoothstep(.8, 1., outward)) * (1. - skyward);
+  float recess = 1. - smoothstep(.18, .46, tone);
+  float gallery = (1. - smoothstep(32., 34., vAt.y)) * mix(.76, smoothstep(.45, 4., 11. - below), detail);
+  flood *= .68 + .69 * band;
+  flood += vec3(1., .39, .085) * gallery * (.05 + .43 * recess + 1.6 * vault + .84 * ledge)
+    * (.35 + beam) * smoothstep(.012, .13, tone);
+`;
+
+const LATTICE = `
+  vec3 tint = lampColour;
+  float power = .78 + .31 * rise;
+  if (lampColour.b > lampColour.r && lampColour.g < .35) {
+    float purple = .5 + .5 * cos(18. * rise + .34);
+    tint = mix(tint, vec3(.95, .15, 1.), max(.52 * purple, smoothstep(.79, .94, rise)));
+    float decks = smoothstep(.48, .57, rise) * (1. - smoothstep(.71, .82, rise));
+    power *= 1. - .83 * decks;
+  } else if (lampColour.r > .8 && lampColour.b > .24 && lampColour.g < .23) {
+    float phase = 6.283 * (.15 - 2.62 * rise + .18 * (vAt.x + vAt.z) / lampHeight);
+    vec3 spectrum = .5 + .5 * cos(phase + vec3(0., -2.094, 2.094));
+    tint = mix(.09 + spectrum * spectrum, vec3(1., .97, .86), smoothstep(.75, .79, rise));
+  }
+  float beam = .66 + .79 * fine(vAt * vec3(.038, .022, .038));
+  float relief = .27 + .92 * sqrt(max(0., tone)) + .29 * max(0., -face.y);
+  outgoingLight += lampsOn * smoothstep(.2, .8, lampNight) * tint * beam * power * relief;
+`;
+
+/**
+ * Gives a material the detail its name calls for, if any. `top` is the height of the highest floor, in metres above the ground: glass higher than it
+ * has no rooms behind it. `own` is how the landmark the material belongs to is lit after dark, and how tall it is.
+ */
+export function dress(material: MeshStandardMaterial, name: string, top = 1e6, own?: { setting: Setting; height: number }): void {
+  const light = own?.setting.light ?? "offices";
+  const surface = SURFACES[name] ?? (name.startsWith("far") ? FAR : light === "offices" ? undefined : {});
   if (!surface) return;
   material.onBeforeCompile = (shader) => {
-    shader.vertexShader = shader.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vAt;\nvarying vec2 vPane;\nvarying vec3 vCorner;").replace("#include <begin_vertex>", PLACE);
-    let fragment = shader.fragmentShader.replace("#include <common>", `#include <common>\n${NOISE}`);
+    const base = surface.windows ? "flat varying vec3 vBase;" : "";
+    const place = surface.windows ? `${PLACE}\nvBase = modelMatrix[3].xyz;\nvCorner = mat3(modelMatrix) * vCorner;` : PLACE;
+    shader.vertexShader = shader.vertexShader.replace("#include <common>", `#include <common>\n${VARYINGS}${base}`).replace("#include <begin_vertex>", place);
+    if (surface.windows) {
+      shader.uniforms.glassNight = HOUR.night;
+      // nobody works late in a floodlit monument
+      shader.uniforms.glassLamps = light === "flood" ? { value: 0 } : HOUR.lamps;
+      shader.uniforms.glassSun = HOUR.sun;
+      shader.uniforms.glassLight = HOUR.light;
+      shader.uniforms.glassTop = { value: top };
+      shader.uniforms.glassBusy = { value: own?.setting.offices ?? 1 };
+    }
+    if (surface.lit) shader.uniforms.glassLamps = HOUR.lamps;
+    let added = "";
+    let shine = surface.lit ? `\noutgoingLight += glassLamps * ${surface.lit};` : "";
+    if (own && light !== "offices") {
+      shader.uniforms.lampsOn = HOUR.lamps;
+      shader.uniforms.lampNight = HOUR.night;
+      shader.uniforms.lampColour = { value: new Color(own.setting.lamp) };
+      shader.uniforms.lampHeight = { value: Math.max(1, own.height) };
+      added = OWN_UNIFORMS;
+      // The mirror pass can replace the glass colour with white.
+      shine += `\nif (lampsOn > 0.) {
+        vec3 pigment = ${surface.windows ? "diffuse" : "diffuseColor.rgb"};
+        float tone = max(0., dot(pigment, vec3(.21, .72, .07)));
+        vec3 face = normalize(normal * mat3(viewMatrix));
+        float rise = clamp(vAt.y / lampHeight, 0., 1.);
+      `;
+      if (light === "crown") {
+        shader.uniforms.crownFrom = { value: own.setting.from ?? own.height * 0.9 };
+        added += "uniform float crownFrom;\n";
+        shine += CROWN;
+      } else if (light === "flood") {
+        shine += FLOOD;
+        if (surface === TRAVERTINE || surface === BRICK) shine += ARCADE;
+        shine += "outgoingLight += lampsOn * smoothstep(.2, .8, lampNight) * flood;";
+      } else shine += LATTICE;
+      shine += "\n}";
+    }
+    const lit = !surface.windows && surface.lit ? "uniform float glassLamps;" : "";
+    let fragment = shader.fragmentShader.replace("#include <common>", `#include <common>\n${VARYINGS}${NOISE}${surface.windows ? WINDOWS : lit}${added}`);
     if (surface.colour) fragment = fragment.replace("#include <color_fragment>", `#include <color_fragment>\n${surface.colour}`);
     if (surface.rough) fragment = fragment.replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\n${surface.rough}`);
     if (surface.lean) fragment = fragment.replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${surface.lean}`);
     if (surface.glow) fragment = fragment.replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\n${surface.glow}`);
-    if (surface.last) fragment = fragment.replace("#include <opaque_fragment>", `${surface.last}\n#include <opaque_fragment>`);
+    const last = (surface.last ?? "") + shine;
+    if (last) fragment = fragment.replace("#include <opaque_fragment>", `${last}\n#include <opaque_fragment>`);
     shader.fragmentShader = fragment;
   };
-  material.customProgramCacheKey = () => name;
+  material.customProgramCacheKey = () => (light === "offices" ? name : `${name}+${light}`);
 }
