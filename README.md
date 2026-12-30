@@ -98,6 +98,7 @@ In a page, without a build:
 | `lakhta-center` | 462 m | Lakhta Center | ラフタ・センター |
 | `petronas-towers` | 451.9 m | Petronas Towers | ペトロナスツインタワー |
 | `willis-tower` | 442.1 m (tip 527 m) | Willis Tower | ウィリス・タワー |
+| `avengers-tower` | 424 m | Avengers Tower | アベンジャーズ・タワー |
 | `empire-state-building` | 381 m (tip 443.2 m) | Empire State Building | エンパイアステートビル |
 | `tokyo-tower` | 333 m | Tokyo Tower | 東京タワー |
 | `eiffel-tower` | 330 m | Eiffel Tower | エッフェル塔 |
