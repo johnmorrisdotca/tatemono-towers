@@ -103,6 +103,7 @@ In a page, without a build:
 | `statue-of-liberty` | 92.99 m | Statue of Liberty | 自由の女神像 |
 | `taj-mahal` | 73 m | Taj Mahal | タージ・マハル |
 | `sydney-opera-house` | 67 m | Sydney Opera House | シドニー・オペラハウス |
+| `saint-basils-cathedral` | 65 m | Saint Basil's Cathedral | 聖ワシリイ大聖堂 |
 | `leaning-tower-of-pisa` | 56.67 m | Leaning Tower of Pisa | ピサの斜塔 |
 | `colosseum` | 48 m | Colosseum | コロッセオ |
 | `ten-storey-building` | 30 m | Ten-storey building | 10階建てのビル |

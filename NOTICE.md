@@ -168,6 +168,10 @@ The place of each landmark (`at`) is from its page on [Wikipedia](https://www.wi
 
 それぞれの場所（`at`）は、[ウィキペディア](https://www.wikipedia.org/)の各ページか、[OpenStreetMap](https://www.openstreetmap.org/copyright)の建物の形（© OpenStreetMapの協力者、ODbL）から取っています。向き（`turn`）はその形から読み取ったものです。形だけでは正面が分からない建物は、主な通りや広場、眺めのある側を正面にしています。正確さは良くても数度ほどです。
 
+**Saint Basil's Cathedral.** The domes, towers, galleries, porches and bell tower are traced from photographs by [Tsy1980](https://commons.wikimedia.org/wiki/File:Saint_Basil%27s_Cathedral_in_Moscow.jpg) (CC BY-SA 4.0), [Anton Zelenov](https://commons.wikimedia.org/wiki/File:St._Basil_Cathedral.jpg) (CC BY-SA 3.0), [Safa.daneshvar](https://commons.wikimedia.org/wiki/File:030524-StBasil%27sCathedral-Moscow-IMG_9813-2.jpg) (CC BY 4.0) and [Petar Milošević](https://commons.wikimedia.org/wiki/File:Sant_Vasily_cathedral_in_Moscow.JPG) (CC BY-SA 4.0). The height is from [Russian Wikipedia](https://ru.wikipedia.org/wiki/%D0%A5%D1%80%D0%B0%D0%BC_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D1%8F_%D0%91%D0%BB%D0%B0%D0%B6%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE), which gives the cathedral's own site.
+
+**聖ワシリイ大聖堂。** ドーム、塔、回廊、入口の階段、鐘楼は、[Tsy1980](https://commons.wikimedia.org/wiki/File:Saint_Basil%27s_Cathedral_in_Moscow.jpg)（CC BY-SA 4.0）、[Anton Zelenov](https://commons.wikimedia.org/wiki/File:St._Basil_Cathedral.jpg)（CC BY-SA 3.0）、[Safa.daneshvar](https://commons.wikimedia.org/wiki/File:030524-StBasil%27sCathedral-Moscow-IMG_9813-2.jpg)（CC BY 4.0）、[Petar Milošević](https://commons.wikimedia.org/wiki/File:Sant_Vasily_cathedral_in_Moscow.JPG)（CC BY-SA 4.0）の写真をなぞりました。高さは、大聖堂の公式サイトを引く[ウィキペディアロシア語版](https://ru.wikipedia.org/wiki/%D0%A5%D1%80%D0%B0%D0%BC_%D0%92%D0%B0%D1%81%D0%B8%D0%BB%D0%B8%D1%8F_%D0%91%D0%BB%D0%B0%D0%B6%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE)によります。
+
 ## Also looked at / ほかに参考にした写真
 
 These photographs, on Wikimedia Commons, were looked at to judge how each thing looks. Nothing was traced or measured from them.
