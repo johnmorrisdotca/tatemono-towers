@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.0] - not yet released
+
+- The Shard in London, with its eight glass faces, the narrow gaps between them and the sharp blades of glass at the top.
+
 ## [0.3.0] - 2026-12-29
 
 - The Taj Mahal, with its onion dome, four chhatris, inlaid arches and four minarets on the marble plinth.

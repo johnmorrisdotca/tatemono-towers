@@ -95,6 +95,7 @@ In a page, without a build:
 | `tokyo-tower` | 333 m | Tokyo Tower | 東京タワー |
 | `eiffel-tower` | 330 m | Eiffel Tower | エッフェル塔 |
 | `chrysler-building` | 319 m | Chrysler Building | クライスラービル |
+| `the-shard` | 309.6 m | The Shard | ザ・シャード |
 | `golden-gate-bridge` | 227.4 m | Golden Gate Bridge | ゴールデン・ゲート・ブリッジ |
 | `marina-bay-sands` | 207 m | Marina Bay Sands | マリーナベイ・サンズ |
 | `space-needle` | 184.4 m | Space Needle | スペースニードル |
