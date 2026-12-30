@@ -477,6 +477,20 @@ export const MATERIALS = {
   hassanIiMosqueInlay: of("#8c8984", 0.75),
   hassanIiMosqueSeawall: of("#cec1ac", 0.93),
   hassanIiMosqueZellij: of("#326b70", 0.43),
+  hogwartsFreestone: of("#ad9981", 0.94),
+  hogwartsDressings: of("#d0bda1", 0.88),
+  hogwartsRubble: of("#847565", 0.98),
+  hogwartsShale: of("#555257", 0.99),
+  hogwartsLichen: of("#777561", 1),
+  hogwartsSlate: of("#394555", 0.74, 0.08),
+  hogwartsLead: of("#68717a", 0.49, 0.38),
+  hogwartsCopper: of("#537e79", 0.58, 0.32),
+  hogwartsBrass: of("#cea05b", 0.32, 0.68),
+  hogwartsGlass: of("#263443", 0.16, 0.24),
+  hogwartsGlassBlue: of("#3a586e", 0.19, 0.19),
+  hogwartsGlassWine: of("#783d40", 0.23, 0.16),
+  hogwartsOak: of("#513729", 0.89),
+  hogwartsIron: of("#24232a", 0.47, 0.5),
 } as const satisfies Record<string, Material>;
 
 /**
