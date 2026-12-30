@@ -207,7 +207,7 @@ function lineup(): void {
   shown.splice(1, 0, PERSON);
   const tallest = Math.max(...shown.map((one) => one.height));
   // each has room for its whole name: when they no longer fit, the row scrolls sideways
-  const [gap, narrowest] = room < 560 ? [4, 76] : [6, 80];
+  const [gap, narrowest] = room < 560 ? [4, 86] : [6, 88];
   // the names under the picture stay on the first screen where they can
   const plot = Math.max(260, Math.min(520, innerHeight - (sheet.getBoundingClientRect().top + scrollY) - 120));
   const unit = (plot - 40) / tallest;
