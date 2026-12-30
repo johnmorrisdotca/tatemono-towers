@@ -3,11 +3,13 @@ import { BufferAttribute, BufferGeometry, Color, DoubleSide, Group, InstancedMes
 import { landmarkOf, meshOf } from "./index.ts";
 import { MATERIALS } from "./materials.ts";
 import type { Mesh } from "./mesh.ts";
+import { NIGHT_LIGHTS, warningLamps } from "./night.ts";
 import { dress } from "./surfaces.ts";
 import type { Detail } from "./types.ts";
 
 export { HOUR } from "./hour.ts";
 export { loadPhotoSky, PHOTO_SKIES, photoFor, readHdr, type PhotoName, type PhotoSky, type PhotoSkyKind } from "./photosky.ts";
+export { NIGHT_LIGHTS, type NightLights, warningLamps } from "./night.ts";
 export { createPlace, type Place, type PlaceChoice } from "./place.ts";
 export { surroundings } from "./surroundings.ts";
 export { createSky, HOURS, TIMES, WEATHERS, type Sky, type SkyChoice, type Time, type Weather } from "./weather.ts";
@@ -54,7 +56,7 @@ export function groupOf(mesh: Mesh, id?: string): Group {
     const { color, roughness, metalness } = MATERIALS[part.material];
     // many walls and skins are single sheets: both sides must cast, or light leaks through them
     const surface = new MeshStandardMaterial({ color, roughness, metalness, vertexColors: true, shadowSide: DoubleSide });
-    dress(surface, part.material, floor);
+    dress(surface, part.material, floor, id === undefined ? undefined : NIGHT_LIGHTS[id]?.crown);
     const child = part.copies ? repeated(geometry, surface, part.copies) : new ThreeMesh(geometry, surface);
     child.name = part.material;
     // a rib: a part repeated with three sides, too fine to shade its neighbours
@@ -63,6 +65,8 @@ export function groupOf(mesh: Mesh, id?: string): Group {
     child.receiveShadow = true;
     group.add(child);
   }
+  const lamps = id === undefined ? undefined : warningLamps(mesh, id);
+  if (lamps) group.add(lamps);
   return group;
 }
 
