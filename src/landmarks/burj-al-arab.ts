@@ -60,7 +60,7 @@ function wingRow(y: number, s: number, full: boolean): Vec3[] {
 
 function wing(out: Builder, s: number, full: boolean): void {
   const tip = full ? 10 : 1, back = full ? 44 : 2;
-  const stride = full ? 1 : 4;
+  const stride = full ? 1 : 7;
   for (let f = 0; f < 28; f += stride) {
     const y = terrace + f * pitch, h = terrace + (f + stride) * pitch;
     const low = wingRow(y, s, full), high = wingRow(h, s, full);
@@ -138,7 +138,7 @@ function membrane(out: Builder, full: boolean): void {
     };
     if (!full) {
       out.skin("baaLinen", [section(0, 0), section(0.84, 2.3), section(1, 0)], {
-        closed: false, shade: (r) => r === 1 ? 0.8 : 1,
+        closed: false,
       });
       continue;
     }
@@ -222,7 +222,6 @@ function ties(out: Builder, s: number, full: boolean): void {
     out.stick("baaSteel", a, b, 3.1, 3.45, UP);
     const foot: Vec3 = [41, y - 52, s * 7.5];
     if (!full) {
-      out.beam("baaCable", a, foot, 0.85, 1.05);
       continue;
     }
     const node = (i: number, side: number): Vec3 => {
