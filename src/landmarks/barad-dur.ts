@@ -720,6 +720,6 @@ export const baradDur: Landmark = {
     },
   },
   tags: ["fortress", "tower", "mordor", "fictional"],
-  setting: { surroundings: "rock", light: "crown", lamp: "#ff762e", from: 575, offices: 0.36 },
+  setting: { surroundings: "rock", light: "crown", lamp: "#ff8a3c", from: 575, offices: 0.36 },
   build,
 };
