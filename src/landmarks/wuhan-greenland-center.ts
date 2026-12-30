@@ -53,6 +53,8 @@ interface Station {
   base: Vec3;
   normal: Vec3;
   rim: number;
+  /** The half of its face that shows on the left from outside. */
+  left: boolean;
 }
 
 function footprint(angle: number): Vec3 {
@@ -70,7 +72,7 @@ function station(angle: number): Station {
   const t = Math.max(0, Math.min(1, (offset - COLUMN) / (120 - 2 * COLUMN)));
   const rim = start + (end - start) * t - 8 * t * (1 - t);
   const normal = unit(cross(sub(footprint(angle + 0.01), footprint(angle - 0.01)), up));
-  return { d, base: footprint(angle), normal, rim };
+  return { d, base: footprint(angle), normal, rim, left: offset < 60 };
 }
 
 function section(y: number): (p: Station, off?: number) => Vec3 {
@@ -88,25 +90,32 @@ function levels(): number[] {
 const plantEdge = (y: number): boolean => PLANT.some(([lo, hi]) => y === lo || y === hi);
 const plantFloor = (y: number): boolean => PLANT.some(([lo, hi]) => y >= lo && y < hi);
 
+// Each floor is a deep shelf: a thin pale edge, a dark underside, and its shadow on the glass below.
 function ledge(out: Builder, p: Station, q: Station, y: number): void {
   const thick = plantEdge(y);
   const band = y === 238;
-  const h = thick ? 0.8 : band ? 0.72 : 0.6;
-  const reach = thick ? 1 : 0.8;
+  const h = thick ? 0.8 : band ? 0.72 : 0.32;
+  const reach = thick ? 1.7 : 1.35;
   const foot = section(y - h), head = section(y);
   const a = foot(p, reach), b = foot(q, reach), c = head(q, reach), d = head(p, reach);
   out.quad(band ? "stainless" : "cladding", a, b, c, d);
-  out.quad("cladding", d, c, head(q), head(p));
-  out.quad("cladding", foot(p), foot(q), b, a, 0.67);
-  if (p.d === COLUMN) out.quad("aluminium", foot(p), a, d, head(p));
-  if (q.d === COLUMN) out.quad("aluminium", b, foot(q), head(q), c);
+  out.quad("louvre", d, c, head(q), head(p));
+  out.quad("blackMetal", foot(p), foot(q), b, a);
+  if (p.d === COLUMN) out.quad("cladding", foot(p), a, d, head(p));
+  if (q.d === COLUMN) out.quad("cladding", b, foot(q), head(q), c);
+  const shade = section(y - h - 1.1);
+  out.quad("blackMetal", shade(p, 0.03), shade(q, 0.03), foot(q, 0.03), foot(p, 0.03));
 }
 
 // The recessed wall stops short of the column so daylight can pass behind it.
 function opening(out: Builder, p: Station, q: Station, low: number, high: number, full: boolean): void {
   const foot = section(low), head = section(high);
-  const slot = Math.min(p.d, q.d) < 24;
-  const inset = slot ? -4 : -0.8;
+  const top = low >= PLANT[2]![0];
+  const end = Math.min(p.d, q.d) < 24;
+  // the two lower open floors let daylight through at both ends; the highest only shows a dark slot at its left
+  const slot = !top && end;
+  const dark = top && end && p.left && low < PLANT[2]![0] + 4.5;
+  const inset = slot ? -4 : dark ? -2.5 : -0.8;
   const a = foot(p, inset), b = foot(q, inset), c = head(q, inset), d = head(p, inset);
   const metal = full ? "cladding" : "farSlateLine";
   const back = full ? "glassDusk" : "farSlate";
@@ -119,12 +128,12 @@ function opening(out: Builder, p: Station, q: Station, low: number, high: number
     out.quad("farPearlLine", section(high - 1)(p), section(high - 1)(q), head(q), head(p));
   }
   if (slot) return;
-  out.quad(back, a, b, c, d, 0.55);
-  if (p.d === 24) out.quad(back, foot(p, -4), a, d, head(p, -4), 0.55);
-  if (q.d === 24) out.quad(back, b, foot(q, -4), head(q, -4), c, 0.55);
-  if (p.d === OPENING) out.quad(back, foot(p), a, d, head(p), 0.7);
-  if (q.d === OPENING) out.quad(back, b, foot(q), head(q), c, 0.7);
-  if (!full) return;
+  out.quad(top ? (dark ? "anodized" : "farSky") : back, a, b, c, d, 0.55);
+  if (!top && p.d === 24) out.quad(back, foot(p, -4), a, d, head(p, -4), 0.55);
+  if (!top && q.d === 24) out.quad(back, b, foot(q, -4), head(q, -4), c, 0.55);
+  if (p.d === OPENING || (top && p.d === COLUMN)) out.quad(back, foot(p), a, d, head(p), 0.7);
+  if (q.d === OPENING || (top && q.d === COLUMN)) out.quad(back, b, foot(q), head(q), c, 0.7);
+  if (!full || top) return;
   for (let y = low + 0.45; y < high; y += 0.65) {
     const t = (y - low) / (high - low);
     const left = add(a, scale(sub(d, a), t)), right = add(b, scale(sub(c, b), t));
@@ -142,7 +151,7 @@ function mullions(out: Builder, p: Station, heights: number[]): void {
       const a = section(low)(p, -0.025), b = section(high)(p, -0.025);
       if (p.d <= COLUMN) out.rib("louvre", a, b, p.d === COLUMN ? 0.22 : 0.085, 0.115, p.normal);
       else if (lobby) out.rib("steel", a, b, 0.28, 0.42, p.normal);
-      else out.rib("glassDusk", a, b, 0.08, 0.1, p.normal);
+      else out.rib("louvre", a, b, 0.05, 0.07, p.normal);
     }
     low = high;
   }
@@ -163,11 +172,11 @@ function wall(out: Builder, p: Station, q: Station, heights: number[], full: boo
       if (high === 238) out.quad("farPearl", a, b, c, d);
       else {
         const rows = Math.max(1, Math.round((high - low) / 9));
-        striped(out, [a, b, c, d], { glass: "farSky", line: "farSkyLine", share: 0.1 }, rows, 0, 0.6);
+        striped(out, [a, b, c, d], { glass: "farSlate", line: "farSlateLine", share: 0.2 }, rows, 0, 0.8);
       }
     } else {
       // Centre the narrower head of each pane under the two upright mullions.
-      out.pane("glassSlate", a, sub(b, a), scale(add(sub(d, a), sub(c, b)), 0.5), 0.8);
+      out.pane("farSky", a, sub(b, a), scale(add(sub(d, a), sub(c, b)), 0.5), 0.55);
     }
     if (!full) continue;
     if (!silver && high >= 18) ledge(out, p, q, high);
@@ -196,7 +205,7 @@ function crown(out: Builder, p: Station, q: Station, full: boolean): void {
   for (let i = 1; i < steps.length; i++) {
     const lo = steps[i - 1]!, hi = steps[i]!;
     const a = point(p, lo), b = point(q, lo), c = point(q, hi), d = point(p, hi);
-    if (!silver) out.quad(full ? "glassSlate" : "farSky", a, b, c, d, full ? 0.8 : 0.6);
+    if (!silver) out.quad("farSky", a, b, c, d, full ? 0.55 : 0.7);
     else if (!full) out.quad("farPearl", a, b, c, d);
     if (!full) continue;
     out.quad("louvre", point(q, lo, -0.35), point(p, lo, -0.35), point(p, hi, -0.35), point(q, hi, -0.35), 0.65);
@@ -303,8 +312,8 @@ export const wuhanGreenlandCenter: Landmark = {
       ja: "S5A-0043（CC BY 4.0）とWiNG（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）と、OpenStreetMapの協力者による平面形をなぞって作成。画像は含まれません",
     },
     basedOn: {
-      en: "The outline, the three corner columns, the floor ledges, the open floors and the top from photographs, scaled to the published height and the mapped footprint",
-      ja: "輪郭、3本の角の柱、各階の張り出し、開放された階、最上部は写真から取り、公表されている高さと地図上の建物の大きさに合わせています",
+      en: "The outline, the three corner columns, the floor ledges, the open floors and the top from photographs, scaled to the published height and the mapped footprint; the foot is our reading, as no photograph used shows it clear of the trees",
+      ja: "輪郭、3本の角の柱、各階の張り出し、開放された階、最上部は写真から取り、公表されている高さと地図上の建物の大きさに合わせています。足元は、使った写真では木に隠れて見えないため、推定で作っています",
     },
   },
   tags: ["skyscraper", "glass", "asia"],
