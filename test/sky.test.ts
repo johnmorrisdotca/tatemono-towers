@@ -36,6 +36,7 @@ describe("the detail a material's name calls for", () => {
     const material = new MeshStandardMaterial();
     dress(material, name);
     const shader = {
+      uniforms: {},
       vertexShader: "#include <common>\n#include <begin_vertex>",
       fragmentShader: "#include <common>\n#include <color_fragment>\n#include <roughnessmap_fragment>\n#include <normal_fragment_maps>\n#include <emissivemap_fragment>\n#include <opaque_fragment>",
     } as WebGLProgramParametersWithUniforms;
@@ -45,7 +46,7 @@ describe("the detail a material's name calls for", () => {
   };
 
   it("gives glass its rooms, metal its tone and stone its grain, and leaves the rest alone", () => {
-    expect(shaderOf("glassSilver")).toContain("totalEmissiveRadiance");
+    expect(shaderOf("glassSilver")).toContain("glassLamps");
     expect(shaderOf("stainless")).toContain("diffuseColor.rgb *=");
     for (const name of ["concrete", "copper", "iron", "granite", "limestone"]) expect(typeof shaderOf(name)).toBe("string");
     expect(shaderOf("white")).toBe("");

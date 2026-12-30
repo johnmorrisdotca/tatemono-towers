@@ -831,5 +831,6 @@ export const brandenburgGate: Landmark = {
     },
   },
   tags: ["monument", "gate", "germany"],
+  setting: { surroundings: "plaza", light: "flood", lamp: "#ffebcf" },
   build,
 };

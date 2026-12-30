@@ -8,7 +8,7 @@
 .browse > .fam-panel { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; }
 .views { position: relative; }
 #shows { position: absolute; top: 8px; left: 8px; z-index: 1; background: var(--surface); }
-.view { height: clamp(340px, 100vh - 482px, 640px); }
+.view { height: clamp(380px, 100vh - 420px, 640px); }
 #scene, #picture { display: block; width: 100%; height: 100%; }
 #scene { cursor: grab; touch-action: pan-y; }
 /* the model stands against the daytime sky its glass and steel were matched to */
@@ -21,6 +21,20 @@
 .caption p { margin: 0; }
 #tip { color: var(--muted); }
 .tools { display: flex; flex-direction: column; gap: 6px; min-height: 108px; }
+/* The light: a name and its choices on each row. */
+.light { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: center; }
+.light-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+.light-row .fam-seg { flex-wrap: wrap; }
+.slide { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 150px; }
+.slide input { flex: 1; min-width: 0; }
+#clock { min-width: 3.2em; font-variant-numeric: tabular-nums; }
+.light-pair { display: flex; align-items: center; gap: 10px; margin-left: 14px; }
+/* The sliders as the family draws them. */
+.light input[type="range"] { -webkit-appearance: none; appearance: none; height: 30px; margin: 0; background: transparent; cursor: pointer; }
+.light input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--rule); }
+.light input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--rule); }
+.light input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: var(--on); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--ink); }
+.light input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--on); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--ink); }
 .tools .fam-fine { margin: 0; }
 #sides { flex-wrap: wrap; align-self: flex-start; }
 
@@ -43,6 +57,7 @@
   .browse, .chosen { grid-template-columns: minmax(0, 1fr); }
   .view { height: 340px; }
   .tools { min-height: 152px; }
+  .light { grid-template-columns: minmax(0, 1fr); }
   .chooser { contain: none; height: 460px; }
 }
 
@@ -71,4 +86,12 @@ pre code { font-size: inherit; background: none; padding: 0; }
   .facts > div { grid-template-columns: 7.25rem minmax(0, 1fr); }
   #sides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #sides button { padding-inline: 2px; font-size: .85rem; white-space: nowrap; }
+  .light { grid-template-columns: auto minmax(0, 1fr); }
+  .light .named-by-choices { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .named-by-choices + .light-row { grid-column: 1 / -1; }
+  /* Lights and Surroundings take a line each. */
+  .light-row:has(.light-pair), .light-pair { display: contents; }
+  #lamps, #around { justify-self: start; }
+  #times, #skies { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+  #times button, #skies button { padding-inline: 2px; font-size: .8rem; line-height: 1.15; }
 }

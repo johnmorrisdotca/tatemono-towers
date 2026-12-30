@@ -317,5 +317,6 @@ export const wuhanGreenlandCenter: Landmark = {
     },
   },
   tags: ["skyscraper", "glass", "asia"],
+  setting: { surroundings: "waterfront", light: "crown", lamp: "#dfe8ff" },
   build,
 };

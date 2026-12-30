@@ -722,5 +722,6 @@ export const parthenon: Landmark = {
     },
   },
   tags: ["monument", "temple", "greece", "athens"],
+  setting: { surroundings: "rock", light: "flood", lamp: "#ffda98" },
   build,
 };

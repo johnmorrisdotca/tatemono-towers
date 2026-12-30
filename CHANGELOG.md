@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.0] - 2026-12-29
+
+- Photographed skies behind the demo, and a sky of its own in `/three`: clear, clouds, low cloud and overcast, at any hour from day through golden hour and dusk to night.
+- Glass that mirrors the sky, with rooms behind it that light up after dark.
+- Each landmark says what stands around it and how it is lit (`setting`): office windows, floodlit stone, a lit frame or a lit crown, in the colour of its night photographs, with red warning lamps on the tall ones.
+- Surroundings for every landmark: a city, a city by the water, a paved square, a garden with a pool, lawn and trees, desert, rock or open water.
+- The demo has controls for the time of day, the lights, brightness, the sky and the surroundings, all kept in the address.
+- The demo shows the Golden Gate Bridge at a slant from close by, with its road lamps lit after dark, and different clouds behind each landmark.
+
 ## [0.3.0] - 2026-12-29
 
 - The Taj Mahal, with its onion dome, four chhatris, inlaid arches and four minarets on the marble plinth.

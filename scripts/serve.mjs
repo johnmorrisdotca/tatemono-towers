@@ -6,7 +6,7 @@ import { extname, join, normalize, resolve } from "node:path";
 const port = Number(process.argv[2]);
 if (!(port >= 6600 && port <= 6624)) throw new Error("name a port from 6600 to 6624");
 const root = resolve(import.meta.dirname, "..", "site");
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".wasm": "application/wasm", ".xml": "application/xml" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".hdr": "image/vnd.radiance", ".webp": "image/webp", ".wasm": "application/wasm", ".xml": "application/xml" };
 
 export const server = createServer((request, response) => {
   const path = normalize(decodeURIComponent(new URL(request.url ?? "/", "http://x").pathname));

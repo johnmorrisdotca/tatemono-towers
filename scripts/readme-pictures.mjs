@@ -22,6 +22,7 @@ const fitted = (page) =>
 await takePictures({
   shots: [
     { subject: "hero", views: ["desk", "phone"], url: "/burj-khalifa/?lang=en", height: 1064, prepare: drawn },
+    { subject: "night", views: ["desk"], url: "/one-world-trade-center/?lang=en&time=night", prepare: drawn, target: "#view-model" },
     { subject: "skytree", views: ["desk"], url: "/tokyo-skytree/?lang=en", prepare: drawn, target: "#view-model" },
     { subject: "makkah", views: ["desk"], url: "/makkah-clock-royal-tower/?lang=en", prepare: drawn, target: "#view-model" },
     { subject: "petronas", views: ["desk"], url: "/petronas-towers/?lang=en", prepare: drawn, target: "#view-model" },

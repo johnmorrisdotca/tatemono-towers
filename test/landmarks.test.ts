@@ -90,7 +90,8 @@ describe.each(ALL)("$id", (landmark) => {
   it("builds as a three.js object", () => {
     const object = objectOf(landmark.id, "light");
     expect(object.name).toBe(landmark.id);
-    expect(object.children.length).toBe(meshOf(landmark.id, "light").groups.length);
+    // one object for each material, and the lamps of a tall one beside them
+    expect(object.children.filter((child) => child.name !== "warning-lamps").length).toBe(meshOf(landmark.id, "light").groups.length);
   });
 });
 
