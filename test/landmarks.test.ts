@@ -96,4 +96,11 @@ describe("small drawings", () => {
   it("draws the tower for a line-up 300 pixels high in under 170 kB", () => {
     expect(svgOf("eiffel-tower", { unit: 300 / 330 }).svg.length).toBeLessThan(170_000);
   });
+
+  it("draws the light model unless the full one is asked for, however large the drawing", () => {
+    const small = svgOf("burj-khalifa", { unit: 1 }).svg;
+    expect(small).toBe(svgOf("burj-khalifa", { unit: 1, detail: "light" }).svg);
+    expect(small.length).toBeLessThan(200_000);
+    expect(svgOf("burj-khalifa", { unit: 1, detail: "full" }).svg.length).toBeGreaterThan(small.length * 3);
+  });
 });

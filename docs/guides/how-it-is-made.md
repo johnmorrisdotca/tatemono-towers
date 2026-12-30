@@ -9,7 +9,7 @@ description: One description gives the 3D model and the drawing, and every shape
 
 Each landmark is code that builds triangles, one group for each material. The 3D model is those triangles. The drawing is the same triangles seen flat from one side, far faces first. The two cannot drift apart.
 
-A drawing has two levels of detail. `light` is for a line-up, where the thing is small. `full` is for a close look. Left out, a thing over 700 pixels high is drawn in full.
+A drawing has two levels of detail. `light` is for a line-up, where the thing is small. `full` is for a close look. Left out, a drawing is made from `light`, whatever its size.
 
 ## Where the shapes come from
 

@@ -8,6 +8,7 @@
 - The Leaning Tower of Pisa, tipped as it stands, with its arcades, galleries and bells.
 - The Washington Monument, with its two shades of marble, the windows of its pyramid and the ring of flags.
 - The Tianjin CTF Finance Centre, with its eight curving columns and open crown.
+- `svgOf` and `svgGroupOf` draw the light model unless `detail: "full"` is asked for, so a copied example gets a small drawing (Burj Khalifa at 1 pixel to a metre: about 155 kB, not 1.7 MB).
 - Smaller SVG drawings, identical on screen: the common stroke width is written once.
 
 ## [0.1.0] - 2026-12-29

@@ -20,6 +20,8 @@ console.log(picture.width, picture.height);
 
 `picture.svg` is a whole `<svg>` as a string. Put it in the page or write it to a file.
 
+A drawing is made from the light model, which is small at any size. For every bar and pane, ask for `detail: "full"`; such a drawing can be several megabytes.
+
 ## A line-up to scale
 
 `svgGroupOf` gives a `<g>` that stands on a point of your own drawing. `x` is the middle of the thing and `y` is the ground.

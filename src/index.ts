@@ -117,7 +117,7 @@ export function meshOf(id: string, detail: Detail = "full"): Mesh {
  * ```
  */
 export interface DrawOptions extends Placing {
-  /** Left out: `full` once the thing stands over 700 pixels high, `light` below that. */
+  /** Left out: `light`, whatever the size. `full` is every bar and pane, and can be megabytes. */
   detail?: Detail;
 }
 
@@ -136,15 +136,14 @@ export interface DrawOptions extends Placing {
  * ```
  */
 export function svgGroupOf(id: string, options: DrawOptions): Drawing {
-  const detail = options.detail ?? (landmarkOf(id).height * options.unit > 700 ? "full" : "light");
-  return drawMesh(meshOf(id, detail), options);
+  return drawMesh(meshOf(id, options.detail ?? "light"), options);
 }
 
 /**
  * A landmark as a whole SVG picture of its own, `unit` pixels to a metre.
  *
  * @param id - A landmark's id.
- * @param options - `unit` is the pixels for a metre; `view`, `detail` and `margin` are optional.
+ * @param options - `unit` is the pixels for a metre; `view`, `detail` and `margin` are optional. `detail` is `light` unless `full` is asked for.
  * @returns The picture, with its size in pixels.
  * @example
  * ```ts
