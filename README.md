@@ -215,6 +215,31 @@ Metres, y up, the ground at 0, the front towards +z. `meshOf(id, detail)` gives 
 
 単位はメートル、y軸が上、地面が0、正面は+z方向です。`meshOf(id, detail)` で座標などの数値がそのまま取れます。
 
+### A picture in the windows / 窓に絵を映す
+
+`windowsOf(id)` gives the number of windows around the widest floor, the number of floors with windows and the height in metres. It returns `undefined` without glass. `lightWindows` takes a texture of any size. Its left edge starts at the front (+z) and runs around towards +x. The bottom is at ground level and the top reaches the highest window. Each window takes one colour. Black leaves it dark. Update the same texture with `needsUpdate`, or pass `null` to bring back the office lights. You can share the texture between buildings and dispose of it yourself.
+
+`windowsOf(id)` で、いちばん広い階の窓の数、窓のある階の数、一番上の窓までの高さ（メートル）がわかります。ガラスがないときは `undefined` を返します。`lightWindows` には好きな大きさのテクスチャを渡せます。絵の左端は正面（+z）にあり、+x の方向にぐるりと一周します。下端は地面、上端は一番上の窓です。窓ごとに一色がつき、黒なら暗いままです。同じテクスチャを更新したら `needsUpdate` を設定します。`null` を渡すとオフィスの明かりに戻ります。テクスチャは複数の建物で共有でき、使い終わったら自分で破棄します。
+
+```js
+import { DataTexture } from "three";
+import { lightWindows, objectOf, windowsOf } from "@johnmorrisdotca/tatemono-towers/three";
+
+const id = "ten-storey-building";
+const building = objectOf(id);
+const { columns, floors } = windowsOf(id);
+const pixels = new Uint8Array(columns * floors * 4);
+const picture = new DataTexture(pixels, columns, floors);
+lightWindows(building, picture, { strength: 1 });
+
+function stripe(row) {
+  pixels.fill(0);
+  for (let x = 0; x < columns; x++) pixels.set([40, 180, 255, 255], 4 * (row * columns + x));
+  picture.needsUpdate = true;
+}
+stripe(0);
+```
+
 ### In an iframe / iframe で使う
 
 ```html
