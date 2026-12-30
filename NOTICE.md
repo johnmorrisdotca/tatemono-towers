@@ -268,6 +268,10 @@ The place of each landmark (`at`) is from its page on [Wikipedia](https://www.wi
 
 **ザ・イリノイ。** [Milkomède](https://commons.wikimedia.org/wiki/File:The_Illinois.png)（CC BY-SA 4.0）の完成予想図をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/The_Illinois)によります。
 
+**Hassan II Mosque.** Traced from photographs by [Milamber's portfolio](https://commons.wikimedia.org/wiki/File:Sunshine_on_mosque_Hassan_II_in_Casablanca,_Morocco_-_Flickr_-_Milamber%27s_portfolio.jpg) (CC BY 2.0), [Nabil Elminaoui](https://commons.wikimedia.org/wiki/File:Mosque_Hassan_Ii_2_(133662553).jpeg) (CC BY-SA 3.0), [Fraguando](https://commons.wikimedia.org/wiki/File:Mezquita_Hassan_II_(reflejo_en_agua).jpg) (CC BY-SA 4.0), [Ayman.mesa25](https://commons.wikimedia.org/wiki/File:The_Open_Area_of_Hassan_II_Mosque_-_Casablanca_Morocco.jpg) (CC BY-SA 4.0), [FuriousYogi](https://commons.wikimedia.org/wiki/File:Hassan_II_Mosque_Plaza.jpg) (CC BY-SA 4.0), [Walaadari](https://commons.wikimedia.org/wiki/File:Maroc,_Mosqu%C3%A9e_Hassan_2,_Grand_Casablanca.jpg) (CC BY-SA 4.0). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/Hassan_II_Mosque)'s. 
+
+**ハッサン2世モスク。** [Milamber's portfolio](https://commons.wikimedia.org/wiki/File:Sunshine_on_mosque_Hassan_II_in_Casablanca,_Morocco_-_Flickr_-_Milamber%27s_portfolio.jpg)（CC BY 2.0）、[Nabil Elminaoui](https://commons.wikimedia.org/wiki/File:Mosque_Hassan_Ii_2_(133662553).jpeg)（CC BY-SA 3.0）、[Fraguando](https://commons.wikimedia.org/wiki/File:Mezquita_Hassan_II_(reflejo_en_agua).jpg)（CC BY-SA 4.0）、[Ayman.mesa25](https://commons.wikimedia.org/wiki/File:The_Open_Area_of_Hassan_II_Mosque_-_Casablanca_Morocco.jpg)（CC BY-SA 4.0）、[FuriousYogi](https://commons.wikimedia.org/wiki/File:Hassan_II_Mosque_Plaza.jpg)（CC BY-SA 4.0）、[Walaadari](https://commons.wikimedia.org/wiki/File:Maroc,_Mosqu%C3%A9e_Hassan_2,_Grand_Casablanca.jpg)（CC BY-SA 4.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Hassan_II_Mosque)によります。
+
 ## Also looked at / ほかに参考にした写真
 
 These photographs, on Wikimedia Commons, were looked at to judge how each thing looks. Nothing was traced or measured from them.
