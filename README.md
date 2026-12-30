@@ -74,7 +74,10 @@ In a page, without a build:
 
 | id | Height / 高さ | English | 日本語 |
 | --- | --- | --- | --- |
+| `the-illinois` | 1758.7 m | The Illinois | ザ・イリノイ |
+| `jeddah-tower` | 1008 m | Jeddah Tower | ジッダ・タワー |
 | `burj-khalifa` | 828 m (tip 829.8 m) | Burj Khalifa | ブルジュ・ハリファ |
+| `barad-dur` | 720 m | Barad-dûr | バラド＝ドゥール |
 | `merdeka-118` | 678.9 m (tip 680.5 m) | Merdeka 118 | ムルデカ118 |
 | `tokyo-skytree` | 634 m | Tokyo Skytree | 東京スカイツリー |
 | `shanghai-tower` | 632 m | Shanghai Tower | 上海タワー |
@@ -106,12 +109,14 @@ In a page, without a build:
 | `golden-gate-bridge` | 227.4 m | Golden Gate Bridge | ゴールデン・ゲート・ブリッジ |
 | `marina-bay-sands` | 207 m | Marina Bay Sands | マリーナベイ・サンズ |
 | `gateway-arch` | 192 m | Gateway Arch | ゲートウェイ・アーチ |
+| `calgary-tower` | 190.8 m | Calgary Tower | カルガリータワー |
 | `space-needle` | 184.4 m | Space Needle | スペースニードル |
 | `sagrada-familia` | 172.5 m | Sagrada Família | サグラダ・ファミリア |
 | `washington-monument` | 169.05 m | Washington Monument | ワシントン記念塔 |
 | `great-pyramid` | 138.5 m | Great Pyramid of Giza | ギザの大ピラミッド |
 | `st-peters-basilica` | 133.3 m | St. Peter's Basilica | サン・ピエトロ大聖堂 |
 | `elizabeth-tower` | 96 m | Elizabeth Tower (Big Ben) | エリザベス・タワー（ビッグ・ベン） |
+| `notre-dame` | 96 m | Notre-Dame de Paris | ノートルダム大聖堂 |
 | `statue-of-liberty` | 92.99 m | Statue of Liberty | 自由の女神像 |
 | `taj-mahal` | 73 m | Taj Mahal | タージ・マハル |
 | `sydney-opera-house` | 67 m | Sydney Opera House | シドニー・オペラハウス |
@@ -126,6 +131,7 @@ In a page, without a build:
 | `ten-storey-building` | 30 m | Ten-storey building | 10階建てのビル |
 | `el-castillo` | 30 m | El Castillo | エル・カスティーヨ |
 | `brandenburg-gate` | 26 m | Brandenburg Gate | ブランデンブルク門 |
+| `louvre-pyramid` | 21.6 m | Louvre Pyramid | ルーヴル・ピラミッド |
 | `parthenon` | 18 m | Parthenon | パルテノン神殿 |
 | `kamakura-buddha` | 13.35 m | Great Buddha of Kamakura | 鎌倉大仏 |
 | `stonehenge` | 7.3 m | Stonehenge | ストーンヘンジ |

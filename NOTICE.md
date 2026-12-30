@@ -248,6 +248,26 @@ The place of each landmark (`at`) is from its page on [Wikipedia](https://www.wi
 
 **ストーンヘンジ。** [Mavratti](https://commons.wikimedia.org/wiki/File:Stonehenge_on_27.01.08.jpg)（パブリックドメイン）、[garethwiscombe](https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg)（CC BY 2.0）、[Anthony Johnson](https://commons.wikimedia.org/wiki/File:Stone_Plan.jpg)（CC BY 3.0）、[Salix alba](https://commons.wikimedia.org/wiki/File:Stonehenge84.jpg)（CC BY-SA 3.0）の写真をなぞりました。石の配置はOpenStreetMap（© OpenStreetMap contributors）で測りました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Stonehenge)によります。堀、土手、離れた場所の石は省いています。
 
+**Calgary Tower.** Traced from photographs by [Tony Hisgett from Birmingham, UK](https://commons.wikimedia.org/wiki/File:Calgary_Tower_(8033515499).jpg) (CC BY 2.0), [Oddbodz](https://commons.wikimedia.org/wiki/File:Calgary_Tower_August_2007.jpg) (CC BY 3.0), [User:HordeFTL](https://commons.wikimedia.org/wiki/File:CalgaryTowerBelow.jpg) (Public domain). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/Calgary_Tower)'s. The buildings round its foot are left out.
+
+**カルガリータワー。** [Tony Hisgett from Birmingham, UK](https://commons.wikimedia.org/wiki/File:Calgary_Tower_(8033515499).jpg)（CC BY 2.0）、[Oddbodz](https://commons.wikimedia.org/wiki/File:Calgary_Tower_August_2007.jpg)（CC BY 3.0）、[User:HordeFTL](https://commons.wikimedia.org/wiki/File:CalgaryTowerBelow.jpg)（パブリックドメイン）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Calgary_Tower)によります。足元のまわりの建物は省いています。
+
+**Louvre Pyramid.** Traced from photographs by [Benh LIEU SONG (Flickr)](https://commons.wikimedia.org/wiki/File:Louvre_Museum_Wikimedia_Commons.jpg) (CC BY-SA 3.0), [Umesh Gopinath from Bangalore, India](https://commons.wikimedia.org/wiki/File:Hall_Napol%C3%A9on_(22158664186).jpg) (CC BY 2.0), [Babyaimeesmom](https://commons.wikimedia.org/wiki/File:View_of_the_Louvre_Palace_from_inside_of_the_Louvre_Pyramid.jpg) (CC BY-SA 4.0). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/Louvre_Pyramid)'s. The palace round it is left out.
+
+**ルーヴル・ピラミッド。** [Benh LIEU SONG (Flickr)](https://commons.wikimedia.org/wiki/File:Louvre_Museum_Wikimedia_Commons.jpg)（CC BY-SA 3.0）、[Umesh Gopinath from Bangalore, India](https://commons.wikimedia.org/wiki/File:Hall_Napol%C3%A9on_(22158664186).jpg)（CC BY 2.0）、[Babyaimeesmom](https://commons.wikimedia.org/wiki/File:View_of_the_Louvre_Palace_from_inside_of_the_Louvre_Pyramid.jpg)（CC BY-SA 4.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Louvre_Pyramid)によります。まわりの宮殿は省いています。
+
+**Notre-Dame de Paris.** Traced from photographs by [P e z i](https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris_2013-07-24.jpg) (CC BY-SA 3.0), [Benh LIEU SONG](https://commons.wikimedia.org/wiki/File:Notre_Dame_Paris_front_facade_lower.jpg) (CC BY-SA 3.0), [Georges Redon](https://commons.wikimedia.org/wiki/File:The_Rooftops_of_Notre_Dame.jpg) (Public domain), [Mbzt](https://commons.wikimedia.org/wiki/File:P1180494_Paris_IV_Notre-Dame_d%C3%A9tail_sud_rwk.jpg) (CC BY-SA 3.0), [cjuneau](https://commons.wikimedia.org/wiki/File:Spire_of_Notre-Dame_de_Paris,_September_2013.jpg) (CC BY 2.0). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/Notre-Dame_de_Paris)'s. Carving is suggested in relief; the square is left out.
+
+**ノートルダム大聖堂。** [P e z i](https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris_2013-07-24.jpg)（CC BY-SA 3.0）、[Benh LIEU SONG](https://commons.wikimedia.org/wiki/File:Notre_Dame_Paris_front_facade_lower.jpg)（CC BY-SA 3.0）、[Georges Redon](https://commons.wikimedia.org/wiki/File:The_Rooftops_of_Notre_Dame.jpg)（パブリックドメイン）、[Mbzt](https://commons.wikimedia.org/wiki/File:P1180494_Paris_IV_Notre-Dame_d%C3%A9tail_sud_rwk.jpg)（CC BY-SA 3.0）、[cjuneau](https://commons.wikimedia.org/wiki/File:Spire_of_Notre-Dame_de_Paris,_September_2013.jpg)（CC BY 2.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Notre-Dame_de_Paris)によります。彫刻は浮き彫りの形で表し、広場は省いています。
+
+**Jeddah Tower.** Traced from photographs by [Ammar shaker](https://commons.wikimedia.org/wiki/File:Jeddah_Tower_Building_Progress_as_of_13-Jul-2016_004.jpg) (CC BY-SA 4.0), [Xtremez21](https://commons.wikimedia.org/wiki/File:Jeddah_Tower_2025.jpg) (CC BY-SA 4.0). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/Jeddah_Tower)'s. 
+
+**ジッダ・タワー。** [Ammar shaker](https://commons.wikimedia.org/wiki/File:Jeddah_Tower_Building_Progress_as_of_13-Jul-2016_004.jpg)（CC BY-SA 4.0）、[Xtremez21](https://commons.wikimedia.org/wiki/File:Jeddah_Tower_2025.jpg)（CC BY-SA 4.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Jeddah_Tower)によります。
+
+**The Illinois.** Traced from a rendering by [Milkomède](https://commons.wikimedia.org/wiki/File:The_Illinois.png) (CC BY-SA 4.0). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/The_Illinois)'s. 
+
+**ザ・イリノイ。** [Milkomède](https://commons.wikimedia.org/wiki/File:The_Illinois.png)（CC BY-SA 4.0）の完成予想図をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/The_Illinois)によります。
+
 ## Also looked at / ほかに参考にした写真
 
 These photographs, on Wikimedia Commons, were looked at to judge how each thing looks. Nothing was traced or measured from them.
@@ -271,3 +291,7 @@ These photographs, on Wikimedia Commons, were looked at to judge how each thing 
 - 上海タワー：[1](https://commons.wikimedia.org/wiki/File:Shanghai_Tower_20251126.jpg) Supanut Arunoprayote撮影（CC BY 4.0）
 - 東京スカイツリー：[1](https://commons.wikimedia.org/wiki/File:Worm%27s-eye_view_of_Tokyo_Skytree_with_vertical_symmetry_impression,_a_sunny_day,_in_Japan.jpg) Basile Morin撮影（CC BY-SA 4.0）
 - ワン・ワールドトレードセンター：[1](https://commons.wikimedia.org/wiki/File:One_World_Trade_Center_and_Lower_Manhattan_skyline_from_the_harbor,_New_York.jpg) Christian David撮影（CC BY-SA 4.0）
+
+**Barad-dûr.** Our own model, not connected with or approved by the owners of the work. Our own model from written descriptions, not connected with or approved by the owners of the work.
+
+**バラド＝ドゥール。** 独自に作ったモデルで、作品の権利者とは関係がなく、承認も受けていません。文章の説明だけをもとにした独自のモデルで、作品の権利者とは関係がなく、承認も受けていません。

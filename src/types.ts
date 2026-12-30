@@ -66,6 +66,8 @@ export interface Setting {
   tip?: "white";
   /** How many times the usual share of offices are lit: unset, 1. */
   offices?: number;
+  /** `false` for a holy place that never wears a light show, only its own real lighting. */
+  show?: false;
 }
 
 /**
