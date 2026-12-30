@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.5.0] - 2026-12-30
+
+- The Shard in London, with its eight glass faces, the narrow gaps between them and the sharp blades of glass at the top.
+- Burj Al Arab in Dubai, the sail: two steel bows meeting a tall mast, the ribbed fabric wall, the helipad and the sky restaurant.
+- The Gateway Arch in St. Louis, a tapering triangle of stainless steel on the true weighted catenary.
+- The Arc de Triomphe in Paris, with its four vaults, sculpture groups, friezes and the shields of the attic.
+- Himeji Castle: the white main keep with its five curving roofs and gables, the three small keeps and the curved stone base.
+- Tower Bridge in London: the two Gothic towers, the high walkways, the lifting span and the blue chains.
+- The Great Buddha of Kamakura, seated in weathered bronze on its stone base.
+- Stonehenge as it stands today, stone by stone from the plan: the sarsen ring with its lintels, the trilithons, the bluestones and the fallen stones.
+- Each of the eight has its own surroundings and night lighting.
+
 ## [0.4.0] - 2026-12-29
 
 - Photographed skies behind the demo, and a sky of its own in `/three`: clear, clouds, low cloud and overcast, at any hour from day through golden hour and dusk to night.

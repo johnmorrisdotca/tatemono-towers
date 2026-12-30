@@ -100,9 +100,12 @@ In a page, without a build:
 | `empire-state-building` | 381 m (tip 443.2 m) | Empire State Building | エンパイアステートビル |
 | `tokyo-tower` | 333 m | Tokyo Tower | 東京タワー |
 | `eiffel-tower` | 330 m | Eiffel Tower | エッフェル塔 |
+| `burj-al-arab` | 321 m | Burj Al Arab | ブルジュ・アル・アラブ |
 | `chrysler-building` | 319 m | Chrysler Building | クライスラービル |
+| `the-shard` | 309.6 m | The Shard | ザ・シャード |
 | `golden-gate-bridge` | 227.4 m | Golden Gate Bridge | ゴールデン・ゲート・ブリッジ |
 | `marina-bay-sands` | 207 m | Marina Bay Sands | マリーナベイ・サンズ |
+| `gateway-arch` | 192 m | Gateway Arch | ゲートウェイ・アーチ |
 | `space-needle` | 184.4 m | Space Needle | スペースニードル |
 | `sagrada-familia` | 172.5 m | Sagrada Família | サグラダ・ファミリア |
 | `washington-monument` | 169.05 m | Washington Monument | ワシントン記念塔 |
@@ -113,14 +116,19 @@ In a page, without a build:
 | `taj-mahal` | 73 m | Taj Mahal | タージ・マハル |
 | `sydney-opera-house` | 67 m | Sydney Opera House | シドニー・オペラハウス |
 | `saint-basils-cathedral` | 65 m | Saint Basil's Cathedral | 聖ワシリイ大聖堂 |
+| `tower-bridge` | 65 m | Tower Bridge | タワーブリッジ |
 | `hagia-sophia` | 60 m | Hagia Sophia | アヤソフィア |
 | `leaning-tower-of-pisa` | 56.67 m | Leaning Tower of Pisa | ピサの斜塔 |
+| `arc-de-triomphe` | 49.54 m | Arc de Triomphe | 凱旋門 |
 | `colosseum` | 48 m | Colosseum | コロッセオ |
+| `himeji-castle` | 46.4 m | Himeji Castle | 姫路城 |
 | `petra-treasury` | 39.1 m | The Treasury at Petra | ペトラの宝物殿 |
 | `ten-storey-building` | 30 m | Ten-storey building | 10階建てのビル |
 | `el-castillo` | 30 m | El Castillo | エル・カスティーヨ |
 | `brandenburg-gate` | 26 m | Brandenburg Gate | ブランデンブルク門 |
 | `parthenon` | 18 m | Parthenon | パルテノン神殿 |
+| `kamakura-buddha` | 13.35 m | Great Buddha of Kamakura | 鎌倉大仏 |
+| `stonehenge` | 7.3 m | Stonehenge | ストーンヘンジ |
 | `person` | 1.8 m | Person | 人 |
 
 A height is the official one. Where antennas reach higher, the tip is given too, and the model and drawing stand to the tip.
