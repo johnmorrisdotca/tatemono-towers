@@ -816,18 +816,18 @@ export const brandenburgGate: Landmark = {
   place: { en: "Berlin, Germany", ja: "ドイツ・ベルリン" },
   year: 1791,
   height: 26,
-  heightSource: { en: "English Wikipedia: 26 m high with the quadriga", ja: "英語版ウィキペディア：上の四頭立て馬車を含めて高さ26m" },
+  heightSource: { en: "English Wikipedia: 26 m high with the quadriga", ja: "ウィキペディア英語版：四頭立て馬車を含めて高さ26m" },
   at: { lon: 13.3777, lat: 52.5163 },
   turn: 90,
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
-      en: "Traced from photographs by Cezary p (CC BY-SA 3.0), Orderinchaos (CC BY-SA 4.0) and W. Bulach (CC BY-SA 4.0) and from the public-domain section drawing by Carl Gotthard Langhans, Wikimedia Commons; sizes from English Wikipedia",
-      ja: "ウィキメディア・コモンズにあるCezary p（CC BY-SA 3.0）、Orderinchaos（CC BY-SA 4.0）、W. Bulach（CC BY-SA 4.0）の写真と、カール・ゴットハルト・ラングハンスの断面図（パブリックドメイン）をなぞって作成。寸法は英語版ウィキペディアによります",
+      en: "Traced from photographs by Cezary p (CC BY-SA 3.0), Orderinchaos (CC BY-SA 4.0) and W. Bulach (CC BY-SA 4.0) and from the public-domain section drawing by Carl Gotthard Langhans and ground plan of 1820, Wikimedia Commons; sizes from English Wikipedia",
+      ja: "Cezary p（CC BY-SA 3.0）、Orderinchaos（CC BY-SA 4.0）、W. Bulach（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）と、カール・ゴットハルト・ラングハンスの断面図と1820年の平面図（いずれもパブリックドメイン）をなぞって作成。寸法はウィキペディア英語版によります",
     },
     basedOn: {
       en: "The gate from Pariser Platz, with twelve fluted columns, five passages, a stepped attic and the four horses of Victory. The plan shows the two gatehouses projecting towards the square.",
-      ja: "パリ広場から見た門。縦に溝のある12本の柱と5つの通り道があり、階段状の屋根の上には勝利の女神と4頭の馬がいます。平面図では左右の門番の建物が広場のほうに張り出しています。",
+      ja: "パリ広場から見た門。縦に溝のある12本の柱と5つの通り道があり、段状の屋階（アティック）の上には、勝利の女神が乗る四頭立て馬車があります。平面図では左右の建物が広場のほうに張り出しています",
     },
   },
   tags: ["monument", "gate", "germany"],

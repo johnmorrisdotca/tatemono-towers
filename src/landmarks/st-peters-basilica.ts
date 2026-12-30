@@ -954,12 +954,12 @@ export const stPetersBasilica: Landmark = {
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
-      en: "Traced from photographs by Alvesgaspar (CC BY-SA 4.0), Jebulon (CC0), BEntley314 (CC0) and Rabax63 (CC BY-SA 4.0), Wikimedia Commons, the section in C. H. Moore, Character of Renaissance Architecture (public domain) and the plan by Etienne (Li) (CC BY-SA 3.0). Sizes from the Vatican's website.",
-      ja: "ウィキメディア・コモンズのAlvesgaspar（CC BY-SA 4.0）、Jebulon（CC0）、BEntley314（CC0）、Rabax63（CC BY-SA 4.0）の写真、C. H. Moore『Character of Renaissance Architecture』の断面図（パブリックドメイン）、Etienne (Li) の平面図（CC BY-SA 3.0）をなぞって作成。寸法はバチカン公式サイトによります。",
+      en: "Traced from photographs by Alvesgaspar (CC BY-SA 4.0), Jebulon (CC0), BEntley314 (CC0), Rabax63 (CC BY-SA 4.0) and lafiguradelpadre Congreso (CC BY 2.0), Wikimedia Commons, the section in C. H. Moore, Character of Renaissance Architecture (public domain) and the plan by Etienne (Li) (CC BY-SA 3.0). Sizes from the Vatican's website.",
+      ja: "Alvesgaspar（CC BY-SA 4.0）、Jebulon（CC0）、BEntley314（CC0）、Rabax63（CC BY-SA 4.0）、lafiguradelpadre Congreso（CC BY 2.0）の写真（ウィキメディア・コモンズ）、C. H. Moore『Character of Renaissance Architecture』の断面図（パブリックドメイン）、Etienne (Li) の平面図（CC BY-SA 3.0）をなぞって作成。寸法はバチカン公式サイトによります",
     },
     basedOn: {
-      en: "The view from St. Peter's Square, with the two clocks and thirteen statues above the five entrances, the two chapel domes and the sixteen pairs of ribs rising to the lantern of the great dome.",
-      ja: "サン・ピエトロ広場から見た姿。5つの入口の上に2つの時計と13体の像が並びます。奥には礼拝堂のドームが2つあり、大ドームの上の小塔まで16組の筋が伸びています。",
+      en: "The view from St. Peter's Square, with the two clocks and thirteen statues above the five entrances, the two chapel domes and the sixteen ribs rising to the lantern of the great dome.",
+      ja: "サン・ピエトロ広場から見た姿。5つの入口の上に2つの時計と13体の像が並びます。奥には礼拝堂のドームが2つあり、大ドームの上の頂塔（ランタン）まで16本のリブが伸びています",
     },
   },
   tags: ["monument", "church", "vatican"],

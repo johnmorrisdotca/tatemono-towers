@@ -582,12 +582,12 @@ export const tajMahal: Landmark = {
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
-      en: "Traced from photographs by Yann and Jim Carter (CC BY-SA 4.0), Kristian Bertel (CC BY-SA 4.0), Biswarup Ganguly (CC BY 3.0) and Appurajosh (CC BY 4.0), Wikimedia Commons, and a section drawing from an old book (no known restrictions); plinth, drum and finial sizes from English Wikipedia",
-      ja: "ウィキメディア・コモンズのYannとJim Carter（CC BY-SA 4.0）、Kristian Bertel（CC BY-SA 4.0）、Biswarup Ganguly（CC BY 3.0）、Appurajosh（CC BY 4.0）の写真と、古い本の断面図（利用制限は知られていません）をなぞって作成。土台、ドームを支える円筒、頂上の飾りの寸法はウィキペディア英語版によります",
+      en: "Traced from photographs by Yann, retouched by Jim Carter (CC BY-SA 4.0), Kristian Bertel (CC BY-SA 4.0), Biswarup Ganguly (CC BY 3.0) and Appurajosh (CC BY 4.0), Wikimedia Commons, and a section drawing from an old book (no known restrictions); height and plinth size from English Wikipedia",
+      ja: "Yann（Jim Carter編集、CC BY-SA 4.0）、Kristian Bertel（CC BY-SA 4.0）、Biswarup Ganguly（CC BY 3.0）、Appurajosh（CC BY 4.0）の写真（ウィキメディア・コモンズ）と、古い本の断面図（知られている利用制限なし）をなぞって作成。高さと基壇の寸法はウィキペディア英語版によります",
     },
     basedOn: {
       en: "The marble tomb seen from the garden, with four recessed portals, four roof pavilions, a lotus and crescent above the dome and a minaret at each corner of the plinth",
-      ja: "庭から見た大理石の霊廟。四方に奥まった入口があり、屋上には小さなあずまやが4つあります。ドームの上にはハスと三日月の飾りがあり、土台の四隅に塔が立っています",
+      ja: "庭から見た大理石の墓廟。四方に奥まった入口があり、屋上には4つの小塔（チャトリ）があります。ドームの上にはハスと三日月の飾りがあり、基壇の四隅にはミナレット（尖塔）が立っています",
     },
   },
   tags: ["monument", "dome", "mausoleum", "india"],
