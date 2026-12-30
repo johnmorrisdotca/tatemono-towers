@@ -259,6 +259,8 @@ export const shanghaiTower: Landmark = {
   height: 632,
   heights: { architectural: 632, floor: 583.4 },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 632 m to the tip, highest floor 583.4 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで632m、最上階583.4m" },
+  at: { lon: 121.5013, lat: 31.2356 },
+  turn: 284,
   shape: {
     licence: { en: "Made for this package (MIT), traced from the architect's paper and photographs", ja: "設計者の論文と写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {

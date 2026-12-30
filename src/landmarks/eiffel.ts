@@ -355,6 +355,8 @@ export const eiffel: Landmark = {
   year: 1889,
   height: 330,
   heightSource: { en: "The tower's operator: 330 m to the tip since the antenna of March 2022", ja: "塔の運営会社の発表：2022年3月のアンテナ設置後、先端まで330m" },
+  at: { lon: 2.2945, lat: 48.8583 },
+  turn: 314,
   shape: {
     licence: { en: "Drawn for this package (MIT) from a public domain book", ja: "パブリックドメインの本をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: { en: "Gustave Eiffel, La tour de trois cents mètres (1900), ETH-Bibliothek", ja: "ギュスターヴ・エッフェル『300メートルの塔』（1900年）、チューリッヒ工科大学図書館" },

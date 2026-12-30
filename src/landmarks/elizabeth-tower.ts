@@ -454,6 +454,8 @@ export const elizabethTower: Landmark = {
   year: 1859,
   height: HEIGHT,
   heightSource: { en: "English Wikipedia: 96 m (316 ft)", ja: "ウィキペディア英語版：96m（316フィート）" },
+  at: { lon: -0.1246, lat: 51.5007 },
+  turn: 6,
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {

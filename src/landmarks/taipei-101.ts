@@ -258,6 +258,8 @@ export const taipei101: Landmark = {
   height: 508,
   heights: { architectural: 508, floor: 438 },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 508 m to the tip, highest floor 438 m", ja: "高層ビル・都市居住協議会（CTBUH）：先端まで508m、最上階438m" },
+  at: { lon: 121.5646, lat: 25.0339 },
+  turn: 181,
   shape: {
     licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: { en: "Traced from photographs by AngMoKio and CEphoto, Uwe Aranas (CC BY-SA 3.0) and Sinsyuan (CC BY-SA 4.0), Wikimedia Commons; no image is included", ja: "AngMoKio、CEphoto, Uwe Aranas（CC BY-SA 3.0）、Sinsyuan（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません" },

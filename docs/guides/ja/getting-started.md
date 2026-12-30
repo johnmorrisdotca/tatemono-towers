@@ -39,6 +39,18 @@ for (const one of [PERSON, ...LANDMARKS]) {
 console.log(`<svg viewBox="0 0 ${Math.ceil(x)} 350" xmlns="http://www.w3.org/2000/svg">${art}</svg>`.length);
 ```
 
+## 地図に置く
+
+実在する建物には、足元の中心の経度と緯度（WGS 84、度）を表す `at` と、模型の正面（+z）が実際に向いている方角を北から時計回りの度で表す `turn` があります。地図に置くときは、`at` の位置に置いて、+z を `turn` の方角に向けます。x が東、z が南を向く three.js のシーンでは、`model.rotation.y = ((180 - turn) * Math.PI) / 180` です。
+
+```js
+import { landmarkOf } from "@johnmorrisdotca/tatemono-towers";
+
+const { at, turn } = landmarkOf("washington-monument");
+console.log(at.lon, at.lat); // -77.0353 38.8894
+console.log(turn); // 90: 正面（+z）は真東向き
+```
+
 ## ビルドなしのページで使う
 
 ```html

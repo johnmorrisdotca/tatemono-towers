@@ -134,6 +134,12 @@ CTBUHと記した高さは、データベース「The Skyscraper Center」の数
 
 **武漢グリーンランドセンター。** 外形、3本の角の柱、各階の縁、開放された階、最上部は、[S5A-0043](https://commons.wikimedia.org/wiki/File:%28CHN-Hubei%29_Wuhan_Greenland_Center_2024-12-01.jpg)（CC BY 4.0）と[WiNG](https://commons.wikimedia.org/wiki/File:Greenland_Wuhan_Center_by2020%289to16%29.jpg)（CC BY-SA 4.0）の写真をなぞりました。画像はこのパッケージに含まれません。平面の形はOpenStreetMapの建物の形から、高さは[高層ビル・都市居住協議会（CTBUH）](https://www.skyscrapercenter.com/building/wuhan-greenland-center/33983)の数字から取っています。足元と入口は、使った写真では木に隠れて見えないため、推定で作っています。周りの低い建物は省いています。
 
+## Where each one stands / それぞれの建っている場所
+
+The place of each landmark (`at`) is from its page on [Wikipedia](https://www.wikipedia.org/) or from its outline on [OpenStreetMap](https://www.openstreetmap.org/copyright) (© OpenStreetMap contributors, ODbL). The way it faces (`turn`) is our reading of those outlines; where a footprint gives no clear front, it is the side towards the main street, square or view, and it is good to a few degrees at best.
+
+それぞれの場所（`at`）は、[ウィキペディア](https://www.wikipedia.org/)の各ページか、[OpenStreetMap](https://www.openstreetmap.org/copyright)の建物の形（© OpenStreetMapの協力者、ODbL）から取っています。向き（`turn`）はその形から読み取ったものです。形だけでは正面が分からない建物は、主な通りや広場、眺めのある側を正面にしています。正確さは良くても数度ほどです。
+
 ## Also looked at / ほかに参考にした写真
 
 These photographs, on Wikimedia Commons, were looked at to judge how each thing looks. Nothing was traced or measured from them.

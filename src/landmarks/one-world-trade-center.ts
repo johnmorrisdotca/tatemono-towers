@@ -222,6 +222,8 @@ export const oneWorldTradeCenter: Landmark = {
   height: 546.2,
   heights: { architectural: 541.3, roof: 417, floor: 386.5 },
   heightSource: { en: "CTBUH, the council that keeps tall-building records: 541.3 m architectural, 546.2 m to the tip, highest floor 386.5 m; Wikipedia: the roof at 417 m", ja: "高層ビル・都市居住協議会（CTBUH）：建築上の高さ541.3m、先端まで546.2m、最上階386.5m。屋根417mはウィキペディア英語版の記事「One World Trade Center」" },
+  at: { lon: -74.0132, lat: 40.7130 },
+  turn: 297,
   shape: {
     licence: { en: "Made for this package (MIT), traced from photographs", ja: "写真をなぞって、このパッケージ用に作成（MITライセンス）" },
     credit: { en: "Photographs by Pedro Szekely (CC BY-SA 2.0), Ron Cogswell (CC BY 2.0) and Christian David (CC BY-SA 4.0), Wikimedia Commons", ja: "写真（ウィキメディア・コモンズ）：Pedro Szekely（CC BY-SA 2.0）、Ron Cogswell（CC BY 2.0）、Christian David（CC BY-SA 4.0）" },
