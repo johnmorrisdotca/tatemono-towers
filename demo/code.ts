@@ -31,3 +31,53 @@ export function embedCode(kind: string, choice: Choice, size: number, version: s
   if (kind === "module") return draw("@johnmorrisdotca/tatemono-towers");
   return `<div id="landmark"></div>\n<script type="module">\n${draw(`https://cdn.jsdelivr.net/npm/@johnmorrisdotca/tatemono-towers@${version}/+esm`)}\n</script>`;
 }
+
+export const WEATHER_NAMES = ["clear", "clouds", "low", "overcast"] as const;
+export const TIME_NAMES = ["day", "golden", "dusk", "night"] as const;
+export type TimeName = (typeof TIME_NAMES)[number];
+
+/** The light the model is shown in, as the address tells it. What it leaves out is left unset. */
+export interface AddressMood {
+  time?: TimeName;
+  hour?: number;
+  lamps?: boolean;
+  brightness?: number;
+  weather?: (typeof WEATHER_NAMES)[number];
+  alone?: boolean;
+}
+
+export function readMood(search: string): AddressMood {
+  const query = new URLSearchParams(search);
+  const mood: AddressMood = {};
+  const time = query.get("time") as TimeName;
+  if (TIME_NAMES.includes(time)) mood.time = time;
+  const number = (key: string, low: number, high: number): number | undefined => {
+    const value = Number(query.get(key) ?? Number.NaN);
+    return value >= low && value <= high ? value : undefined;
+  };
+  const hour = number("hour", 0, 24);
+  if (hour !== undefined) mood.hour = hour;
+  const brightness = number("brightness", 0.5, 1.5);
+  if (brightness !== undefined) mood.brightness = brightness;
+  const lights = query.get("lights");
+  if (lights === "on" || lights === "off") mood.lamps = lights === "on";
+  const sky = query.get("sky") as (typeof WEATHER_NAMES)[number];
+  if (WEATHER_NAMES.includes(sky)) mood.weather = sky;
+  const alone = query.get("alone");
+  if (alone === "1" || alone === "0") mood.alone = alone === "1";
+  return mood;
+}
+
+export function writeMood(query: URLSearchParams, mood: AddressMood): void {
+  const values: [string, string | number | undefined][] = [
+    ["time", mood.time],
+    ["hour", mood.hour],
+    ["lights", mood.lamps === undefined ? undefined : mood.lamps ? "on" : "off"],
+    ["brightness", mood.brightness === 1 ? undefined : mood.brightness],
+    ["sky", mood.weather],
+    ["alone", mood.alone === undefined ? undefined : mood.alone ? "1" : "0"],
+  ];
+  for (const [key, value] of values)
+    if (value === undefined) query.delete(key);
+    else query.set(key, String(value));
+}

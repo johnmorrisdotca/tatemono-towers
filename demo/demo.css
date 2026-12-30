@@ -8,7 +8,7 @@
 .browse > .fam-panel { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; }
 .views { position: relative; }
 #shows { position: absolute; top: 8px; left: 8px; z-index: 1; background: var(--surface); }
-.view { height: clamp(340px, 100vh - 482px, 640px); }
+.view { height: clamp(380px, 100vh - 420px, 640px); }
 #scene, #picture { display: block; width: 100%; height: 100%; }
 #scene { cursor: grab; touch-action: pan-y; }
 /* the model stands against the daytime sky its glass and steel were matched to */
@@ -21,6 +21,14 @@
 .caption p { margin: 0; }
 #tip { color: var(--muted); }
 .tools { display: flex; flex-direction: column; gap: 6px; min-height: 108px; }
+/* The light: a name and its choices on each row. */
+.light { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: center; }
+.light-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+.light-row .fam-seg { flex-wrap: wrap; }
+.slide { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 150px; }
+.slide input { flex: 1; min-width: 0; }
+#clock { min-width: 3.2em; font-variant-numeric: tabular-nums; }
+#alone[aria-pressed="true"] { border-color: var(--on); box-shadow: inset 0 0 0 2px var(--on); }
 .tools .fam-fine { margin: 0; }
 #sides { flex-wrap: wrap; align-self: flex-start; }
 
@@ -43,6 +51,7 @@
   .browse, .chosen { grid-template-columns: minmax(0, 1fr); }
   .view { height: 340px; }
   .tools { min-height: 152px; }
+  .light { grid-template-columns: minmax(0, 1fr); }
   .chooser { contain: none; height: 460px; }
 }
 
