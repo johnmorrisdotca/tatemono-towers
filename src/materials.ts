@@ -156,7 +156,11 @@ export const MATERIALS = {
   basilGreen: of("#617b52", 0.45, 0.25),
   basilRed: of("#a93a2c", 0.5, 0.2),
   basilDark: of("#33463f", 0.45, 0.3),
-  basilTent: of("#b8603c", 0.7),
+  basilTent: of("#a94a32", 0.7),
+  basilSage: of("#668a7b", 0.6, 0.1),
+  basilSlate: of("#b0a29b", 0.65, 0.05),
+  basilTeal: of("#3f735c", 0.55, 0.1),
+  basilRose: of("#b44a3c", 0.55, 0.1),
   // Hagia Sophia: rose plaster and the red of its arches, grey stone, brick, lead and gilding
   hagiaPink: of("#cf9e88", 0.9),
   hagiaRed: of("#a5573f", 0.9),

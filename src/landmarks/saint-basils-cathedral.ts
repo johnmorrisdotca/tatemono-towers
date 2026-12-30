@@ -102,11 +102,21 @@ function build(detail: Detail): Mesh {
     for (let k = 0; k + 1 < path.length; k++) {
       const band = (m: MaterialName, a: number, b: number, d: number, e: number, shade: number) =>
         out.quad(m, pt(k, a, d), pt(k + 1, a, d), pt(k + 1, b, e), pt(k, b, e), shade);
-      out.tri(field, f(u, y, r), pt(k + 1, 0.69, 0), pt(k, 0.69, 0), field === brick ? 0.84 : 0.96);
+      const open = pale ? 0.6 : 0.69;
+      out.tri(field, f(u, y, r), pt(k + 1, open, 0), pt(k, open, 0), field === brick ? 0.84 : 0.96);
+      if (pale) {
+        band("basilTent", 0.6, 0.66, 0, rim * 0.5, 0.8);
+        band(white, 0.66, 0.69, rim * 0.5, rim * 0.66, 1);
+        band("basilTent", 0.69, 0.94, rim * 0.66, rim, 1.04);
+        band(white, 0.94, 0.975, rim, rim * 0.88, 0.92);
+        band("basilTent", 0.975, 1, rim * 0.88, rim * 0.76, 0.85);
+        out.quad(roof, pt(k, 1, rim * 0.76), pt(k + 1, 1, rim * 0.76), pt(k + 1, 1, -deep), pt(k, 1, -deep));
+        continue;
+      }
       band(brick, 0.69, 0.72, 0, rim * 0.66, 0.64);
       band(white, 0.72, 0.8, rim * 0.66, rim * 0.77, 1);
       band(brick, 0.8, 0.94, rim * 0.77, rim, 1.04);
-      band(big && !pale ? brick : white, 0.94, 1, rim, rim * 0.76, 0.88);
+      band(big ? brick : white, 0.94, 1, rim, rim * 0.76, 0.88);
       out.quad(roof, pt(k, 1, rim * 0.76), pt(k + 1, 1, rim * 0.76), pt(k + 1, 1, -deep), pt(k, 1, -deep));
     }
   }
@@ -150,7 +160,7 @@ function build(detail: Detail): Mesh {
 
   function tiles(p: Centre, profile: Profile, kind: number): void {
     const zigzag = kind === 4, lattice = kind === 1;
-    const count = zigzag ? 48 : lattice ? 32 : kind === 2 ? 32 : 28;
+    const count = zigzag ? 48 : lattice ? 32 : kind === 2 ? 22 : 28;
     const last = profile.length - 1;
     const point = (i: number, j: number): Vec3 => {
       const [r, y] = profile[i]!;
@@ -191,7 +201,7 @@ function build(detail: Detail): Mesh {
           const south = kind === 2;
           const turn = (j + 0.5 + (i + 0.5) * (south ? -0.46 : 0.5)) * tau / count;
           const tip = radial(p, turn, (r + s) * 0.55, y + (h - y) * 0.63);
-          const m = j % 2 ? green : south ? red : gold;
+          const m: MaterialName = south ? (j % 2 ? "basilTeal" : "basilRose") : j % 2 ? green : gold;
           out.tri(m, a, b, tip, 0.76);
           out.tri(south ? m : gold, b, c, tip);
           out.tri(m, c, d, tip, 1.09);
@@ -221,7 +231,7 @@ function build(detail: Detail): Mesh {
       flutes(p, curve(outline, large ? 3 : 2), kind === 6 ? 16 : 20,
         kind === 0 ? 0 : kind === 6 ? 1.08 : kind === 7 ? 1.68 : -1.32, m, n);
     } else {
-      tiles(p, curve(outline, 2), kind);
+      tiles(p, kind === 2 ? outline : curve(outline, 2), kind);
     }
     courses(p, r * 0.14, neck - 0.07, [[0.17, ball - 0.18, gold]], full ? 16 : 6);
     cross(p, ball, large ? 43.8 : 33.5, large ? 1 : 0.7, r * 0.31);
@@ -378,7 +388,7 @@ function build(detail: Detail): Mesh {
   function chapel(kind: number, w: number, m: MaterialName, n: MaterialName): void {
     const angle = west + kind * tau / 8, large = kind % 2 === 0;
     const distance = large ? 16.5 : 15;
-    const p: Centre = [distance * Math.sin(angle), distance * Math.cos(angle)];
+    const p: Centre = kind === 4 ? [2, -16.8] : [distance * Math.sin(angle), distance * Math.cos(angle)];
     if (full) {
       if (large) largeChapel(p, kind);
       else smallChapel(p);
@@ -463,8 +473,8 @@ function build(detail: Detail): Mesh {
           const rim = (k: number, s: number, depth = 0) => joint(-s * Math.cos(k * Math.PI / 6),
             y + s * Math.sin(k * Math.PI / 6), r - depth);
           for (let k = 0; k < 6; k++) {
-            out.tri(brick, joint(0, y, r), rim(k + 1, 0.35), rim(k, 0.35));
-            out.quad(white, rim(k, 0.35), rim(k + 1, 0.35), rim(k + 1, 0.45), rim(k, 0.45));
+            out.tri("basilTent", joint(0, y, r), rim(k + 1, 0.41), rim(k, 0.41));
+            out.quad(white, rim(k, 0.41), rim(k + 1, 0.41), rim(k + 1, 0.45), rim(k, 0.45));
             out.quad(roof, rim(k, 0.45), rim(k + 1, 0.45), rim(k + 1, 0.45, 0.73), rim(k, 0.45, 0.73));
           }
           diamond(joint, cream, 0, r + 0.02, y + 0.14, 0.1, 0.1);
@@ -772,7 +782,7 @@ function build(detail: Detail): Mesh {
   chapel(4, 4.3, red, white);
   chapel(5, 2.8, dark, green);
   chapel(6, 4.9, green, cream);
-  chapel(7, 2.7, green, red);
+  chapel(7, 2.7, "basilSage", "basilSlate");
   sideSpire();
   porch();
   belfry();
