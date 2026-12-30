@@ -11,6 +11,7 @@
 - Jeddah Tower, 1,008 m high, as it will stand when it is finished.
 - Barad-dûr from The Lord of the Rings, our own model from the written description: the iron crown, the bridge and its fires at night.
 - The Illinois, the mile-high tower Frank Lloyd Wright drew for Chicago in 1956 and nobody built.
+- Hassan II Mosque in Casablanca, with its 210 m minaret, carved plaster, green tiles and arcades by the sea.
 
 ## [0.5.0] - 2026-12-30
 
