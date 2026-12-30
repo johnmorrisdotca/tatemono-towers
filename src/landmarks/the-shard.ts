@@ -7,6 +7,7 @@ import { add, cross, scale, sub, unit, type Vec3 } from "../vec.ts";
 const TIP = 309.6;
 const DECK = 244;
 const ROOF = 252;
+const OPEN = 269.6;
 const UP: Vec3 = [0, 1, 0];
 const mix = (a: Vec3, b: Vec3, t: number): Vec3 => add(a, scale(sub(b, a), t));
 
@@ -36,7 +37,7 @@ function sheet(a: Point, b: Point, retreat: number, glass: MaterialName, shade: 
 
 type Sheet = ReturnType<typeof sheet>;
 
-const A = sheet([-30.1, 13.9], [-18.4, 32.8], -0.172, "shardMist", 0.91, [
+const A = sheet([-30.1, 13.9], [-18.4, 32.8], -0.172, "shardMist", 0.78, [
   [70, -24.6, -18.1], [102, -21.9, -16.45], [167, -16.8, -12.35],
   [231, -11.5, -8.65], [244, -9.55, -8.22], [252, -8.05, -8.05],
 ]);
@@ -52,7 +53,7 @@ const D = sheet([33.9, 9.1], [24.5, -10.8], 0.154, "shardSlate", 0.87, [
   [70, 29.5, 21.5], [102, 26.7, 19.5], [134, 22.7, 17.2], [167, 19.5, 15],
   [199, 16.9, 13.35], [231, 13.2, 12.4], [235, 12.8, 12.8],
 ]);
-const E = sheet([24.5, -10.8], [14.2, -32.8], 0.174, "shardMist", 0.99, [
+const E = sheet([24.5, -10.8], [14.2, -32.8], 0.174, "shardMist", 0.86, [
   [70, 20.9, 11.7], [102, 19, 10], [167, 14.55, 7.65], [199, 13, 6.4],
   [231, 12.2, 5], [263, 9.5, 3.5], [284, 7.14, 3.4], [296, 5.95, 4.25], [306.8, 5.04, 5.04],
 ]);
@@ -118,22 +119,27 @@ function joints(out: Builder, full: boolean): void {
   }
 }
 
-function frame(out: Builder, s: Sheet): void {
+function frame(out: Builder, s: Sheet, full: boolean): void {
   const { along, normal, row, profile } = s;
   for (let i = 1; i < profile.length; i++) {
-    const low = profile[i - 1]![0], high = profile[i]![0];
+    const low = Math.max(full ? 0 : DECK, profile[i - 1]![0]), high = profile[i]![0];
+    if (high <= low) continue;
     const foot = row(low), head = row(high);
     for (const k of [0, 1] as const) {
-      const a = foot[k], b = head[k], span = sub(b, a);
+      const a = foot[k], b = head[k];
       const bright = s === B && k === 1;
-      const width = bright ? 0.19 : 0.12;
+      const width = full ? (bright ? 0.19 : 0.14) : 0.29;
+      const end = high === s.top ? mix(a, b, 1 - 0.75 / (high - low)) : b;
+      const span = sub(end, a);
+      const side = scale(along, width), depth = scale(normal, 0.32);
+      const offset = add(scale(side, -0.5), scale(normal, -0.25));
+      out.block("shardSpandrel", add(a, offset), side, span, depth);
+      if (full) out.block("shardEdge", add(add(a, offset), depth), side, span, scale(normal, 0.045), bright ? 1 : 0.82);
       if (high === s.top) {
-        const edge = add(a, scale(normal, 0.07));
-        out.tri("shardEdge", add(edge, scale(along, -width / 2)), add(edge, scale(along, width / 2)), b);
-        continue;
+        const p = add(end, offset), q = add(p, side);
+        const ring = [add(p, depth), add(q, depth), q, p];
+        for (let j = 0; j < 4; j++) out.tri("shardGrate", ring[j]!, ring[(j + 1) % 4]!, b);
       }
-      out.block("shardSpandrel", add(a, scale(normal, -0.32)), scale(along, k ? -0.17 : 0.17), span, scale(normal, 0.39));
-      out.block("shardEdge", add(add(a, scale(normal, 0.07)), scale(along, -width / 2)), scale(along, width), span, scale(normal, 0.065), bright ? 1 : 0.88);
     }
   }
 }
@@ -142,7 +148,8 @@ function frame(out: Builder, s: Sheet): void {
 function reflection(face: number, x: number, y: number): number {
   const vertical = Math.sin(0.31 * x + face * 2 + 0.65 * Math.sin(y * 0.043));
   const cloud = Math.sin(y * 0.15 + face + 0.7 * Math.sin(x * 0.18 + y * 0.04));
-  return 0.91 + 0.034 * vertical + 0.035 * cloud + 0.021 * Math.cos(y * 0.067 - x * 0.12);
+  const group = Math.sin(2.37 * Math.floor((y + 4) / 16) + face * 0.7);
+  return 0.74 + 0.22 * y / OPEN + 0.062 * vertical + 0.043 * cloud + 0.046 * group;
 }
 
 function wall(out: Builder, s: Sheet, full: boolean, index: number): void {
@@ -154,7 +161,6 @@ function wall(out: Builder, s: Sheet, full: boolean, index: number): void {
   const floors = full ? Array.from({ length: 74 }, (_, i) => i)
     : [0, 4, 8, 12, 16, 20, 24, 26, 30, 34, 38, 42, 46, 50, 54, 58, 61, 65, 69, 73];
   const pitch = 1.5;
-  const bays = Math.ceil((row(0)[1][0] - row(0)[0][0]) / along[0] / pitch);
   for (const [i, f] of floors.entries()) {
     const base = i === 0 ? 0 : 10.4 + floors[i - 1]! * 3.2;
     if (base >= end) break;
@@ -162,41 +168,43 @@ function wall(out: Builder, s: Sheet, full: boolean, index: number): void {
     const lobby = f === 0;
     const plant = f === 25 || f === 26 || f === 46 || f === 61;
     const material = lobby ? "shardSky" : glass;
-    const tone = lobby ? 1 : shade * (plant ? 0.94 : 1);
-    const band = top - (full ? 0.16 : plant ? 1.6 : 0.55);
+    const tone = lobby ? 1 : shade * (plant ? 0.82 : 1 + 0.027 * Math.sin(f * 1.73 + index));
+    const band = top - (full ? 0.105 : plant ? 0.85 : 0.32);
     const levels = [base, ...cuts.filter((y) => y > base && y < top), band, top].sort((a, b) => a - b);
     for (let i = 1; i < levels.length; i++) {
       const y = levels[i - 1]!, h = levels[i]!;
       if (h - y < 0.0001) continue;
       const [a, b] = row(y), [d, c] = row(h);
       if (y >= band) {
-        panel(out, plant ? "shardSpandrel" : "shardRail", a, b, c, d, shade * 0.86);
+        panel(out, "shardSpandrel", a, b, c, d, plant ? 0.72 : 0.96);
       } else if (full) {
-        const strip = (p: Vec3, q: Vec3) => Array.from({ length: bays + 1 }, (_, j) => mix(p, q, j / bays));
-        const rows = [strip(a, b), strip(d, c)];
-        out.skin(material, rows, {
-          closed: false,
-          shade: (r, j) => {
-            const [x, level] = rows[r]![j]!;
-            return tone * reflection(index, (x - centre(level)[0]) / along[0], level);
-          },
-        });
-      } else panel(out, material, a, b, c, d, tone * reflection(index, 0, (y + h) / 2));
+        const left = centre(y), upper = centre(h);
+        const from = Math.ceil(Math.max((a[0] - left[0]) / along[0], (d[0] - upper[0]) / along[0]) / pitch);
+        const to = Math.floor(Math.min((b[0] - left[0]) / along[0], (c[0] - upper[0]) / along[0]) / pitch);
+        let p = a, q = d;
+        for (let j = from; j <= Math.max(from, to + 1); j++) {
+          const offset = scale(along, pitch * j);
+          const r = j > to ? b : add(left, offset), t = j > to ? c : add(upper, offset);
+          const x = (j - 0.5) * pitch;
+          const pane = 0.036 * Math.sin(j * 4.17 + index + f * 0.24) + 0.018 * Math.sin(j * 7.3 + f * 2.9);
+          const sky = Math.cos(j * 1.61 + index + 0.42 * Math.sin(f * 0.32)) + Math.sin(f * 0.54 + j * 0.85 + index);
+          const glint = sky > 1.89 && !plant && !lobby;
+          const value = glint ? 0.88 + 0.11 * y / OPEN : tone * (reflection(index, x, (base + top) / 2) + pane);
+          panel(out, glint ? "shardMist" : material, p, r, t, q, Math.min(1, value));
+          if (j <= to) {
+            const post = add(r, scale(normal, 0.015)), rise = sub(t, r);
+            if (lobby) out.block("shardRail", add(post, scale(along, -0.06)), scale(along, 0.12), rise, scale(normal, 0.22));
+            else out.rib("shardRail", post, add(post, rise), 0.043, 0.044, normal);
+          }
+          p = r;
+          q = t;
+        }
+      } else panel(out, material, a, b, c, d, Math.min(1, tone * reflection(index, 0, (y + h) / 2)));
     }
     if (!full) continue;
     const [a, b] = row(base), [d, c] = row(band);
-    const left = centre(base), upper = centre(band);
-    const rise = sub(upper, left);
-    const first = Math.ceil(Math.max(a[0] - left[0], d[0] - upper[0]) / (pitch * Math.abs(along[0])));
-    const from = along[0] > 0 ? first : Math.ceil(Math.max((a[0] - left[0]) / along[0], (d[0] - upper[0]) / along[0]) / pitch);
-    const to = Math.floor(Math.min((b[0] - left[0]) / along[0], (c[0] - upper[0]) / along[0]) / pitch);
-    for (let j = from; j <= to; j++) {
-      const p = add(add(left, scale(along, pitch * j)), scale(normal, 0.025));
-      if (lobby) out.block("shardRail", add(p, scale(along, -0.06)), scale(along, 0.12), rise, scale(normal, 0.22));
-      else out.rib("shardRail", p, add(p, rise), 0.047, 0.044, normal);
-    }
-    out.block("shardSpandrel", add(d, scale(UP, -0.4)), sub(c, d), scale(UP, 0.46), scale(normal, 0.068), 0.9);
-    out.pane("shardRail", add(d, scale(normal, 0.077)), sub(c, d), scale(UP, 0.055), 0.96);
+    out.block("shardSpandrel", add(d, scale(UP, -0.045)), sub(c, d), scale(UP, 0.15), scale(normal, 0.068));
+    out.pane("shardSteel", add(d, scale(normal, 0.077)), sub(c, d), scale(UP, 0.032), 0.96);
     if (plant || lobby) {
       for (let k = 1; k < (plant ? 9 : 3); k++) {
         const t = k / (plant ? 9 : 3);
@@ -206,80 +214,76 @@ function wall(out: Builder, s: Sheet, full: boolean, index: number): void {
   }
 }
 
-// Above the gallery each sheet narrows to a point. Only the last few bays
-// leave a strip of the frame uncovered along the cut edge.
+// The glass recedes from the cut edges above the roof. The steel continues to the tips.
 function blade(out: Builder, s: Sheet, full: boolean): void {
   const { row, along, normal, top } = s;
   const levels = [DECK, ...s.profile.map(([y]) => y).filter((y) => y > DECK)];
-  if (full) {
-    for (let i = 1; DECK + i * 3.2 < top - 0.3; i++) levels.push(DECK + i * 3.2);
+  if (top > ROOF) levels.push(ROOF);
+  if (top > OPEN) levels.push(OPEN);
+  for (let i = 0; DECK + i * 3.2 < top - 0.6; i++) {
+    const y = DECK + i * 3.2;
+    if (!full && y < OPEN) continue;
+    const [a, b] = row(y);
+    out.block("shardGrate", add(a, scale(normal, -0.3)), sub(b, a), scale(UP, full ? 0.19 : 0.34), scale(normal, 0.34));
+    if (full) out.block("shardRail", add(a, scale(normal, 0.04)), sub(b, a), scale(UP, 0.075), scale(normal, 0.05));
+    if (y >= OPEN && (i - 8) % 3 === 0 && y + 3.2 < top - 4) {
+      const [d, c] = row(y + 3.2);
+      const w = full ? 0.075 : 0.13;
+      out.stick("shardSteel", mix(a, b, 0.26), mix(d, c, 0.74), w);
+      out.stick("shardSteel", mix(a, b, 0.74), mix(d, c, 0.26), w);
+    }
   }
   const stops = [...new Set(levels)].sort((a, b) => a - b);
   const reverse = s === E || s === H;
   const glazing = (y: number): [Vec3, Vec3] => {
     const [a, b] = row(y);
-    const gap = full && top > 280 ? Math.max(0, 1 - (top - y) / 15) * 0.26 : 0;
+    const gap = top > OPEN ? Math.max(0, (y - ROOF) / (OPEN - ROOF)) * 0.38 : 0;
     return reverse ? [mix(a, b, gap), b] : [a, mix(b, a, gap)];
   };
   for (let i = 1; i < stops.length; i++) {
     const y = stops[i - 1]!, h = stops[i]!;
     if (h - y < 0.0001) continue;
-    const [left, right] = glazing(y), [upperRight, upperLeft] = glazing(h);
-    panel(out, s.glass, left, right, upperLeft, upperRight, s.shade * 0.94);
-    panel(out, "shardMist", right, left, upperRight, upperLeft, 0.88);
-    if (!full) continue;
+    if (y < OPEN) {
+      const [left, right] = glazing(y), [upperLeft, upperRight] = glazing(h);
+      panel(out, s.glass, left, right, upperRight, upperLeft, s.shade);
+      panel(out, "shardSky", right, left, upperLeft, upperRight, 0.82);
+      if (!full) continue;
+    }
     const [a, b] = row(y), [d, c] = row(h);
     const width = (b[0] - a[0]) / along[0], upper = (c[0] - d[0]) / along[0];
-    const level = Math.abs((y - DECK) / 3.2 - Math.round((y - DECK) / 3.2)) < 0.001;
-    if (level && width > 0.2) {
-      out.block("shardGrate", add(a, scale(normal, -0.31)), sub(b, a), scale(UP, 0.18), scale(normal, 0.35));
-      out.block("shardRail", add(a, scale(normal, 0.04)), sub(b, a), scale(UP, 0.065), scale(normal, 0.06));
-    }
-    for (let u = 1.5; u < width; u += 1.5) {
+    const pitch = full ? 1.5 : 2.8;
+    for (let u = pitch; u < width; u += pitch) {
       const offset = scale(along, reverse ? -u : u);
       const foot = add(reverse ? b : a, offset);
       const head = add(reverse ? c : d, offset);
       const span = scale(sub(head, foot), upper < u ? (width - u) / (width - upper) : 1);
-      out.block("shardSteel", add(add(foot, scale(normal, -0.19)), scale(along, -0.045)), scale(along, 0.09), span, scale(normal, 0.24));
+      const w = full ? 0.105 : 0.19;
+      out.block("shardRail", add(add(foot, scale(normal, -0.19)), scale(along, -w / 2)), scale(along, w), span, scale(normal, 0.25));
     }
   }
 }
 
-function spire(out: Builder): void {
+function spire(out: Builder, full: boolean): void {
   out.box("shardJoint", [-3.4, DECK, -4.4], [3.4, ROOF, 3.6]);
   const corners = (y: number): Vec3[] => {
-    const r = 4.35 - (y - DECK) * 0.055;
+    const r = 2.55 - (y - ROOF) * 0.045;
     return [[-r, y, r], [r, y, r], [r, y, -r], [-r, y, -r]];
   };
-  let lower = corners(DECK);
-  for (let i = 0; i <= 5; i++) {
-    const y = ROOF + i * 6.4, upper = corners(y);
-    const r = upper[1]![0] + 0.65;
+  let lower = corners(ROOF);
+  for (const y of full ? [256.8, 263.2, OPEN, 276, 282.4] : [OPEN, 282.4]) {
+    const upper = corners(y);
     for (let k = 0; k < 4; k++) {
       const a = lower[k]!, b = lower[(k + 1) % 4]!, c = upper[(k + 1) % 4]!, d = upper[k]!;
-      out.stick("shardSteel", a, d, 0.38, 0.4);
-      out.stick("shardSteel", d, c, 0.38, 0.48);
-      out.stick("shardSteel", a, c, 0.19, 0.22);
-      out.stick("shardSteel", b, d, 0.19, 0.22);
-      const edge = (t: number, h: number): Vec3 => {
-        const p = mix(d, c, t);
-        return [p[0] * r / d[0] * Math.sign(d[0]), y + h, p[2] * r / Math.abs(d[0])];
-      };
-      out.stick("shardSteel", edge(0, 0), edge(1, 0), 0.23, 0.34);
-      for (const h of [0.54, 1.06]) out.stick("shardSteel", edge(0, h), edge(1, h), 0.057);
-      for (let j = 0; j < 12; j++) out.stick("shardSteel", edge(j / 12, 0), edge(j / 12, 1.06), j % 3 === 0 ? 0.075 : 0.028);
-      out.stick("shardSteel", [0, y - 0.18, 0], edge(0, -0.18), 0.17, 0.24);
+      out.stick("shardSteel", a, d, 0.23, 0.25);
+      out.stick("shardSteel", d, c, 0.19, 0.24);
+      out.stick("shardSteel", a, c, 0.115, 0.14);
+      if (full) out.stick("shardSteel", b, d, 0.115, 0.14);
     }
-    for (let j = -1; j <= 1; j++) out.stick("shardSteel", [-r, y - 0.12, j * r / 2], [r, y - 0.12, j * r / 2], 0.21, 0.3);
-    for (let j = 0; j < 50; j++) {
-      out.block("shardGrate", [-r + j * r / 25, y, -r], [r / 32, 0, 0], [0, 0.08, 0], [0, 0, 2 * r]);
-    }
-    for (const s of [B, E, G, H]) {
+    if (full) for (const s of [B, E, G, H]) {
       const [a, b] = s.row(y);
-      for (const t of [0.18, 0.82]) {
-        const p = mix(a, b, t);
-        out.stick("shardSteel", [0, y - 0.12, 0], p, 0.16, 0.24);
-      }
+      const p = mix(a, b, 0.5);
+      const corner = upper.reduce((best, q) => q[0] * p[0] + q[2] * p[2] > best[0] * p[0] + best[2] * p[2] ? q : best);
+      out.stick("shardSteel", corner, p, 0.13, 0.18);
     }
     lower = upper;
   }
@@ -300,7 +304,7 @@ function annex(out: Builder, plan: Point[], height: number, full: boolean): void
       out.block("shardSpandrel", add(p, [0, -0.21, 0]), span, [0, 0.21, 0], scale(normal, 0.065));
       for (let j = 0; j < n; j++) {
         const q = add(add(p, scale(bay, j)), scale(normal, -0.033));
-        out.pane("shardMist", add(q, [0, -3.03, 0]), bay, [0, 2.81, 0], 0.91 * reflection(i, j * 1.5, y));
+        out.pane("shardBlue", add(q, [0, -3.03, 0]), bay, [0, 2.81, 0], 0.96 * reflection(i, j * 1.5, y));
       }
     }
     for (let j = 0; j < 2 * n; j++) {
@@ -335,14 +339,12 @@ function build(detail: Detail): Mesh {
   const out = new Builder(), full = detail === "full";
   sheets.forEach((s, i) => {
     wall(out, s, full, i);
-    if (full) frame(out, s);
+    frame(out, s, full);
     if (s.top > DECK) blade(out, s, full);
   });
   joints(out, full);
-  if (full) {
-    spire(out);
-    entrance(out);
-  } else out.box("shardSpandrel", [-3.4, DECK, -4.4], [3.4, ROOF, 3.6]);
+  spire(out, full);
+  if (full) entrance(out);
   annex(out, [[-24.7, -19.2], [-8, -31.7], [-10.4, -37.3], [-28.8, -30.2]], 74, full);
   annex(out, [[14.2, -32.8], [11.8, -40.5], [5.1, -63.3], [-12.6, -51.5], [-6.1, -32.2]], 70, full);
   return out.done();
