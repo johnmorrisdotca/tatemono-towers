@@ -8,6 +8,7 @@
 - Hassan II Mosque, Morocco.
 - Machu Picchu, Peru.
 - Chicago Spire.
+- Avengers Tower.
 
 ## [0.5.0] - 2026-12-30
 
