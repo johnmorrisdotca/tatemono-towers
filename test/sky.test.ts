@@ -46,7 +46,7 @@ describe("the detail a material's name calls for", () => {
   };
 
   it("gives glass its rooms, metal its tone and stone its grain, and leaves the rest alone", () => {
-    expect(shaderOf("glassSilver")).toContain("totalEmissiveRadiance");
+    expect(shaderOf("glassSilver")).toContain("glassLamps");
     expect(shaderOf("stainless")).toContain("diffuseColor.rgb *=");
     for (const name of ["concrete", "copper", "iron", "granite", "limestone"]) expect(typeof shaderOf(name)).toBe("string");
     expect(shaderOf("white")).toBe("");
