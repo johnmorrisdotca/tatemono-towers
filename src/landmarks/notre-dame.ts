@@ -980,7 +980,7 @@ function build(detail: Detail): Mesh {
 
 export const notreDame: Landmark = {
   id: "notre-dame",
-  name: { en: "Notre-Dame de Paris", ja: "ノートルダム大聖堂" },
+  name: { en: "Notre-Dame de Paris", ja: "パリのノートルダム大聖堂" },
   place: { en: "Paris, France", ja: "フランス・パリ" },
   year: 1345,
   status: "real",

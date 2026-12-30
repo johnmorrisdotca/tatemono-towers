@@ -378,7 +378,7 @@ export const jeddahTower: Landmark = {
   status: "future",
   statusNote: {
     en: "By 7 December 2026, construction had passed the 125th floor and the tower was over 500 m tall.",
-    ja: "2026年12月7日までに工事は125階を超え、高さは500mを超えました。",
+    ja: "2026年12月7日までに125階より上まで工事が進み、高さは500mを超えました。",
   },
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },

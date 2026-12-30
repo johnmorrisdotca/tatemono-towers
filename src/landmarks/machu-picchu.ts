@@ -1092,7 +1092,7 @@ export const machuPicchu: Landmark = {
   heights: { architectural: height },
   heightSource: {
     en: "from the lowest terraces to the top of Huayna Picchu, from the heights in English Wikipedia",
-    ja: "いちばん低い段々畑からワイナ・ピチュの山頂までの高さ（英語版ウィキペディアの標高から計算）",
+    ja: "いちばん低い段々畑からワイナ・ピチュの山頂までの高さ（ウィキペディア英語版の標高から計算）",
   },
   at: { lon: -72.54555556, lat: -13.16333333 },
   turn: 157.5,
