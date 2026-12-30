@@ -324,6 +324,12 @@ export const MATERIALS = {
   gwaCoping: of("#b5957d", 0.79),
   gwaWeld: of("#a5b0b9", 0.42, 0.3),
   gwaPaving: of("#cbc9c4", 0.89),
+  arcLimestone: of("#e8d9c2", 0.89),
+  arcMoulding: of("#f3e6d0", 0.85),
+  arcCarving: of("#e6d5bb", 0.91),
+  arcRecess: of("#b29a80", 0.94),
+  arcJoint: of("#89735f", 0.96),
+  arcTerrace: of("#c4b39e", 0.93),
 } as const satisfies Record<string, Material>;
 
 /**
