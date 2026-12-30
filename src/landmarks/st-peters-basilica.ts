@@ -146,15 +146,20 @@ function shaft(b: Bay, u: number, d: number, foot: number, top: number, r: numbe
   }
 }
 
-function travertine(b: Bay, u: number, width: number, low: number, high: number, d: number): void {
-  const [x, , z] = b.at(u, low, d);
-  const seed = x * 7.13 + z * 3.41 + low;
-  for (let i = 0; i < 3; i++) {
-    const t = seed + i * 4.2;
-    const centre = u + width * 0.36 * Math.sin(t);
-    const w = width * (0.04 + 0.065 * Math.cos(t) ** 2);
-    b.out.tri(warm, b.at(centre, high - 1.84 - 1.27 * Math.sin(t * 2), d + 0.024),
-      b.at(centre + w, high, d + 0.024), b.at(centre - w, high, d + 0.024), 0.81 + 0.06 * Math.cos(t));
+// coursed travertine: no two blocks quite one colour
+function ashlar(b: Bay, left: number, right: number, low: number, high: number, d: number): void {
+  const hash = (a: number, c: number): number => {
+    const v = Math.sin(a * 127.1 + c * 311.7) * 43758.5453;
+    return v - Math.floor(v);
+  };
+  for (let y = low, row = 0; y < high - 0.05; y += 1.32, row++) {
+    for (let u = left, i = 0; u < right - 0.05; i++) {
+      const next = Math.min(right, u + 1.5 + 1.8 * hash(u + left * 0.37, row));
+      const pick = hash(row + 0.5, u + i);
+      const material = low > 30 ? (pick > 0.9 ? "peterTan" : stone) : pick > 0.84 ? stone : "peterTan";
+      b.panel(material, (u + next) / 2, next - u - 0.035, y, Math.min(high, y + 1.285), d, (low > 30 ? 0.96 : 0.93) + (low > 30 ? 0.05 : 0.1) * hash(u, row + 9));
+      u = next;
+    }
   }
 }
 
@@ -163,7 +168,6 @@ function pilaster(b: Bay, u: number, w: number, d: number, high: boolean): void 
   const top = high ? 43.35 : 28.65;
   const a = high ? 0.45 : 1.05;
   b.out.rib(stone, b.at(u, y, 0), b.at(u, top, 0), w, d, b.normal);
-  travertine(b, u, w, y + a * 0.57, top - 2.35 * a, d);
   b.block(stone, u, w * 1.22, y, y + a * 0.57, -0.04, d + a * 0.26, 0.92);
   b.block(stone, u, w * 1.28, top - a * 0.58, top, -0.04, d + a * 0.88);
   b.panel(warm, u, w * 1.04, top - 2.35 * a, top - a * 0.58, d + 0.02, 0.64);
@@ -193,7 +197,8 @@ function body(out: Builder, full: boolean): void {
     for (const sign of sides) {
       const angle = sign * Math.atan2(z0 - z1, x1 - x0);
       const wall = bay(out, sign * (x0 + x1) / 2, (z0 + z1) / 2, angle);
-      wall.panel(warm, 0, length, 0, 44, 0, 0.94);
+      wall.panel("peterTan", 0, length, 0, 28.6, 0, 0.94);
+      wall.panel(stone, 0, length, 28.6, 44, 0, 0.92);
       if (!full) {
         wall.panel(stone, 0, length, 29, 33.6, 0.09);
         wall.panel(stone, 0, length, 43, 45.5, 0.08);
@@ -304,7 +309,7 @@ function portal(b: Bay, end: boolean, small: boolean, niche: boolean, span: numb
   const y = end ? 0 : 2;
   if (end || small || niche) {
     const spring = end ? 11 : niche ? 8.12 : 6.94;
-    archWall(out, stone, at(-span / 2, y), at(span / 2, y), {
+    archWall(out, "peterTan", at(-span / 2, y), at(span / 2, y), {
       width: w, spring: spring - y, sill: niche ? 1.93 : 0, top: 16.32 - y,
       depth: end ? 12 : niche ? 0.92 : 4, back: niche ? warm : "opening",
       reveal: warm, revealShade: end ? 0.43 : 0.66,
@@ -328,14 +333,14 @@ function portal(b: Bay, end: boolean, small: boolean, niche: boolean, span: numb
     }
   } else {
     for (const s of sides) {
-      panel(stone, s * (span + w) / 4, (span - w) / 2, y, 10.5, 0);
+      panel("peterTan", s * (span + w) / 4, (span - w) / 2, y, 10.5, 0);
       const u = s * w / 2;
       out.quad(warm, at(u, y, -2.5 - s * 2.5), at(u, y, -2.5 + s * 2.5),
         at(u, 10.5, -2.5 + s * 2.5), at(u, 10.5, -2.5 - s * 2.5), 0.54);
       shaft(b, s * 2.79, 0.24, y, 10.5, 0.49, drum);
     }
     panel("opening", 0, w, y, 10.5, -5);
-    panel(stone, 0, span, 10.5, 16.32, 0);
+    panel("peterTan", 0, span, 10.5, 16.32, 0);
     block(warm, 0, w + 1.32, 10.5, 11.11, -5, 0.83, 0.78);
     block(stone, 0, w + 1.68, 11.11, 11.38, 0, 1.03);
   }
@@ -389,6 +394,7 @@ function loggia(b: Bay, span: number, small: boolean, niche: boolean, centre: bo
 function attic(out: Builder, full: boolean): void {
   const front = bay(out, 0, 110);
   front.panel(stone, 0, 116, 33.6, 44, 0);
+  if (full) ashlar(front, -58, 58, 33.6, 43.28, 0.006);
   for (const x of [-47, -33, -21.7, -9.1, 0, 9.1, 21.7, 33, 47]) {
     const a = Math.abs(x);
     const b = bay(out, x, 110);
@@ -494,6 +500,36 @@ function clock(out: Builder, x: number, full: boolean): void {
     b.block(stone, 0, 1.72, 51.21, 54, -0.62, 0.54);
     return;
   }
+  // the carved backing behind each clock, its scrolls, and the tiara over crossed keys
+  const outline: readonly (readonly [number, number])[] = [[-4.4, 45.2], [-4.7, 46.6], [-3.6, 47.4], [-3.9, 49], [-3.3, 50.4], [-2.2, 51.6],
+    [-0.9, 52.4], [0.9, 52.4], [2.2, 51.6], [3.3, 50.4], [3.9, 49], [3.6, 47.4], [4.7, 46.6], [4.4, 45.2]];
+  for (let i = 0; i < outline.length; i++) {
+    const [u0, y0] = outline[i]!;
+    const [u1, y1] = outline[(i + 1) % outline.length]!;
+    out.tri(stone, b.at(0, 48.6, -0.35), b.at(u1, y1, -0.35), b.at(u0, y0, -0.35), 0.9);
+    out.quad(stone, b.at(u0, y0, -0.35), b.at(u1, y1, -0.35), b.at(u1, y1, -1.15), b.at(u0, y0, -1.15), 0.8);
+    if (i + 1 < outline.length) out.tube(stone, b.at(u0, y0, -0.3), b.at(u1, y1, -0.3), 0.38);
+  }
+  for (let i = 0; i < 32; i++) {
+    const around = (k: number): Vec3 => b.at(3.02 * Math.sin((k * PI) / 16), y + 3.02 * Math.cos((k * PI) / 16), 0.34);
+    out.tube(stone, around(i), around(i + 1), 0.5, i % 2 ? 0.93 : 1);
+  }
+  for (const s of sides) {
+    for (const [cu, cy, r] of [[3.75, 46.35, 0.85], [2.75, 51, 0.6]] as const) {
+      const curl = (k: number): Vec3 => {
+        const t = k * 0.55;
+        const out_ = r * (1 - k / 20);
+        return b.at(s * (cu + out_ * Math.cos(t)), cy + out_ * Math.sin(t), -0.08);
+      };
+      for (let k = 0; k < 16; k++) out.tube(stone, curl(k), curl(k + 1), 0.28);
+    }
+    out.tube(marble, b.at(-1.9 * s, 51.05, 0.05), b.at(1.7 * s, 53.05, 0.05), 0.24);
+    out.tube(marble, b.at(1.7 * s, 53.05, 0.05), b.at(2.15 * s, 52.6, 0.05), 0.24);
+    for (let k = 0; k < 8; k++) {
+      const eye = (j: number): Vec3 => b.at(s * (-2.15 + 0.38 * Math.cos((j * PI) / 4)), 50.9 + 0.38 * Math.sin((j * PI) / 4), 0.05);
+      out.tube(marble, eye(k), eye(k + 1), 0.17);
+    }
+  }
   roundel(b, stone, warm, 0, y, -1.1, 3.22, 3.22, 1.61, 0.84, 32);
   roundel(b, warm, "peterClock", 0, y, 0.24, 2.68, 2.68, 0.41, 0.87, 40);
   roundel(b, gold, glass, 0, y, 0.55, 1.03, 1.03, 0.17, 0.83, 24);
@@ -523,7 +559,7 @@ function clock(out: Builder, x: number, full: boolean): void {
     out.stick(marble, b.at(s * 4.57, 47.38, 0.22), b.at(s * 3.02, 48.76, 0.63), 0.37);
     out.stick(marble, b.at(s * 4.43, 46.77, 0.38), b.at(s * 3.71, 45.81, 0.93), 0.68);
   }
-  out.turned(stone, [[0.73, 51.24], [1.09, 51.95], [0.76, 52.22], [0.85, 52.56], [0.48, 53.24], [0, 53.68]], x, 110.82, 14);
+  out.turned(stone, [[0.75, 51.9], [1.05, 52.3], [0.78, 52.55], [0.9, 52.8], [0.62, 53.05], [0.7, 53.25], [0.3, 53.6], [0, 53.75]], x, 110.82, 14);
   b.block(stone, 0, 0.15, 53.42, 54, -0.08, 0.08);
 }
 
@@ -613,8 +649,8 @@ function facade(out: Builder, full: boolean): void {
   if (full) {
     for (const s of sides) {
       for (const [left, right] of [[4, 5.5], [11.5, 15], [25, 28], [38, 39.5], [50.5, 58]] as const) {
-        b.panel(stone, s * (left + right) / 2, right - left, left >= 38 ? 0 : 2, 28.6, 0);
-        travertine(b, s * (left + right) / 2, right - left, 2, 28.48, 0);
+        b.panel("peterTan", s * (left + right) / 2, right - left, left >= 38 ? 0 : 2, 28.6, 0);
+        ashlar(b, s > 0 ? left : -right, s > 0 ? right : -left, left >= 38 ? 0 : 2, 28.48, 0.006);
       }
     }
   }
@@ -623,7 +659,14 @@ function facade(out: Builder, full: boolean): void {
       out.rib(warm, b.at(x, 1), b.at(x, 28.5), 2.83, 2.92, b.normal);
       continue;
     }
-    column(out, warm, [x, 1, 111.5], 27.5, 1.4, "full", { order: "corinthian", segs: 18, taper: 0.91, capital: stone });
+    column(out, "peterColumn", [x, 1, 111.5], 27.5, 1.4, "full", { order: "corinthian", segs: 18, taper: 0.91, capital: stone });
+    // the drums of a shaft differ a little in colour
+    for (let y = 2.1 + 0.9 * Math.abs(Math.sin(x)), i = 0; y < 23; i++) {
+      const tall = 2.3 + 1.7 * Math.abs(Math.sin(x * 3.1 + i * 2.3));
+      const r = 1.412 - 0.126 * (y + tall / 2 - 2) / 23.4 + 0.035 * Math.sin((Math.PI * (y + tall / 2 - 2)) / 23.4);
+      if (i % 2 === 0) out.turned("peterColumn", [[r, y], [r, y + tall]], x, 111.5, 18, () => 0.94);
+      y += tall + 0.6;
+    }
     b.block(stone, x, 3.74, 1.85, 2.28, -0.39, 3.37);
     for (let i = 0; i < 12; i++) {
       const leaf = radial(out, x, 111.5, i * PI / 6, 1.26);
