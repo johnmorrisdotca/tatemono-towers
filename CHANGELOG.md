@@ -9,6 +9,7 @@
 - Machu Picchu, Peru.
 - Chicago Spire.
 - Avengers Tower.
+- Sky Tower, New Zealand.
 
 ## [0.5.0] - 2026-12-30
 
