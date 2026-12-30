@@ -17,6 +17,12 @@
 - The Chicago Spire, the 610 m twisting glass tower whose work stopped at the foundations in 2008.
 - Avengers Tower from the Marvel stories, our own model from the written description: a glass tower with two lower ones beside it and the observatory on the roof.
 - The Sky Tower in Auckland, 328 m high, with its ribbed shaft, ringed decks and stepped mast.
+- Hassan II Mosque, Morocco.
+- Machu Picchu, Peru.
+- Chicago Spire.
+- Avengers Tower.
+- Sky Tower, New Zealand.
+- Ryugyong Hotel.
 
 ## [0.5.0] - 2026-12-30
 

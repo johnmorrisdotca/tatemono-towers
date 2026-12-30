@@ -543,6 +543,20 @@ export const MATERIALS = {
   skyTowerAucklandBelt: of("#303643", 0.29, 0.22),
   skyTowerAucklandLift: of("#192531", 0.21, 0.19),
   skyTowerAucklandBeacon: of("#ed5433", 0.27, 0.13),
+  ryugyongHotelGlass: of("#6094af", 0.085, 0.4),
+  ryugyongHotelBlue: of("#386581", 0.11, 0.38),
+  ryugyongHotelVent: of("#1b3449", 0.19, 0.26),
+  ryugyongHotelJoint: of("#314f64", 0.41, 0.23),
+  ryugyongHotelSilver: of("#d8e1e5", 0.25, 0.47),
+  ryugyongHotelEdge: of("#f2f1e9", 0.22, 0.32),
+  ryugyongHotelSteel: of("#8298aa", 0.34, 0.52),
+  ryugyongHotelStone: of("#d4cfc2", 0.78, 0.04),
+  ryugyongHotelRoof: of("#808789", 0.87, 0.06),
+  ryugyongHotelBeacon: of("#f04b38", 0.23, 0.1),
+  ryugyongHotelSky: of("#aacbd9", 0.14, 0.24),
+  ryugyongHotelShade: of("#507e9c", 0.12, 0.36),
+  ryugyongHotelOpening: of("#435970", 0.2, 0.32),
+  ryugyongHotelAlloy: of("#f1f3f3", 0.19, 0.41),
 } as const satisfies Record<string, Material>;
 
 /**
