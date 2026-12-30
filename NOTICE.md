@@ -138,6 +138,10 @@ CTBUHと記した高さは、データベース「The Skyscraper Center」の数
 
 **セントラルパークタワー。** 段々の形、張り出し、ルーバーの帯、壁面、頂部は、[Dr. Bernd Gross](https://commons.wikimedia.org/wiki/File:Central_Park_Tower_2022.jpg)（CC BY-SA 4.0）とKidfly182（[見上げた写真](https://commons.wikimedia.org/wiki/File:Central_Park_Tower_2025_040.jpg)、[西側](https://commons.wikimedia.org/wiki/File:Central_Park_Tower_2025_045.jpg)、どちらもCC BY 4.0）の写真をなぞりました。画像はこのパッケージに含まれません。足元の平面形はOpenStreetMapから、高さは[高層ビル・都市居住協議会（CTBUH）](https://www.skyscrapercenter.com/building/central-park-tower/14269)の数字から取っています。南面と東面、足元の店舗は一部が推定です。
 
+**Space Needle.** The three legs, the core, the lower level and the saucer are traced from photographs by [Jordon Kalilich](https://commons.wikimedia.org/wiki/File:Space_Needle_2011-07-04.jpg) (public domain), [SEAotter206](https://commons.wikimedia.org/wiki/File:Space_Needle_up_close.jpg) (CC BY 4.0) and [Dietmar Rabich](https://commons.wikimedia.org/wiki/File:Seattle_%28WA,_USA%29,_Space_Needle_--_2022_--_1517.jpg) (CC BY-SA 4.0); no part of any image is in the package. The levels and the places of the legs are from OpenStreetMap, and the height is from English Wikipedia. The flag is left out.
+
+**スペースニードル。** 3本の脚、中心の支柱、下の階、円盤部は、[Jordon Kalilich](https://commons.wikimedia.org/wiki/File:Space_Needle_2011-07-04.jpg)（パブリックドメイン）、[SEAotter206](https://commons.wikimedia.org/wiki/File:Space_Needle_up_close.jpg)（CC BY 4.0）、[Dietmar Rabich](https://commons.wikimedia.org/wiki/File:Seattle_%28WA,_USA%29,_Space_Needle_--_2022_--_1517.jpg)（CC BY-SA 4.0）の写真をなぞりました。画像はこのパッケージに含まれません。各階の高さと脚の位置はOpenStreetMapから、全体の高さは英語版ウィキペディアから取っています。旗は省いています。
+
 ## Where each one stands / それぞれの建っている場所
 
 The place of each landmark (`at`) is from its page on [Wikipedia](https://www.wikipedia.org/) or from its outline on [OpenStreetMap](https://www.openstreetmap.org/copyright) (© OpenStreetMap contributors, ODbL). The way it faces (`turn`) is our reading of those outlines; where a footprint gives no clear front, it is the side towards the main street, square or view, and it is good to a few degrees at best.
