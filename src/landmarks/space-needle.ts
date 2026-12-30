@@ -401,7 +401,7 @@ export const spaceNeedle: Landmark = {
   heights: { architectural: 184.4, floor: 158 },
   heightSource: {
     en: "English Wikipedia: 605 ft (184.4 m) to the tip, observation deck at 520 ft (158 m)",
-    ja: "英語版ウィキペディア：先端まで605フィート（184.4m）、展望デッキは520フィート（158m）",
+    ja: "ウィキペディア英語版：先端まで605フィート（184.4m）、展望台は520フィート（158m）",
   },
   at: { lon: -122.3493, lat: 47.6205 },
   turn: 0,
@@ -409,11 +409,11 @@ export const spaceNeedle: Landmark = {
     licence: { en: "Made for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from photographs by Jordon Kalilich (public domain), SEAotter206 (CC BY 4.0) and Dietmar Rabich (CC BY-SA 4.0), Wikimedia Commons; levels and leg positions from OpenStreetMap contributors; no image is included",
-      ja: "Jordon Kalilich（パブリックドメイン）、SEAotter206（CC BY 4.0）、Dietmar Rabich（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。各階の高さと脚の位置はOpenStreetMapの協力者のデータから。画像は含まれません",
+      ja: "Jordon Kalilich（パブリックドメイン）、SEAotter206（CC BY 4.0）、Dietmar Rabich（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。各階の高さと脚の位置は、OpenStreetMapの協力者のデータによります。画像は含まれません",
     },
     basedOn: {
       en: "The legs, the core, the lower level and the saucer from photographs, scaled to the published heights and the mapped levels",
-      ja: "脚、中心の支柱、下の階、円盤部は写真から取り、公表されている高さと地図上の各階の寸法に合わせています",
+      ja: "脚、中心の支柱、下の階、円盤部は写真から取り、公表されている高さと、地図データにある各階の高さに合わせています",
     },
   },
   tags: ["tower", "steel", "observation"],

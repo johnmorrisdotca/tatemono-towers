@@ -294,6 +294,26 @@ function portal(d: Draw, x: number, a: number, b: number): void {
   const half = length / 3;
   const end = EDGE - w / 2;
   out.box(PAINT, [x - half, a, -end], [x + half, b, end], 0.88);
+  // stepped brackets bevel the corners of the openings, smaller as the legs narrow
+  const k = w / 7.4;
+  const bracket = (s: number, reach: number, low: number, high: number): void => {
+    const [z0, z1] = [s * (end - reach), s * (end + 0.5)];
+    out.box(PAINT, [x - half + 0.25, low, Math.min(z0, z1)], [x + half - 0.25, high, Math.max(z0, z1)], 0.83);
+  };
+  for (const s of SIDES) {
+    if (!full) {
+      bracket(s, 3 * k, a - 5 * k, a);
+      continue;
+    }
+    bracket(s, 4.6 * k, a - 2.4 * k, a);
+    bracket(s, 3.1 * k, a - 5 * k, a - 2.4 * k);
+    bracket(s, 1.6 * k, a - 8 * k, a - 5 * k);
+    if (b < 224) {
+      bracket(s, 3.8 * k, b, b + 1.8 * k);
+      bracket(s, 2.4 * k, b + 1.8 * k, b + 3.8 * k);
+      bracket(s, 1.2 * k, b + 3.8 * k, b + 6 * k);
+    }
+  }
   if (!full) return;
   for (const s of SIDES) {
     if (b === 224) {
@@ -305,11 +325,6 @@ function portal(d: Draw, x: number, a: number, b: number): void {
         const z = i * end / 6;
         out.stick(PAINT, [face, b, z], [face, b + 1.04, z], 0.09);
       }
-    }
-    for (let k = 0; k < 2; k++) {
-      const reach = k === 0 ? 3.4 : 1.9;
-      const h = a - k * 2.1;
-      out.box(PAINT, [x - half + 0.3, h - 2.1, s * end - reach], [x + half - 0.3, h, s * end + reach], 0.81);
     }
     for (const y of [a + 0.4, b - 0.45]) {
       out.stick(PAINT, [x + s * half, y, -end], [x + s * half, y, end], 0.55, 0.48);
@@ -484,18 +499,18 @@ export const goldenGateBridge: Landmark = {
   place: { en: "San Francisco, United States", ja: "アメリカ・サンフランシスコ" },
   year: 1937,
   height: HEIGHT,
-  heightSource: { en: "English Wikipedia: the towers stand 746 ft (227.4 m) above the water", ja: "英語版ウィキペディア：主塔は水面から746フィート（227.4m）" },
+  heightSource: { en: "English Wikipedia: the towers stand 746 ft (227.4 m) above the water", ja: "ウィキペディア英語版：主塔の高さは水面から746フィート（227.4m）" },
   at: { lon: -122.4786, lat: 37.8197 },
   turn: 83,
   shape: {
     licence: { en: "Made for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
       en: "Traced from photographs by Jet Lowe for the Historic American Engineering Record (public domain) and Frank Schulenburg (CC BY-SA 4.0), Wikimedia Commons; no image is included",
-      ja: "アメリカ歴史的工学記録のJet Lowe（パブリックドメイン）とFrank Schulenburg（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません",
+      ja: "Jet Lowe（アメリカ歴史的工学記録、パブリックドメイン）とFrank Schulenburg（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません",
     },
     basedOn: {
-      en: "The towers, deck, cables and pylons from photographs, scaled to the published spans and heights",
-      ja: "主塔、桁、ケーブル、パイロンは写真から取り、公表されている支間と高さに合わせています",
+      en: "The towers, deck, cables and pylons from photographs, scaled to the published spans and heights. The paint is International Orange (#c0362c), drawn a little duller, as it looks in daylight",
+      ja: "主塔、橋桁、ケーブル、コンクリートの塔（パイロン）は写真から取り、公表されているスパンと高さに合わせています。塗装の色はインターナショナルオレンジ（#c0362c）ですが、日中の見え方に合わせて、少し落ち着いた色で描いています",
     },
   },
   tags: ["bridge", "steel"],

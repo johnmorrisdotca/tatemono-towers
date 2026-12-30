@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.2.0] - not yet released
+## [0.2.0] - 2026-12-29
 
 - Tokyo Tower, with its lattice, two decks, antenna and bands of orange and white.
 - The Elizabeth Tower, which holds Big Ben, with its dials, carved stages, iron roofs and lantern.

@@ -264,7 +264,7 @@ console.log(`${name.ja}：${shape.credit.ja}。`);
 
 Every real building carries `at`, the middle of its foot in degrees of WGS 84, and `turn`, the compass bearing its front (+z) really looks, in degrees clockwise from north. To stand a model on a map, put it at `at` and turn its +z towards `turn`. The ten-storey building and the person have neither.
 
-実在する建物には、足元の中心の経度と緯度（WGS 84、度）を表す `at` と、模型の正面（+z）が実際に向いている方角を北から時計回りの度で表す `turn` があります。地図に置くときは、`at` の位置に置いて、+z を `turn` の方角に向けます。10階建てのビルと人物にはありません。
+実在する建物には、足元の中心の経度と緯度（WGS 84、度）を表す `at` と、モデルの正面（+z）が実際に向いている方角を北から時計回りの度で表す `turn` があります。地図に置くときは、`at` の位置に合わせて、+z を `turn` の方角に向けます。10階建てのビルと人にはありません。
 
 ```js
 import { landmarkOf } from "@johnmorrisdotca/tatemono-towers";
@@ -530,9 +530,9 @@ Open an issue. A new landmark names what it was traced or copied from, in its re
 
 ## Changes / 変更履歴
 
-See [CHANGELOG.md](CHANGELOG.md). 0.1.0 is the first version.
+See [CHANGELOG.md](CHANGELOG.md).
 
-[CHANGELOG.md](CHANGELOG.md) を見てください。0.1.0 が最初のバージョンです。
+[CHANGELOG.md](CHANGELOG.md) を見てください。
 
 ## Licence / ライセンス
 

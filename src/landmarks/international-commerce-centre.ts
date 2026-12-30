@@ -369,7 +369,7 @@ export const internationalCommerceCentre: Landmark = {
     },
     basedOn: {
       en: "The outline, the four separate faces, the plant floors and the flared foot from photographs, scaled to the published height and the mapped footprint",
-      ja: "輪郭、4枚の独立した壁面、設備階、外へ広がる足元は写真から取り、公表されている高さと地図上の建物の大きさに合わせています",
+      ja: "輪郭、4枚に分かれた外壁、設備階、外へ広がる足元は写真から取り、公表されている高さと地図上の建物の大きさに合わせています",
     },
   },
   tags: ["skyscraper", "glass", "asia"],
