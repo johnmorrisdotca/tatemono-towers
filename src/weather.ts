@@ -258,8 +258,10 @@ vec2 around(vec3 d) {
 vec3 photoBack(vec3 d, float pixel) {
   vec2 at = around(d);
   float level = max(0.0, log2(pixel * float(textureSize(backPicture, 0).x) / 6.2831853));
-  vec3 colour = textureLod(backPicture, vec2(at.x, (at.y + lift - 1.0 + held) / held), level).rgb * tint;
   float up = asin(clamp(d.y, -1.0, 1.0));
+  // the slide dies away toward the top, or the sky overhead would be drawn out into streaks
+  float slid = at.y + lift * (1.0 - clamp(up / 1.5707963, 0.0, 1.0));
+  vec3 colour = textureLod(backPicture, vec2(at.x, (slid - 1.0 + held) / held), level).rgb * tint;
   return mix(photoHorizon, colour, smoothstep(fade.x, fade.y, up)) + glow * exp(-max(up, 0.0) * 11.0);
 }
 

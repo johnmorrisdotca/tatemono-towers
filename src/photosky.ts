@@ -61,12 +61,12 @@ export interface PhotoSkyKind {
  * ```
  */
 export const PHOTO_SKIES: Readonly<Record<PhotoName, PhotoSkyKind>> = {
-  clear: { sunAt: 0.6, sunElevation: 43, light: 1, sun: 2.6, sunColour: [1, 0.95, 0.86], tint: [0.94, 0.96, 1], horizon: [0.55, 0.65, 0.8], glow: [0, 0, 0], lift: 3, floor: 0, night: 0, lamps: false },
-  clouds: { sunAt: 0.595, sunElevation: 48, light: 1, sun: 2.4, sunColour: [1, 0.95, 0.87], tint: [1, 1, 1], horizon: [0.42, 0.49, 0.62], glow: [0, 0, 0], lift: 5, floor: 0, night: 0, lamps: false },
+  clear: { sunAt: 0.6, sunElevation: 43, light: 0.9, sun: 3.4, sunColour: [1, 0.95, 0.86], tint: [1.12, 1.26, 1.3], horizon: [0.5, 0.66, 0.86], glow: [0, 0, 0], lift: 6, floor: 0, night: 0, lamps: false },
+  clouds: { sunAt: 0.595, sunElevation: 48, light: 0.9, sun: 3.3, sunColour: [1, 0.95, 0.87], tint: [1.14, 1.3, 1.36], horizon: [0.46, 0.62, 0.84], glow: [0, 0, 0], lift: 12, floor: 0, night: 0, lamps: false },
   overcast: { sunAt: 0.58, sunElevation: 35, light: 0.75, sun: 0.3, sunColour: [0.9, 0.93, 1], tint: [0.92, 0.94, 0.98], horizon: [0.5, 0.54, 0.62], glow: [0, 0, 0], lift: 0, floor: 0, night: 0, lamps: false },
   golden: { sunAt: 0.6, sunElevation: 9, light: 0.85, sun: 2.8, sunColour: [1, 0.62, 0.32], tint: [1, 0.96, 0.92], horizon: [0.75, 0.52, 0.36], glow: [0, 0, 0], lift: 0, floor: 0, night: 0.12, lamps: false },
   dusk: { sunAt: 0.594, sunElevation: 6, light: 0.2, sun: 0.25, sunColour: [1, 0.6, 0.42], tint: [0.2, 0.32, 0.62], horizon: [0.1, 0.11, 0.18], glow: [0.34, 0.12, 0.015], lift: 0, floor: 0, night: 0.55, lamps: true },
-  night: { sunAt: 0.093, sunElevation: 38, light: 0.22, sun: 0.08, sunColour: [0.55, 0.68, 1], tint: [0.16, 0.22, 0.45], horizon: [0.008, 0.009, 0.018], glow: [0.04, 0.022, 0.01], lift: 0, floor: 14, night: 1, lamps: true },
+  night: { sunAt: 0.093, sunElevation: 38, light: 0.22, sun: 0.08, sunColour: [0.55, 0.68, 1], tint: [0.16, 0.22, 0.45], horizon: [0.008, 0.017, 0.055], glow: [0.02, 0.012, 0.01], lift: 0, floor: 14, night: 1, lamps: true },
 };
 
 
