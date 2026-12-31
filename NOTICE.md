@@ -343,3 +343,7 @@ These photographs, on Wikimedia Commons, were looked at to judge how each thing 
 **Avengers Tower.** Our own model, not connected with or approved by the owners of the work. Our own model from written descriptions, not connected with or approved by the owners of the work.
 
 **アベンジャーズ・タワー。** 独自に作ったモデルで、作品の権利者とは関係がなく、承認も受けていません。文章の説明だけをもとにした独自のモデルで、作品の権利者とは関係がなく、承認も受けていません。
+
+**Jinping-I Dam.** Our own model from the written description in English Wikipedia. No picture was used.
+
+**錦屏第一ダム。** ウィキペディア英語版の文章の説明をもとに作った独自のモデルです。写真や図は使っていません。
