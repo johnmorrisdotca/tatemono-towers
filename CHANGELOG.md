@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.8.0] - 2026-12-31
+
+- A Dams button beside Towers, Skyscrapers and Monuments, and `kind: "dams"` in `filterLandmarks`.
+- Hoover Dam in its canyon, with the four intake towers, the road along the top and the U-shaped powerhouse at the foot.
+- Kurobe Dam in the mountains of Toyama, with its curved wall and the two fans of spray.
+- Contra Dam in Ticino, with its thin curved wall, the chutes on both banks and the jump platform on the crest.
+- Kariba Dam on the Zambezi, with its curved wall, the six gates and the pool below them.
+- The Daniel-Johnson Dam in Quebec, with its wide central arch and six smaller ones on each side.
+- Itaipu Dam on the Paraná, with its twenty white pipes, the long powerhouse and the spillway.
+- The Three Gorges Dam on the Yangtze, with its central spillway, the powerhouses on both sides and the red cranes.
+- A dam opens seen from a little above, and says how high it stands above the river beside its height from the foundation.
+- Leaves, bare rock, open water and spray look like themselves up close on the new dams.
+
 ## [0.7.0] - 2026-12-31
 
 - The Cathedral of Brasília, with its sixteen curved concrete piers, the stained glass between them, the four bronze evangelists and the bell tower.
@@ -27,6 +40,14 @@
 - Tatlin's Tower, the 400 m red spiral drawn in 1919 and never built, with its four glass rooms inside.
 - Emerald City from The Wonderful Wizard of Oz, our own model from the book: green walls, a yellow brick road and a domed palace.
 - The Kuwait Towers, with their blue and green tiled spheres and the slender third tower.
+- Hassan II Mosque, Morocco.
+- Machu Picchu, Peru.
+- Chicago Spire.
+- Avengers Tower.
+- Sky Tower, New Zealand.
+- Ryugyong Hotel.
+- Cathedral of Brasília, Brazil.
+- Sky Mile Tower.
 
 ## [0.5.0] - 2026-12-30
 
