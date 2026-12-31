@@ -550,6 +550,6 @@ export const tatlinsTower: Landmark = {
     },
   },
   tags: ["monument", "constructivism", "spiral", "russia"],
-  setting: { surroundings: "plaza", light: "lattice", lamp: "#ffbf87" },
+  setting: { surroundings: "plaza", light: "flood", lamp: "#ffb08a" },
   build,
 };
