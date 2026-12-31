@@ -586,6 +586,22 @@ export const MATERIALS = {
   karibaDamSurge: of("#b3d5cd", 0.29, 0.03),
   karibaDamJet: of("#ecf6ee", 0.44),
   karibaDamFoam: of("#fffef5", 0.71),
+  danielJohnsonDamFace: of("#c5c5c0", 0.97),
+  danielJohnsonDamPier: of("#d8d4ca", 0.96),
+  danielJohnsonDamCrest: of("#e4e2d9", 0.89),
+  danielJohnsonDamSeal: of("#e8e3cd", 0.88),
+  danielJohnsonDamRoad: of("#646566", 0.97),
+  danielJohnsonDamRail: of("#a9b7b9", 0.44, 0.42),
+  danielJohnsonDamSteel: of("#374c55", 0.53, 0.36),
+  danielJohnsonDamGlass: of("#284249", 0.24, 0.27),
+  danielJohnsonDamLamp: of("#fffbe2", 0.36),
+  danielJohnsonDamRock: of("#70756d", 1),
+  danielJohnsonDamLedge: of("#a8a69b", 1),
+  danielJohnsonDamMoss: of("#526944", 1),
+  danielJohnsonDamFir: of("#365640", 1),
+  danielJohnsonDamLake: of("#265364", 0.29, 0.04),
+  danielJohnsonDamRiver: of("#39676a", 0.37, 0.03),
+  danielJohnsonDamRipple: of("#90b3ac", 0.41),
 } as const satisfies Record<string, Material>;
 
 /**

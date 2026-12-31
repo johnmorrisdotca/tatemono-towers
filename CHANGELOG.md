@@ -16,6 +16,7 @@
 - Kurobe Dam, Japan.
 - Contra Dam, Switzerland.
 - Kariba Dam, Zambia and Zimbabwe.
+- Daniel-Johnson Dam, Canada.
 
 ## [0.5.0] - 2026-12-30
 
