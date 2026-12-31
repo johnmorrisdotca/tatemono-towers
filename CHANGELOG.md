@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0] - 2026-12-31
+
+- The Pantheon in Rome: the granite portico, the brick drum and the stepped dome with its open eye.
+- The Hall of Supreme Harmony in the Forbidden City, with its double yellow roof and three marble terraces.
+- Angkor Wat: the five lotus towers over three levels of galleries.
+- The Palace of Westminster from the river, with the Victoria Tower, the Central Tower and the Elizabeth Tower.
+
 ## [0.9.0] - 2026-12-31
 
 - Grand Coulee Dam on the Columbia River, with its long spillway, the eleven arches of the road above it and the powerhouses.
