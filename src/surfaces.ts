@@ -541,6 +541,8 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   cathedralOfBrasiliaClerestory: GLASS,
   kuwaitTowersGlass: GLASS,
   kuwaitTowersSkyGlass: GLASS,
+  hooverDamGlass: GLASS,
+  hooverDamLamp: STRIP,
   skyMileTowerGlass: GLASS,
   skyMileTowerSkyGlass: GLASS,
   skyMileTowerBayGlass: GLASS,

@@ -5,7 +5,7 @@ const fields = ["kind", "status", "continent", "height", "built"] as const;
 type Field = (typeof fields)[number];
 type Choice = { value: string; label: Word; options: LandmarkFilters };
 const choices: Record<Field, Choice[]> = {
-  kind: (["towers", "skyscrapers", "monuments"] as const).map((kind) => ({ value: kind, label: kind, options: { kind } })),
+  kind: (["towers", "skyscrapers", "monuments", "dams"] as const).map((kind) => ({ value: kind, label: kind, options: { kind } })),
   status: (["real", "future", "cancelled", "fictional"] as const).map((status) => ({ value: status, label: status, options: { status } })),
   continent: (["africa", "asia", "europe", "northAmerica", "southAmerica", "oceania", "antarctica"] as const).map((continent) => ({ value: continent, label: continent, options: { continent } })),
   height: [
@@ -22,7 +22,7 @@ const choices: Record<Field, Choice[]> = {
   ],
 };
 const sorts = ["height", "year", "name"] as const;
-const drawings: Record<string, string> = { all: "eiffel-tower", towers: "cn-tower", skyscrapers: "burj-khalifa", monuments: "statue-of-liberty" };
+const drawings: Record<string, string> = { all: "eiffel-tower", towers: "cn-tower", skyscrapers: "burj-khalifa", monuments: "statue-of-liberty", dams: "hoover-dam" };
 const byId = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
 const button = (): HTMLButtonElement => Object.assign(document.createElement("button"), { type: "button", className: "fam-button" });
 

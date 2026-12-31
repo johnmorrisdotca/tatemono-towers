@@ -1,12 +1,13 @@
 import { type Continent, continentOf } from "./continents.ts";
 import type { Landmark, Words } from "./types.ts";
 
-type Kind = "towers" | "skyscrapers" | "monuments" | "others";
-const kindOf = (one: Landmark): Kind => (one.tags.includes("skyscraper") ? "skyscrapers" : one.tags.includes("tower") ? "towers" : one.tags.includes("monument") ? "monuments" : "others");
+type Kind = "towers" | "skyscrapers" | "monuments" | "dams" | "others";
+const kindOf = (one: Landmark): Kind => (one.tags.includes("dam") ? "dams" : one.tags.includes("skyscraper") ? "skyscrapers" : one.tags.includes("tower") ? "towers" : one.tags.includes("monument") ? "monuments" : "others");
 const kinds: Record<Kind, string> = {
   towers: "towers 塔 タワー",
   skyscrapers: "skyscrapers 超高層ビル",
   monuments: "monuments モニュメント 記念碑",
+  dams: "dams ダム",
   others: "examples 見本",
 };
 
