@@ -121,6 +121,7 @@ In a page, without a build:
 | `three-gorges-dam` | 181 m | Three Gorges Dam | 三峡ダム |
 | `sagrada-familia` | 172.5 m | Sagrada Família | サグラダ・ファミリア |
 | `washington-monument` | 169.05 m | Washington Monument | ワシントン記念塔 |
+| `grand-coulee-dam` | 167.6 m | Grand Coulee Dam | グランドクーリーダム |
 | `great-pyramid` | 138.5 m | Great Pyramid of Giza | ギザの大ピラミッド |
 | `st-peters-basilica` | 133.3 m | St. Peter's Basilica | サン・ピエトロ大聖堂 |
 | `kariba-dam` | 128 m | Kariba Dam | カリバダム |

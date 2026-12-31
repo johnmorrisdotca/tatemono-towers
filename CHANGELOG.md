@@ -19,6 +19,7 @@
 - Daniel-Johnson Dam, Canada.
 - Itaipu Dam, Brazil and Paraguay.
 - Three Gorges Dam, China.
+- Grand Coulee Dam, United States.
 
 ## [0.5.0] - 2026-12-30
 
