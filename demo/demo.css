@@ -11,7 +11,7 @@
 #result-count, #none { font-size: .88rem; }
 #filter-bar .fam-button { padding-inline: 10px; max-width: 100%; overflow-wrap: anywhere; line-height: 1.25; }
 #filters[aria-expanded="true"] { background: var(--tray); }
-#kind { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+#kind { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 #filter-bar #kind button { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; padding-block: 6px; text-align: left; font-size: .9rem; }
 #kind .thumb { height: 46px; align-items: center; }
 #kind .choice-count { font-size: .8rem; font-weight: 600; }
