@@ -4,9 +4,9 @@
 
 **Real towers and buildings, to scale, in metres. / 実在の塔や建物を、同じ縮尺で。単位はメートルです。**
 
-Burj Khalifa, Merdeka 118, Tokyo Skytree, the CN Tower, the Eiffel Tower and more of the world's tallest, with the Statue of Liberty, a ten-storey building and a 1.8 m person for scale. One description of each gives a 3D mesh and a to-scale SVG drawing, so the two always agree. No dependencies; `three` is needed only for the 3D entry.
+Burj Khalifa, Merdeka 118, Tokyo Skytree, the CN Tower, the Eiffel Tower and more of the world's tallest, with the Statue of Liberty, a ten-storey building and a 1.8 m person for scale. One description of each gives a 3D mesh and a to-scale SVG drawing, so the two always agree. Some are still being built, were cancelled or come from stories, and each one says which. No dependencies; `three` is needed only for the 3D entry.
 
-ブルジュ・ハリファ、ムルデカ118、東京スカイツリー、CNタワー、エッフェル塔など、世界の高い塔やビルを収録しています。大きさの目安として、自由の女神像、10階建てのビル、身長1.8mの人も入っています。どれも一つの定義から3Dのメッシュと縮尺どおりの SVG の図ができるので、二つがずれることはありません。ほかのパッケージには依存しません。3Dを使うときだけ `three` が必要です。
+ブルジュ・ハリファ、ムルデカ118、東京スカイツリー、CNタワー、エッフェル塔など、世界の高い塔やビルを収録しています。大きさの目安として、自由の女神像、10階建てのビル、身長1.8mの人も入っています。どれも一つの定義から3Dのメッシュと縮尺どおりの SVG の図ができるので、二つがずれることはありません。建設中のもの、計画が中止になったもの、物語に出てくるものもあり、どれに当たるかを一つずつ記しています。ほかのパッケージには依存しません。3Dを使うときだけ `three` が必要です。
 
 [![CI](https://github.com/johnmorrisdotca/tatemono-towers/actions/workflows/ci.yml/badge.svg)](https://github.com/johnmorrisdotca/tatemono-towers/actions/workflows/ci.yml)
 [![licence](https://img.shields.io/badge/licence-MIT-2f5d4a)](LICENSE)

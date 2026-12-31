@@ -737,6 +737,6 @@ export const emeraldCity: Landmark = {
     },
   },
   tags: ["monument", "fictional", "oz", "city", "palace"],
-  setting: { surroundings: "grass", light: "crown", lamp: "#ffda88", from: 83, offices: 1.35 },
+  setting: { surroundings: "grass", light: "flood", lamp: "#e8ffd0" },
   build,
 };

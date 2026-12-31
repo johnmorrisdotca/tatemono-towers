@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.6.0] - not yet released
+## [0.6.0] - 2026-12-30
 
 - Search, filter and sort landmarks in Browse and Line-up, share the choices in a link, or use `filterLandmarks` and `sortLandmarks` in your own page.
 - Every landmark says whether it is real, to come, cancelled or from a story, and the page sorts them by that and by continent.
