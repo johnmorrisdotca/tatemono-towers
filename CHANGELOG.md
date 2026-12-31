@@ -18,6 +18,7 @@
 - Kariba Dam, Zambia and Zimbabwe.
 - Daniel-Johnson Dam, Canada.
 - Itaipu Dam, Brazil and Paraguay.
+- Three Gorges Dam, China.
 
 ## [0.5.0] - 2026-12-30
 

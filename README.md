@@ -118,6 +118,7 @@ In a page, without a build:
 | `calgary-tower` | 190.8 m | Calgary Tower | カルガリータワー |
 | `kurobe-dam` | 186 m | Kurobe Dam | 黒部ダム |
 | `space-needle` | 184.4 m | Space Needle | スペースニードル |
+| `three-gorges-dam` | 181 m | Three Gorges Dam | 三峡ダム |
 | `sagrada-familia` | 172.5 m | Sagrada Família | サグラダ・ファミリア |
 | `washington-monument` | 169.05 m | Washington Monument | ワシントン記念塔 |
 | `great-pyramid` | 138.5 m | Great Pyramid of Giza | ギザの大ピラミッド |
