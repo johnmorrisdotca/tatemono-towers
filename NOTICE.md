@@ -288,6 +288,10 @@ The place of each landmark (`at`) is from its page on [Wikipedia](https://www.wi
 
 **スカイマイルタワー。** [Rantsadan](https://commons.wikimedia.org/wiki/File:Sky_Mile_Tower.png)（CC0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Sky_Mile_Tower)によります。
 
+**Kurobe Dam.** Traced from photographs by [Qurren](https://commons.wikimedia.org/wiki/File:Kurobe_Dam_survey.jpg) (CC BY-SA 3.0), [lumoplank](https://commons.wikimedia.org/wiki/File:Kurobe_Dam_-_AlpineRoute6337.jpg) (CC0), [柑橘類 (talk)](https://commons.wikimedia.org/wiki/File:Lake_Kurobe_1-1.jpg) (CC BY-SA 3.0), [unknown](https://commons.wikimedia.org/wiki/File:Kurobe_dam_02.jpg) (CC BY-SA 3.0). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/Kurobe_Dam)'s. 
+
+**黒部ダム。** [Qurren](https://commons.wikimedia.org/wiki/File:Kurobe_Dam_survey.jpg)（CC BY-SA 3.0）、[lumoplank](https://commons.wikimedia.org/wiki/File:Kurobe_Dam_-_AlpineRoute6337.jpg)（CC0）、[柑橘類 (talk)](https://commons.wikimedia.org/wiki/File:Lake_Kurobe_1-1.jpg)（CC BY-SA 3.0）、[unknown](https://commons.wikimedia.org/wiki/File:Kurobe_dam_02.jpg)（CC BY-SA 3.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Kurobe_Dam)によります。
+
 ## Also looked at / ほかに参考にした写真
 
 These photographs, on Wikimedia Commons, were looked at to judge how each thing looks. Nothing was traced or measured from them.

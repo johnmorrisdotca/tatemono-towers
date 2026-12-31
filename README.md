@@ -113,6 +113,7 @@ In a page, without a build:
 | `marina-bay-sands` | 207 m | Marina Bay Sands | マリーナベイ・サンズ |
 | `gateway-arch` | 192 m | Gateway Arch | ゲートウェイ・アーチ |
 | `calgary-tower` | 190.8 m | Calgary Tower | カルガリータワー |
+| `kurobe-dam` | 186 m | Kurobe Dam | 黒部ダム |
 | `space-needle` | 184.4 m | Space Needle | スペースニードル |
 | `sagrada-familia` | 172.5 m | Sagrada Família | サグラダ・ファミリア |
 | `washington-monument` | 169.05 m | Washington Monument | ワシントン記念塔 |

@@ -531,6 +531,21 @@ export const MATERIALS = {
   skyMileTowerSoffit: of("#394955", 0.61, 0.19),
   skyMileTowerStone: of("#bcb9b0", 0.86, 0.03),
   skyMileTowerRoof: of("#677984", 0.69, 0.22),
+  kurobeDamFace: of("#b7b2a4", 0.94),
+  kurobeDamCrest: of("#bdb9b4", 0.87),
+  kurobeDamPier: of("#a7a293", 0.93),
+  kurobeDamRepair: of("#dfdbce", 0.89),
+  kurobeDamJoint: of("#353939", 0.89),
+  kurobeDamSteel: of("#bccccc", 0.38, 0.41),
+  kurobeDamRail: of("#648f97", 0.46, 0.32),
+  kurobeDamGlass: of("#425864", 0.18, 0.37),
+  kurobeDamRock: of("#938e80", 0.98),
+  kurobeDamPine: of("#33543c", 0.99),
+  kurobeDamForest: of("#557344", 0.99),
+  kurobeDamLake: of("#328582", 0.23, 0.09),
+  kurobeDamRiver: of("#477d78", 0.32, 0.06),
+  kurobeDamJet: of("#edf6ff", 0.48),
+  kurobeDamMist: of("#fcfdff", 0.74),
 } as const satisfies Record<string, Material>;
 
 /**
