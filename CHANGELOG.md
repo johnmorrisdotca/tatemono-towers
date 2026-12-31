@@ -21,6 +21,7 @@
 - Three Gorges Dam, China.
 - Grand Coulee Dam, United States.
 - Jinping-I Dam.
+- Aswan Dam, Egypt.
 
 ## [0.5.0] - 2026-12-30
 
