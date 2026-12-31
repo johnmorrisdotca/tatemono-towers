@@ -75,6 +75,7 @@ In a page, without a build:
 | id | Height / 高さ | English | 日本語 |
 | --- | --- | --- | --- |
 | `the-illinois` | 1758.7 m | The Illinois | ザ・イリノイ |
+| `sky-mile-tower` | 1700 m | Sky Mile Tower | スカイマイルタワー |
 | `jeddah-tower` | 1008 m | Jeddah Tower | ジッダ・タワー |
 | `burj-khalifa` | 828 m (tip 829.8 m) | Burj Khalifa | ブルジュ・ハリファ |
 | `barad-dur` | 720 m | Barad-dûr | バラド＝ドゥーア |
@@ -120,6 +121,7 @@ In a page, without a build:
 | `space-needle` | 184.4 m | Space Needle | スペースニードル |
 | `sagrada-familia` | 172.5 m | Sagrada Família | サグラダ・ファミリア |
 | `washington-monument` | 169.05 m | Washington Monument | ワシントン記念塔 |
+| `great-mosque-of-mecca` | 139 m | Great Mosque of Mecca | メッカの大モスク |
 | `great-pyramid` | 138.5 m | Great Pyramid of Giza | ギザの大ピラミッド |
 | `hogwarts` | 138 m | Hogwarts | ホグワーツ |
 | `st-peters-basilica` | 133.3 m | St. Peter's Basilica | サン・ピエトロ大聖堂 |

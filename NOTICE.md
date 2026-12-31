@@ -304,6 +304,14 @@ The place of each landmark (`at`) is from its page on [Wikipedia](https://www.wi
 
 **ブラジリア大聖堂。** [Tampasteve (talk) (Uploads)](https://commons.wikimedia.org/wiki/File:Brasilia_Cathedral_2007.jpg)（パブリックドメイン）、[Tissiana de A. de Souza](https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_de_Brasilia.jpg)（CC BY-SA 4.0）、[Agência Brasília from Brasília, Brasil](https://commons.wikimedia.org/wiki/File:11_01_2024_-_-TBT_um_templo_de_f%C3%A9,_arte_e_hist%C3%B3ria_(53457392804).jpg)（CC BY 2.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Cathedral_of_Bras%C3%ADlia)によります。
 
+**Sky Mile Tower.** Traced from photographs by [Rantsadan](https://commons.wikimedia.org/wiki/File:Sky_Mile_Tower.png) (CC0). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/Sky_Mile_Tower)'s. 
+
+**スカイマイルタワー。** [Rantsadan](https://commons.wikimedia.org/wiki/File:Sky_Mile_Tower.png)（CC0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Sky_Mile_Tower)によります。
+
+**Great Mosque of Mecca.** Traced from photographs by [Saudipics.com](https://commons.wikimedia.org/wiki/File:Edited_Great_Mosque_of_Mecca1_5-2019-ccsa4.0_(cropped).jpg) (CC BY-SA 4.0), [Richard Mortel from Riyadh, Saudi Arabia](https://commons.wikimedia.org/wiki/File:The_Kabah_in_the_Grand_Mosque_of_Makkah,_Saudi_Arabia_(52501405646).jpg) (CC BY 2.0), [TaLha Hussain (BAIG)](https://commons.wikimedia.org/wiki/File:Saudi_arabia_makkah_-_panoramio_(10).jpg) (CC BY 3.0). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/Great_Mosque_of_Mecca)'s.
+
+**メッカの大モスク。** [Saudipics.com](https://commons.wikimedia.org/wiki/File:Edited_Great_Mosque_of_Mecca1_5-2019-ccsa4.0_(cropped).jpg)（CC BY-SA 4.0）、[Richard Mortel from Riyadh, Saudi Arabia](https://commons.wikimedia.org/wiki/File:The_Kabah_in_the_Grand_Mosque_of_Makkah,_Saudi_Arabia_(52501405646).jpg)（CC BY 2.0）、[TaLha Hussain (BAIG)](https://commons.wikimedia.org/wiki/File:Saudi_arabia_makkah_-_panoramio_(10).jpg)（CC BY 3.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Great_Mosque_of_Mecca)によります。
+
 ## Also looked at / ほかに参考にした写真
 
 These photographs, on Wikimedia Commons, were looked at to judge how each thing looks. Nothing was traced or measured from them.
