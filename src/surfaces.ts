@@ -421,6 +421,9 @@ const FLOODED: Surface = { lit: "vec3(0.14, 0.17, 0.23) * (0.5 + fine(vec3(vAt.y
 // gilding is lit from below: bright at its foot, and still warm at the top
 const GOLD: Surface = { lit: "diffuseColor.rgb * vec3(1.0, 0.8, 0.5) * (0.2 + 0.9 * exp(-max(vAt.y - 8.0, 0.0) * 0.11))" };
 
+// the white floor of the mosque's courtyard is lit almost as bright as day, the terraces round it less, and the roofs least
+const COURTYARD: Surface = { lit: "diffuseColor.rgb * vec3(1.0, 0.95, 0.85) * (vAt.y < 21.5 && length(vAt.xz) < 100.0 ? 0.6 : vAt.y < 22.5 && length(vAt.xz) < 175.0 ? 0.34 : 0.14)" };
+
 const SURFACES: Readonly<Record<string, Surface>> = {
   lamps: STRIP,
   // its panes are too small for rooms behind them: some simply stay lit
@@ -538,6 +541,14 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   cathedralOfBrasiliaClerestory: GLASS,
   kuwaitTowersGlass: GLASS,
   kuwaitTowersSkyGlass: GLASS,
+  skyMileTowerGlass: GLASS,
+  skyMileTowerSkyGlass: GLASS,
+  skyMileTowerBayGlass: GLASS,
+  skyMileTowerAtriumGlass: GLASS,
+  greatMosqueOfMeccaMarble: COURTYARD,
+  greatMosqueOfMeccaTile: COURTYARD,
+  greatMosqueOfMeccaIvory: COURTYARD,
+  greatMosqueOfMeccaLamp: STRIP,
 };
 
 export function hasWindows(name: string): boolean {
