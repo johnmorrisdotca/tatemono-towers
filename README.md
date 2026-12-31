@@ -75,6 +75,7 @@ In a page, without a build:
 | id | Height / 高さ | English | 日本語 |
 | --- | --- | --- | --- |
 | `the-illinois` | 1758.7 m | The Illinois | ザ・イリノイ |
+| `sky-mile-tower` | 1700 m | Sky Mile Tower | スカイマイルタワー |
 | `jeddah-tower` | 1008 m | Jeddah Tower | ジッダ・タワー |
 | `burj-khalifa` | 828 m (tip 829.8 m) | Burj Khalifa | ブルジュ・ハリファ |
 | `barad-dur` | 720 m | Barad-dûr | バラド＝ドゥーア |
@@ -120,6 +121,7 @@ In a page, without a build:
 | `space-needle` | 184.4 m | Space Needle | スペースニードル |
 | `sagrada-familia` | 172.5 m | Sagrada Família | サグラダ・ファミリア |
 | `washington-monument` | 169.05 m | Washington Monument | ワシントン記念塔 |
+| `great-mosque-of-mecca` | 139 m | Great Mosque of Mecca | メッカの大モスク |
 | `great-pyramid` | 138.5 m | Great Pyramid of Giza | ギザの大ピラミッド |
 | `hogwarts` | 138 m | Hogwarts | ホグワーツ |
 | `st-peters-basilica` | 133.3 m | St. Peter's Basilica | サン・ピエトロ大聖堂 |
@@ -136,6 +138,7 @@ In a page, without a build:
 | `arc-de-triomphe` | 49.54 m | Arc de Triomphe | 凱旋門 |
 | `colosseum` | 48 m | Colosseum | コロッセオ |
 | `himeji-castle` | 46.4 m | Himeji Castle | 姫路城 |
+| `cathedral-of-brasilia` | 42 m | Cathedral of Brasília | ブラジリア大聖堂 |
 | `petra-treasury` | 39.1 m | The Treasury at Petra | ペトラの宝物殿 |
 | `ten-storey-building` | 30 m | Ten-storey building | 10階建てのビル |
 | `el-castillo` | 30 m | El Castillo | エル・カスティーヨ |

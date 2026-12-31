@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.0] - 2026-12-31
+
+- The Cathedral of Brasília, with its sixteen curved concrete piers, the stained glass between them, the four bronze evangelists and the bell tower.
+- The Sky Mile Tower, a mile-high tower proposed for Tokyo Bay in 2015.
+- The Great Mosque of Mecca, with the Kaaba under its gold-banded cloth, the open courtyard, the arcades, the domes and the minarets.
+
 ## [0.6.0] - 2026-12-30
 
 - Search, filter and sort landmarks in Browse and Line-up, share the choices in a link, or use `filterLandmarks` and `sortLandmarks` in your own page.
