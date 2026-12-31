@@ -296,6 +296,10 @@ The place of each landmark (`at`) is from its page on [Wikipedia](https://www.wi
 
 **コントラダム。** [Wladyslaw](https://commons.wikimedia.org/wiki/File:Contra-Staumauer.jpg)（CC BY-SA 3.0）、[Audrix](https://commons.wikimedia.org/wiki/File:BarrageDeContra.JPG)（CC BY-SA 3.0）、[Samorost](https://commons.wikimedia.org/wiki/File:Barrage_de_Contra.jpg)（CC BY 3.0）、[GabrielleMerk](https://commons.wikimedia.org/wiki/File:ContraDamVerzasca.jpg)（CC BY-SA 4.0）、[Sergey Norin](https://commons.wikimedia.org/wiki/File:Contra_dam.jpg)（CC BY 2.0）、[dconvertini](https://commons.wikimedia.org/wiki/File:Contra_Dam,_Ticino,_Switzerland.jpg)（CC BY-SA 2.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Contra_Dam)によります。
 
+**Kariba Dam.** Traced from photographs by [Rhys Jones](https://commons.wikimedia.org/wiki/File:KaribaDam.jpg) (CC BY 2.0), [Suesen](https://commons.wikimedia.org/wiki/File:Kariba,_Zimbabwe_11.JPG) (CC BY-SA 3.0), [JonGT](https://commons.wikimedia.org/wiki/File:Kariba_Dam_Wall.jpg) (CC BY-SA 4.0), [Manfidza](https://commons.wikimedia.org/wiki/File:The_way_to_Zambia_through_Kariba_Dam.jpg) (CC BY-SA 4.0). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/Kariba_Dam)'s. 
+
+**カリバダム。** [Rhys Jones](https://commons.wikimedia.org/wiki/File:KaribaDam.jpg)（CC BY 2.0）、[Suesen](https://commons.wikimedia.org/wiki/File:Kariba,_Zimbabwe_11.JPG)（CC BY-SA 3.0）、[JonGT](https://commons.wikimedia.org/wiki/File:Kariba_Dam_Wall.jpg)（CC BY-SA 4.0）、[Manfidza](https://commons.wikimedia.org/wiki/File:The_way_to_Zambia_through_Kariba_Dam.jpg)（CC BY-SA 4.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Kariba_Dam)によります。
+
 ## Also looked at / ほかに参考にした写真
 
 These photographs, on Wikimedia Commons, were looked at to judge how each thing looks. Nothing was traced or measured from them.
