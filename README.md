@@ -131,8 +131,8 @@ In a page, without a build:
 | `great-pyramid` | 138.5 m | Great Pyramid of Giza | ギザの大ピラミッド |
 | `hogwarts` | 138 m | Hogwarts | ホグワーツ |
 | `st-peters-basilica` | 133.3 m | St. Peter's Basilica | サン・ピエトロ大聖堂 |
-| `emerald-city` | 108 m | Emerald City | エメラルドの都 |
 | `kariba-dam` | 128 m | Kariba Dam | カリバダム |
+| `emerald-city` | 108 m | Emerald City | エメラルドの都 |
 | `elizabeth-tower` | 96 m | Elizabeth Tower (Big Ben) | エリザベス・タワー（ビッグ・ベン） |
 | `notre-dame` | 96 m | Notre-Dame de Paris | パリのノートルダム大聖堂 |
 | `statue-of-liberty` | 92.99 m | Statue of Liberty | 自由の女神像 |

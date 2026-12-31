@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.8.0] - not yet released
+## [0.8.0] - 2026-12-31
 
 - A Dams button beside Towers, Skyscrapers and Monuments, and `kind: "dams"` in `filterLandmarks`.
 - Hoover Dam in its canyon, with the four intake towers, the road along the top and the U-shaped powerhouse at the foot.
@@ -10,6 +10,7 @@
 - The Daniel-Johnson Dam in Quebec, with its wide central arch and six smaller ones on each side.
 - Itaipu Dam on the Paraná, with its twenty white pipes, the long powerhouse and the spillway.
 - The Three Gorges Dam on the Yangtze, with its central spillway, the powerhouses on both sides and the red cranes.
+- A dam opens seen from a little above, and says how high it stands above the river beside its height from the foundation.
 - Leaves, bare rock, open water and spray look like themselves up close on the new dams.
 
 ## [0.7.0] - 2026-12-31

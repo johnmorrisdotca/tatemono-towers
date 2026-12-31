@@ -8,7 +8,7 @@ authors:
   - family-names: Morris
     given-names: John
 license: MIT
-version: "0.7.0"
+version: "0.8.0"
 date-released: "2026-12-31"
 repository-code: "https://github.com/johnmorrisdotca/tatemono-towers"
 url: "https://johnmorrisdotca.github.io/tatemono-towers/"
@@ -16,6 +16,7 @@ keywords:
   - "landmarks"
   - "towers"
   - "buildings"
+  - "dams"
   - "monuments"
   - "skyscrapers"
   - "burj-khalifa"
