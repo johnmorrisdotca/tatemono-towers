@@ -11,6 +11,7 @@
 - Avengers Tower.
 - Sky Tower, New Zealand.
 - Ryugyong Hotel.
+- Cathedral of Brasília, Brazil.
 
 ## [0.5.0] - 2026-12-30
 
