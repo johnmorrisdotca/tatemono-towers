@@ -6,6 +6,10 @@
 - Hoover Dam in its canyon, with the four intake towers, the road along the top and the U-shaped powerhouse at the foot.
 - Kurobe Dam in the mountains of Toyama, with its curved wall and the two fans of spray.
 - Contra Dam in Ticino, with its thin curved wall, the chutes on both banks and the jump platform on the crest.
+- Kariba Dam on the Zambezi, with its curved wall, the six gates and the pool below them.
+- The Daniel-Johnson Dam in Quebec, with its wide central arch and six smaller ones on each side.
+- Itaipu Dam on the Paraná, with its twenty white pipes, the long powerhouse and the spillway.
+- The Three Gorges Dam on the Yangtze, with its central spillway, the powerhouses on both sides and the red cranes.
 - Leaves, bare rock, open water and spray look like themselves up close on the new dams.
 
 ## [0.7.0] - 2026-12-31
