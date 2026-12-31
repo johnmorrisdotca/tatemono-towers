@@ -113,6 +113,7 @@ In a page, without a build:
 | `daniel-johnson-dam` | 214 m | Daniel-Johnson Dam | ダニエル・ジョンソン・ダム |
 | `hassan-ii-mosque` | 210 m | Hassan II Mosque | ハッサン2世モスク |
 | `marina-bay-sands` | 207 m | Marina Bay Sands | マリーナベイ・サンズ |
+| `itaipu-dam` | 196 m | Itaipu Dam | イタイプダム |
 | `gateway-arch` | 192 m | Gateway Arch | ゲートウェイ・アーチ |
 | `calgary-tower` | 190.8 m | Calgary Tower | カルガリータワー |
 | `kurobe-dam` | 186 m | Kurobe Dam | 黒部ダム |
