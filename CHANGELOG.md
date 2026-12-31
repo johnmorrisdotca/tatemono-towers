@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.9.0] - 2026-12-31
+
+- Grand Coulee Dam on the Columbia River, with its long spillway, the eleven arches of the road above it and the powerhouses.
+- Jinping-I Dam in Sichuan, 305 m from its foundation, the highest dam here: a thin wall curved both ways, four gates at the top and five outlets below them.
+- The Aswan High Dam on the Nile, with its long stone slopes, the roads and the power station.
+
 ## [0.8.0] - 2026-12-31
 
 - A Dams button beside Towers, Skyscrapers and Monuments, and `kind: "dams"` in `filterLandmarks`.

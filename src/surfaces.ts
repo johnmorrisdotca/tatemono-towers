@@ -482,8 +482,8 @@ const SPRAY = spray(0.56);
 const DAM: Readonly<Record<string, Surface>> = {
   Glass: GLASS, Lamp: STRIP, Face: CONCRETE, Pier: CONCRETE,
   Leaves: LEAVES, Wood: LEAVES, Brush: LEAVES, Scrub: LEAVES, Shade: LEAVES, Pine: LEAVES, Fir: LEAVES, Forest: LEAVES,
-  Rock: ROCK, Gneiss: ROCK, Basalt: ROCK, Ledge: ROCK, Shelf: ROCK, Grass: DUST, Moss: DUST,
-  Lake: WATER, River: WATER, Ripple: WATER, Jet: FALLS, Mist: SPRAY, Foam: SPRAY,
+  Rock: ROCK, Gneiss: ROCK, Granite: ROCK, Cleft: ROCK, Riprap: ROCK, Basalt: ROCK, Ledge: ROCK, Shelf: ROCK, Grass: DUST, Moss: DUST, Sand: DUST, Gravel: DUST, Garden: LEAVES,
+  Lake: WATER, River: WATER, Water: WATER, Ripple: WATER, Jet: FALLS, Mist: SPRAY, Foam: SPRAY,
 };
 const SURFACES: Readonly<Record<string, Surface>> = {
   lamps: STRIP,
