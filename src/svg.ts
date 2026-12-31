@@ -92,7 +92,7 @@ const PIECE = 1.2;
 /** Nor shorter than this many pixels as drawn. */
 const SHOWN = 8;
 /** Struts of one colour, and the stones of one outward slope, which never hide one another: they are cut into far longer lengths and the drawing stays small. */
-const STRUTS: ReadonlySet<MaterialName> = new Set(["ironLow", "iron", "ironHigh", "rail", "towerOrange", "towerWhite", "bridgeOrange", "pyramidSlope", "pyramidSlopeDark"]);
+const STRUTS: ReadonlySet<MaterialName> = new Set(["ironLow", "iron", "ironHigh", "rail", "towerOrange", "towerWhite", "bridgeOrange", "pyramidSlope", "pyramidSlopeDark", "cathedralOfBrasiliaWater", "cathedralOfBrasiliaConcrete", "cathedralOfBrasiliaGlass", "cathedralOfBrasiliaPaving"]);
 
 const SUN: Vec3 = unit([-0.55, 0.62, 0.56]);
 const channels = (hex: string): [number, number, number] => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
