@@ -115,13 +115,16 @@ In a page, without a build:
 | `golden-gate-bridge` | 227.4 m | Golden Gate Bridge | ゴールデン・ゲート・ブリッジ |
 | `hoover-dam` | 221.4 m | Hoover Dam | フーバーダム |
 | `contra-dam` | 220 m | Contra Dam | コントラダム |
+| `daniel-johnson-dam` | 214 m | Daniel-Johnson Dam | ダニエル・ジョンソン・ダム |
 | `hassan-ii-mosque` | 210 m | Hassan II Mosque | ハッサン2世モスク |
 | `marina-bay-sands` | 207 m | Marina Bay Sands | マリーナベイ・サンズ |
+| `itaipu-dam` | 196 m | Itaipu Dam | イタイプダム |
 | `gateway-arch` | 192 m | Gateway Arch | ゲートウェイ・アーチ |
 | `calgary-tower` | 190.8 m | Calgary Tower | カルガリータワー |
 | `kuwait-towers` | 187 m | Kuwait Towers | クウェート・タワー |
 | `kurobe-dam` | 186 m | Kurobe Dam | 黒部ダム |
 | `space-needle` | 184.4 m | Space Needle | スペースニードル |
+| `three-gorges-dam` | 181 m | Three Gorges Dam | 三峡ダム |
 | `sagrada-familia` | 172.5 m | Sagrada Família | サグラダ・ファミリア |
 | `washington-monument` | 169.05 m | Washington Monument | ワシントン記念塔 |
 | `great-mosque-of-mecca` | 139 m | Great Mosque of Mecca | メッカの大モスク |
@@ -129,6 +132,7 @@ In a page, without a build:
 | `hogwarts` | 138 m | Hogwarts | ホグワーツ |
 | `st-peters-basilica` | 133.3 m | St. Peter's Basilica | サン・ピエトロ大聖堂 |
 | `emerald-city` | 108 m | Emerald City | エメラルドの都 |
+| `kariba-dam` | 128 m | Kariba Dam | カリバダム |
 | `elizabeth-tower` | 96 m | Elizabeth Tower (Big Ben) | エリザベス・タワー（ビッグ・ベン） |
 | `notre-dame` | 96 m | Notre-Dame de Paris | パリのノートルダム大聖堂 |
 | `statue-of-liberty` | 92.99 m | Statue of Liberty | 自由の女神像 |

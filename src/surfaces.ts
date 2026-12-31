@@ -478,6 +478,13 @@ const spray = (torn: number): Surface => ({
 const FALLS = spray(0.2);
 const SPRAY = spray(0.56);
 
+// every dam names its materials alike: its own name, then what the part is
+const DAM: Readonly<Record<string, Surface>> = {
+  Glass: GLASS, Lamp: STRIP, Face: CONCRETE, Pier: CONCRETE,
+  Leaves: LEAVES, Wood: LEAVES, Brush: LEAVES, Scrub: LEAVES, Shade: LEAVES, Pine: LEAVES, Fir: LEAVES, Forest: LEAVES,
+  Rock: ROCK, Gneiss: ROCK, Basalt: ROCK, Ledge: ROCK, Shelf: ROCK, Grass: DUST, Moss: DUST,
+  Lake: WATER, River: WATER, Ripple: WATER, Jet: FALLS, Mist: SPRAY, Foam: SPRAY,
+};
 const SURFACES: Readonly<Record<string, Surface>> = {
   lamps: STRIP,
   // its panes are too small for rooms behind them: some simply stay lit
@@ -595,27 +602,6 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   cathedralOfBrasiliaClerestory: GLASS,
   kuwaitTowersGlass: GLASS,
   kuwaitTowersSkyGlass: GLASS,
-  hooverDamGlass: GLASS,
-  hooverDamLamp: STRIP,
-  kurobeDamGlass: GLASS,
-  kurobeDamFace: CONCRETE,
-  kurobeDamPine: LEAVES,
-  kurobeDamForest: LEAVES,
-  kurobeDamRock: ROCK,
-  kurobeDamLake: WATER,
-  kurobeDamRiver: WATER,
-  kurobeDamJet: FALLS,
-  kurobeDamMist: SPRAY,
-  contraDamGlass: GLASS,
-  contraDamFace: CONCRETE,
-  contraDamBrush: LEAVES,
-  contraDamWood: LEAVES,
-  contraDamLeaves: LEAVES,
-  contraDamShade: LEAVES,
-  contraDamRock: ROCK,
-  contraDamGneiss: ROCK,
-  contraDamLake: WATER,
-  contraDamRiver: WATER,
   skyMileTowerGlass: GLASS,
   skyMileTowerSkyGlass: GLASS,
   skyMileTowerBayGlass: GLASS,
@@ -626,9 +612,11 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   greatMosqueOfMeccaLamp: STRIP,
 };
 
+const surfaceOf = (name: string): Surface | undefined => SURFACES[name] ?? DAM[/Dam([A-Z][a-z]+)$/.exec(name)?.[1] ?? ""];
+
 export function hasWindows(name: string): boolean {
   if (name === "glassSpire") return false;
-  return name === "chryslerGlass" || SURFACES[name]?.windows === true ||
+  return name === "chryslerGlass" || surfaceOf(name)?.windows === true ||
     (name.startsWith("far") && !name.endsWith("Line") && !["farLimestone", "farStone", "farBrown", "farSandstone"].includes(name));
 }
 
@@ -832,7 +820,7 @@ const LATTICE = `
  */
 export function dress(material: MeshStandardMaterial, name: string, top = 1e6, own?: { setting: Setting; height: number }, windows?: WindowLight): void {
   const light = own?.setting.light ?? "offices";
-  const surface = SURFACES[name] ?? (name.startsWith("far") ? FAR : light === "offices" ? undefined : {});
+  const surface = surfaceOf(name) ?? (name.startsWith("far") ? FAR : light === "offices" ? undefined : {});
   if (!surface) return;
   const glass = hasWindows(name);
   const washed = own && (light === "flood" || (light === "crown" && (own.setting.from ?? own.height * 0.9) < own.height / 2));
