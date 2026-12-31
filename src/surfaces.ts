@@ -16,6 +16,8 @@ float noiseAt(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 *
              mix(mix(hashAt(i + vec3(0,0,1)), hashAt(i + vec3(1,0,1)), f.x), mix(hashAt(i + vec3(0,1,1)), hashAt(i + vec3(1,1,1)), f.x), f.y), f.z); }
 // noise that fades to its middle value where it would be finer than a pixel
 float fine(vec3 p){ return mix(noiseAt(p), 0.5, clamp(length(fwidth(p)) - 0.4, 0.0, 1.0)); }
+// which way a rough surface leans at this point
+vec3 bumps(vec3 p){ return mat3(viewMatrix) * (vec3(fine(p), fine(p + 17.0), fine(p + 31.0)) - 0.5); }
 `;
 
 const PLACE = `#include <begin_vertex>
@@ -424,6 +426,58 @@ const GOLD: Surface = { lit: "diffuseColor.rgb * vec3(1.0, 0.8, 0.5) * (0.2 + 0.
 // the white floor of the mosque's courtyard is lit almost as bright as day, the terraces round it less, and the roofs least
 const COURTYARD: Surface = { lit: "diffuseColor.rgb * vec3(1.0, 0.95, 0.85) * (vAt.y < 21.5 && length(vAt.xz) < 100.0 ? 0.6 : vAt.y < 22.5 && length(vAt.xz) < 175.0 ? 0.34 : 0.14)" };
 
+// a tree crown: leaves in clumps, dark between them, and a ragged edge where the crown turns away
+const LEAVES: Surface = {
+  colour: `{
+  float clump = fine(vAt * 0.42);
+  float leaf = fine(vAt * 1.5 + 5.0);
+  float twig = fine(vAt * 3.7 + 11.0);
+  float facing = abs(dot(normalize(vNormal), normalize(vViewPosition)));
+  if (leaf * 0.6 + twig * 0.4 < 0.46 - facing * 0.62) discard;
+  float light = clump * 0.35 + leaf * 0.4 + twig * 0.25;
+  diffuseColor.rgb *= mix(0.3, 1.55, smoothstep(0.22, 0.78, light));
+  diffuseColor.rgb *= mix(vec3(0.92, 0.98, 1.06), vec3(1.16, 1.04, 0.76), fine(vAt * 0.13 + 3.0));
+}`,
+  lean: "normal = normalize(normal * 0.3 + mat3(viewMatrix) * vec3(0.0, 0.42, 0.0) + bumps(vAt * 0.7) * 1.7 + bumps(vAt * 2.3) * 1.2);",
+};
+
+// bare rock: beds of it, cracks down it, and lichen in patches
+const ROCK: Surface = {
+  colour: `{
+  float bed = fine(vec3(vAt.x * 0.05, vAt.y * 0.42 + fine(vAt * 0.09) * 3.0, vAt.z * 0.05));
+  float crack = 1.0 - smoothstep(0.0, 0.07, abs(fine(vec3(vAt.x * 0.34, vAt.y * 0.09, vAt.z * 0.34)) - 0.5));
+  float grit = fine(vAt * 1.6) * 0.6 + fine(vAt * 4.1) * 0.4 - 0.5;
+  diffuseColor.rgb *= 1.0 + (bed - 0.5) * 0.5 + grit * 0.42 - crack * 0.24;
+  diffuseColor.rgb *= mix(vec3(1.0), vec3(0.86, 0.94, 0.74), smoothstep(0.55, 0.8, fine(vAt * 0.11 + 23.0)));
+}`,
+  lean: "normal = normalize(normal * 0.62 + bumps(vec3(vAt.x * 0.3, vAt.y * 0.5, vAt.z * 0.3)) * 1.1 + bumps(vAt * 1.3) * 0.8);",
+};
+
+// open water: small waves, darker looking down into it and paler where it mirrors the sky
+const WATER: Surface = {
+  colour: `{
+  float facing = abs(dot(normalize(vNormal), normalize(vViewPosition)));
+  diffuseColor.rgb *= 0.62 + (fine(vAt * 0.05) - 0.5) * 0.3;
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.42, 0.56, 0.64), pow(1.0 - facing, 3.0) * 0.8);
+}`,
+  rough: "roughnessFactor = 0.16;",
+  lean: "normal = normalize(normal + bumps(vec3(vAt.x * 0.35, 0.0, vAt.z * 0.35)) * 0.16 + bumps(vec3(vAt.x * 1.4, 0.0, vAt.z * 1.4)) * 0.1);",
+};
+
+// falling water broken into spray: soft, torn into shreds, with no faces of its own
+const spray = (torn: number): Surface => ({
+  colour: `{
+  vec3 fall = vec3(vAt.x, vAt.y * 0.45, vAt.z * 0.45);
+  float puff = noiseAt(fall * 0.16) * 0.4 + noiseAt(fall * 0.42 + 5.0) * 0.32 + noiseAt(fall * 1.15 + 9.0) * 0.28;
+  float facing = abs(dot(normalize(vNormal), normalize(vViewPosition)));
+  if (puff + facing * 0.12 < ${torn.toFixed(2)}) discard;
+  diffuseColor.rgb = vec3(mix(0.66, 1.0, smoothstep(0.3, 0.68, puff))) * vec3(0.95, 0.98, 1.0);
+}`,
+  lean: "normal = normalize(normal * 0.12 + mat3(viewMatrix) * vec3(0.0, 0.7, 0.0) + bumps(vAt * 0.3) * 0.9 + bumps(vAt * 0.9) * 0.5);",
+});
+const FALLS = spray(0.2);
+const SPRAY = spray(0.56);
+
 const SURFACES: Readonly<Record<string, Surface>> = {
   lamps: STRIP,
   // its panes are too small for rooms behind them: some simply stay lit
@@ -543,6 +597,25 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   kuwaitTowersSkyGlass: GLASS,
   hooverDamGlass: GLASS,
   hooverDamLamp: STRIP,
+  kurobeDamGlass: GLASS,
+  kurobeDamFace: CONCRETE,
+  kurobeDamPine: LEAVES,
+  kurobeDamForest: LEAVES,
+  kurobeDamRock: ROCK,
+  kurobeDamLake: WATER,
+  kurobeDamRiver: WATER,
+  kurobeDamJet: FALLS,
+  kurobeDamMist: SPRAY,
+  contraDamGlass: GLASS,
+  contraDamFace: CONCRETE,
+  contraDamBrush: LEAVES,
+  contraDamWood: LEAVES,
+  contraDamLeaves: LEAVES,
+  contraDamShade: LEAVES,
+  contraDamRock: ROCK,
+  contraDamGneiss: ROCK,
+  contraDamLake: WATER,
+  contraDamRiver: WATER,
   skyMileTowerGlass: GLASS,
   skyMileTowerSkyGlass: GLASS,
   skyMileTowerBayGlass: GLASS,
