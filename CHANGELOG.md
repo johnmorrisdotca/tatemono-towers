@@ -15,6 +15,7 @@
 - Sky Mile Tower.
 - Kurobe Dam, Japan.
 - Contra Dam, Switzerland.
+- Kariba Dam, Zambia and Zimbabwe.
 
 ## [0.5.0] - 2026-12-30
 
