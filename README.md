@@ -113,6 +113,7 @@ In a page, without a build:
 | `chrysler-building` | 319 m | Chrysler Building | クライスラービル |
 | `the-shard` | 309.6 m | The Shard | ザ・シャード |
 | `golden-gate-bridge` | 227.4 m | Golden Gate Bridge | ゴールデン・ゲート・ブリッジ |
+| `hoover-dam` | 221.4 m | Hoover Dam | フーバーダム |
 | `hassan-ii-mosque` | 210 m | Hassan II Mosque | ハッサン2世モスク |
 | `marina-bay-sands` | 207 m | Marina Bay Sands | マリーナベイ・サンズ |
 | `gateway-arch` | 192 m | Gateway Arch | ゲートウェイ・アーチ |

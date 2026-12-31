@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.8.0] - not yet released
+
+- A Dams button beside Towers, Skyscrapers and Monuments, and `kind: "dams"` in `filterLandmarks`.
+- Hoover Dam in its canyon, with the four intake towers, the road along the top and the U-shaped powerhouse at the foot.
+
 ## [0.7.0] - 2026-12-31
 
 - The Cathedral of Brasília, with its sixteen curved concrete piers, the stained glass between them, the four bronze evangelists and the bell tower.
