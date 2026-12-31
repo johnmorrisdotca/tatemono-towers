@@ -14,6 +14,7 @@
 - Cathedral of Brasília, Brazil.
 - Sky Mile Tower.
 - Kurobe Dam, Japan.
+- Contra Dam, Switzerland.
 
 ## [0.5.0] - 2026-12-30
 

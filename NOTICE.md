@@ -292,6 +292,10 @@ The place of each landmark (`at`) is from its page on [Wikipedia](https://www.wi
 
 **黒部ダム。** [Qurren](https://commons.wikimedia.org/wiki/File:Kurobe_Dam_survey.jpg)（CC BY-SA 3.0）、[lumoplank](https://commons.wikimedia.org/wiki/File:Kurobe_Dam_-_AlpineRoute6337.jpg)（CC0）、[柑橘類 (talk)](https://commons.wikimedia.org/wiki/File:Lake_Kurobe_1-1.jpg)（CC BY-SA 3.0）、[unknown](https://commons.wikimedia.org/wiki/File:Kurobe_dam_02.jpg)（CC BY-SA 3.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Kurobe_Dam)によります。
 
+**Contra Dam.** Traced from photographs by [Wladyslaw](https://commons.wikimedia.org/wiki/File:Contra-Staumauer.jpg) (CC BY-SA 3.0), [Audrix](https://commons.wikimedia.org/wiki/File:BarrageDeContra.JPG) (CC BY-SA 3.0), [Samorost](https://commons.wikimedia.org/wiki/File:Barrage_de_Contra.jpg) (CC BY 3.0), [GabrielleMerk](https://commons.wikimedia.org/wiki/File:ContraDamVerzasca.jpg) (CC BY-SA 4.0), [Sergey Norin](https://commons.wikimedia.org/wiki/File:Contra_dam.jpg) (CC BY 2.0), [dconvertini](https://commons.wikimedia.org/wiki/File:Contra_Dam,_Ticino,_Switzerland.jpg) (CC BY-SA 2.0). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/Contra_Dam)'s. 
+
+**コントラダム。** [Wladyslaw](https://commons.wikimedia.org/wiki/File:Contra-Staumauer.jpg)（CC BY-SA 3.0）、[Audrix](https://commons.wikimedia.org/wiki/File:BarrageDeContra.JPG)（CC BY-SA 3.0）、[Samorost](https://commons.wikimedia.org/wiki/File:Barrage_de_Contra.jpg)（CC BY 3.0）、[GabrielleMerk](https://commons.wikimedia.org/wiki/File:ContraDamVerzasca.jpg)（CC BY-SA 4.0）、[Sergey Norin](https://commons.wikimedia.org/wiki/File:Contra_dam.jpg)（CC BY 2.0）、[dconvertini](https://commons.wikimedia.org/wiki/File:Contra_Dam,_Ticino,_Switzerland.jpg)（CC BY-SA 2.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Contra_Dam)によります。
+
 ## Also looked at / ほかに参考にした写真
 
 These photographs, on Wikimedia Commons, were looked at to judge how each thing looks. Nothing was traced or measured from them.
