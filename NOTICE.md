@@ -340,6 +340,10 @@ The place of each landmark (`at`) is from its page on [Wikipedia](https://www.wi
 
 **三峡ダム。** [Le Grand Portage and Rehman](https://commons.wikimedia.org/wiki/File:ThreeGorgesDam-China2009.jpg)（CC BY 2.0）、[allen watkin](https://commons.wikimedia.org/wiki/File:Three_Gorges_Dam_(2872397048).jpg)（CC BY-SA 2.0）、[lienyuan lee](https://commons.wikimedia.org/wiki/File:%E4%B8%89%E5%B3%BD%E6%B0%B4%E5%A3%A9_Three_Gorges_Dam_-_panoramio.jpg)（CC BY 3.0）、[Richardelainechambers](https://commons.wikimedia.org/wiki/File:Three_gorges_dam_view_from_vantage_point.jpg)（CC BY-SA 3.0）、[Dan Kamminga](https://commons.wikimedia.org/wiki/File:Three_Gorges_Dam.jpg)（CC BY-SA 2.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Three_Gorges_Dam)によります。
 
+**Grand Coulee Dam.** Traced from photographs by [Ken Lund](https://commons.wikimedia.org/wiki/File:Grand_Coulee_Dam,_Columbia_River,_Grand_Coulee,_Washington_-_50083295861.jpg) (CC BY-SA 2.0), [Chris Light](https://commons.wikimedia.org/wiki/File:Grand_Coulee_Dam_-_overflow_1968.jpg) (CC BY-SA 4.0), [U.S. Bureau of Reclamation](https://commons.wikimedia.org/wiki/File:Grand_Coulee_Dam.jpg) (Public domain), [Steven Pavlov](https://commons.wikimedia.org/wiki/File:Grand_Coulee_Dam_in_the_evening.jpg) (CC BY-SA 3.0), [Miranda.Kopetzky](https://commons.wikimedia.org/wiki/File:Grand_Coulee_Dam,_1981_10.jpg) (CC BY-SA 4.0), [Farwestern Photo by Gregg M. Erickson](https://commons.wikimedia.org/wiki/File:Grand_Coulee_Dam_Laser_Show.JPG) (CC BY 3.0). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/Grand_Coulee_Dam)'s. 
+
+**グランドクーリーダム。** [Ken Lund](https://commons.wikimedia.org/wiki/File:Grand_Coulee_Dam,_Columbia_River,_Grand_Coulee,_Washington_-_50083295861.jpg)（CC BY-SA 2.0）、[Chris Light](https://commons.wikimedia.org/wiki/File:Grand_Coulee_Dam_-_overflow_1968.jpg)（CC BY-SA 4.0）、[U.S. Bureau of Reclamation](https://commons.wikimedia.org/wiki/File:Grand_Coulee_Dam.jpg)（パブリックドメイン）、[Steven Pavlov](https://commons.wikimedia.org/wiki/File:Grand_Coulee_Dam_in_the_evening.jpg)（CC BY-SA 3.0）、[Miranda.Kopetzky](https://commons.wikimedia.org/wiki/File:Grand_Coulee_Dam,_1981_10.jpg)（CC BY-SA 4.0）、[Farwestern Photo by Gregg M. Erickson](https://commons.wikimedia.org/wiki/File:Grand_Coulee_Dam_Laser_Show.JPG)（CC BY 3.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Grand_Coulee_Dam)によります。
+
 ## Also looked at / ほかに参考にした写真
 
 These photographs, on Wikimedia Commons, were looked at to judge how each thing looks. Nothing was traced or measured from them.
@@ -375,3 +379,11 @@ These photographs, on Wikimedia Commons, were looked at to judge how each thing 
 **Avengers Tower.** Our own model from written descriptions, not connected with or approved by the owners of the work.
 
 **アベンジャーズ・タワー。** 文章による説明だけをもとに独自に作ったモデルです。作品の権利者とは関係がなく、承認も受けていません。
+
+**Jinping-I Dam.** Our own model from the written description in English Wikipedia. No picture was used.
+
+**錦屏第一ダム。** ウィキペディア英語版の文章の説明をもとに作った独自のモデルです。写真や図は使っていません。
+
+**Aswan High Dam.** Traced from photographs by [Mhmd515](https://commons.wikimedia.org/wiki/File:%D9%A2%D9%A0%D9%A1%D9%A7%D9%A0%D9%A2%D9%A1%D9%A3_%D8%A7%D9%84%D8%B3%D8%AF_%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%89_%D9%A1%D9%A2%D9%A5%D9%A8%D9%A2%D9%A1.jpg) (CC BY-SA 4.0), [Visanu Euarchukiati](https://commons.wikimedia.org/wiki/File:Aswan_High_Dam_panorama_looking_downstream.jpg) (CC BY-SA 4.0), [David Berkowitz](https://commons.wikimedia.org/wiki/File:Aswan_Dam_(4058071321).jpg) (CC BY 2.0), [René Hourdry](https://commons.wikimedia.org/wiki/File:Barrage_d%27Assouan_13.jpg) (CC BY-SA 4.0), [Przemyslaw "Blueshade" Idzkiewicz](https://commons.wikimedia.org/wiki/File:High_Dam_Burg,_Aswan,_Egypt,_Oct_2004.jpg) (CC BY-SA 1.0). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/Aswan_Dam)'s. 
+
+**アスワン・ハイ・ダム。** [Mhmd515](https://commons.wikimedia.org/wiki/File:%D9%A2%D9%A0%D9%A1%D9%A7%D9%A0%D9%A2%D9%A1%D9%A3_%D8%A7%D9%84%D8%B3%D8%AF_%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%89_%D9%A1%D9%A2%D9%A5%D9%A8%D9%A2%D9%A1.jpg)（CC BY-SA 4.0）、[Visanu Euarchukiati](https://commons.wikimedia.org/wiki/File:Aswan_High_Dam_panorama_looking_downstream.jpg)（CC BY-SA 4.0）、[David Berkowitz](https://commons.wikimedia.org/wiki/File:Aswan_Dam_(4058071321).jpg)（CC BY 2.0）、[René Hourdry](https://commons.wikimedia.org/wiki/File:Barrage_d%27Assouan_13.jpg)（CC BY-SA 4.0）、[Przemyslaw "Blueshade" Idzkiewicz](https://commons.wikimedia.org/wiki/File:High_Dam_Burg,_Aswan,_Egypt,_Oct_2004.jpg)（CC BY-SA 1.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Aswan_Dam)によります。
