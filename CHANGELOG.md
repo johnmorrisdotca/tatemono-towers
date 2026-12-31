@@ -4,6 +4,9 @@
 
 - A Dams button beside Towers, Skyscrapers and Monuments, and `kind: "dams"` in `filterLandmarks`.
 - Hoover Dam in its canyon, with the four intake towers, the road along the top and the U-shaped powerhouse at the foot.
+- Kurobe Dam in the mountains of Toyama, with its curved wall and the two fans of spray.
+- Contra Dam in Ticino, with its thin curved wall, the chutes on both banks and the jump platform on the crest.
+- Leaves, bare rock, open water and spray look like themselves up close on the new dams.
 
 ## [0.7.0] - 2026-12-31
 
@@ -32,6 +35,14 @@
 - Tatlin's Tower, the 400 m red spiral drawn in 1919 and never built, with its four glass rooms inside.
 - Emerald City from The Wonderful Wizard of Oz, our own model from the book: green walls, a yellow brick road and a domed palace.
 - The Kuwait Towers, with their blue and green tiled spheres and the slender third tower.
+- Hassan II Mosque, Morocco.
+- Machu Picchu, Peru.
+- Chicago Spire.
+- Avengers Tower.
+- Sky Tower, New Zealand.
+- Ryugyong Hotel.
+- Cathedral of Brasília, Brazil.
+- Sky Mile Tower.
 
 ## [0.5.0] - 2026-12-30
 
