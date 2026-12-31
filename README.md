@@ -136,6 +136,7 @@ In a page, without a build:
 | `kariba-dam` | 128 m | Kariba Dam | カリバダム |
 | `aswan-high-dam` | 111 m | Aswan High Dam | アスワン・ハイ・ダム |
 | `emerald-city` | 108 m | Emerald City | エメラルドの都 |
+| `palace-of-westminster` | 98.5 m | Palace of Westminster | ウェストミンスター宮殿 |
 | `elizabeth-tower` | 96 m | Elizabeth Tower (Big Ben) | エリザベス・タワー（ビッグ・ベン） |
 | `notre-dame` | 96 m | Notre-Dame de Paris | パリのノートルダム大聖堂 |
 | `statue-of-liberty` | 92.99 m | Statue of Liberty | 自由の女神像 |
@@ -143,15 +144,18 @@ In a page, without a build:
 | `sydney-opera-house` | 67 m | Sydney Opera House | シドニー・オペラハウス |
 | `saint-basils-cathedral` | 65 m | Saint Basil's Cathedral | 聖ワシリイ大聖堂 |
 | `tower-bridge` | 65 m | Tower Bridge | タワーブリッジ |
+| `angkor-wat` | 65 m | Angkor Wat | アンコール・ワット |
 | `hagia-sophia` | 60 m | Hagia Sophia | アヤソフィア |
 | `leaning-tower-of-pisa` | 56.67 m | Leaning Tower of Pisa | ピサの斜塔 |
 | `arc-de-triomphe` | 49.54 m | Arc de Triomphe | 凱旋門 |
 | `colosseum` | 48 m | Colosseum | コロッセオ |
 | `himeji-castle` | 46.4 m | Himeji Castle | 姫路城 |
+| `pantheon` | 45 m | Pantheon | パンテオン |
 | `cathedral-of-brasilia` | 42 m | Cathedral of Brasília | ブラジリア大聖堂 |
 | `petra-treasury` | 39.1 m | The Treasury at Petra | ペトラの宝物殿 |
 | `ten-storey-building` | 30 m | Ten-storey building | 10階建てのビル |
 | `el-castillo` | 30 m | El Castillo | エル・カスティーヨ |
+| `hall-of-supreme-harmony` | 30 m | Hall of Supreme Harmony | 太和殿 |
 | `brandenburg-gate` | 26 m | Brandenburg Gate | ブランデンブルク門 |
 | `louvre-pyramid` | 21.6 m | Louvre Pyramid | ルーヴル・ピラミッド |
 | `parthenon` | 18 m | Parthenon | パルテノン神殿 |
