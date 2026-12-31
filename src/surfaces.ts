@@ -535,6 +535,7 @@ const SURFACES: Readonly<Record<string, Surface>> = {
   tatlinsTowerSmokeGlass: GLASS,
   emeraldCityGlass: GLASS,
   emeraldCitySkyGlass: GLASS,
+  cathedralOfBrasiliaClerestory: GLASS,
   kuwaitTowersGlass: GLASS,
   kuwaitTowersSkyGlass: GLASS,
 };

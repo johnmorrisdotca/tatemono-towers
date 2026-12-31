@@ -300,6 +300,10 @@ The place of each landmark (`at`) is from its page on [Wikipedia](https://www.wi
 
 **タトリンの塔。** [撮影者不明の写真](https://commons.wikimedia.org/wiki/File:Tatlin%27s_Tower_maket_1919_year.jpg)（パブリックドメイン）、[TobyJ](https://commons.wikimedia.org/wiki/File:Model_of_Tatlin_Tower,_Royal_Academy,_London,_27_Feb_2012.jpg)（CC BY-SA 3.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Tatlin's_Tower)によります。
 
+**Cathedral of Brasília.** Traced from photographs by [Tampasteve (talk) (Uploads)](https://commons.wikimedia.org/wiki/File:Brasilia_Cathedral_2007.jpg) (Public domain), [Tissiana de A. de Souza](https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_de_Brasilia.jpg) (CC BY-SA 4.0), [Agência Brasília from Brasília, Brasil](https://commons.wikimedia.org/wiki/File:11_01_2024_-_-TBT_um_templo_de_f%C3%A9,_arte_e_hist%C3%B3ria_(53457392804).jpg) (CC BY 2.0). Sizes are [English Wikipedia](https://en.wikipedia.org/wiki/Cathedral_of_Bras%C3%ADlia)'s. 
+
+**ブラジリア大聖堂。** [Tampasteve (talk) (Uploads)](https://commons.wikimedia.org/wiki/File:Brasilia_Cathedral_2007.jpg)（パブリックドメイン）、[Tissiana de A. de Souza](https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_de_Brasilia.jpg)（CC BY-SA 4.0）、[Agência Brasília from Brasília, Brasil](https://commons.wikimedia.org/wiki/File:11_01_2024_-_-TBT_um_templo_de_f%C3%A9,_arte_e_hist%C3%B3ria_(53457392804).jpg)（CC BY 2.0）の写真をなぞりました。寸法は[ウィキペディア英語版](https://en.wikipedia.org/wiki/Cathedral_of_Bras%C3%ADlia)によります。
+
 ## Also looked at / ほかに参考にした写真
 
 These photographs, on Wikimedia Commons, were looked at to judge how each thing looks. Nothing was traced or measured from them.

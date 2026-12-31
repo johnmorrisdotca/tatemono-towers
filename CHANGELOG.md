@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.7.0] - not yet released
+
+- The Cathedral of Brasília, with its sixteen curved concrete piers, the stained glass between them, the four bronze evangelists and the bell tower.
+
 ## [0.6.0] - 2026-12-30
 
 - Search, filter and sort landmarks in Browse and Line-up, share the choices in a link, or use `filterLandmarks` and `sortLandmarks` in your own page.

@@ -601,6 +601,21 @@ export const MATERIALS = {
   ryugyongHotelShade: of("#507e9c", 0.12, 0.36),
   ryugyongHotelOpening: of("#435970", 0.2, 0.32),
   ryugyongHotelAlloy: of("#f1f3f3", 0.19, 0.41),
+  cathedralOfBrasiliaConcrete: of("#faf7ef", 0.83),
+  cathedralOfBrasiliaGlass: of("#a6aab0", 0.26, 0.22),
+  cathedralOfBrasiliaBlue: of("#7d899f", 0.24, 0.23),
+  cathedralOfBrasiliaGreen: of("#899fa5", 0.24, 0.22),
+  cathedralOfBrasiliaClerestory: of("#405054", 0.24, 0.22),
+  cathedralOfBrasiliaJoint: of("#293039", 0.55, 0.28),
+  cathedralOfBrasiliaSteel: of("#ded9cb", 0.31, 0.46),
+  cathedralOfBrasiliaBronze: of("#897259", 0.48, 0.55),
+  cathedralOfBrasiliaWater: of("#777d73", 0.19, 0.15),
+  cathedralOfBrasiliaCoping: of("#c2b5a3", 0.88),
+  cathedralOfBrasiliaPaving: of("#c1a78c", 0.94),
+  cathedralOfBrasiliaGrass: of("#777b45", 0.98),
+  cathedralOfBrasiliaPatina: of("#626353", 0.62, 0.36),
+  cathedralOfBrasiliaSoffit: of("#c6ab7c", 0.82),
+  cathedralOfBrasiliaLead: of("#53545a", 0.48, 0.32),
 } as const satisfies Record<string, Material>;
 
 /**
