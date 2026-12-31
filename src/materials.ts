@@ -519,6 +519,18 @@ export const MATERIALS = {
   cathedralOfBrasiliaPatina: of("#626353", 0.62, 0.36),
   cathedralOfBrasiliaSoffit: of("#c6ab7c", 0.82),
   cathedralOfBrasiliaLead: of("#53545a", 0.48, 0.32),
+  skyMileTowerGlass: of("#7196ab", 0.105, 0.42),
+  skyMileTowerSkyGlass: of("#9bb9c7", 0.12, 0.37),
+  skyMileTowerBayGlass: of("#486e85", 0.13, 0.39),
+  skyMileTowerAtriumGlass: of("#29485b", 0.16, 0.31),
+  skyMileTowerBlind: of("#adbec2", 0.43, 0.15),
+  skyMileTowerSpandrel: of("#40596a", 0.34, 0.32),
+  skyMileTowerAluminium: of("#ccd6d9", 0.28, 0.52),
+  skyMileTowerSteel: of("#7e929e", 0.38, 0.46),
+  skyMileTowerEnamel: of("#ebece5", 0.29, 0.25),
+  skyMileTowerSoffit: of("#394955", 0.61, 0.19),
+  skyMileTowerStone: of("#bcb9b0", 0.86, 0.03),
+  skyMileTowerRoof: of("#677984", 0.69, 0.22),
 } as const satisfies Record<string, Material>;
 
 /**
