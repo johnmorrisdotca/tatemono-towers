@@ -12,6 +12,7 @@
 - Sky Tower, New Zealand.
 - Ryugyong Hotel.
 - Cathedral of Brasília, Brazil.
+- Sky Mile Tower.
 
 ## [0.5.0] - 2026-12-30
 
