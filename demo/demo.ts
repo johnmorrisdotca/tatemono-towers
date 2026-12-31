@@ -110,7 +110,7 @@ brightSlider.addEventListener("input", () => choice({ brightness: Number(brightS
 
 const TURNS: Record<Side, number> = { front: 0, "three-quarter": -35, right: -90, back: 180, left: 90 };
 const turnTo = (side: Side): void => {
-  controls.set({ yaw: TURNS[side], tilt: 0, zoom: 1, panX: 0, panY: 0 });
+  controls.set({ yaw: TURNS[side], tilt: chosen().tags.includes("dam") ? -16 : 0, zoom: 1, panX: 0, panY: 0 });
   turntable?.look(controls.state);
 };
 
@@ -118,9 +118,11 @@ function facts(): void {
   const one = chosen();
   const official = officialHeight(one);
   const tip = one.height === official ? "" : metres(one.height);
+  // a dam is measured from its foundation, so less of it stands above the river
+  const lower = one.height < official;
   const rows: [Word, string][] = [
     ["heightLabel", metres(official)],
-    ...(tip ? ([["tipLabel", tip]] as [Word, string][]) : []),
+    ...(tip ? ([[lower ? "riverLabel" : "tipLabel", tip]] as [Word, string][]) : []),
     ["place", one.place[lang]],
     ["status", word(one.status)],
     ...(one.statusNote ? ([["statusNote", one.statusNote[lang]]] as [Word, string][]) : []),
@@ -134,7 +136,7 @@ function facts(): void {
   ];
   byId("facts-name").textContent = one.name[lang];
   byId("summary").textContent = `${metres(official)} · ${one.place[lang]} · ${word(one.status)}`;
-  byId("tip").textContent = tip ? `${word("tipLabel")}: ${tip}` : "";
+  byId("tip").textContent = tip ? `${word(lower ? "riverLabel" : "tipLabel")}: ${tip}` : "";
   byId("tip").hidden = !tip;
   byId("facts").replaceChildren(
     ...rows.map(([key, value]) => {
@@ -203,12 +205,12 @@ function choose(next: string): void {
 // a bridge is ten times as long as it is high: on its card and in the line-up it stands end on, at the same scale, so it does not dwarf the rest
 const spanOf = (one: Landmark): { wide: number; view: "front" | "right" } => {
   const { min, max } = boundsOf(meshOf(one.id, "light"));
-  return max[0] - min[0] > 3 * one.height ? { wide: max[2] - min[2], view: "right" } : { wide: max[0] - min[0], view: "front" };
+  return max[0] - min[0] > 3 * one.height && !one.tags.includes("dam") ? { wide: max[2] - min[2], view: "right" } : { wide: max[0] - min[0], view: "front" };
 };
 
 for (const card of cards) {
   const one = LANDMARKS.find((landmark) => landmark.id === card.dataset.value)!;
-  card.querySelector(".thumb")!.innerHTML = svgOf(one.id, { unit: 96 / one.height, margin: 1, view: spanOf(one).view }).svg;
+  card.querySelector(".thumb")!.innerHTML = svgOf(one.id, { unit: 96 / one.height, margin: 1, view: one.tags.includes("dam") ? { az: 20, el: 25 } : spanOf(one).view }).svg;
   card.querySelector(".thumb svg")!.setAttribute("aria-hidden", "true");
   if (one.status !== "real") {
     const mark = element("small", { className: "state" });
@@ -287,7 +289,7 @@ function lineup(): void {
     ...shown.map((one) => {
       const cell = element("li");
       cell.append(element("strong", { textContent: one.id === PERSON.id ? word("person") : one.name[lang] }), element("span", { textContent: metres(officialHeight(one)) }));
-      if (officialHeight(one) !== one.height) cell.append(element("span", { textContent: `${word("tipShort")} ${metres(one.height)}` }));
+      if (officialHeight(one) !== one.height) cell.append(element("span", { textContent: one.height < officialHeight(one) ? word("riverShort").replace("{0}", metres(one.height)) : `${word("tipShort")} ${metres(one.height)}` }));
       return cell;
     }),
   );

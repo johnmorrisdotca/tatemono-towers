@@ -64,3 +64,11 @@ describe("sortLandmarks", () => {
     expect(sortLandmarks([a, b], "name", "desc", "ja")).toEqual([a, b]);
   });
 });
+
+describe("dams", () => {
+  it("are a kind of their own", () => {
+    const dams = filterLandmarks(LANDMARKS, { kind: "dams" });
+    expect(dams.map((one) => one.id)).toContain("hoover-dam");
+    expect(dams.every((one) => one.tags.includes("dam"))).toBe(true);
+  });
+});
