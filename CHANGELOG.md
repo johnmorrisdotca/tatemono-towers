@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.6.0] - 2026-12-30
+
+- Search, filter and sort landmarks in Browse and Line-up, share the choices in a link, or use `filterLandmarks` and `sortLandmarks` in your own page.
+- Every landmark says whether it is real, to come, cancelled or from a story, and the page sorts them by that and by continent.
+- Show a moving picture in the windows with `lightWindows`, or choose Offices, Moving colours or Off at night in the demo. The floodlights of a glass tower go down while a picture plays. / `lightWindows` で窓に動く絵を映せます。デモでは夜になると「オフィス」「色のアニメーション」「消灯」を選べます。絵を映している間は、ガラス張りのタワーを外から照らすライトが暗くなります。
+- The Calgary Tower, with its slender concrete shaft, red pod, white dome and the torch at the top.
+- The Louvre Pyramid in Paris, glass pane by pane on its steel net.
+- Notre-Dame de Paris, with its west front, rose windows, flying buttresses and the spire.
+- Jeddah Tower, 1,008 m high, as it will stand when it is finished.
+- Barad-dûr from The Lord of the Rings, our own model from the written description: the iron crown, the bridge and its fires at night.
+- The Illinois, the mile-high tower Frank Lloyd Wright drew for Chicago in 1956 and nobody built.
+- Hassan II Mosque in Casablanca, with its 210 m minaret, carved plaster, green tiles and arcades by the sea.
+- Hogwarts from the Harry Potter stories, our own model of a castle on two crags: the great hall, the covered bridges and a crowd of slate spires.
+- Machu Picchu in Peru, with its terraces, temples and 124 roofless houses on the ridge below the peak of Huayna Picchu.
+- The Chicago Spire, the 610 m twisting glass tower whose work stopped at the foundations in 2008.
+- Avengers Tower from the Marvel stories, our own model from the written description: a glass tower with two lower ones beside it and the observatory on the roof.
+- The Sky Tower in Auckland, 328 m high, with its ribbed shaft, ringed decks and stepped mast.
+- The Ryugyong Hotel in Pyongyang, three glass wings and a banded cone, finished outside in 2011 and never opened.
+- Tatlin's Tower, the 400 m red spiral drawn in 1919 and never built, with its four glass rooms inside.
+- Emerald City from The Wonderful Wizard of Oz, our own model from the book: green walls, a yellow brick road and a domed palace.
+- The Kuwait Towers, with their blue and green tiled spheres and the slender third tower.
+
 ## [0.5.0] - 2026-12-30
 
 - The Shard in London, with its eight glass faces, the narrow gaps between them and the sharp blades of glass at the top.

@@ -281,7 +281,8 @@ function crown(out: Builder, detail: Detail): void {
       const y = levels[r - 1]!;
       const h = levels[r]! - y;
       if (x === 5.5 && y === 460) continue;
-      out.pane("farCyan", [x, y, 14], [width, 0, 0], [0, h, 0], j % 2 ? 1.08 : 1.14);
+      if (full) out.pane("farCyan", [x, y, 14], [width, 0, 0], [0, h, 0], j % 2 ? 1.08 : 1.14);
+      else out.sheet("farCyan", [x, y, 14], [width, 0, 0], [0, h, 0], j % 2 ? 1.08 : 1.14);
       if (full && width > 1) out.quad("farAzure", [x + 0.4, y + 0.7, 14.02], [x + 1.05, y + 0.7, 14.02], [x + 1.05, y + h - 0.6, 14.02], [x + 0.4, y + h - 0.6, 14.02], 1.2);
       if (full) out.rib("white", [x, y + 0.075, 14], [x + width, y + 0.075, 14], 0.15, 0.12, NORTH);
     }
@@ -337,6 +338,7 @@ export const centralParkTower: Landmark = {
     basedOn: { en: "The steps, the cantilever, the louvred bands, the faces and the crown from photographs, scaled to the published height; the south and east faces are partly our reading", ja: "段々の形、張り出し、ルーバーの帯、壁面、頂部は写真から取り、公表されている高さに合わせています。南面と東面は一部が推定です" },
   },
   tags: ["skyscraper", "glass", "new-york"],
+  status: "real",
   setting: { surroundings: "city", light: "offices", lamp: "#dfe8ff" },
   build,
 };

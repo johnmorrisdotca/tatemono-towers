@@ -372,6 +372,7 @@ export const theShard: Landmark = {
     },
   },
   tags: ["skyscraper", "glass", "london", "united-kingdom"],
+  status: "real",
   setting: { surroundings: "city", light: "crown", lamp: "#f0f4ff", from: 262 },
   build,
 };

@@ -260,7 +260,7 @@ function lobby(out: Builder, face: number, full: boolean): void {
           if (k) out.rib("cladding", p, add(p, step), 0.13, 0.14, normal);
         }
       } else {
-        out.pane("farSlate", a, step, [0, 20, 0], 0.8);
+        out.sheet("farSlate", a, step, [0, 20, 0], 0.8);
       }
     }
   }
@@ -373,6 +373,7 @@ export const internationalCommerceCentre: Landmark = {
     },
   },
   tags: ["skyscraper", "glass", "asia"],
+  status: "real",
   setting: { surroundings: "waterfront", light: "crown", lamp: "#dfe8ff" },
   build,
 };

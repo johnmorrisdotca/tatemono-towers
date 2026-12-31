@@ -247,6 +247,7 @@ export const lotteWorldTower: Landmark = {
     },
   },
   tags: ["skyscraper", "glass", "asia"],
+  status: "real",
   setting: { surroundings: "waterfront", light: "crown", lamp: "#dfe8ff" },
   build,
 };

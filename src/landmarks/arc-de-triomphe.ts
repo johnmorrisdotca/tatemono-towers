@@ -820,6 +820,7 @@ export const arcDeTriomphe: Landmark = {
     },
   },
   tags: ["monument", "arch", "paris", "france"],
+  status: "real",
   setting: { surroundings: "plaza", light: "flood", lamp: "#ffc878" },
   build,
 };

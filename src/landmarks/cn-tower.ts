@@ -221,6 +221,7 @@ export const cnTower: Landmark = {
     basedOn: { en: "The outline from the diagram, the legs, lifts and pods from photographs", ja: "輪郭は比較図、脚・エレベーター・展望台は写真" },
   },
   tags: ["tower", "observation", "toronto"],
+  status: "real",
   setting: { surroundings: "waterfront", light: "crown", lamp: "#ff1e46", from: 0 },
   build,
 };

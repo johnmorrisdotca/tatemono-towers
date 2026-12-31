@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { continentOf } from "../src/continents.ts";
 import { boundsOf, flatten, LANDMARKS, landmarkOf, type Mesh, meshOf, PERSON, svgGroupOf, svgOf, triangleCount } from "../src/index.ts";
 import { objectOf } from "../src/three.ts";
 
@@ -54,6 +55,14 @@ describe.each(ALL)("$id", (landmark) => {
     expect(backwards(mesh)).toBeLessThan(0.02);
   });
 
+  it("says whether it is real, to come, cancelled or from a story", () => {
+    const { status, statusNote, from, lost } = landmark;
+    expect(["real", "future", "cancelled", "fictional"]).toContain(status);
+    if (status !== "real" || lost !== undefined) expect([statusNote?.en, statusNote?.ja].every(Boolean)).toBe(true);
+    if (status === "fictional") expect([from?.en, from?.ja].every(Boolean)).toBe(true);
+    if (landmark.year !== 0) expect(continentOf(landmark)).toBeDefined();
+  });
+
   it("is far lighter in the light form", () => {
     expect(triangleCount(flatten(meshOf(landmark.id, "light")))).toBeLessThan(triangleCount(flatten(meshOf(landmark.id, "full"))));
   });
@@ -67,9 +76,13 @@ describe.each(ALL)("$id", (landmark) => {
     expect(drawing.height).toBeLessThanOrEqual(Math.ceil(landmark.height * 2) + 1);
   });
 
+  it("falls under one of the kinds the page filters by, unless it is there for scale", () => {
+    expect(landmark.tags.some((tag) => ["tower", "skyscraper", "monument", "scale"].includes(tag))).toBe(true);
+  });
+
   it("has its place on the Earth and the way it faces, unless it is no one real place", () => {
-    const { at, turn, year } = landmark;
-    if (year === 0) {
+    const { at, turn, year, status } = landmark;
+    if (year === 0 && (status !== "cancelled" || !at)) {
       expect(at).toBeUndefined();
       expect(turn).toBeUndefined();
       return;
