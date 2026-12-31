@@ -115,7 +115,7 @@ function base(out: Builder, full: boolean): void {
     const turn = (i / 4) * Math.PI * 2;
     const [n, h] = [way(turn, 1, 0), way(turn + Math.PI / 2, 1, 0)];
     const on = (s: number, y: number, proud: number): Vec3 => add(add(scale(h, s), scale(n, HALF + proud)), [0, y, 0]);
-    out.pane("glassBlue", on(-9, 0, 0.06), scale(h, 18), [0, 15, 0]);
+    out.sheet("glassBlue", on(-9, 0, 0.06), scale(h, 18), [0, 15, 0]);
     out.stick("steel", on(-10, 15.4, 1.6), on(10, 15.4, 1.6), 3.2, 0.5, n);
     if (!full) {
       striped(out, [on(-HALF, 17, 0.08), on(HALF, 17, 0.08), on(HALF, FOOT, 0.08), on(-HALF, FOOT, 0.08)], { glass: "cladding", line: "farSilverLine", share: 0.45 }, 7);
@@ -230,6 +230,7 @@ export const oneWorldTradeCenter: Landmark = {
     basedOn: { en: "The form from the published description; base, slots, ring and mast from photographs", ja: "全体の形は公開されている説明、足元・細長い開口・輪・マストは写真" },
   },
   tags: ["skyscraper", "glass", "new-york"],
+  status: "real",
   setting: { surroundings: "waterfront", light: "crown", lamp: "#c9d8ff", from: 399, tip: "white" },
   build,
 };

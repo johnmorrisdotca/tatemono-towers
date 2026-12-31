@@ -12,6 +12,54 @@
       <!--family:tabs-->
       <!--tab:browse-->
       <h2 class="fam-sr" data-say="choose">Choose a landmark</h2>
+      <div id="filter-bar">
+        <div class="search-row">
+          <input class="fam-field" autocomplete="off" type="search" id="find" data-say-label="find" data-say-placeholder="searchExample" aria-label="Search towers and buildings" />
+          <button type="button" class="fam-button" id="filters" aria-controls="filter-panel" aria-expanded="false">Filters</button>
+          <span id="result-count" role="status"></span>
+          <span id="none" hidden data-say="none">No towers match.</span>
+          <button type="button" class="fam-button" id="clear-filters" data-say="clearFilters">Clear</button>
+        </div>
+        <div id="kind" role="group" data-say-label="kind"></div>
+        <div id="active-filters" hidden></div>
+        <div id="filter-panel" hidden>
+          <div class="filter-row" role="group" data-say-label="status">
+            <span class="fam-label" data-say="status">Status</span>
+            <div id="status"></div>
+          </div>
+          <div class="filter-row" role="group" data-say-label="continent">
+            <span class="fam-label" data-say="continent">Continent</span>
+            <div id="continent"></div>
+          </div>
+          <div class="filter-row" role="group" data-say-label="heightLabel">
+            <span class="fam-label" data-say="heightLabel">Height</span>
+            <div id="height">
+              <span class="from-to">
+                <label><span data-say="minHeight">From (m)</span><input class="fam-field" autocomplete="off" type="number" id="height-from" min="0" step="any" /></label>
+                <label><span data-say="maxHeight">To (m)</span><input class="fam-field" autocomplete="off" type="number" id="height-to" min="0" step="any" /></label>
+              </span>
+            </div>
+          </div>
+          <div class="filter-row" role="group" data-say-label="built">
+            <span class="fam-label" data-say="built">Built</span>
+            <div id="built">
+              <span class="from-to">
+                <label><span data-say="minYear">From year</span><input class="fam-field" autocomplete="off" type="number" id="built-from" /></label>
+                <label><span data-say="maxYear">To year</span><input class="fam-field" autocomplete="off" type="number" id="built-to" /></label>
+              </span>
+            </div>
+          </div>
+          <div class="filter-row" role="group" data-say-label="sort">
+            <span class="fam-label" data-say="sort">Sort</span>
+            <div id="sort">
+              <button type="button" class="fam-button" data-value="height" data-say="heightLabel" data-label-ja="高さ">Height</button>
+              <button type="button" class="fam-button" data-value="year" data-say="year" data-label-ja="年">Year</button>
+              <button type="button" class="fam-button" data-value="name" data-say="sortName" data-label-ja="名前">Name</button>
+              <button type="button" class="fam-button" id="reverse"></button>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="browse">
         <section class="fam-panel stage" aria-labelledby="facts-name">
           <div class="views">
@@ -41,6 +89,10 @@
                 <div class="fam-seg" id="lamps" role="group" data-say-label="lights"><button type="button" data-value="on" data-say="on">On</button><button type="button" data-value="off" data-say="off">Off</button></div>
                 <span class="light-pair"><span class="fam-label" data-say="surroundings">Surroundings</span><span class="fam-seg" id="around" role="group" data-say-label="surroundings"><button type="button" data-value="on" data-say="shown">On</button><button type="button" data-value="off" data-say="hidden">Off</button></span></span>
               </div>
+              <span class="fam-label" id="window-label" data-say="windows" hidden>Windows</span>
+              <div class="light-row" id="window-row" hidden>
+                <div class="fam-seg" id="windows" role="group" data-say-label="windows"><button type="button" data-value="offices" data-say="offices">Offices</button><button type="button" data-value="moving" data-say="moving">Moving colours</button><button type="button" data-value="off" data-say="off">Off</button></div>
+              </div>
               <span class="fam-label" data-say="brightness">Brightness</span>
               <div class="light-row">
                 <label class="slide"><input type="range" id="bright" min="0.5" max="1.5" step="0.05" value="1" list="middle" data-say-label="brightness" aria-label="Brightness" /></label>
@@ -59,13 +111,6 @@
         </section>
         <aside class="fam-panel chooser" aria-labelledby="choose-h">
           <h3 class="fam-sr" id="choose-h" data-say="choose">Choose a landmark</h3>
-          <kazoku-search-box id="find" per-group="6" preview="off"></kazoku-search-box>
-          <kazoku-choice-buttons id="kind" no-label label="Kind">
-            <option value="all" data-label-ja="すべて">All</option>
-            <option value="towers" data-label-ja="塔">Towers</option>
-            <option value="skyscrapers" data-label-ja="超高層ビル">Skyscrapers</option>
-            <option value="monuments" data-label-ja="モニュメント">Monuments</option>
-          </kazoku-choice-buttons>
           <div class="cards" id="cards" role="group" data-say-label="choose">{{CARDS}}</div>
         </aside>
       </div>

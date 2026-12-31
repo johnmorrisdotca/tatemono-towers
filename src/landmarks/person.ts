@@ -38,5 +38,6 @@ export const person: Landmark = {
     basedOn: { en: "A plain figure", ja: "簡略化した人の形" },
   },
   tags: ["scale"],
+  status: "real",
   build,
 };

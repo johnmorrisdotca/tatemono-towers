@@ -151,6 +151,9 @@ export const tenStorey: Landmark = {
     basedOn: { en: "The shape of a common Japanese apartment block, not any real one", ja: "日本でよく見るマンションの形（実在の建物ではありません）" },
   },
   tags: ["building", "scale"],
+  status: "fictional",
+  statusNote: { en: "An example of a common apartment block, not a real building.", ja: "よくあるマンションの見本で、実在する建物ではありません。" },
+  from: { en: "This package's own example", ja: "このパッケージの見本" },
   setting: { surroundings: "city", light: "offices", lamp: "#ffd29a" },
   build,
 };

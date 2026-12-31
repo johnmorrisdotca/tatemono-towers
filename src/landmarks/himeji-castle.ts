@@ -668,6 +668,7 @@ export const himejiCastle: Landmark = {
     },
   },
   tags: ["monument", "castle", "himeji", "japan"],
+  status: "real",
   setting: { surroundings: "garden", light: "flood", lamp: "#fff4e0" },
   build,
 };

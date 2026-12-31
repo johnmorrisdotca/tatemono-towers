@@ -453,6 +453,7 @@ export const burjAlArab: Landmark = {
     },
   },
   tags: ["skyscraper", "hotel", "dubai", "united-arab-emirates"],
+  status: "real",
   setting: { surroundings: "water", light: "flood", lamp: "#cfe0ff" },
   build,
 };

@@ -1,3 +1,4 @@
+import { sortLandmarks } from "./filter.ts";
 import { burjKhalifa } from "./landmarks/burj-khalifa.ts";
 import { cantonTower } from "./landmarks/canton-tower.ts";
 import { citicTower } from "./landmarks/citic-tower.ts";
@@ -54,10 +55,27 @@ import { himejiCastle } from "./landmarks/himeji-castle.ts";
 import { towerBridge } from "./landmarks/tower-bridge.ts";
 import { kamakuraBuddha } from "./landmarks/kamakura-buddha.ts";
 import { stonehenge } from "./landmarks/stonehenge.ts";
+import { calgaryTower } from "./landmarks/calgary-tower.ts";
+import { louvrePyramid } from "./landmarks/louvre-pyramid.ts";
+import { notreDame } from "./landmarks/notre-dame.ts";
+import { jeddahTower } from "./landmarks/jeddah-tower.ts";
+import { baradDur } from "./landmarks/barad-dur.ts";
+import { theIllinois } from "./landmarks/the-illinois.ts";
+import { hassanIiMosque } from "./landmarks/hassan-ii-mosque.ts";
+import { hogwarts } from "./landmarks/hogwarts.ts";
+import { machuPicchu } from "./landmarks/machu-picchu.ts";
+import { chicagoSpire } from "./landmarks/chicago-spire.ts";
+import { avengersTower } from "./landmarks/avengers-tower.ts";
+import { skyTowerAuckland } from "./landmarks/sky-tower-auckland.ts";
+import { ryugyongHotel } from "./landmarks/ryugyong-hotel.ts";
+import { tatlinsTower } from "./landmarks/tatlins-tower.ts";
+import { emeraldCity } from "./landmarks/emerald-city.ts";
+import { kuwaitTowers } from "./landmarks/kuwait-towers.ts";
 import type { Mesh } from "./mesh.ts";
 import { type Angle, drawMesh, type Drawing, type Placing, type ViewName, VIEWS } from "./svg.ts";
 import type { Detail, Landmark } from "./types.ts";
 
+export { filterLandmarks, type LandmarkFilters, sortLandmarks } from "./filter.ts";
 export { MATERIALS, type Material, type MaterialName } from "./materials.ts";
 export { boundsOf, flatten, type Group, type Mesh, triangleCount, type Vec3 } from "./mesh.ts";
 export { SHOWN_NAME } from "./name.ts";
@@ -74,7 +92,7 @@ export { type Angle, drawMesh, type Drawing, type Placing, type ViewName, VIEWS 
  * for (const one of LANDMARKS) console.log(one.id, one.height);
  * ```
  */
-export const LANDMARKS: readonly Landmark[] = [tenStorey, wuhanGreenlandCenter, centralParkTower, spaceNeedle, internationalCommerceCentre, tianjinCtfFinanceCentre, washingtonMonument, leaningTowerOfPisa, greatPyramid, liberty, elizabethTower, eiffel, tokyoTower, burjKhalifa, cnTower, tokyoSkytree, willisTower, oneWorldTradeCenter, empireStateBuilding, taipei101, petronasTowers, orientalPearlTower, shanghaiWorldFinancialCenter, makkahClockRoyalTower, cantonTower, shanghaiTower, merdeka118, lotteWorldTower, pingAnFinanceCenter, ostankinoTower, lakhtaCenter, citicTower, guangzhouCtfFinanceCentre, goldenGateBridge, tajMahal, colosseum, sagradaFamilia, sydneyOperaHouse, saintBasilsCathedral, marinaBaySands, hagiaSophia, parthenon, elCastillo, stPetersBasilica, brandenburgGate, petraTreasury, chryslerBuilding, theShard, burjAlArab, gatewayArch, arcDeTriomphe, himejiCastle, towerBridge, kamakuraBuddha, stonehenge].sort((a, b) => (a.heights?.architectural ?? a.height) - (b.heights?.architectural ?? b.height));
+export const LANDMARKS: readonly Landmark[] = sortLandmarks([tenStorey, wuhanGreenlandCenter, centralParkTower, spaceNeedle, internationalCommerceCentre, tianjinCtfFinanceCentre, washingtonMonument, leaningTowerOfPisa, greatPyramid, liberty, elizabethTower, eiffel, tokyoTower, burjKhalifa, cnTower, tokyoSkytree, willisTower, oneWorldTradeCenter, empireStateBuilding, taipei101, petronasTowers, orientalPearlTower, shanghaiWorldFinancialCenter, makkahClockRoyalTower, cantonTower, shanghaiTower, merdeka118, lotteWorldTower, pingAnFinanceCenter, ostankinoTower, lakhtaCenter, citicTower, guangzhouCtfFinanceCentre, goldenGateBridge, tajMahal, colosseum, sagradaFamilia, sydneyOperaHouse, saintBasilsCathedral, marinaBaySands, hagiaSophia, parthenon, elCastillo, stPetersBasilica, brandenburgGate, petraTreasury, chryslerBuilding, theShard, burjAlArab, gatewayArch, arcDeTriomphe, himejiCastle, towerBridge, kamakuraBuddha, stonehenge, calgaryTower, louvrePyramid, notreDame, jeddahTower, baradDur, theIllinois, hassanIiMosque, hogwarts, machuPicchu, chicagoSpire, avengersTower, skyTowerAuckland, ryugyongHotel, tatlinsTower, emeraldCity, kuwaitTowers], "height");
 
 /**
  * A 1.8 m person to stand beside them for scale: not a landmark, but built and drawn the same way.

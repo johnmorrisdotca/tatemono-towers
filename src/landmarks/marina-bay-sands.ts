@@ -538,7 +538,8 @@ export const marinaBaySands: Landmark = {
       ja: "湾に沿って並ぶ3棟のホテルと、庭園側で曲線を描くバルコニー、ガラス張りの吹き抜け、プールがあり北に長く張り出すスカイパーク",
     },
   },
-  tags: ["building", "hotel", "singapore"],
+  tags: ["skyscraper", "hotel", "singapore"],
+  status: "real",
   setting: { surroundings: "waterfront", light: "crown", lamp: "#fff1cf" },
   build,
 };

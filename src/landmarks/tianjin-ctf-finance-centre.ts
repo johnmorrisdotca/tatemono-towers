@@ -317,6 +317,7 @@ export const tianjinCtfFinanceCentre: Landmark = {
     },
   },
   tags: ["skyscraper", "glass", "asia"],
+  status: "real",
   setting: { surroundings: "city", light: "crown", lamp: "#dfe8ff" },
   build,
 };

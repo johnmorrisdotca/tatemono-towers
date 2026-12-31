@@ -212,6 +212,7 @@ export const lakhtaCenter: Landmark = {
     },
   },
   tags: ["skyscraper", "glass", "twisted", "europe"],
+  status: "real",
   setting: { surroundings: "waterfront", light: "crown", lamp: "#dfe8ff" },
   build,
 };

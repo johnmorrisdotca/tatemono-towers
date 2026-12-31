@@ -4,9 +4,9 @@
 
 **Real towers and buildings, to scale, in metres. / 実在の塔や建物を、同じ縮尺で。単位はメートルです。**
 
-Burj Khalifa, Merdeka 118, Tokyo Skytree, the CN Tower, the Eiffel Tower and more of the world's tallest, with the Statue of Liberty, a ten-storey building and a 1.8 m person for scale. One description of each gives a 3D mesh and a to-scale SVG drawing, so the two always agree. No dependencies; `three` is needed only for the 3D entry.
+Burj Khalifa, Merdeka 118, Tokyo Skytree, the CN Tower, the Eiffel Tower and more of the world's tallest, with the Statue of Liberty, a ten-storey building and a 1.8 m person for scale. One description of each gives a 3D mesh and a to-scale SVG drawing, so the two always agree. Some are still being built, were cancelled or come from stories, and each one says which. No dependencies; `three` is needed only for the 3D entry.
 
-ブルジュ・ハリファ、ムルデカ118、東京スカイツリー、CNタワー、エッフェル塔など、世界の高い塔やビルを収録しています。大きさの目安として、自由の女神像、10階建てのビル、身長1.8mの人も入っています。どれも一つの定義から3Dのメッシュと縮尺どおりの SVG の図ができるので、二つがずれることはありません。ほかのパッケージには依存しません。3Dを使うときだけ `three` が必要です。
+ブルジュ・ハリファ、ムルデカ118、東京スカイツリー、CNタワー、エッフェル塔など、世界の高い塔やビルを収録しています。大きさの目安として、自由の女神像、10階建てのビル、身長1.8mの人も入っています。どれも一つの定義から3Dのメッシュと縮尺どおりの SVG の図ができるので、二つがずれることはありません。建設中のもの、計画が中止になったもの、物語に出てくるものもあり、どれに当たるかを一つずつ記しています。ほかのパッケージには依存しません。3Dを使うときだけ `three` が必要です。
 
 [![CI](https://github.com/johnmorrisdotca/tatemono-towers/actions/workflows/ci.yml/badge.svg)](https://github.com/johnmorrisdotca/tatemono-towers/actions/workflows/ci.yml)
 [![licence](https://img.shields.io/badge/licence-MIT-2f5d4a)](LICENSE)
@@ -74,10 +74,14 @@ In a page, without a build:
 
 | id | Height / 高さ | English | 日本語 |
 | --- | --- | --- | --- |
+| `the-illinois` | 1758.7 m | The Illinois | ザ・イリノイ |
+| `jeddah-tower` | 1008 m | Jeddah Tower | ジッダ・タワー |
 | `burj-khalifa` | 828 m (tip 829.8 m) | Burj Khalifa | ブルジュ・ハリファ |
+| `barad-dur` | 720 m | Barad-dûr | バラド＝ドゥーア |
 | `merdeka-118` | 678.9 m (tip 680.5 m) | Merdeka 118 | ムルデカ118 |
 | `tokyo-skytree` | 634 m | Tokyo Skytree | 東京スカイツリー |
 | `shanghai-tower` | 632 m | Shanghai Tower | 上海タワー |
+| `chicago-spire` | 610 m | Chicago Spire | シカゴ・スパイア |
 | `canton-tower` | 604 m | Canton Tower | 広州塔 |
 | `makkah-clock-royal-tower` | 601 m | Makkah Clock Royal Tower | マッカ・ロイヤル・クロックタワー |
 | `ping-an-finance-center` | 599.1 m | Ping An Finance Center | 平安国際金融センター |
@@ -97,21 +101,31 @@ In a page, without a build:
 | `lakhta-center` | 462 m | Lakhta Center | ラフタ・センター |
 | `petronas-towers` | 451.9 m | Petronas Towers | ペトロナスツインタワー |
 | `willis-tower` | 442.1 m (tip 527 m) | Willis Tower | ウィリス・タワー |
+| `avengers-tower` | 424 m | Avengers Tower | アベンジャーズ・タワー |
+| `tatlins-tower` | 400 m | Tatlin's Tower | タトリンの塔 |
 | `empire-state-building` | 381 m (tip 443.2 m) | Empire State Building | エンパイアステートビル |
 | `tokyo-tower` | 333 m | Tokyo Tower | 東京タワー |
+| `ryugyong-hotel` | 330.02 m | Ryugyong Hotel | 柳京ホテル |
 | `eiffel-tower` | 330 m | Eiffel Tower | エッフェル塔 |
+| `sky-tower-auckland` | 328 m | Sky Tower | スカイタワー |
 | `burj-al-arab` | 321 m | Burj Al Arab | ブルジュ・アル・アラブ |
 | `chrysler-building` | 319 m | Chrysler Building | クライスラービル |
 | `the-shard` | 309.6 m | The Shard | ザ・シャード |
 | `golden-gate-bridge` | 227.4 m | Golden Gate Bridge | ゴールデン・ゲート・ブリッジ |
+| `hassan-ii-mosque` | 210 m | Hassan II Mosque | ハッサン2世モスク |
 | `marina-bay-sands` | 207 m | Marina Bay Sands | マリーナベイ・サンズ |
 | `gateway-arch` | 192 m | Gateway Arch | ゲートウェイ・アーチ |
+| `calgary-tower` | 190.8 m | Calgary Tower | カルガリータワー |
+| `kuwait-towers` | 187 m | Kuwait Towers | クウェート・タワー |
 | `space-needle` | 184.4 m | Space Needle | スペースニードル |
 | `sagrada-familia` | 172.5 m | Sagrada Família | サグラダ・ファミリア |
 | `washington-monument` | 169.05 m | Washington Monument | ワシントン記念塔 |
 | `great-pyramid` | 138.5 m | Great Pyramid of Giza | ギザの大ピラミッド |
+| `hogwarts` | 138 m | Hogwarts | ホグワーツ |
 | `st-peters-basilica` | 133.3 m | St. Peter's Basilica | サン・ピエトロ大聖堂 |
+| `emerald-city` | 108 m | Emerald City | エメラルドの都 |
 | `elizabeth-tower` | 96 m | Elizabeth Tower (Big Ben) | エリザベス・タワー（ビッグ・ベン） |
+| `notre-dame` | 96 m | Notre-Dame de Paris | パリのノートルダム大聖堂 |
 | `statue-of-liberty` | 92.99 m | Statue of Liberty | 自由の女神像 |
 | `taj-mahal` | 73 m | Taj Mahal | タージ・マハル |
 | `sydney-opera-house` | 67 m | Sydney Opera House | シドニー・オペラハウス |
@@ -126,7 +140,9 @@ In a page, without a build:
 | `ten-storey-building` | 30 m | Ten-storey building | 10階建てのビル |
 | `el-castillo` | 30 m | El Castillo | エル・カスティーヨ |
 | `brandenburg-gate` | 26 m | Brandenburg Gate | ブランデンブルク門 |
+| `louvre-pyramid` | 21.6 m | Louvre Pyramid | ルーヴル・ピラミッド |
 | `parthenon` | 18 m | Parthenon | パルテノン神殿 |
+| `machu-picchu` | 16.8 m | Machu Picchu | マチュ・ピチュ |
 | `kamakura-buddha` | 13.35 m | Great Buddha of Kamakura | 鎌倉大仏 |
 | `stonehenge` | 7.3 m | Stonehenge | ストーンヘンジ |
 | `person` | 1.8 m | Person | 人 |
@@ -214,6 +230,31 @@ console.log(tower.children.length); // one mesh for each material
 Metres, y up, the ground at 0, the front towards +z. `meshOf(id, detail)` gives the plain positions, normals, shades and indices.
 
 単位はメートル、y軸が上、地面が0、正面は+z方向です。`meshOf(id, detail)` で座標などの数値がそのまま取れます。
+
+### A picture in the windows / 窓に絵を映す
+
+`windowsOf(id)` gives the number of windows around the widest floor, the number of floors with windows and the height in metres. It returns `undefined` without glass. `lightWindows` takes a texture of any size. Its left edge starts at the front (+z) and runs around towards +x. The bottom is at ground level and the top reaches the highest window. Each window takes one colour. Black leaves it dark. Update the same texture with `needsUpdate`, or pass `null` to bring back the office lights. You can share the texture between buildings and dispose of it yourself.
+
+`windowsOf(id)` で、いちばん広い階の窓の数、窓のある階の数、一番上の窓までの高さ（メートル）がわかります。ガラスがないときは `undefined` を返します。`lightWindows` には好きな大きさのテクスチャを渡せます。絵の左端を建物の正面（+z）に合わせ、+x 方向に建物を一周するように絵を巻き付けます。絵の下端は地面の高さ、上端はいちばん上の窓の高さに合います。それぞれの窓には絵の色が1色ずつ映り、黒い部分に当たる窓は暗いままです。同じテクスチャを更新したら `needsUpdate` を設定します。`null` を渡すとオフィスの明かりに戻ります。テクスチャは複数の建物で共有でき、使い終わったら自分で破棄します。
+
+```js
+import { DataTexture } from "three";
+import { lightWindows, objectOf, windowsOf } from "@johnmorrisdotca/tatemono-towers/three";
+
+const id = "ten-storey-building";
+const building = objectOf(id);
+const { columns, floors } = windowsOf(id);
+const pixels = new Uint8Array(columns * floors * 4);
+const picture = new DataTexture(pixels, columns, floors);
+lightWindows(building, picture, { strength: 1 });
+
+function stripe(row) {
+  pixels.fill(0);
+  for (let x = 0; x < columns; x++) pixels.set([40, 180, 255, 255], 4 * (row * columns + x));
+  picture.needsUpdate = true;
+}
+stripe(0);
+```
 
 ### In an iframe / iframe で使う
 

@@ -1,10 +1,9 @@
-import "@johnmorrisdotca/kazoku-ui/choice-buttons/define";
 import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
-import "@johnmorrisdotca/kazoku-ui/search-box/define";
 import "@johnmorrisdotca/kazoku-ui/view-controls/define";
 import { boundsOf, LANDMARKS, type Landmark, meshOf, PERSON, svgGroupOf, svgOf } from "../src/index.ts";
 import { HOURS } from "../src/weather.ts";
 import { type AddressMood, embedCode, officialHeight, readChoice, readMood, type Side, type TimeName, writeMood } from "./code.ts";
+import { filterBar } from "./filters.ts";
 import { type Viewer, type View, viewer } from "./viewer.ts";
 import { importLine, type Language, VIEW_WORDS, type Word, WORDS } from "./words.ts";
 
@@ -23,16 +22,16 @@ let lang: Language = "en";
 const word = (key: Word): string => WORDS[lang][key];
 const chosen = (): Landmark => LANDMARKS.find((one) => one.id === id)!;
 const metres = (height: number): string => `${height} m`;
-type Kind = "towers" | "skyscrapers" | "monuments" | "others";
-const KINDS: readonly Kind[] = ["towers", "skyscrapers", "monuments", "others"];
-const kindOf = (one: Landmark): Kind => (one.tags.includes("skyscraper") ? "skyscrapers" : one.tags.includes("tower") ? "towers" : one.tags.includes("monument") ? "monuments" : "others");
 
 // The turntable. Without WebGL the drawing, the code and the line-up still work.
 const canvas = byId<HTMLCanvasElement>("scene");
 const controls = byId("turn") as HTMLElement & { set(next: Partial<View>): void; state: View };
 let turntable: Viewer | undefined;
 try {
-  turntable = viewer(canvas);
+  turntable = viewer(canvas, (available) => {
+    glass = available;
+    windowRow();
+  });
 } catch {
   canvas.hidden = true;
   controls.hidden = true;
@@ -41,6 +40,8 @@ try {
 controls.addEventListener("kazoku-viewchange", (event) => turntable?.look((event as CustomEvent<View>).detail));
 // The light: what the address names, and for the rest a day whose sky is clear on one visit and clouded on the next.
 let asked: AddressMood = readMood(location.search);
+let windows: "offices" | "moving" | "off" = "offices";
+let glass = false;
 const remembered = "tatemono-sky";
 const visit = ((): "clear" | "clouds" => {
   try {
@@ -59,6 +60,11 @@ const brightSlider = byId<HTMLInputElement>("bright");
 const press = (group: string, value: string): void => {
   for (const button of document.querySelectorAll<HTMLButtonElement>(`#${group} button`)) button.setAttribute("aria-pressed", String(button.dataset.value === value));
 };
+function windowRow(): void {
+  const hidden = !glass || timeOf(hourOf()) !== "night";
+  byId("window-label").hidden = byId("window-row").hidden = hidden;
+  press("windows", windows);
+}
 function mood(): void {
   const hour = hourOf();
   const weather = asked.weather ?? visit;
@@ -70,7 +76,8 @@ function mood(): void {
   const minutes = Math.round((hour % 1) * 60);
   byId("clock").textContent = `${Math.floor(hour) % 24}:${String(minutes).padStart(2, "0")}`;
   brightSlider.value = String(asked.brightness ?? 1);
-  turntable?.feel({ hour, lamps: asked.lamps, brightness: asked.brightness ?? 1, weather, surroundings: asked.surroundings ?? true });
+  windowRow();
+  turntable?.feel({ hour, lamps: asked.lamps, brightness: asked.brightness ?? 1, weather, surroundings: asked.surroundings ?? true, windows: timeOf(hour) === "night" ? windows : "offices" });
 }
 const choice = (next: AddressMood): void => {
   asked = { ...asked, ...next };
@@ -90,6 +97,10 @@ onPress("times", (value) => {
 });
 onPress("skies", (value) => choice({ weather: value as NonNullable<AddressMood["weather"]> }));
 onPress("lamps", (value) => choice({ lamps: value === "on" }));
+onPress("windows", (value) => {
+  windows = value as typeof windows;
+  mood();
+});
 onPress("around", (value) => choice({ surroundings: value === "on" }));
 hourSlider.addEventListener("input", () => {
   delete asked.time;
@@ -111,6 +122,10 @@ function facts(): void {
     ["heightLabel", metres(official)],
     ...(tip ? ([["tipLabel", tip]] as [Word, string][]) : []),
     ["place", one.place[lang]],
+    ["status", word(one.status)],
+    ...(one.statusNote ? ([["statusNote", one.statusNote[lang]]] as [Word, string][]) : []),
+    ...(one.from ? ([["from", one.from[lang]]] as [Word, string][]) : []),
+    ...(one.lost ? ([["lost", one.lost < 0 ? word("beforeYears").replace("{year}", String(-one.lost)) : String(one.lost)]] as [Word, string][]) : []),
     ...(one.year ? ([["finished", one.year < 0 ? word("beforeYears").replace("{year}", String(-one.year)) : String(one.year)]] as [Word, string][]) : []),
     ["licence", one.shape.licence[lang]],
     ["credit", one.shape.credit[lang]],
@@ -118,7 +133,7 @@ function facts(): void {
     ["heightFrom", one.heightSource[lang]],
   ];
   byId("facts-name").textContent = one.name[lang];
-  byId("summary").textContent = `${metres(official)} · ${one.place[lang]}`;
+  byId("summary").textContent = `${metres(official)} · ${one.place[lang]} · ${word(one.status)}`;
   byId("tip").textContent = tip ? `${word("tipLabel")}: ${tip}` : "";
   byId("tip").hidden = !tip;
   byId("facts").replaceChildren(
@@ -151,51 +166,21 @@ function keepAddress(): void {
 // The chooser: its cards scroll inside their own block, and the page stays where it is.
 const grid = byId("cards");
 const cards = [...grid.querySelectorAll<HTMLButtonElement>("button")];
-const kinds = byId("kind") as HTMLElement & { value: string };
-const sift = (kind: string): void => {
-  for (const card of cards) card.hidden = kind !== "all" && kindOf(LANDMARKS.find((one) => one.id === card.dataset.value)!) !== kind;
-};
+const cardById = new Map(cards.map((card) => [card.dataset.value!, card]));
+let visible = cards;
 // the block's top edge always falls between two rows: near the end of the list, room is added below so that it still can
 const bringIntoView = (): void => {
-  const card = cards.find((one) => one.dataset.value === id)!;
+  const card = cardById.get(id)!;
   if (card.hidden || !grid.clientHeight) return;
   grid.style.paddingBottom = "";
-  const edge = cards.find((one) => !one.hidden)!.offsetTop;
+  const edge = visible[0].offsetTop;
   const least = card.offsetTop + card.offsetHeight + edge - grid.clientHeight;
-  const top = least <= 0 ? 0 : cards.find((one) => !one.hidden && one.offsetTop - edge >= least)!.offsetTop - edge;
+  const top = least <= 0 ? 0 : (visible.find((one) => one.offsetTop - edge >= least) ?? card).offsetTop - edge;
   const room = grid.scrollHeight - grid.clientHeight;
   if (top > room) grid.style.paddingBottom = `${edge + top - room}px`;
   grid.scrollTop = top;
 };
 new ResizeObserver(bringIntoView).observe(grid);
-kinds.addEventListener("kazoku-choicechange", (event) => {
-  sift((event as CustomEvent<{ value: string }>).detail.value);
-  grid.scrollTop = 0;
-  bringIntoView();
-});
-
-const find = byId("find") as HTMLElement & {
-  source: (query: string, context: { group: string }) => { id: string; label: string; total: number; rows: { id: string; label: string; detail: string }[] }[];
-  clear(): void;
-};
-find.source = (query, { group }) => {
-  const sought = query.trim().toLocaleLowerCase();
-  const found = LANDMARKS.filter((one) => [one.name.en, one.name.ja, one.place.en, one.place.ja].join("\n").toLocaleLowerCase().includes(sought));
-  return KINDS.flatMap((kind) => {
-    const rows = found.filter((one) => kindOf(one) === kind).map((one) => ({ id: one.id, label: one.name[lang], detail: `${metres(officialHeight(one))} · ${one.place[lang]}` }));
-    return rows.length ? [{ id: kind, label: word(kind), total: rows.length, rows: !group || group === kind ? rows : [] }] : [];
-  });
-};
-find.addEventListener("kazoku-search-pick", (event) => {
-  const picked = (event as CustomEvent<{ id: string }>).detail.id;
-  find.clear();
-  if (cards.find((card) => card.dataset.value === picked)!.hidden) {
-    kinds.value = "all";
-    sift("all");
-  }
-  choose(picked);
-  keepAddress();
-});
 
 // The picture area holds the model or the drawing.
 function showAs(next: string): void {
@@ -225,18 +210,17 @@ for (const card of cards) {
   const one = LANDMARKS.find((landmark) => landmark.id === card.dataset.value)!;
   card.querySelector(".thumb")!.innerHTML = svgOf(one.id, { unit: 96 / one.height, margin: 1, view: spanOf(one).view }).svg;
   card.querySelector(".thumb svg")!.setAttribute("aria-hidden", "true");
+  if (one.status !== "real") {
+    const mark = element("small", { className: "state" });
+    mark.dataset.say = one.status;
+    mark.textContent = word(one.status);
+    card.append(mark);
+  }
   card.addEventListener("click", () => {
     choose(one.id);
     keepAddress();
   });
 }
-document.addEventListener("family-tab", (event) => {
-  if ((event as CustomEvent<{ tab: string }>).detail.tab === "browse") keepAddress();
-});
-addEventListener("popstate", () => {
-  const there = inPath();
-  if (there && there !== id) choose(there);
-});
 for (const [value] of VIEW_WORDS)
   byId("sides")
     .querySelector(`[data-value="${value}"]`)!
@@ -253,16 +237,16 @@ byId("save").addEventListener("click", () => {
   URL.revokeObjectURL(link.href);
 });
 
-// The line-up: everything up to the chosen height at one scale, beside a person.
-const fitButtons = [...document.querySelectorAll<HTMLButtonElement>("#fit button")];
-let upTo = Number(fitButtons.at(-1)!.dataset.value);
+// The line-up at one scale, beside a person.
+let matches: Landmark[] = [];
 const sheet = byId("to-scale");
 const scroller = byId("lineup-scroll");
+let laidOut = 0;
 function lineup(): void {
   const room = scroller.clientWidth;
-  if (!room) return;
-  // the tallest first, with the person beside it, down to the smallest
-  const shown = LANDMARKS.filter((one) => one.height <= upTo).sort((a, b) => officialHeight(b) - officialHeight(a));
+  laidOut = room;
+  if (!room || !matches.length) return;
+  const shown = [...matches];
   shown.splice(1, 0, PERSON);
   const tallest = Math.max(...shown.map((one) => one.height));
   // each has room for its whole name: when they no longer fit, the row scrolls sideways
@@ -307,23 +291,41 @@ function lineup(): void {
       return cell;
     }),
   );
-  byId("left-out").hidden = shown.length > LANDMARKS.length;
   byId("sideways").hidden = wide <= room;
-  for (const button of fitButtons) button.setAttribute("aria-pressed", String(Number(button.dataset.value) === upTo));
 }
-for (const button of fitButtons)
-  button.addEventListener("click", () => {
-    upTo = Number(button.dataset.value);
-    scroller.scrollLeft = 0;
-    lineup();
-  });
-let laidOut = 0;
 new ResizeObserver(() => {
-  if (scroller.clientWidth !== laidOut) {
-    laidOut = scroller.clientWidth;
-    lineup();
-  }
+  if (scroller.clientWidth !== laidOut) lineup();
 }).observe(scroller);
+
+let resultLanguage: Language | undefined;
+const bar = filterBar((results) => {
+  if (resultLanguage === lang && results.length === matches.length && results.every((one, i) => one === matches[i])) return;
+  resultLanguage = lang;
+  matches = results;
+  visible = results.map((one) => cardById.get(one.id)!);
+  const shown = new Set(visible);
+  for (const card of cards) card.hidden = !shown.has(card);
+  const current = [...grid.querySelectorAll<HTMLButtonElement>("button:not([hidden])")];
+  if (visible.some((card, i) => card !== current[i])) grid.append(...visible);
+  grid.style.paddingBottom = "";
+  grid.scrollTop = 0;
+  grid.closest("aside")!.hidden = !results.length;
+  bringIntoView();
+  scroller.hidden = !results.length;
+  scroller.scrollLeft = 0;
+  byId("sideways").hidden = true;
+  lineup();
+});
+document.addEventListener("family-tab", (event) => {
+  bar.place();
+  if ((event as CustomEvent<{ tab: string }>).detail.tab === "browse" && !inPath()) keepAddress();
+});
+addEventListener("popstate", () => {
+  view = readChoice(location.search, ids).view;
+  bar.restore();
+  choose(inPath() ?? id);
+  turnTo(view);
+}, true);
 
 function sources(): void {
   byId("source-cards").replaceChildren(
@@ -372,14 +374,9 @@ function words(next: Language): void {
     const one = LANDMARKS.find((landmark) => landmark.id === card.dataset.value)!;
     card.querySelector(".card-name")!.textContent = one.name[lang];
   }
-  kinds.setAttribute("lang", lang);
-  kinds.setAttribute("label", word("kind"));
-  find.setAttribute("lang", lang);
-  find.setAttribute("placeholder", word("find"));
-  find.clear();
+  bar.language(lang);
   panel.items = LANDMARKS.map((one) => ({ id: one.id, label: one.name[lang] }));
   choose(id);
-  lineup();
   sources();
 }
 

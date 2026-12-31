@@ -66,6 +66,8 @@ export interface Setting {
   tip?: "white";
   /** How many times the usual share of offices are lit: unset, 1. */
   offices?: number;
+  /** `false` for a holy place that never wears a light show, only its own real lighting. */
+  show?: false;
 }
 
 /**
@@ -83,7 +85,7 @@ export interface Landmark {
   id: string;
   name: Words;
   place: Words;
-  /** The year it was opened or finished; 0 for a thing that is not one real building. */
+  /** The year it was opened or finished; 0 for one never finished, or not one real building. */
   year: number;
   /** Metres from the ground to its highest point. */
   height: number;
@@ -92,6 +94,14 @@ export interface Landmark {
   at?: { lon: number; lat: number };
   /** Which way the model's front (+z) really looks, in degrees clockwise from north, to stand it on a map the right way round. Given wherever `at` is. */
   turn?: number;
+  /** Whether it stands or stood, is to be built, was cancelled, or is from a story. */
+  status: "real" | "future" | "cancelled" | "fictional";
+  /** One plain sentence on its state, for all that is not plainly real. */
+  statusNote?: Words;
+  /** For a fictional one, the work it is from and its year. */
+  from?: Words;
+  /** For one that stood and is gone, the year it was gone. */
+  lost?: number;
   /** A tall building's other heights in metres, where they differ from the tip: to its architectural top, to its roof, to its highest floor. */
   heights?: { architectural?: number; roof?: number; floor?: number };
   /** What its shape is made from, and on what terms. */

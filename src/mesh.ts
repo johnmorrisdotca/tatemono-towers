@@ -75,6 +75,10 @@ const UNIT = {
   tube: { faces: TUBE.map((face) => face.map(({ p }) => p)), normals: TUBE.map((face) => face.map(({ n }) => n)) },
 } as const satisfies Record<string, { faces: readonly (readonly Vec3[])[]; normals?: readonly (readonly Vec3[])[] }>;
 
+// Keep the window layout out of the public mesh and its saved form.
+export const sheets = new WeakMap<Group, number[]>();
+export const extensions = new WeakMap<Group, { first: number; centre: Vec3; rise: number }[]>();
+
 export class Builder {
   private readonly byMaterial = new Map<MaterialName, Group>();
   private readonly repeated = new Map<string, Group>();
@@ -109,6 +113,15 @@ export class Builder {
   /** A four-cornered face from a corner and two edges, seen from the side x × y points to, stored once and repeated. */
   pane(material: MaterialName, o: Vec3, x: Vec3, y: Vec3, shade = 1): void {
     this.copy("face", material, o, x, y, unit(cross(x, y)), shade);
+  }
+
+  /** One face standing in for a row or stack of windows. */
+  sheet(material: MaterialName, o: Vec3, x: Vec3, y: Vec3, shade = 1): void {
+    this.pane(material, o, x, y, shade);
+    const group = this.repeated.get(`face ${material}`)!;
+    const rows = sheets.get(group) ?? [];
+    rows.push(group.copies!.length / 13 - 1);
+    sheets.set(group, rows);
   }
 
   /** A rib standing out of a wall from a to b: a box without its back and ends, its front turned the way `out` points. */

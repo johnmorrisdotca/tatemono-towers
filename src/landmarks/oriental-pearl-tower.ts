@@ -275,6 +275,7 @@ export const orientalPearlTower: Landmark = {
     basedOn: { en: "Columns, legs, spheres, decks and mast from photographs, scaled to the published heights and sphere sizes", ja: "柱、脚、球体、展望台、アンテナは写真から取り、公表されている高さと球の大きさに合わせています" },
   },
   tags: ["tower", "spheres", "asia"],
+  status: "real",
   setting: { surroundings: "waterfront", light: "lattice", lamp: "#ffb0e6" },
   build,
 };

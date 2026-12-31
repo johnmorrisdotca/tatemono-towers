@@ -99,7 +99,10 @@ export function curtainWall(out: Builder, wall: Wall): void {
 			for (let j = 0; j < bays; j++) {
 				const p = corner(t0, j / bays);
 				const tone = (1 - vary / 2 + vary * hash(seed + edge * 37, j, f)) * (wall.tint?.(edge) ?? 1);
-				out.pane(glass, p, sub(corner(t0, (j + 1) / bays), p), sub(corner(t1, j / bays), p), tone);
+				const across = sub(corner(t0, (j + 1) / bays), p);
+				const up = sub(corner(t1, j / bays), p);
+				if (full) out.pane(glass, p, across, up, tone);
+				else out.sheet(glass, p, across, up, tone);
 			}
 		}
 		if (band)

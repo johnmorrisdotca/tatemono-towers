@@ -139,6 +139,7 @@ export const washingtonMonument: Landmark = {
     },
   },
   tags: ["monument", "obelisk", "washington"],
+  status: "real",
   setting: { surroundings: "grass", light: "flood", lamp: "#fff0d2" },
   build,
 };

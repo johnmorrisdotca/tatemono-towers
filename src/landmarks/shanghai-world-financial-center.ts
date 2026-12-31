@@ -340,6 +340,7 @@ export const shanghaiWorldFinancialCenter: Landmark = {
     basedOn: { en: "The cut faces, opening, slits, roof and foot from photographs, scaled to the published heights", ja: "削られた曲面、開口部、細いすき間、屋上、足元は写真から取り、公表されている高さに合わせています" },
   },
   tags: ["skyscraper", "glass", "asia"],
+  status: "real",
   setting: { surroundings: "waterfront", light: "crown", lamp: "#dfe8ff" },
   build,
 };
