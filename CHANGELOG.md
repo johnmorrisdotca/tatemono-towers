@@ -6,6 +6,7 @@
 - Buckingham Palace, London, United Kingdom.
 - Berlin TV Tower, Berlin, Germany.
 - Sydney Tower, Sydney, Australia.
+- KL Tower, Kuala Lumpur, Malaysia.
 
 ## [0.12.0] - 2027-01-01
 
