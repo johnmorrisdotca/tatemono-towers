@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.13.0] - not yet released
+## [0.13.0] - 2027-01-01
 
 - Grand Palace, Bangkok, Thailand.
 - Buckingham Palace, London, United Kingdom.
