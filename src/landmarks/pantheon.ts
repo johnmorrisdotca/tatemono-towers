@@ -2,7 +2,7 @@ import type { MaterialName } from "../materials.ts";
 import { Builder, type Mesh, type Vec3 } from "../mesh.ts";
 import type { Detail, Landmark } from "../types.ts";
 
-const height = 45;
+const height = 58;
 // The top of the round part on the grid it is laid out on; `settle` brings the grid to real heights.
 const top = 58;
 const centre = -13;
@@ -16,8 +16,15 @@ const dark = "pntShadow";
 const lead = "pntLead";
 const plaster = "pntPlaster";
 const floor = 0.54;
-const neck = floor + 0.59 + 11.8;
-const lintel = neck + 1.72;
+const oculus = height - 1.2;
+const floorLevel = oculus - 43.3;
+const plinth = floorLevel - floor;
+const neck = floor + 0.59 + 11.9;
+const capitalHeight = 2.4;
+const lintel = neck + capitalHeight;
+const halfDoor = 4.45 / 2;
+const doorHeight = 7.53;
+const doorTop = floor + doorHeight;
 type Profile = readonly (readonly [number, number])[];
 
 function polar(a: number, r: number, y: number): Vec3 {
@@ -129,8 +136,8 @@ function drum(out: Builder, full: boolean): void {
       course(lead, 12.32, 53.92, 0.98);
       course(lead, 4.79, 56.9, 1);
       course("pntBronze", 4.43, top, 1);
-      course(dark, 21.65, floor, 0.55);
-      out.tri(dark, [0, floor, centre], left, right, 0.55);
+      course("pntBronze", 4.55, 55.7, 0.65);
+      out.tri(dark, [0, floor, centre], polar(a, 21.65, floor), polar(b, 21.65, floor), 0.55);
     }
     return;
   }
@@ -305,8 +312,9 @@ function recess(out: Builder, s: number): void {
     }
   }
   if (!apse) {
-    out.box("pntBronze", [-2.54, floor, centre + base + 0.32], [2.54, 9.1, centre + base + 0.86], 0.61);
-    for (let i = -7; i <= 7; i++) out.rib(stone, p(i * 0.32, 9.1, 0.4), p(i * 0.32, 12.4, 0.4), 0.08, 0.1, [0, 0, -1]);
+    const head = floor + doorHeight * (31.75 - floor) / 21.65;
+    out.box("pntBronze", [-halfDoor, floor, centre + base + 0.32], [halfDoor, head, centre + base + 0.86], 0.61);
+    for (let i = -7; i <= 7; i++) out.rib(stone, p(i * 0.3, head, 0.4), p(i * 0.3, 12.4, 0.4), 0.08, 0.1, [0, 0, -1]);
     return;
   }
   for (const [t, count, h] of [[0.21, 9, 0.19], [0.61, 7, 0.18], [0.99, 5, 0.17], [1.31, 3, 0.12]] as const) {
@@ -404,6 +412,8 @@ function hall(out: Builder): void {
     if (!axis) {
       panel(dark, 0, 8.9, floor, 16.1, 0.68, 0.48);
       panel("pntBronze", 0, 8, 1, 15.11, 0.74, 0.72);
+      out.block(marble, p(2.56, 16.58, 2.3), [5.12 * cos, 0, -5.12 * sin],
+        [0, 0.82, 0], [2.2 * sin, 0, 2.2 * cos], 0.93);
     }
     for (const s of signs) {
       if (axis) {
@@ -443,13 +453,15 @@ function hall(out: Builder): void {
 
 // Two staggered rows of acanthus curl out below the paired volutes.
 function capital(out: Builder, x: number, z: number, shade: number): void {
-  out.turned(stone, [[0.66, neck], [0.72, neck + 0.1], [0.74, neck + 0.68], [0.84, neck + 1.12],
-    [1.01, neck + 1.45], [1.05, neck + 1.52]], x, z, 20, () => 0.58 * shade);
+  const scale = capitalHeight / 1.72;
+  const at = (h: number) => neck + h * scale;
+  out.turned(stone, [[0.66, neck], [0.72, at(0.1)], [0.74, at(0.68)], [0.84, at(1.12)],
+    [1.01, at(1.45)], [1.05, at(1.52)]], x, z, 20, () => 0.58 * shade);
   for (let row = 0; row < 2; row++) {
     for (let i = 0; i < 8; i++) {
       const a = (i + 0.5 * row) * pi / 4;
       const leaf = (u: number, h: number, r: number): Vec3 =>
-        [x + Math.sin(a + u) * r, neck + h + row * 0.43, z + Math.cos(a + u) * r];
+        [x + Math.sin(a + u) * r, at(h + row * 0.43), z + Math.cos(a + u) * r];
       const offset = row * 0.09;
       let left = leaf(-0.1, 0.08, 0.71 + offset);
       let mid = leaf(0, 0.08, 0.75 + offset);
@@ -470,7 +482,7 @@ function capital(out: Builder, x: number, z: number, shade: number): void {
   for (let i = 0; i < 4; i++) {
     const a = i * pi / 2;
     const p = (u: number, h: number, d: number): Vec3 =>
-      [x + u * Math.cos(a) + d * Math.sin(a), neck + h, z - u * Math.sin(a) + d * Math.cos(a)];
+      [x + u * Math.cos(a) + d * Math.sin(a), at(h), z - u * Math.sin(a) + d * Math.cos(a)];
     for (const s of signs) {
       out.stick(stone, p(s * 0.23, 0.73, 0.69), p(s * 0.78, 1.43, 0.97), 0.17, 0.15, undefined, shade);
       const curl = (k: number, d: number) => {
@@ -487,7 +499,7 @@ function capital(out: Builder, x: number, z: number, shade: number): void {
     }
   }
   for (const [r, y, h] of [[1.04, 1.46, 0.12], [1.12, 1.58, 0.14]] as const) {
-    out.block(marble, [x - r, neck + y, z - r], [2 * r, 0, 0], [0, h, 0], [0, 0, 2 * r], shade);
+    out.block(marble, [x - r, at(y), z - r], [2 * r, 0, 0], [0, h * scale, 0], [0, 0, 2 * r], shade);
   }
 }
 
@@ -505,7 +517,10 @@ function colonnade(out: Builder, full: boolean): void {
           for (let i = 0; i < 4; i++) {
             const l = corner(i, 0.71, neck);
             const h = corner(i + 1, 0.71, neck);
-            out.quad(granite, corner(i, 0.84, floor), corner(i + 1, 0.84, floor), h, l, shade);
+            const base = corner(i, 0.84, floor + 0.59);
+            const next = corner(i + 1, 0.84, floor + 0.59);
+            out.quad(stone, corner(i, 0.84, floor), corner(i + 1, 0.84, floor), next, base, shade);
+            out.quad(granite, base, next, h, l, shade);
             out.quad(marble, l, h, corner(i + 1, 1.15, lintel), corner(i, 1.15, lintel), shade);
           }
           continue;
@@ -548,6 +563,7 @@ function threshold(out: Builder, full: boolean): void {
     out.box("pntTufa", [-16.88, floor, 9.5], [16.88, 18.28, 22.74], 0.81, "+y");
     out.box(brick, [-16.88, 18.28, 9.5], [16.88, 27.86, 22.74], 0.9, "-y");
     out.pane(dark, [-3.9, floor, 22.75], [7.8, 0, 0], [0, 13.91 - floor, 0], 0.59);
+    out.pane("pntBronze", [-halfDoor, floor, 22.76], [2 * halfDoor, 0, 0], [0, doorHeight, 0], 0.72);
     return;
   }
   out.box(stone, [-17.09, 0, 10], [17.09, 0.18, 42]);
@@ -616,13 +632,15 @@ function threshold(out: Builder, full: boolean): void {
       out.tri(dark, [x, 8.94, 22.79], arc(i + 1, 3.21), arc(i, 3.21), 0.56);
       out.quad(marble, arc(i, 3.21), arc(i + 1, 3.21), arc(i + 1, 3.61), arc(i, 3.61), 0.74);
     }
-    out.box("pntBronze", [s * 1.24 - 1.21, floor, 22.85], [s * 1.24 + 1.21, 8.24, 23], 0.72);
+    const leaf = s * (halfDoor + 0.03) / 2;
+    const halfLeaf = (halfDoor - 0.03) / 2;
+    out.box("pntBronze", [leaf - halfLeaf, floor, 22.85], [leaf + halfLeaf, doorTop, 23], 0.72);
     for (let i = 0; i < 4; i++) {
-      const y = 0.83 + 1.84 * i;
-      out.box(dark, [s * 1.24 - 0.99, y, 22.97], [s * 1.24 + 0.99, y + 1.61, 23.04], 0.51);
-      out.box("pntBronze", [s * 1.24 - 0.86, y + 0.13, 23.02], [s * 1.24 + 0.86, y + 1.48, 23.13], 0.9);
+      const y = floor + 0.28 + 1.8 * i;
+      out.box(dark, [leaf - 0.9, y, 22.97], [leaf + 0.9, y + 1.57, 23.04], 0.51);
+      out.box("pntBronze", [leaf - 0.77, y + 0.13, 23.02], [leaf + 0.77, y + 1.44, 23.13], 0.9);
     }
-    for (const [u, w, d] of [[2.67, 0.39, 23.22], [3.16, 0.59, 23.14], [3.62, 0.33, 23.32]] as const) {
+    for (const [u, w, d] of [[2.42, 0.39, 23.22], [2.91, 0.59, 23.14], [3.37, 0.33, 23.32]] as const) {
       out.box(marble, [s * u - w / 2, floor, 22.8], [s * u + w / 2, 11.83, d], 0.67);
     }
     out.stick("pntMortar", [0, 26.94, 22.77], [16.73 * s, 20.57, 22.77], 0.53, 0.46);
@@ -633,9 +651,9 @@ function threshold(out: Builder, full: boolean): void {
     }
   }
   for (let i = -7; i <= 7; i++) {
-    out.rib("pntBronze", [0.33 * i, 8.23, 22.9], [0.33 * i, 11.6, 22.9], 0.078, 0.13, [0, 0, 1]);
+    out.rib("pntBronze", [0.3 * i, doorTop, 22.9], [0.3 * i, 11.6, 22.9], 0.078, 0.13, [0, 0, 1]);
   }
-  for (const y of [8.24, 11.56, 12.2]) out.box(marble, [-4.11, y, 22.89], [4.11, y + 0.41, 23.51], 0.68);
+  for (const y of [doorTop, 11.56, 12.2]) out.box(marble, [-4.11, y, 22.89], [4.11, y + 0.41, 23.51], 0.68);
   for (const y of [18.21, 19.76, 26.81]) {
     out.box("pntMortar", [-17.18, y, 8.91], [17.18, y + 0.43, 22.94], 0.75);
     for (let i = -19; i <= 19; i++) {
@@ -645,8 +663,8 @@ function threshold(out: Builder, full: boolean): void {
 }
 
 function portico(out: Builder, full: boolean): void {
-  const eave = 18.65;
-  const ridge = 25.04;
+  const eave = lintel + 4;
+  const ridge = eave + 6.39;
   const width = 16.87;
   const front = 41.16;
   const back = 22.6;
@@ -670,26 +688,26 @@ function portico(out: Builder, full: boolean): void {
       y += h;
     }
     for (let i = -8; i <= 8; i++) {
-      out.pane(stone, [i * 1.89 - 0.934, 15.9, 41.134], [1.868, 0, 0], [0, 1.24, 0], 0.84 + grain(i, 2) * 0.14);
+      out.pane(stone, [i * 1.89 - 0.934, lintel + 1.25, 41.134], [1.868, 0, 0], [0, 1.24, 0], 0.84 + grain(i, 2) * 0.14);
       for (let k = 0; k < 13; k++) {
         const x = i * 1.89 - 0.92 + grain(k, i) * 1.4;
-        const y = 15.94 + 1.1 * grain(i, k);
+        const y = lintel + 1.29 + 1.1 * grain(i, k);
         out.tri("pntMortar", [x, y, 41.145], [x + 0.41, y + 0.05, 41.145],
           [x + 0.08, y + 0.062, 41.145], 0.82);
       }
     }
     for (const x of [-6.44, 6.44]) {
-      out.box(stone, [x - 0.96, lintel, back], [x + 0.96, 15.86, 39.14], 0.55);
-      out.box(marble, [x - 1.03, 15.41, back], [x + 1.03, 15.7, 39.14], 0.67);
+      out.box(stone, [x - 0.96, lintel, back], [x + 0.96, lintel + 1.21, 39.14], 0.55);
+      out.box(marble, [x - 1.03, lintel + 0.76, back], [x + 1.03, lintel + 1.05, 39.14], 0.67);
     }
     for (let j = 0; j < 10; j++) {
       const z = back + 0.9 + 1.64 * j;
-      out.block("pntBronze", [-14.09, 15.18, z], [28.18, 0, 0], [0, 0.5, 0], [0, 0, 0.31], 0.74);
-      out.block(stone, [-14.09, 15.15, z - 0.04], [28.18, 0, 0], [0, 0.09, 0], [0, 0, 0.39], 0.46);
+      out.block("pntBronze", [-14.09, lintel + 0.53, z], [28.18, 0, 0], [0, 0.5, 0], [0, 0, 0.31], 0.74);
+      out.block(stone, [-14.09, lintel + 0.5, z - 0.04], [28.18, 0, 0], [0, 0.09, 0], [0, 0, 0.39], 0.46);
     }
     for (let i = -8; i <= 8; i++) {
       const x = i * 1.61;
-      out.block("pntBronze", [x - 0.08, 15.39, back], [0.16, 0, 0], [0, 0.26, 0], [0, 0, 16.56], 0.83);
+      out.block("pntBronze", [x - 0.08, lintel + 0.74, back], [0.16, 0, 0], [0, 0.26, 0], [0, 0, 16.56], 0.83);
     }
   } else {
     out.box(stone, [-16.11, lintel, back], [16.11, lintel + 2.94, front], 1, "+y -z");
@@ -759,31 +777,34 @@ function portico(out: Builder, full: boolean): void {
   for (const wall of [0, -1, 1]) {
     const count = wall ? 26 : 47;
     const p = (u: number, y: number, d: number): Vec3 =>
-      wall ? [wall * (16.27 + d), y, 31.91 - wall * u] : [u, y, 41.31 + d];
+      wall ? [wall * (16.27 + d), lintel + y, 31.91 - wall * u] : [u, lintel + y, 41.31 + d];
     const axis: Vec3 = wall ? [0, 0, -wall] : [1, 0, 0];
     const face: Vec3 = wall ? [wall, 0, 0] : [0, 0, 1];
     for (let i = 0; i < count; i++) {
       const u = (i - (count - 1) / 2) * 0.695;
-      for (const [y, w, h, d] of [[17.54, 0.24, 0.21, 0.24], [17.72, 0.29, 0.38, 0.42], [18, 0.39, 0.13, 0.5]] as const) {
+      for (const [y, w, h, d] of [[2.89, 0.24, 0.21, 0.24], [3.07, 0.29, 0.38, 0.42], [3.35, 0.39, 0.13, 0.5]] as const) {
         out.block(marble, p(u - w / 2, y, -0.04), [axis[0] * w, 0, axis[2] * w], [0, h, 0],
           [face[0] * d, 0, face[2] * d], 0.72 + 0.21 * grain(i, y));
       }
       for (let k = -1; k <= 1; k++) {
         const v = u + k * 0.23;
-        out.rib(stone, p(v, 17.3, 0.035), p(v, 17.49, 0.035), 0.127, 0.105, face);
+        out.rib(stone, p(v, 2.65, 0.035), p(v, 2.84, 0.035), 0.127, 0.105, face);
       }
     }
   }
 }
 
-// Grid height to real height: outside the upper cornice is 30.4 m up, inside the dome is a sphere 43.3 m across.
-const outside: Profile = [[0, 0], [floor, floor], [38.25, 30.4], [top, height]];
-const inside: Profile = [[0, 0], [floor, floor], [31.75, 22.19], [55.7, 43.3], [top, height]];
+// Both profiles meet at the floor and at the underside of the bronze rim.
+const outside: Profile = [[0, plinth], [floor, floorLevel], [38.25, plinth + 30.4], [55.7, oculus], [top, height]];
+const inside: Profile = [[0, plinth], [floor, floorLevel], [31.75, floorLevel + 21.65], [55.7, oculus], [top, height]];
 
 function settle(mesh: Mesh, heights: Profile): Mesh {
   const step = (y: number) => Math.max(1, heights.findIndex(([from], i) => i > 0 && y <= from));
   const rise = (i: number) => (heights[i]![1] - heights[i - 1]![1]) / (heights[i]![0] - heights[i - 1]![0]);
-  const real = (y: number) => heights[step(y) - 1]![1] + (y - heights[step(y) - 1]![0]) * rise(step(y));
+  const real = (y: number) => {
+    const i = step(y);
+    return heights[i]![1] - (heights[i]![0] - y) * rise(i);
+  };
   for (const { positions, normals, copies } of mesh.groups) {
     if (copies) {
       for (let i = 0; i < copies.length; i += 13) {
@@ -805,6 +826,11 @@ function settle(mesh: Mesh, heights: Profile): Mesh {
 
 function build(detail: Detail): Mesh {
   const full = detail === "full";
+  const base = new Builder();
+  const sides = full ? 112 : 16;
+  const radius = full ? 28.24 : 28;
+  base.turned(stone, [[radius, 0], [radius, plinth]], 0, centre, sides);
+  base.box(stone, [-17.09, 0, 9.5], [17.09, plinth, 42], 1, "-y");
   const shell = new Builder();
   const room = new Builder();
   const porch = new Builder();
@@ -813,21 +839,32 @@ function build(detail: Detail): Mesh {
     roof(shell);
     vault(room);
     hall(room);
+  } else {
+    room.turned(dark, [[4.55, 55.7], [11.2, 52.7], [18, 45.4], [21.65, 31.75], [21.65, floor]],
+      0, centre, sides, () => 0.55);
   }
   threshold(porch, full);
   colonnade(porch, full);
   portico(porch, full);
-  return { groups: [settle(shell.done(), outside), settle(room.done(), inside), porch.done()].flatMap((mesh) => mesh.groups) };
+  return { groups: [
+    ...base.done().groups,
+    ...settle(shell.done(), outside).groups,
+    ...settle(room.done(), inside).groups,
+    ...settle(porch.done(), [[0, plinth], [top, plinth + top]]).groups,
+  ] };
 }
 
 export const pantheon: Landmark = {
   id: "pantheon",
   name: { en: "Pantheon", ja: "パンテオン" },
   place: { en: "Rome, Italy", ja: "イタリア・ローマ" },
-  year: 125,
+  year: 126,
   height,
   heights: { architectural: height },
-  heightSource: { en: "English Wikipedia: 43.3 m from the floor to the opening, where the dome is 1.2 m thick", ja: "ウィキペディア英語版：床から天窓まで43.3m、その部分のドームの厚さは1.2m" },
+  heightSource: {
+    en: "English Wikipedia gives 58 m in the infobox and 43.3 m from the floor to the oculus in the text. The dome is 1.2 m thick there. A display base puts the floor at 13.5 m.",
+    ja: "ウィキペディア英語版の表では高さ58m、本文では床から天窓まで43.3mで、天窓の縁の厚さは1.2mです。展示用の台を置き、床の高さを13.5mにしました。",
+  },
   at: { lon: 12.4768, lat: 41.8986 },
   turn: 0,
   shape: {
@@ -837,7 +874,7 @@ export const pantheon: Landmark = {
       ja: "ウィキメディア・コモンズのMohammad Reza Domiri Ganji（CC BY-SA 4.0）、NikonZ7II（CC BY-SA 4.0）、Bengt Nyman（CC BY 2.0）の写真をなぞりました。寸法はウィキペディア英語版から取りました。",
     },
     basedOn: {
-      en: "We followed the porch columns, the brick arches and the five rings of recesses around the opening in the dome.",
+      en: "Traced from photographs of the porch columns, the brick arches and the five rings of recesses around the opening in the dome.",
       ja: "写真を見ながら、入口の柱、れんがのアーチ、ドームの天窓を囲む5列のくぼみをなぞりました。",
     },
   },
