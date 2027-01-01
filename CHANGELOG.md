@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.12.0] - 2027-01-01
+
+- Ahu Tongariki, Rapa Nui (Easter Island), Chile.
+- Christ the Redeemer, Rio de Janeiro, Brazil.
+- Great Wall of China (Mutianyu), Huairou, Beijing, China.
+- Neuschwanstein Castle, Bavaria, Germany.
+- Blue Mosque, Istanbul, Turkey.
+
 ## [0.11.0] - 2027-01-01
 
 - Corrected the Pantheon’s dome proportions, portico columns and bronze door dimensions.

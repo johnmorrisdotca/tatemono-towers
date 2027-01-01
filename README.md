@@ -150,6 +150,8 @@ In a page, without a build:
 | `saint-basils-cathedral` | 65 m | Saint Basil's Cathedral | 聖ワシリイ大聖堂 |
 | `tower-bridge` | 65 m | Tower Bridge | タワーブリッジ |
 | `angkor-wat` | 65 m | Angkor Wat | アンコール・ワット |
+| `neuschwanstein` | 65 m | Neuschwanstein Castle | ノイシュヴァンシュタイン城 |
+| `blue-mosque` | 64 m | Blue Mosque | ブルーモスク |
 | `hagia-sophia` | 60 m | Hagia Sophia | アヤソフィア |
 | `pantheon` | 58 m | Pantheon | パンテオン |
 | `leaning-tower-of-pisa` | 56.67 m | Leaning Tower of Pisa | ピサの斜塔 |
@@ -158,6 +160,7 @@ In a page, without a build:
 | `himeji-castle` | 46.4 m | Himeji Castle | 姫路城 |
 | `cathedral-of-brasilia` | 42 m | Cathedral of Brasília | ブラジリア大聖堂 |
 | `petra-treasury` | 39.1 m | The Treasury at Petra | ペトラの宝物殿 |
+| `christ-the-redeemer` | 38 m | Christ the Redeemer | コルコバードのキリスト像 |
 | `ten-storey-building` | 30 m | Ten-storey building | 10階建てのビル |
 | `el-castillo` | 30 m | El Castillo, Chichen Itza | チチェン・イッツァのエル・カスティーヨ |
 | `hall-of-supreme-harmony` | 30 m | Hall of Supreme Harmony | 太和殿 |
@@ -166,6 +169,8 @@ In a page, without a build:
 | `parthenon` | 18 m | Parthenon | パルテノン神殿 |
 | `machu-picchu` | 16.8 m | Machu Picchu | マチュ・ピチュ |
 | `kamakura-buddha` | 13.35 m | Great Buddha of Kamakura | 鎌倉大仏 |
+| `ahu-tongariki` | 10.6 m | Ahu Tongariki | アフ・トンガリキ |
+| `great-wall-at-mutianyu` | 8.5 m | Great Wall of China (Mutianyu) | 万里の長城（慕田峪） |
 | `stonehenge` | 7.3 m | Stonehenge | ストーンヘンジ |
 | `person` | 1.8 m | Person | 人 |
 
