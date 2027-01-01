@@ -150,6 +150,7 @@ In a page, without a build:
 | `saint-basils-cathedral` | 65 m | Saint Basil's Cathedral | 聖ワシリイ大聖堂 |
 | `tower-bridge` | 65 m | Tower Bridge | タワーブリッジ |
 | `angkor-wat` | 65 m | Angkor Wat | アンコール・ワット |
+| `neuschwanstein` | 65 m | Neuschwanstein Castle | ノイシュヴァンシュタイン城 |
 | `hagia-sophia` | 60 m | Hagia Sophia | アヤソフィア |
 | `pantheon` | 58 m | Pantheon | パンテオン |
 | `leaning-tower-of-pisa` | 56.67 m | Leaning Tower of Pisa | ピサの斜塔 |
