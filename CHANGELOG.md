@@ -3,6 +3,7 @@
 ## [0.13.0] - not yet released
 
 - Grand Palace, Bangkok, Thailand.
+- Buckingham Palace, London, United Kingdom.
 
 ## [0.12.0] - 2027-01-01
 
