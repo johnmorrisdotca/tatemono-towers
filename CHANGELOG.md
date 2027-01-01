@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.12.0] - not yet released
+
+- Ahu Tongariki, Rapa Nui (Easter Island), Chile.
+
 ## [0.11.0] - 2027-01-01
 
 - Corrected the Pantheon’s dome proportions, portico columns and bronze door dimensions.

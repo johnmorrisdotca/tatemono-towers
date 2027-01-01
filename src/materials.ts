@@ -973,6 +973,15 @@ export const MATERIALS = {
   akashiKaikyoBridgeLine: of("#e9e7d9", 0.81),
   akashiKaikyoBridgeLamp: of("#fff2cf", 0.28),
   akashiKaikyoBridgeBeacon: of("#e54f38", 0.31),
+  ahuTongarikiTuff: of("#96836e", 1),
+  ahuTongarikiOchre: of("#a28a69", 1),
+  ahuTongarikiAsh: of("#897e72", 1),
+  ahuTongarikiPale: of("#b9ab96", 1),
+  ahuTongarikiScoria: of("#673532", 1),
+  ahuTongarikiBasalt: of("#5e554e", 1),
+  ahuTongarikiGravel: of("#80746a", 1),
+  ahuTongarikiJoint: of("#393432", 1),
+  ahuTongarikiLichen: of("#d1c9b6", 1),
 } as const satisfies Record<string, Material>;
 
 /**
