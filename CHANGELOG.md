@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.13.0] - 2027-01-01
+
+- Grand Palace, Bangkok, Thailand.
+- Buckingham Palace, London, United Kingdom.
+- Berlin TV Tower, Berlin, Germany.
+- Sydney Tower, Sydney, Australia.
+- KL Tower, Kuala Lumpur, Malaysia.
+- N Seoul Tower, Seoul, South Korea.
+- Reunion Tower, Dallas, United States.
+- Euromast, Rotterdam, Netherlands.
+- Vancouver Lookout at Harbour Centre, Vancouver, Canada.
+
 ## [0.12.0] - 2027-01-01
 
 - Ahu Tongariki, Rapa Nui (Easter Island), Chile.
