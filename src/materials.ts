@@ -1058,6 +1058,19 @@ export const MATERIALS = {
   buckinghamPalaceMarble: of("#ede9e1", 0.78),
   buckinghamPalaceBronze: of("#354642", 0.55, 0.43),
   buckinghamPalacePool: of("#719894", 0.24, 0.18),
+  berlinTvTowerConcrete: of("#d8cec1", 0.91),
+  berlinTvTowerSteel: of("#c8ced5", 0.26, 0.54),
+  berlinTvTowerSilver: of("#edf0f1", 0.22, 0.42),
+  berlinTvTowerBlueSteel: of("#95a3b6", 0.3, 0.48),
+  berlinTvTowerAluminium: of("#c6c5c1", 0.43, 0.32),
+  berlinTvTowerGlass: of("#273443", 0.18, 0.26),
+  berlinTvTowerBronze: of("#805b48", 0.23, 0.31),
+  berlinTvTowerIron: of("#41454e", 0.54, 0.36),
+  berlinTvTowerRed: of("#e34831", 0.48, 0.09),
+  berlinTvTowerWhite: of("#faf9f3", 0.51, 0.08),
+  berlinTvTowerShell: of("#eeeae2", 0.86),
+  berlinTvTowerLobby: of("#466373", 0.21, 0.18),
+  berlinTvTowerSteps: of("#c6b7a5", 0.93),
 } as const satisfies Record<string, Material>;
 
 /**
