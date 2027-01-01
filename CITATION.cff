@@ -8,8 +8,8 @@ authors:
   - family-names: Morris
     given-names: John
 license: MIT
-version: "0.10.0"
-date-released: "2026-12-31"
+version: "0.11.0"
+date-released: "2027-01-01"
 repository-code: "https://github.com/johnmorrisdotca/tatemono-towers"
 url: "https://johnmorrisdotca.github.io/tatemono-towers/"
 keywords:

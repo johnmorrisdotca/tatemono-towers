@@ -545,7 +545,7 @@ function build(detail: Detail): Mesh {
 
 export const elCastillo: Landmark = {
   id: "el-castillo",
-  name: { en: "El Castillo", ja: "エル・カスティーヨ" },
+  name: { en: "El Castillo, Chichen Itza", ja: "チチェン・イッツァのエル・カスティーヨ" },
   place: { en: "Chichén Itzá, Mexico", ja: "メキシコ・チチェン・イッツァ" },
   year: 1000,
   height: 30,

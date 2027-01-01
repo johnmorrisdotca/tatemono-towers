@@ -105,6 +105,7 @@ In a page, without a build:
 | `avengers-tower` | 424 m | Avengers Tower | アベンジャーズ・タワー |
 | `tatlins-tower` | 400 m | Tatlin's Tower | タトリンの塔 |
 | `empire-state-building` | 381 m (tip 443.2 m) | Empire State Building | エンパイアステートビル |
+| `the-strat` | 350.2 m | The Strat | ザ・ストラット |
 | `tokyo-tower` | 333 m | Tokyo Tower | 東京タワー |
 | `ryugyong-hotel` | 330.02 m | Ryugyong Hotel | 柳京ホテル |
 | `eiffel-tower` | 330 m | Eiffel Tower | エッフェル塔 |
@@ -113,6 +114,7 @@ In a page, without a build:
 | `chrysler-building` | 319 m | Chrysler Building | クライスラービル |
 | `the-shard` | 309.6 m | The Shard | ザ・シャード |
 | `jinping-i-dam` | 305 m | Jinping-I Dam | 錦屏第一ダム |
+| `akashi-kaikyo-bridge` | 271.8 m | Akashi Kaikyo Bridge | 明石海峡大橋 |
 | `golden-gate-bridge` | 227.4 m | Golden Gate Bridge | ゴールデン・ゲート・ブリッジ |
 | `hoover-dam` | 221.4 m | Hoover Dam | フーバーダム |
 | `contra-dam` | 220 m | Contra Dam | コントラダム |
@@ -129,12 +131,15 @@ In a page, without a build:
 | `sagrada-familia` | 172.5 m | Sagrada Família | サグラダ・ファミリア |
 | `washington-monument` | 169.05 m | Washington Monument | ワシントン記念塔 |
 | `grand-coulee-dam` | 167.6 m | Grand Coulee Dam | グランドクーリーダム |
+| `paris-las-vegas-eiffel-tower` | 164.592 m | Eiffel Tower, Paris Las Vegas | パリス・ラスベガスのエッフェル塔 |
 | `great-mosque-of-mecca` | 139 m | Great Mosque of Mecca | メッカの大モスク |
 | `great-pyramid` | 138.5 m | Great Pyramid of Giza | ギザの大ピラミッド |
 | `hogwarts` | 138 m | Hogwarts | ホグワーツ |
 | `st-peters-basilica` | 133.3 m | St. Peter's Basilica | サン・ピエトロ大聖堂 |
+| `sydney-harbour-bridge` | 130 m | Sydney Harbour Bridge | シドニー・ハーバーブリッジ |
 | `kariba-dam` | 128 m | Kariba Dam | カリバダム |
 | `aswan-high-dam` | 111 m | Aswan High Dam | アスワン・ハイ・ダム |
+| `luxor-las-vegas` | 108.8136 m | Luxor Las Vegas | ルクソール・ラスベガス |
 | `emerald-city` | 108 m | Emerald City | エメラルドの都 |
 | `palace-of-westminster` | 98.5 m | Palace of Westminster | ウェストミンスター宮殿 |
 | `elizabeth-tower` | 96 m | Elizabeth Tower (Big Ben) | エリザベス・タワー（ビッグ・ベン） |
@@ -146,15 +151,15 @@ In a page, without a build:
 | `tower-bridge` | 65 m | Tower Bridge | タワーブリッジ |
 | `angkor-wat` | 65 m | Angkor Wat | アンコール・ワット |
 | `hagia-sophia` | 60 m | Hagia Sophia | アヤソフィア |
+| `pantheon` | 58 m | Pantheon | パンテオン |
 | `leaning-tower-of-pisa` | 56.67 m | Leaning Tower of Pisa | ピサの斜塔 |
 | `arc-de-triomphe` | 49.54 m | Arc de Triomphe | 凱旋門 |
 | `colosseum` | 48 m | Colosseum | コロッセオ |
 | `himeji-castle` | 46.4 m | Himeji Castle | 姫路城 |
-| `pantheon` | 45 m | Pantheon | パンテオン |
 | `cathedral-of-brasilia` | 42 m | Cathedral of Brasília | ブラジリア大聖堂 |
 | `petra-treasury` | 39.1 m | The Treasury at Petra | ペトラの宝物殿 |
 | `ten-storey-building` | 30 m | Ten-storey building | 10階建てのビル |
-| `el-castillo` | 30 m | El Castillo | エル・カスティーヨ |
+| `el-castillo` | 30 m | El Castillo, Chichen Itza | チチェン・イッツァのエル・カスティーヨ |
 | `hall-of-supreme-harmony` | 30 m | Hall of Supreme Harmony | 太和殿 |
 | `brandenburg-gate` | 26 m | Brandenburg Gate | ブランデンブルク門 |
 | `louvre-pyramid` | 21.6 m | Louvre Pyramid | ルーヴル・ピラミッド |
