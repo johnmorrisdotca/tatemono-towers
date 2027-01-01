@@ -669,7 +669,7 @@ export const threeGorgesDam: Landmark = {
     en: "English Wikipedia gives 181 m from bedrock. The crest is 120 m above the lower river and the crane tips are estimated at 158 m.",
     ja: "ウィキペディア英語版によると、岩盤からの高さは181mです。下流の川面からダムの上までが120mで、クレーンの先までは推定158mです。",
   },
-  at: { lon: 0, lat: 0 },
+  at: { lon: 111.003, lat: 30.823 },
   turn: 115,
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
