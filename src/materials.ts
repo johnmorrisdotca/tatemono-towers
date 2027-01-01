@@ -1111,6 +1111,16 @@ export const MATERIALS = {
   nSeoulTowerLamp: of("#ff3922", 0.22, 0.09),
   nSeoulTowerPaving: of("#bcb6aa", 0.91),
   nSeoulTowerPlinth: of("#807e79", 0.87),
+  reunionTowerConcrete: of("#d4c8b3", 0.92),
+  reunionTowerGlass: of("#245579", 0.16, 0.33),
+  reunionTowerSky: of("#5287a0", 0.19, 0.3),
+  reunionTowerFrame: of("#25313c", 0.46, 0.38),
+  reunionTowerSoffit: of("#968878", 0.88),
+  reunionTowerFascia: of("#e4e2d9", 0.42, 0.25),
+  reunionTowerSteel: of("#c3c9cb", 0.34, 0.48),
+  reunionTowerPlate: of("#e5e4da", 0.31, 0.37),
+  reunionTowerLamp: of("#fff1c8", 0.21, 0.1),
+  reunionTowerRoof: of("#807e77", 0.87),
 } as const satisfies Record<string, Material>;
 
 /**
