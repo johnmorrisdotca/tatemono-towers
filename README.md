@@ -103,6 +103,7 @@ In a page, without a build:
 | `petronas-towers` | 451.9 m | Petronas Towers | ペトロナスツインタワー |
 | `willis-tower` | 442.1 m (tip 527 m) | Willis Tower | ウィリス・タワー |
 | `avengers-tower` | 424 m | Avengers Tower | アベンジャーズ・タワー |
+| `kl-tower` | 421 m | KL Tower | KLタワー |
 | `tatlins-tower` | 400 m | Tatlin's Tower | タトリンの塔 |
 | `empire-state-building` | 381 m (tip 443.2 m) | Empire State Building | エンパイアステートビル |
 | `berlin-tv-tower` | 368 m | Berlin TV Tower | ベルリンテレビ塔 |
