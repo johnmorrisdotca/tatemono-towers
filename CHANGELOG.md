@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.11.0] - not yet released
+
+- Corrected the Pantheon’s dome proportions, portico columns and bronze door dimensions.
+- Renamed El Castillo to El Castillo, Chichen Itza in English and Japanese.
+
 ## [0.10.0] - 2026-12-31
 
 - The Pantheon in Rome: the granite portico, the brick drum and the stepped dome with its open eye.

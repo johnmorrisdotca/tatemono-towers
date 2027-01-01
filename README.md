@@ -146,15 +146,15 @@ In a page, without a build:
 | `tower-bridge` | 65 m | Tower Bridge | タワーブリッジ |
 | `angkor-wat` | 65 m | Angkor Wat | アンコール・ワット |
 | `hagia-sophia` | 60 m | Hagia Sophia | アヤソフィア |
+| `pantheon` | 58 m | Pantheon | パンテオン |
 | `leaning-tower-of-pisa` | 56.67 m | Leaning Tower of Pisa | ピサの斜塔 |
 | `arc-de-triomphe` | 49.54 m | Arc de Triomphe | 凱旋門 |
 | `colosseum` | 48 m | Colosseum | コロッセオ |
 | `himeji-castle` | 46.4 m | Himeji Castle | 姫路城 |
-| `pantheon` | 45 m | Pantheon | パンテオン |
 | `cathedral-of-brasilia` | 42 m | Cathedral of Brasília | ブラジリア大聖堂 |
 | `petra-treasury` | 39.1 m | The Treasury at Petra | ペトラの宝物殿 |
 | `ten-storey-building` | 30 m | Ten-storey building | 10階建てのビル |
-| `el-castillo` | 30 m | El Castillo | エル・カスティーヨ |
+| `el-castillo` | 30 m | El Castillo, Chichen Itza | チチェン・イッツァのエル・カスティーヨ |
 | `hall-of-supreme-harmony` | 30 m | Hall of Supreme Harmony | 太和殿 |
 | `brandenburg-gate` | 26 m | Brandenburg Gate | ブランデンブルク門 |
 | `louvre-pyramid` | 21.6 m | Louvre Pyramid | ルーヴル・ピラミッド |
