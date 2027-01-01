@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.13.0] - not yet released
+
+- Grand Palace, Bangkok, Thailand.
+
 ## [0.12.0] - 2027-01-01
 
 - Ahu Tongariki, Rapa Nui (Easter Island), Chile.
