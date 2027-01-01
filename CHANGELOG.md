@@ -5,6 +5,7 @@
 - Corrected the Pantheon’s dome proportions, portico columns and bronze door dimensions.
 - Renamed El Castillo to El Castillo, Chichen Itza in English and Japanese.
 - The Strat, Las Vegas, United States.
+- Eiffel Tower, Paris Las Vegas, Las Vegas, United States.
 
 ## [0.10.0] - 2026-12-31
 
