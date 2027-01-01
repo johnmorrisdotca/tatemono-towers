@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.12.0] - not yet released
+## [0.12.0] - 2027-01-01
 
 - Ahu Tongariki, Rapa Nui (Easter Island), Chile.
 - Christ the Redeemer, Rio de Janeiro, Brazil.
