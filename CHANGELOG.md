@@ -6,6 +6,7 @@
 - Renamed El Castillo to El Castillo, Chichen Itza in English and Japanese.
 - The Strat, Las Vegas, United States.
 - Eiffel Tower, Paris Las Vegas, Las Vegas, United States.
+- Luxor Las Vegas, Las Vegas, United States.
 
 ## [0.10.0] - 2026-12-31
 

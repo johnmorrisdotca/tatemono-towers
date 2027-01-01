@@ -940,6 +940,18 @@ export const MATERIALS = {
   parisLasVegasEiffelTowerCopper: of("#76948b", 0.65, 0.24),
   parisLasVegasEiffelTowerBlue: of("#102d72", 0.32, 0.26),
   parisLasVegasEiffelTowerRed: of("#ae1632", 0.35, 0.21),
+  luxorLasVegasGlass: of("#253447", 0.16, 0.38),
+  luxorLasVegasJoint: of("#546374", 0.39, 0.42),
+  luxorLasVegasVent: of("#0c111b", 0.6, 0.18),
+  luxorLasVegasCap: of("#9bb4c8", 0.21, 0.52),
+  luxorLasVegasLamp: of("#f4fbff", 0.15, 0.08),
+  luxorLasVegasMirror: of("#c8b38a", 0.23, 0.47),
+  luxorLasVegasStone: of("#edc2a0", 0.89),
+  luxorLasVegasLimestone: of("#e6d2b1", 0.91),
+  luxorLasVegasOchre: of("#a97655", 0.9),
+  luxorLasVegasGold: of("#f3b04b", 0.38, 0.39),
+  luxorLasVegasBlue: of("#4885bc", 0.47, 0.14),
+  luxorLasVegasKohl: of("#183c65", 0.53, 0.09),
 } as const satisfies Record<string, Material>;
 
 /**
