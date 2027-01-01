@@ -624,7 +624,7 @@ export const itaipuDam: Landmark = {
     en: "English Wikipedia gives 196 m from the foundation. The height above the river is estimated from photographs.",
     ja: "ウィキペディア英語版によると、土台からの高さは196mです。川面からの高さは写真から推定しました。",
   },
-  at: { lon: 0, lat: 0 },
+  at: { lon: -54.588, lat: -25.408 },
   turn: 185,
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
