@@ -982,6 +982,10 @@ export const MATERIALS = {
   ahuTongarikiGravel: of("#80746a", 1),
   ahuTongarikiJoint: of("#393432", 1),
   ahuTongarikiLichen: of("#d1c9b6", 1),
+  christTheRedeemerSoapstone: of("#dedbd0", 0.94),
+  christTheRedeemerGranite: of("#534b48", 0.55),
+  christTheRedeemerJoint: of("#887e76", 0.87),
+  christTheRedeemerCoping: of("#bdb6ac", 0.81),
 } as const satisfies Record<string, Material>;
 
 /**

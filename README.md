@@ -158,6 +158,7 @@ In a page, without a build:
 | `himeji-castle` | 46.4 m | Himeji Castle | 姫路城 |
 | `cathedral-of-brasilia` | 42 m | Cathedral of Brasília | ブラジリア大聖堂 |
 | `petra-treasury` | 39.1 m | The Treasury at Petra | ペトラの宝物殿 |
+| `christ-the-redeemer` | 38 m | Christ the Redeemer | コルコバードのキリスト像 |
 | `ten-storey-building` | 30 m | Ten-storey building | 10階建てのビル |
 | `el-castillo` | 30 m | El Castillo, Chichen Itza | チチェン・イッツァのエル・カスティーヨ |
 | `hall-of-supreme-harmony` | 30 m | Hall of Supreme Harmony | 太和殿 |

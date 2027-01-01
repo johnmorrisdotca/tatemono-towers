@@ -3,6 +3,7 @@
 ## [0.12.0] - not yet released
 
 - Ahu Tongariki, Rapa Nui (Easter Island), Chile.
+- Christ the Redeemer, Rio de Janeiro, Brazil.
 
 ## [0.11.0] - 2027-01-01
 
