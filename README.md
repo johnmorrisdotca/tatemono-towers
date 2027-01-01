@@ -166,6 +166,7 @@ In a page, without a build:
 | `el-castillo` | 30 m | El Castillo, Chichen Itza | チチェン・イッツァのエル・カスティーヨ |
 | `hall-of-supreme-harmony` | 30 m | Hall of Supreme Harmony | 太和殿 |
 | `brandenburg-gate` | 26 m | Brandenburg Gate | ブランデンブルク門 |
+| `buckingham-palace` | 24 m | Buckingham Palace | バッキンガム宮殿 |
 | `louvre-pyramid` | 21.6 m | Louvre Pyramid | ルーヴル・ピラミッド |
 | `parthenon` | 18 m | Parthenon | パルテノン神殿 |
 | `machu-picchu` | 16.8 m | Machu Picchu | マチュ・ピチュ |

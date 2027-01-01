@@ -1043,6 +1043,21 @@ export const MATERIALS = {
   grandPalaceBangkokLawn: of("#829349", 0.95),
   grandPalaceBangkokTopiary: of("#365625", 0.92),
   grandPalaceBangkokPaving: of("#d4c7b7", 0.86),
+  buckinghamPalacePortland: of("#d7ccbb", 0.92),
+  buckinghamPalaceDressings: of("#ede4d3", 0.88),
+  buckinghamPalaceRustication: of("#baaa98", 0.96),
+  buckinghamPalaceUndercut: of("#796f65", 1),
+  buckinghamPalaceSlate: of("#595c63", 0.76, 0.12),
+  buckinghamPalaceLead: of("#858587", 0.65, 0.28),
+  buckinghamPalaceSash: of("#e8e1ce", 0.76),
+  buckinghamPalaceGlass: of("#38424a", 0.32, 0.24),
+  buckinghamPalaceIron: of("#242529", 0.5, 0.48),
+  buckinghamPalaceGilt: of("#efb442", 0.27, 0.66),
+  buckinghamPalaceLantern: of("#bad3d8", 0.25, 0.14),
+  buckinghamPalaceGravel: of("#b58c7a", 0.98),
+  buckinghamPalaceMarble: of("#ede9e1", 0.78),
+  buckinghamPalaceBronze: of("#354642", 0.55, 0.43),
+  buckinghamPalacePool: of("#719894", 0.24, 0.18),
 } as const satisfies Record<string, Material>;
 
 /**
