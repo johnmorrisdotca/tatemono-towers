@@ -166,6 +166,7 @@ In a page, without a build:
 | `parthenon` | 18 m | Parthenon | パルテノン神殿 |
 | `machu-picchu` | 16.8 m | Machu Picchu | マチュ・ピチュ |
 | `kamakura-buddha` | 13.35 m | Great Buddha of Kamakura | 鎌倉大仏 |
+| `ahu-tongariki` | 10.6 m | Ahu Tongariki | アフ・トンガリキ |
 | `stonehenge` | 7.3 m | Stonehenge | ストーンヘンジ |
 | `person` | 1.8 m | Person | 人 |
 
