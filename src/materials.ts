@@ -1071,6 +1071,20 @@ export const MATERIALS = {
   berlinTvTowerShell: of("#eeeae2", 0.86),
   berlinTvTowerLobby: of("#466373", 0.21, 0.18),
   berlinTvTowerSteps: of("#c6b7a5", 0.93),
+  sydneyTowerGold: of("#e6b559", 0.32, 0.46),
+  sydneyTowerTrim: of("#ffda88", 0.27, 0.46),
+  sydneyTowerReveal: of("#936631", 0.47, 0.35),
+  sydneyTowerGlass: of("#283548", 0.17, 0.31),
+  sydneyTowerReflection: of("#485867", 0.21, 0.29),
+  sydneyTowerWalk: of("#91afb3", 0.24, 0.32),
+  sydneyTowerBronze: of("#664437", 0.48, 0.32),
+  sydneyTowerIron: of("#302c2d", 0.55, 0.29),
+  sydneyTowerCable: of("#dfd9cb", 0.31, 0.42),
+  sydneyTowerSteel: of("#9c9fa1", 0.39, 0.46),
+  sydneyTowerWhite: of("#edf0eb", 0.42, 0.22),
+  sydneyTowerBeacon: of("#d62e21", 0.25, 0.16),
+  sydneyTowerFacade: of("#616570", 0.32, 0.28),
+  sydneyTowerRoof: of("#a39f99", 0.82),
 } as const satisfies Record<string, Material>;
 
 /**
