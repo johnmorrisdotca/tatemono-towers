@@ -8,6 +8,7 @@
 - Eiffel Tower, Paris Las Vegas, Las Vegas, United States.
 - Luxor Las Vegas, Las Vegas, United States.
 - Sydney Harbour Bridge, Sydney, Australia.
+- Akashi Kaikyo Bridge, Kobe and Awaji Island, Japan.
 
 ## [0.10.0] - 2026-12-31
 

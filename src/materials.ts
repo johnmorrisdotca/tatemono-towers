@@ -962,6 +962,17 @@ export const MATERIALS = {
   sydneyHarbourBridgeRoad: of("#57595b", 0.97),
   sydneyHarbourBridgeRail: of("#a5abad", 0.41, 0.57),
   sydneyHarbourBridgeLight: of("#fff4d9", 0.36),
+  akashiKaikyoBridgeSteel: of("#b0bfc5", 0.53, 0.31),
+  akashiKaikyoBridgeTruss: of("#899ea7", 0.58, 0.32),
+  akashiKaikyoBridgeCable: of("#d1d6d6", 0.51, 0.19),
+  akashiKaikyoBridgeWire: of("#677983", 0.43, 0.47),
+  akashiKaikyoBridgeJoint: of("#536670", 0.56, 0.36),
+  akashiKaikyoBridgePier: of("#868c8d", 0.95),
+  akashiKaikyoBridgeConcrete: of("#bab8b0", 0.93),
+  akashiKaikyoBridgeRoad: of("#50565a", 0.97),
+  akashiKaikyoBridgeLine: of("#e9e7d9", 0.81),
+  akashiKaikyoBridgeLamp: of("#fff2cf", 0.28),
+  akashiKaikyoBridgeBeacon: of("#e54f38", 0.31),
 } as const satisfies Record<string, Material>;
 
 /**
