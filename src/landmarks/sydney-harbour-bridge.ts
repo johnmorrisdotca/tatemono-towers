@@ -453,12 +453,12 @@ export const sydneyHarbourBridge: Landmark = {
   shape: {
     licence: { en: "Drawn for this package (MIT) from photographs", ja: "写真をもとに、このパッケージ用に作成（MITライセンス）" },
     credit: {
-      en: "Traced from photographs by No machine-readable author provided. CommonsHelper2 Bot assu (CC BY-SA 3.0), Saberwyn (CC BY-SA 3.0), Chen Hualin (CC BY-SA 4.0), -wuppertaler (CC BY 4.0), Tamgarat (CC0), Xyxyzyz (CC0), Sardaka (CC BY-SA 3.0), Wikimedia Commons; sizes from English Wikipedia",
-      ja: "ウィキメディア・コモンズのNo machine-readable author provided. CommonsHelper2 Bot assu（CC BY-SA 3.0）、Saberwyn（CC BY-SA 3.0）、Chen Hualin（CC BY-SA 4.0）、-wuppertaler（CC BY 4.0）、Tamgarat（CC0）、Xyxyzyz（CC0）、Sardaka（CC BY-SA 3.0）の写真をなぞりました。寸法はウィキペディア英語版から取りました。",
+      en: "Traced from photographs by Coolcaesar (CC BY-SA 3.0), Saberwyn (CC BY-SA 3.0), Chen Hualin (CC BY-SA 4.0), -wuppertaler (CC BY 4.0), Tamgarat (CC0), Xyxyzyz (CC0), Sardaka (CC BY-SA 3.0), Wikimedia Commons; sizes from English Wikipedia",
+      ja: "ウィキメディア・コモンズのCoolcaesar（CC BY-SA 3.0）、Saberwyn（CC BY-SA 3.0）、Chen Hualin（CC BY-SA 4.0）、-wuppertaler（CC BY 4.0）、Tamgarat（CC0）、Xyxyzyz（CC0）、Sardaka（CC BY-SA 3.0）の写真をなぞりました。寸法はウィキペディア英語版から取りました。",
     },
     basedOn: {
-      en: "The towers, arches and hangers follow the harbour photographs, and Coolcaesar (CC BY-SA 3.0) took the close-up of the stairs listed under the upload bot’s name.",
-      ja: "港の写真から塔とアーチと橋桁をつる棒をなぞり、階段には、投稿用のボットの名前で載っているCoolcaesar撮影の写真（CC BY-SA 3.0）を使いました。",
+      en: "The towers, arches and hangers follow the harbour photographs, and the stairs follow Coolcaesar’s close-up.",
+      ja: "港の写真から塔とアーチと橋桁をつる棒をなぞり、階段には、Coolcaesarさんの写真を使いました。",
     },
   },
   tags: ["monument", "bridge", "arch", "steel"],
