@@ -952,6 +952,16 @@ export const MATERIALS = {
   luxorLasVegasGold: of("#f3b04b", 0.38, 0.39),
   luxorLasVegasBlue: of("#4885bc", 0.47, 0.14),
   luxorLasVegasKohl: of("#183c65", 0.53, 0.09),
+  sydneyHarbourBridgeSteel: of("#515c66", 0.61, 0.34),
+  sydneyHarbourBridgeEdge: of("#78838b", 0.54, 0.39),
+  sydneyHarbourBridgeWeb: of("#35414c", 0.68, 0.26),
+  sydneyHarbourBridgeGranite: of("#b8aa96", 0.96),
+  sydneyHarbourBridgeDress: of("#d4c7b1", 0.89),
+  sydneyHarbourBridgeJoint: of("#81786b", 0.98),
+  sydneyHarbourBridgeRecess: of("#393b3b", 0.94),
+  sydneyHarbourBridgeRoad: of("#57595b", 0.97),
+  sydneyHarbourBridgeRail: of("#a5abad", 0.41, 0.57),
+  sydneyHarbourBridgeLight: of("#fff4d9", 0.36),
 } as const satisfies Record<string, Material>;
 
 /**
