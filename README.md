@@ -130,6 +130,7 @@ In a page, without a build:
 | `sagrada-familia` | 172.5 m | Sagrada Família | サグラダ・ファミリア |
 | `washington-monument` | 169.05 m | Washington Monument | ワシントン記念塔 |
 | `grand-coulee-dam` | 167.6 m | Grand Coulee Dam | グランドクーリーダム |
+| `paris-las-vegas-eiffel-tower` | 164.592 m | Eiffel Tower, Paris Las Vegas | パリス・ラスベガスのエッフェル塔 |
 | `great-mosque-of-mecca` | 139 m | Great Mosque of Mecca | メッカの大モスク |
 | `great-pyramid` | 138.5 m | Great Pyramid of Giza | ギザの大ピラミッド |
 | `hogwarts` | 138 m | Hogwarts | ホグワーツ |
