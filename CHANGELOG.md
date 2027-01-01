@@ -7,6 +7,7 @@
 - Berlin TV Tower, Berlin, Germany.
 - Sydney Tower, Sydney, Australia.
 - KL Tower, Kuala Lumpur, Malaysia.
+- N Seoul Tower, Seoul, South Korea.
 
 ## [0.12.0] - 2027-01-01
 
