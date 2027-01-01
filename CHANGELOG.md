@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.11.0] - not yet released
+## [0.11.0] - 2027-01-01
 
 - Corrected the Pantheon’s dome proportions, portico columns and bronze door dimensions.
 - Renamed El Castillo to El Castillo, Chichen Itza in English and Japanese.
