@@ -137,6 +137,7 @@ In a page, without a build:
 | `st-peters-basilica` | 133.3 m | St. Peter's Basilica | サン・ピエトロ大聖堂 |
 | `kariba-dam` | 128 m | Kariba Dam | カリバダム |
 | `aswan-high-dam` | 111 m | Aswan High Dam | アスワン・ハイ・ダム |
+| `luxor-las-vegas` | 108.8136 m | Luxor Las Vegas | ルクソール・ラスベガス |
 | `emerald-city` | 108 m | Emerald City | エメラルドの都 |
 | `palace-of-westminster` | 98.5 m | Palace of Westminster | ウェストミンスター宮殿 |
 | `elizabeth-tower` | 96 m | Elizabeth Tower (Big Ben) | エリザベス・タワー（ビッグ・ベン） |
