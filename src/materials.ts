@@ -1135,6 +1135,20 @@ export const MATERIALS = {
   euromastCabin: of("#192538", 0.19, 0.35),
   euromastLobby: of("#394c50", 0.22, 0.23),
   euromastLamp: of("#fff9d5", 0.23, 0.12),
+  harbourCentrePrecast: of("#c4b8a6", 0.92),
+  harbourCentreJoint: of("#625a51", 0.94),
+  harbourCentreBronze: of("#393538", 0.4, 0.38),
+  harbourCentreGlass: of("#394050", 0.18, 0.29),
+  harbourCentreBlind: of("#938a7d", 0.6),
+  harbourCentreLift: of("#254868", 0.16, 0.32),
+  harbourCentreMirror: of("#7796aa", 0.15, 0.38),
+  harbourCentreDeck: of("#1c2432", 0.14, 0.36),
+  harbourCentreIvory: of("#eee5d8", 0.47, 0.16),
+  harbourCentreSilver: of("#c1c1bc", 0.36, 0.47),
+  harbourCentreRoof: of("#787570", 0.94),
+  harbourCentreBase: of("#958471", 0.93),
+  harbourCentreBrick: of("#a58970", 0.96),
+  harbourCentreRed: of("#d6212c", 0.76),
 } as const satisfies Record<string, Material>;
 
 /**
