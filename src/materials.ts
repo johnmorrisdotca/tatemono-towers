@@ -998,6 +998,20 @@ export const MATERIALS = {
   greatWallAtMutianyuOak: of("#526e41", 1),
   greatWallAtMutianyuScrub: of("#92a150", 1),
   greatWallAtMutianyuEarth: of("#685e49", 1),
+  neuschwansteinLimestone: of("#eeeae2", 0.92),
+  neuschwansteinCarving: of("#fff8e8", 0.88),
+  neuschwansteinSandstone: of("#dfcbaa", 0.94),
+  neuschwansteinJoint: of("#958d82", 1),
+  neuschwansteinBasalt: of("#807c76", 1),
+  neuschwansteinPaving: of("#c6b8a6", 1),
+  neuschwansteinBrick: of("#c36a50", 0.96),
+  neuschwansteinSlate: of("#373e4b", 0.72, 0.16),
+  neuschwansteinLead: of("#536570", 0.58, 0.31),
+  neuschwansteinIron: of("#25262a", 0.58, 0.45),
+  neuschwansteinGlass: of("#222431", 0.32, 0.23),
+  neuschwansteinOak: of("#874327", 0.83),
+  neuschwansteinGold: of("#c9954b", 0.45, 0.48),
+  neuschwansteinTurf: of("#768247", 1),
 } as const satisfies Record<string, Material>;
 
 /**

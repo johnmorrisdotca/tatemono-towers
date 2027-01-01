@@ -5,6 +5,7 @@
 - Ahu Tongariki, Rapa Nui (Easter Island), Chile.
 - Christ the Redeemer, Rio de Janeiro, Brazil.
 - Great Wall of China (Mutianyu), Huairou, Beijing, China.
+- Neuschwanstein Castle, Bavaria, Germany.
 
 ## [0.11.0] - 2027-01-01
 
