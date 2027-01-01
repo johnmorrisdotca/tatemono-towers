@@ -114,6 +114,7 @@ In a page, without a build:
 | `burj-al-arab` | 321 m | Burj Al Arab | ブルジュ・アル・アラブ |
 | `chrysler-building` | 319 m | Chrysler Building | クライスラービル |
 | `the-shard` | 309.6 m | The Shard | ザ・シャード |
+| `sydney-tower` | 309 m | Sydney Tower | シドニー・タワー |
 | `jinping-i-dam` | 305 m | Jinping-I Dam | 錦屏第一ダム |
 | `akashi-kaikyo-bridge` | 271.8 m | Akashi Kaikyo Bridge | 明石海峡大橋 |
 | `golden-gate-bridge` | 227.4 m | Golden Gate Bridge | ゴールデン・ゲート・ブリッジ |

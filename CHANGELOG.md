@@ -5,6 +5,7 @@
 - Grand Palace, Bangkok, Thailand.
 - Buckingham Palace, London, United Kingdom.
 - Berlin TV Tower, Berlin, Germany.
+- Sydney Tower, Sydney, Australia.
 
 ## [0.12.0] - 2027-01-01
 
