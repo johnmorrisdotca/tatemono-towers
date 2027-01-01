@@ -135,6 +135,7 @@ In a page, without a build:
 | `great-pyramid` | 138.5 m | Great Pyramid of Giza | ギザの大ピラミッド |
 | `hogwarts` | 138 m | Hogwarts | ホグワーツ |
 | `st-peters-basilica` | 133.3 m | St. Peter's Basilica | サン・ピエトロ大聖堂 |
+| `sydney-harbour-bridge` | 130 m | Sydney Harbour Bridge | シドニー・ハーバーブリッジ |
 | `kariba-dam` | 128 m | Kariba Dam | カリバダム |
 | `aswan-high-dam` | 111 m | Aswan High Dam | アスワン・ハイ・ダム |
 | `luxor-las-vegas` | 108.8136 m | Luxor Las Vegas | ルクソール・ラスベガス |
