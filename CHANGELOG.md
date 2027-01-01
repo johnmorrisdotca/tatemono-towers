@@ -10,6 +10,7 @@
 - N Seoul Tower, Seoul, South Korea.
 - Reunion Tower, Dallas, United States.
 - Euromast, Rotterdam, Netherlands.
+- Vancouver Lookout at Harbour Centre, Vancouver, Canada.
 
 ## [0.12.0] - 2027-01-01
 
