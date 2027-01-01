@@ -9,6 +9,7 @@
 - KL Tower, Kuala Lumpur, Malaysia.
 - N Seoul Tower, Seoul, South Korea.
 - Reunion Tower, Dallas, United States.
+- Euromast, Rotterdam, Netherlands.
 
 ## [0.12.0] - 2027-01-01
 
