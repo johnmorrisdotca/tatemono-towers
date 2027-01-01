@@ -1121,6 +1121,20 @@ export const MATERIALS = {
   reunionTowerPlate: of("#e5e4da", 0.31, 0.37),
   reunionTowerLamp: of("#fff1c8", 0.21, 0.1),
   reunionTowerRoof: of("#807e77", 0.87),
+  euromastConcrete: of("#b9aa93", 0.94),
+  euromastBrick: of("#826b58", 0.93),
+  euromastIvory: of("#f5f4ea", 0.52, 0.09),
+  euromastShell: of("#dce1e1", 0.39, 0.22),
+  euromastSilver: of("#acb6bc", 0.35, 0.51),
+  euromastSteel: of("#65717a", 0.43, 0.44),
+  euromastFrame: of("#252c36", 0.44, 0.3),
+  euromastSoffit: of("#20222b", 0.78),
+  euromastDeck: of("#656268", 0.86),
+  euromastGlass: of("#283e57", 0.17, 0.32),
+  euromastSky: of("#60819c", 0.18, 0.28),
+  euromastCabin: of("#192538", 0.19, 0.35),
+  euromastLobby: of("#394c50", 0.22, 0.23),
+  euromastLamp: of("#fff9d5", 0.23, 0.12),
 } as const satisfies Record<string, Material>;
 
 /**
