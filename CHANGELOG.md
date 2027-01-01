@@ -7,6 +7,7 @@
 - The Strat, Las Vegas, United States.
 - Eiffel Tower, Paris Las Vegas, Las Vegas, United States.
 - Luxor Las Vegas, Las Vegas, United States.
+- A white beam shines straight up from the tip of the Luxor pyramid after dark.
 - Sydney Harbour Bridge, Sydney, Australia.
 - Akashi Kaikyo Bridge, Kobe and Awaji Island, Japan.
 

@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { Matrix4, Mesh, type MeshStandardMaterial, PerspectiveCamera, Scene, Texture, Vector3, type WebGLProgramParametersWithUniforms, type WebGLRenderer, InstancedMesh } from "three";
+import { Box3, Matrix4, Mesh, type MeshStandardMaterial, PerspectiveCamera, Scene, Texture, Vector3, type WebGLProgramParametersWithUniforms, type WebGLRenderer, InstancedMesh } from "three";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readMood, writeMood } from "../demo/code.ts";
 import { LANDMARKS, meshOf } from "../src/index.ts";
@@ -306,6 +306,18 @@ describe("the place", () => {
 });
 
 describe("after dark", () => {
+  it("gives Luxor a beam without changing the bounds of the building", () => {
+    const luxor = objectOf("luxor-las-vegas", "light");
+    const beam = luxor.getObjectByName("upward-beam") as Mesh;
+    expect(beam).toBeInstanceOf(Mesh);
+    expect(beam.userData.backdrop).toBe(true);
+    expect(beam.castShadow).toBe(false);
+    expect(objectOf("cn-tower", "light").getObjectByName("upward-beam")).toBeUndefined();
+    const bounds = new Box3().setFromObject(luxor);
+    beam.removeFromParent();
+    expect(bounds).toEqual(new Box3().setFromObject(luxor));
+  });
+
   it("gives tall towers warning lamps, and the lit ones their crowns", () => {
     for (const id of ["one-world-trade-center", "shanghai-tower"]) {
       const lamps = warningLamps(meshOf(id, "full"), id)!;

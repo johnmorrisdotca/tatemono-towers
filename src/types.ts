@@ -64,6 +64,8 @@ export interface Setting {
   rings?: readonly number[];
   /** The lamp at the tip, where it is white rather than red. */
   tip?: "white";
+  /** A light shining straight up after dark, from this height in metres. */
+  beam?: { from: number; radius: number; colour: string };
   /** How many times the usual share of offices are lit: unset, 1. */
   offices?: number;
   /** `false` for a holy place that never wears a light show, only its own real lighting. */

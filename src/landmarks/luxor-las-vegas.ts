@@ -531,6 +531,9 @@ export const luxorLasVegas: Landmark = {
   },
   tags: ["monument", "pyramid", "hotel", "sphinx"],
   status: "real",
-  setting: { surroundings: "city", light: "crown", lamp: "#edf7ff", from: height - 4.15, tip: "white" },
+  setting: {
+    surroundings: "city", light: "crown", lamp: "#edf7ff", from: height - 4.15, tip: "white",
+    beam: { from: height, radius: 3, colour: "#f5faff" },
+  },
   build,
 };
