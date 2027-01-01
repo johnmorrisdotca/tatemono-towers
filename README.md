@@ -133,6 +133,7 @@ In a page, without a build:
 | `space-needle` | 184.4 m | Space Needle | スペースニードル |
 | `three-gorges-dam` | 181 m | Three Gorges Dam | 三峡ダム |
 | `sagrada-familia` | 172.5 m | Sagrada Família | サグラダ・ファミリア |
+| `reunion-tower` | 171 m | Reunion Tower | リユニオン・タワー |
 | `washington-monument` | 169.05 m | Washington Monument | ワシントン記念塔 |
 | `grand-coulee-dam` | 167.6 m | Grand Coulee Dam | グランドクーリーダム |
 | `paris-las-vegas-eiffel-tower` | 164.592 m | Eiffel Tower, Paris Las Vegas | パリス・ラスベガスのエッフェル塔 |
