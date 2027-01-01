@@ -986,6 +986,18 @@ export const MATERIALS = {
   christTheRedeemerGranite: of("#534b48", 0.55),
   christTheRedeemerJoint: of("#887e76", 0.87),
   christTheRedeemerCoping: of("#bdb6ac", 0.81),
+  greatWallAtMutianyuGranite: of("#b7b2a4", 0.98),
+  greatWallAtMutianyuMortar: of("#76736b", 1),
+  greatWallAtMutianyuBrick: of("#9c9187", 0.97),
+  greatWallAtMutianyuLime: of("#dad1be", 0.97),
+  greatWallAtMutianyuCoping: of("#696862", 0.92),
+  greatWallAtMutianyuPaving: of("#c9bfaf", 0.94),
+  greatWallAtMutianyuTile: of("#555458", 0.8),
+  greatWallAtMutianyuVault: of("#16191d", 1),
+  greatWallAtMutianyuPine: of("#29493c", 1),
+  greatWallAtMutianyuOak: of("#526e41", 1),
+  greatWallAtMutianyuScrub: of("#92a150", 1),
+  greatWallAtMutianyuEarth: of("#685e49", 1),
 } as const satisfies Record<string, Material>;
 
 /**
