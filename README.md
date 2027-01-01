@@ -118,6 +118,7 @@ In a page, without a build:
 | `sydney-tower` | 309 m | Sydney Tower | シドニー・タワー |
 | `jinping-i-dam` | 305 m | Jinping-I Dam | 錦屏第一ダム |
 | `akashi-kaikyo-bridge` | 271.8 m | Akashi Kaikyo Bridge | 明石海峡大橋 |
+| `n-seoul-tower` | 236.7 m | N Seoul Tower | Nソウルタワー |
 | `golden-gate-bridge` | 227.4 m | Golden Gate Bridge | ゴールデン・ゲート・ブリッジ |
 | `hoover-dam` | 221.4 m | Hoover Dam | フーバーダム |
 | `contra-dam` | 220 m | Contra Dam | コントラダム |
