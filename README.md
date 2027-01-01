@@ -105,6 +105,7 @@ In a page, without a build:
 | `avengers-tower` | 424 m | Avengers Tower | アベンジャーズ・タワー |
 | `tatlins-tower` | 400 m | Tatlin's Tower | タトリンの塔 |
 | `empire-state-building` | 381 m (tip 443.2 m) | Empire State Building | エンパイアステートビル |
+| `the-strat` | 350.2 m | The Strat | ザ・ストラット |
 | `tokyo-tower` | 333 m | Tokyo Tower | 東京タワー |
 | `ryugyong-hotel` | 330.02 m | Ryugyong Hotel | 柳京ホテル |
 | `eiffel-tower` | 330 m | Eiffel Tower | エッフェル塔 |

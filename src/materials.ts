@@ -918,6 +918,18 @@ export const MATERIALS = {
   powOpal: of("#fff9e7", 0.26),
   powBlue: of("#172e50", 0.4, 0.24),
   powRed: of("#ba3041", 0.95),
+  theStratConcrete: of("#f1e7d2", 0.92),
+  theStratIvory: of("#fff6df", 0.74),
+  theStratSoffit: of("#c0ad90", 0.89),
+  theStratGlass: of("#475369", 0.2, 0.29),
+  theStratSky: of("#788ba2", 0.19, 0.28),
+  theStratSmoke: of("#292f3e", 0.23, 0.24),
+  theStratSeal: of("#22242a", 0.68),
+  theStratFrame: of("#cdc7ba", 0.4, 0.45),
+  theStratSteel: of("#85888b", 0.42, 0.52),
+  theStratDeck: of("#98928b", 0.91),
+  theStratRed: of("#db3c30", 0.39, 0.12),
+  theStratGreen: of("#98ba36", 0.46, 0.13),
 } as const satisfies Record<string, Material>;
 
 /**
