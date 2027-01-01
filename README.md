@@ -151,6 +151,7 @@ In a page, without a build:
 | `tower-bridge` | 65 m | Tower Bridge | タワーブリッジ |
 | `angkor-wat` | 65 m | Angkor Wat | アンコール・ワット |
 | `neuschwanstein` | 65 m | Neuschwanstein Castle | ノイシュヴァンシュタイン城 |
+| `blue-mosque` | 64 m | Blue Mosque | ブルーモスク |
 | `hagia-sophia` | 60 m | Hagia Sophia | アヤソフィア |
 | `pantheon` | 58 m | Pantheon | パンテオン |
 | `leaning-tower-of-pisa` | 56.67 m | Leaning Tower of Pisa | ピサの斜塔 |
