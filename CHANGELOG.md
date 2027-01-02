@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added the Doge’s Palace, bridges, churches and columns of Venice. / ヴェネツィアのドゥカーレ宮殿、橋、教会、柱を追加しました。
+
 ## [0.13.0] - 2027-01-01
 
 - Grand Palace, Bangkok, Thailand.

@@ -63,6 +63,10 @@
       "types": "./dist/three.d.ts",
       "import": "./dist/three.js"
     },
+    "./places/venice": {
+      "types": "./dist/places/venice.d.ts",
+      "import": "./dist/places/venice.js"
+    },
     "./places/city": {
       "types": "./dist/places/city.d.ts",
       "import": "./dist/places/city.js"
