@@ -116,11 +116,11 @@ interface Header {
 	materials: DiveMesh["materials"];
 	ways: DiveWay[];
 	boxes: number;
-	parts: { block: string; material: number; water: boolean; vertices: number; indices: number }[];
+	parts: { block: string; material: number; water: boolean; vertices: number; indices: number; origin?: Vec3 }[];
 }
 
 /**
- * Read a place's geometry in memory. The vertex and index arrays share the supplied buffer.
+ * Read a place's geometry in memory. Compact parts expand to floating-point attributes. The indices share the supplied buffer.
  *
  * @param buffer - The complete geometry file.
  * @returns The mesh, collision boxes, ways and credits.
@@ -149,10 +149,25 @@ export function readDiveMesh(buffer: ArrayBuffer): DiveMesh {
 		offset += values.byteLength;
 		return values;
 	};
-	const groups = header.parts.map(({ block, material, water, vertices, indices: count }) => {
-		const positions = floats(vertices * 3);
-		const normals = floats(vertices * 3);
-		const uv = floats(vertices * 2);
+	const groups = header.parts.map(({ block, material, water, vertices, indices: count, origin }) => {
+		let positions: Float32Array;
+		let normals: Float32Array;
+		let uv: Float32Array;
+		if (origin) {
+			const local = new Int16Array(buffer, offset, vertices * 3);
+			offset += local.byteLength;
+			positions = Float32Array.from(local, (value, i) => origin[i % 3] + value / 1000);
+			const directions = new Int8Array(buffer, offset, vertices * 3);
+			offset += directions.byteLength + (directions.byteLength % 2);
+			normals = Float32Array.from(directions, (value) => value / 127);
+			const texture = new Uint16Array(buffer, offset, vertices * 2);
+			offset += texture.byteLength;
+			uv = Float32Array.from(texture, (value) => value / 65535);
+		} else {
+			positions = floats(vertices * 3);
+			normals = floats(vertices * 3);
+			uv = floats(vertices * 2);
+		}
 		const indices = new Uint16Array(buffer, offset, count);
 		offset += indices.byteLength + (count % 2) * 2;
 		return { block, material, water, positions, normals, uv, indices };
