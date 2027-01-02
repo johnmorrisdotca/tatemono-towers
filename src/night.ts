@@ -119,14 +119,14 @@ function towerLamps(mesh: Mesh, own?: Setting): Points {
 function roadLamps(mesh: Mesh): Points | undefined {
   const found = new Map<string, [number, number, number]>();
   for (const { material, positions, copies } of mesh.groups) {
-    if (material !== "steelWarm") continue;
+    if (material !== "steelWarm" && material !== "lamp") continue;
     const [from, step, at] = copies ? [copies, 13, 9] : [positions, 3, 0];
     for (let i = 0; i < from.length; i += step) {
       const [x, y, z] = [from[i + at]!, from[i + at + 1]!, from[i + at + 2]!];
-      found.set(`${Math.round(x / 20)}:${Math.sign(z)}`, [x, y, z]);
+      found.set(`${material}:${Math.round(x / 20)}:${Math.sign(z)}`, [x, y, z]);
     }
   }
-  if (found.size) return lamps([...found.values()], [...found].flatMap(() => [...SODIUM]), 3);
+  if (found.size) return lamps([...found.values()], [...found.values()].flatMap(([, y]) => y > 200 ? RED : SODIUM), 3);
 }
 
 function lamps(places: [number, number, number][], colours: number[], size: number): Points {

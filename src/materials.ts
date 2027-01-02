@@ -110,7 +110,7 @@ export const MATERIALS = {
   casing: of("#cbbc9c", 0.6),
   enamelGreen: of("#2f6b4c", 0.45, 0.1),
   // International Orange (#c0362c), the paint of the Golden Gate Bridge, duller as daylight photographs show it
-  bridgeOrange: of("#ac4437", 0.55, 0.15),
+  bridgeOrange: of("#c0362c", 0.55, 0.15),
   // the two colours of a tower painted for aircraft to see
   towerOrange: of("#f4500c", 0.55, 0.05),
   towerWhite: of("#e4e5e2", 0.5, 0.15),

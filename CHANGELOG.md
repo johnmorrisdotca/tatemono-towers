@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- The Golden Gate Bridge has paired suspenders, tower plates, the south fender, road lamps and red beacons in both views. / ゴールデンゲートブリッジの両モデルに、2本一組の吊り索、主塔の鋼板、南側の防護壁、街灯と赤い標識灯を加えました。
+
 ## [0.13.0] - 2027-01-01
 
 - Grand Palace, Bangkok, Thailand.

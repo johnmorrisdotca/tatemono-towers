@@ -1,12 +1,15 @@
 // Golden Gate Bridge, traced from Frank Schulenburg's view from the south-east and Jet Lowe's photographs from the road and of the tower tops.
 // The first gives the truss, arch and fender, the others the steps in the legs, the folded faces of the portal struts and the saddles.
 // The middle of the main span is at x = 0, north is along +x and the heights are above the water.
+import { anchorage, plates, soffit } from "./golden-gate-detail.ts";
 import { Builder, type Mesh } from "../mesh.ts";
 import type { Detail, Landmark } from "../types.ts";
 import { add, scale, sub, unit, type Vec3 } from "../vec.ts";
 
 const HEIGHT = 227.4;
-const EDGE = 13.7;
+const EDGE = 13.716;
+const PITCH = 15.24;
+const CABLE_RADIUS = 0.462;
 const PAINT = "bridgeOrange";
 const SIDES = [-1, 1];
 
@@ -60,8 +63,8 @@ function suspension(d: Draw, z: number): void {
       const [dx, dy] = unit([hi - lo, cable(hi) - cable(lo), 0]);
       rows.push(Array.from({ length: sides }, (_, j): Vec3 => {
         const angle = 2 * Math.PI * j / sides;
-        const h = 0.55 * Math.sin(angle);
-        return [x + dy * h, cable(x) - dx * h, z + 0.55 * Math.cos(angle)];
+        const h = CABLE_RADIUS * Math.sin(angle);
+        return [x + dy * h, cable(x) - dx * h, z + CABLE_RADIUS * Math.cos(angle)];
       }));
     }
     out.skin(PAINT, rows);
@@ -72,14 +75,18 @@ function suspension(d: Draw, z: number): void {
   run(640, 983, full ? 26 : 10);
   run(983, 1035, full ? 4 : 2);
 
-  const pitch = full ? 15.2 : 61;
-  const n = Math.floor(983 / pitch);
+  // Each side carries 125 pairs. The tower saddles and the two
+  // end pylons interrupt the 50-foot spacing.
+  const n = 63;
   for (let i = -n; i <= n; i++) {
-    const x = i * pitch;
-    if (Math.abs(Math.abs(x) - 640) < 8) continue;
+    if (Math.abs(i) === 42) continue;
+    const x = i * PITCH;
     const y = cable(x);
     if (!full) {
-      web(d, [x, road(x) - 0.5, z], [x, y, z], 0.55);
+      for (const s of SIDES) {
+        const u = x + s * 0.38;
+        web(d, [u, road(u) - 0.5, z], [u, cable(u), z], 0.12);
+      }
       continue;
     }
     const centre: Vec3 = [x, y, z];
@@ -97,7 +104,7 @@ function suspension(d: Draw, z: number): void {
     });
     for (const s of SIDES) {
       const head = add(centre, scale(tangent, s * 0.42));
-      out.tube(PAINT, [head[0], road(head[0]) - 0.65, z], head, 0.2);
+      out.tube(PAINT, [head[0], road(head[0]) - 0.65, z], head, 0.0683);
     }
     out.box(PAINT, [x - 0.68, road(x) - 1.4, z - 0.38], [x + 0.68, road(x) + 0.35, z + 0.38], 0.88);
   }
@@ -124,14 +131,13 @@ function deckRun(d: Draw, a: number, b: number): void {
   const { out, full } = d;
   const grade: Vec3 = [b - a, road(b) - road(a), 0];
   const at = (z: number, h: number): Vec3 => [a, road(a) + h, z];
-  out.block(full ? "roof" : PAINT, at(-EDGE, -1), grade, [0, 1, 0], [0, 0, EDGE * 2]);
+  out.block("roof", at(-EDGE, -1), grade, [0, 1, 0], [0, 0, EDGE * 2]);
   for (const s of SIDES) {
     const z = s * EDGE;
     for (const h of [-1, -8.6]) {
       const p = at(z, h);
       bar(d, p, add(p, grade), full ? 1.1 : 1.05, h === -1 ? 1 : 0.87);
     }
-    if (!full) continue;
     out.block(PAINT, at(z, -1.2), grade, [0, 1.2, 0], [0, 0, s * 0.62], 0.93);
     out.block("concrete", at(s * 10.1, 0), grade, [0, 0.19, 0], [0, 0, s * 3.6]);
     out.block("concrete", at(s * 10.08, 0), grade, [0, 0.82, 0], [0, 0, s * 0.46], 0.9);
@@ -139,12 +145,13 @@ function deckRun(d: Draw, a: number, b: number): void {
       const p = at(s * 13.47, h);
       out.stick(PAINT, p, add(p, grade), 0.16, 0.14);
     }
-    for (let i = Math.ceil(a / 1.9 - 0.5) + 0.5; i * 1.9 < b; i++) {
-      const foot = add(at(s * 13.47, 0.15), scale(grade, (i * 1.9 - a) / (b - a)));
+    const spacing = full ? 1.9 : 7.62;
+    for (let i = Math.ceil(a / spacing - 0.5) + 0.5; i * spacing < b; i++) {
+      const foot = add(at(s * 13.47, 0.15), scale(grade, (i * spacing - a) / (b - a)));
       out.stick(PAINT, foot, add(foot, [0, 1.27, 0]), 0.09);
     }
     // Four lane dividers and a close pair down the centre. Keep the dashes in phase across grade breaks.
-    const start = Math.floor((a + b) / (2 * 15.2)) * 15.2;
+    const start = Math.floor((a + b) / (2 * PITCH)) * PITCH;
     const lo = Math.max(a, start + 5);
     const hi = Math.min(b, start + 10.2);
     if (hi > lo) for (const offset of [0.14, 3.35, 6.7]) {
@@ -157,12 +164,11 @@ function deckRun(d: Draw, a: number, b: number): void {
 
 function deck(d: Draw): void {
   const { out, full } = d;
-  const pitch = full ? 15.2 : 61;
+  const pitch = PITCH;
   const joints = [-1130];
   for (let i = Math.ceil(-1130 / pitch); i * pitch < 1100; i++) joints.push(i * pitch);
   joints.push(1100);
-  const cuts = full ? [...joints, -983, -640, 640, 983] : [-1130, -983, 983, 1100];
-  if (!full) for (let x = -640; x <= 640; x += 160) cuts.push(x);
+  const cuts = [...joints, -983, -640, 640, 983];
   cuts.sort((a, b) => a - b);
   for (let i = 1; i < cuts.length; i++) deckRun(d, cuts[i - 1]!, cuts[i]!);
 
@@ -182,6 +188,7 @@ function deck(d: Draw): void {
         out.stick(PAINT, sub(p, [0, 0.36, 0]), add(p, [0, 0.74, 0]), 0.85, 1.2, undefined, 0.91);
       }
     }
+    if (next !== undefined) soffit(out, x, next, road(x) - 8.6, road(next) - 8.6, full);
     if (!full) continue;
     out.stick(PAINT, top(x, -1), top(x, 1), 0.58, 1.1, undefined, 0.8);
     bar(d, bottom(x, -1), bottom(x, 1), 0.44, 0.83);
@@ -189,12 +196,20 @@ function deck(d: Draw): void {
       for (const s of SIDES) bar(d, bottom(x, s), bottom(next, -s), 0.27, 0.8);
     }
   }
-  if (full) for (let x = -1125; x < 1100; x += 45) for (const s of SIDES) lamp(out, x, s);
+  for (let x = -1125; x < 1100; x += 45) for (const s of SIDES) {
+    if (full) lamp(out, x, s);
+    else {
+      const y = road(x);
+      out.stick(PAINT, [x, y, s * 10.35], [x, y + 8.6, s * 10.35], 0.24);
+      out.stick(PAINT, [x, y + 8.6, s * 10.35], [x, y + 8.6, s * 7.85], 0.24);
+      out.stick("steelWarm", [x, y + 8.46, s * 8.3], [x, y + 8.46, s * 7.55], 0.39, 0.12);
+    }
+  }
 }
 
 // Bottom, top, width across the road, length along it.
 const LEGS = [
-  [10, 68, 8.2, 15.5], [68, 108, 7.4, 13.5], [108, 149, 6.4, 11.5], [149, 182, 5.6, 9.8], [182, 224, 4.8, 8.4],
+  [10, 68, 10.06, 16.46], [68, 108, 7.4, 13.5], [108, 149, 6.4, 11.5], [149, 182, 5.6, 9.8], [182, 224, 4.8, 8.4],
 ] as const;
 
 function saddle({ out, full }: Draw, x: number, z: number): void {
@@ -207,7 +222,7 @@ function saddle({ out, full }: Draw, x: number, z: number): void {
     out.tri(PAINT, [x, 224, z - 2.4], rim(i + 1, -1), rim(i, -1), 0.9);
   }
   if (!full) {
-    out.box(PAINT, [x - 0.54, 226.8, z - 0.54], [x + 0.54, HEIGHT, z + 0.54], 0.78);
+    out.box("lamp", [x - 0.54, 226.8, z - 0.54], [x + 0.54, HEIGHT, z + 0.54], 0.78);
     return;
   }
   out.box(PAINT, [x - 4.45, 223.55, z - 2.65], [x + 4.45, 224, z + 2.65]);
@@ -220,7 +235,7 @@ function saddle({ out, full }: Draw, x: number, z: number): void {
     }
   }
   out.box(PAINT, [x - 1.1, 226.25, z - 1.1], [x + 1.1, 226.62, z + 1.1], 0.83);
-  out.box("steelWarm", [x - 0.32, 226.62, z - 0.32], [x + 0.32, 227.2, z + 0.32]);
+  out.box("lamp", [x - 0.32, 226.62, z - 0.32], [x + 0.32, 227.2, z + 0.32]);
   out.box(PAINT, [x - 0.42, 227.2, z - 0.42], [x + 0.42, 227.32, z + 0.42]);
   for (const s of SIDES) {
     for (const t of SIDES) {
@@ -248,6 +263,7 @@ function leg(d: Draw, x: number, z: number, base: number): void {
       const j = (k + 1) % 4;
       out.quad(PAINT, corner(k, h, w, length), corner(j, h, w, length), corner(j, b, next[2], next[3]), corner(k, b, next[2], next[3]));
     }
+    plates(out, x, z, a, h, length, w, full);
     if (!full) continue;
     // Carry the front and both flanks of each pilaster over the shoulder to the next shaft.
     const pilaster = (normal: Vec3, t: number): void => {
@@ -345,33 +361,40 @@ function portal(d: Draw, x: number, a: number, b: number): void {
 function fender({ out, full }: Draw, x: number): void {
   const n = full ? 80 : 16;
   const p = (i: number, inset: number, y: number): Vec3 => {
-    const t = i * 2 * Math.PI / n;
-    return [x + (23.5 - inset) * Math.sin(t), y, (45 - inset) * Math.cos(t)];
+    const t = (i + 0.5) * 2 * Math.PI / n;
+    const run = 45.72 - 23.62;
+    const r = 23.62 - inset;
+    const along = Math.cos(t);
+    return [x + r * Math.sin(t), y, Math.sign(along) * run + r * along];
   };
   for (let i = 0; i < n; i++) {
     const j = (i + 1) % n;
-    out.quad("concrete", p(i, 0, 0), p(j, 0, 0), p(j, 0, 5), p(i, 0, 5), 0.82);
+    out.quad("concrete", p(i, 0, 0), p(j, 0, 0), p(j, 0, 1.3), p(i, 0, 1.3), 0.53);
+    out.quad("concrete", p(i, 0, 1.3), p(j, 0, 1.3), p(j, 0, 5), p(i, 0, 5), 0.78 + 0.04 * Math.cos(i * 1.83));
     out.quad("concrete", p(j, 3, 0), p(i, 3, 0), p(i, 3, 5), p(j, 3, 5), 0.74);
     out.quad("concrete", p(i, 0, 5), p(j, 0, 5), p(j, 3, 5), p(i, 3, 5));
+    if (full) out.stick("concrete", p(i, 0, 4.65), p(j, 0, 4.65), 0.27, 0.24, undefined, 0.87);
   }
   out.box("concrete", [x - 21, 0, -2], [x + 21, 0.45, 2], 0.75);
 }
 
 function tower(d: Draw, x: number): void {
   const { out, full } = d;
-  const south = full && x < 0;
+  const south = x < 0;
   const base = south ? 12 : 10;
   const shaft = south ? base - 0.45 : base;
-  out.box("concrete", [x - 12, 0, -22.5], [x + 12, shaft, 22.5], 0.88, south ? "+y" : "");
+  const half = south ? 10.06 : 12;
+  const end = south ? 21.34 : 22.5;
+  out.box("concrete", [x - half, 0, -end], [x + half, shaft, end], 0.88, south ? "+y" : "");
   if (south) out.box("concrete", [x - 13, shaft, -23.5], [x + 13, base, 23.5], 0.95);
-  if (x < 0) fender(d, x);
+  if (south) fender(d, x);
   if (full) for (const s of SIDES) {
     for (let i = -8; i <= 8; i++) {
-      const p: Vec3 = [x + 12 * s, 0, i * 2.55];
+      const p: Vec3 = [x + half * s, 0, i * 2.55];
       out.rib("concrete", p, [p[0], south ? shaft : 9.85, p[2]], 1.12, south ? 0.94 : 0.62, [s, 0, 0]);
     }
     for (let i = -4; i <= 4; i++) {
-      const p: Vec3 = [x + i * 2.5, 0, s * 22.5];
+      const p: Vec3 = [x + i * 2.35, 0, s * end];
       out.rib("concrete", p, [p[0], south ? shaft : 9.85, p[2]], 1.12, south ? 0.94 : 0.62, [0, 0, s]);
     }
   }
@@ -458,9 +481,12 @@ function arch(d: Draw): void {
       bar(d, at(i, -1, 6), at(i + baySteps, 1, 6), 0.33, 0.8);
     }
   }
-  // the south cables end in saddles on the crown of the arch
+  // The south cables pass over saddles on the crown of the arch.
   for (const s of SIDES) out.box(PAINT, [-1038, 53.6, s * EDGE - 1.2], [-1032, 56.4, s * EDGE + 1.2], 0.84);
-  out.box("concrete", [1026, 0, -18], [1044, 48, 18], 0.88);
+  anchorage(out, 1035, 45, full);
+  // The south anchor lies landward of the arch. Keep the space over Fort Point clear.
+  anchorage(out, -1086, 44, full);
+  for (const s of SIDES) bar(d, [-1035, 55, s * EDGE], [-1086, 44, s * EDGE], 0.924, 0.86);
 }
 
 function bent(d: Draw, x: number): void {
@@ -499,7 +525,7 @@ export const goldenGateBridge: Landmark = {
   place: { en: "San Francisco, United States", ja: "アメリカ・サンフランシスコ" },
   year: 1937,
   height: HEIGHT,
-  heightSource: { en: "English Wikipedia: the towers stand 746 ft (227.4 m) above the water", ja: "ウィキペディア英語版：主塔の高さは水面から746フィート（227.4m）" },
+  heightSource: { en: "Golden Gate Bridge, Highway and Transportation District: 746 ft (227.4 m) above the water", ja: "ゴールデンゲートブリッジ管理局：主塔の高さは水面から746フィート（227.4m）" },
   at: { lon: -122.4786, lat: 37.8197 },
   turn: 83,
   shape: {
@@ -509,8 +535,8 @@ export const goldenGateBridge: Landmark = {
       ja: "Jet Lowe（アメリカ歴史的工学記録、パブリックドメイン）とFrank Schulenburg（CC BY-SA 4.0）の写真（ウィキメディア・コモンズ）をなぞって作成。画像は含まれません",
     },
     basedOn: {
-      en: "The towers, deck, cables and pylons from photographs, scaled to the published spans and heights. The paint is International Orange (#c0362c), drawn a little duller, as it looks in daylight",
-      ja: "主塔、橋桁、ケーブル、コンクリートの塔（パイロン）は写真から取り、公表されているスパンと高さに合わせています。塗装の色はインターナショナルオレンジ（#c0362c）ですが、日中の見え方に合わせて、少し落ち着いた色で描いています",
+      en: "The towers, deck, cables and pylons follow photographs and the bridge district’s dimensions. The south pier and fender follow the district’s section drawings. The paint is International Orange",
+      ja: "主塔、橋桁、ケーブル、パイロンは写真と橋の管理局が公表した寸法に合わせました。南側の橋脚と防護壁は管理局の断面図をもとに描きました。塗装はインターナショナルオレンジです",
     },
   },
   tags: ["monument", "bridge", "steel"],

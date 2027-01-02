@@ -332,8 +332,11 @@ describe("after dark", () => {
       for (const child of objectOf(id, "light").children) if (child instanceof Mesh) compiled(child.material as MeshStandardMaterial);
     }
     expect(warningLamps(meshOf("ten-storey-building", "light"), "ten-storey-building")).toBeUndefined();
-    // a bridge has road lamps where its mesh has lamp heads, which the light one leaves out
-    expect(warningLamps(meshOf("golden-gate-bridge", "light"), "golden-gate-bridge")).toBeUndefined();
+    // The distant model keeps the road lamps and the four tower beacons.
+    const distant = warningLamps(meshOf("golden-gate-bridge", "light"), "golden-gate-bridge")!;
+    const colours = distant.geometry.getAttribute("color");
+    expect(colours.count).toBeGreaterThan(50);
+    expect(Array.from({ length: colours.count }, (_, i) => colours.getY(i)).filter((green) => green < 0.1)).toHaveLength(4);
     expect(warningLamps(meshOf("golden-gate-bridge", "full"), "golden-gate-bridge")!.geometry.getAttribute("position").count).toBeGreaterThan(50);
   });
 });
