@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added six village houses and a lagoon canoe. / 村の家6軒と礁湖の舟を追加しました。
+
 ## [0.13.0] - 2027-01-01
 
 - Grand Palace, Bangkok, Thailand.
