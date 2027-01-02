@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added a coastal hangar with a crane, a gate and an inspection submersible. / クレーンと大きな門のある海辺の格納庫と、調査用の小型潜水艇を追加しました。
+
 ## [0.13.0] - 2027-01-01
 
 - Grand Palace, Bangkok, Thailand.
