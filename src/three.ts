@@ -9,6 +9,7 @@ import type { Detail } from "./types.ts";
 import { measureWindows } from "./windows.ts";
 
 export { HOUR } from "./hour.ts";
+export { loadDivePlace, type DiveScene } from "./places/three.ts";
 export { loadPhotoSky, PHOTO_SKIES, photoFor, readHdr, type PhotoName, type PhotoSky, type PhotoSkyKind } from "./photosky.ts";
 export { warningLamps } from "./night.ts";
 export { createPlace, type Place, type PlaceChoice } from "./place.ts";

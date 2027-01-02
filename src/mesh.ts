@@ -4,6 +4,12 @@ import { add, cross, dot, scale, sub, unit, type Vec3 } from "./vec.ts";
 
 export type { Vec3 };
 
+export interface Triangles<Vertices = number[], Indices = number[]> {
+  positions: Vertices;
+  normals: Vertices;
+  indices: Indices;
+}
+
 /**
  * The triangles of one material. `shades` multiplies the material's colour at each vertex: 1 leaves it, less darkens it.
  *
@@ -15,12 +21,9 @@ export type { Vec3 };
  * console.log(groups.map((group) => group.material));
  * ```
  */
-export interface Group {
+export interface Group extends Triangles {
   material: MaterialName;
-  positions: number[];
-  normals: number[];
   shades: number[];
-  indices: number[];
   /**
    * The group is one part repeated: thirteen numbers for each copy, the part's three axes (x, y, z), where its corner goes, and a shade.
    * A point (a, b, c) of the part lands at corner + a·x + b·y + c·z. Left out: the group is drawn once, as it is.

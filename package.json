@@ -62,6 +62,10 @@
     "./three": {
       "types": "./dist/three.d.ts",
       "import": "./dist/three.js"
+    },
+    "./places/city": {
+      "types": "./dist/places/city.d.ts",
+      "import": "./dist/places/city.js"
     }
   },
   "files": [
@@ -75,12 +79,13 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "build": "rm -rf dist && tsc -p tsconfig.json && node scripts/city/build.ts",
     "site": "pnpm build && node scripts/site.ts",
     "preview": "node scripts/serve.mjs 6600",
     "lint": "biome lint .",
     "typecheck": "tsc -p tsconfig.check.json",
     "test": "vitest run",
+    "test:places": "node --test test/places.test.mjs",
     "test:coverage": "vitest run --coverage",
     "test:usage": "pnpm site && node scripts/check-usage.ts",
     "check:standard": "node scripts/check-standard.mjs",
@@ -91,7 +96,7 @@
     "docs:check": "kazoku-docs-site check",
     "pictures": "pnpm site && node scripts/readme-pictures.mjs",
     "shoot": "node scripts/shoot.ts pictures scripts/shots.json",
-    "check": "pnpm lint && pnpm typecheck && pnpm test:usage && pnpm test:coverage && pnpm docs:check && kazoku-family-readme --check && pnpm check:wording"
+    "check": "pnpm lint && pnpm typecheck && pnpm test:usage && pnpm test:places && pnpm test:coverage && pnpm docs:check && kazoku-family-readme --check && pnpm check:wording"
   },
   "peerDependencies": {
     "three": ">=0.160.0"
