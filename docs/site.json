@@ -18,6 +18,7 @@
   },
   "entries": {
     ".": { "en": "Landmarks, meshes and drawings", "ja": "建物、メッシュ、図", "platform": "browser" },
-    "./three": { "en": "three.js objects", "ja": "three.js のオブジェクト", "platform": "browser" }
+    "./three": { "en": "three.js objects", "ja": "three.js のオブジェクト", "platform": "browser" },
+    "./places/city": { "en": "The Sunken City", "ja": "沈んだ街", "platform": "browser" }
   }
 }

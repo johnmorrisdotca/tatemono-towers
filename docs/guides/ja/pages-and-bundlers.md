@@ -37,6 +37,23 @@ console.log(tower.name, tower.children.length);
 
 単位はメートル、y軸が上、地面が0、正面は+z方向です。シーンに追加して、好きなようにライトを当ててください。`light` は三角形がずっと少ないので、小さく見せるときや遠くに置くときに向いています。
 
+## 沈んだ街
+
+街は一辺36mの街区が縦横に4つずつ並んでいます。中心は x = z = 0 です。y軸が上で、道路の表面は0です。正面は +z 方向です。
+
+```js no-run
+import { city } from "@johnmorrisdotca/tatemono-towers/places/city";
+import { loadDivePlace } from "@johnmorrisdotca/tatemono-towers/three";
+
+const dive = await loadDivePlace(city, "far");
+scene.add(dive.group);
+console.log(dive.credit, dive.ways);
+```
+
+ふつうは `near` で細かい形と大きなテクスチャを読み込みます。`far` では三角形が少なくなり、テクスチャも小さくなります。`dive.blocks` には列と行の順で `0,0` から `3,3` までの街区があります。街区の `visible` を false にすると、その街区を隠せます。使い終わったら `dive.dispose()` を呼びます。
+
+`dive.boxes` の箱は、低い角と高い角を `[x0, y0, z0, x1, y1, z1]` で表します。箱の周りにカメラや魚の大きさに合わせて余裕を取ります。`dive.ways` の通り道は `start` から `end` までの直線です。通れる半径を `radius` にメートルで示します。店の開いたドアから入り、割れた窓から出られます。
+
 ## iframe で表示する
 
 埋め込みページは、建物を一つ描きます。`id` で建物、`view` で向き、`lang` で言語（`en` か `ja`）を選びます。

@@ -98,6 +98,10 @@ CTBUHと記した高さは、データベース「The Skyscraper Center」の数
 
 **広州周大福金融中心。** 3段のセットバックと、それぞれの斜めの屋上の縁、西側の丸い角、先端まで伸びる薄い板状の部分、縦の部材、淡い色の設備階は、[xiquinhosilva](https://commons.wikimedia.org/wiki/File:02540-Guangzhou_CTF_Finance_Center_2.jpg)（CC BY 4.0）、[Shujianyang](https://commons.wikimedia.org/wiki/File:Guangzhou_CTF_Finance_Centre.jpg)（CC0）、[PQ77wd](https://commons.wikimedia.org/wiki/File:Canton_CTF_Finance_Center_(2017-08-30,_Final).jpg)と中少（[1](https://commons.wikimedia.org/wiki/File:The_top_of_GZCTFFC_20210712-01.jpg)、CC BY-SA 4.0）の写真をなぞり、公表されている高さに合わせました。画像はこのパッケージに含まれません。平面の幅は同じ写真からの推定で、写真に写っていない北側と東側は、ほかの面に合わせて作りました。縦の部材が施釉テラコッタであることは[設計者の説明](https://www.kpf.com/project/ctf-finance-centre)によります。足元の商業施設は省いています。高さは[CTBUH](https://www.skyscrapercenter.com/building/guangzhou-ctf-finance-centre/176)の数字です。屋根の518mは[ウィキペディア英語版](https://en.wikipedia.org/wiki/Guangzhou_CTF_Finance_Centre)の数字です。
 
+**The Sunken City.** The city, its signs and textures are our own designs under MIT. The doors and windows use the dimensions of the flat doors and windows in [our ten-storey building](src/landmarks/tenstorey.ts). The city has 0.95 × 2.05 m doors and 1 × 1.2 m sash windows.
+
+**沈んだ街。** 街、看板、テクスチャは独自のデザインで、MITライセンスです。ドアと窓の大きさは、[10階建てのビル](src/landmarks/tenstorey.ts)の部屋のドアと窓をもとにしました。ドアは幅0.95m、高さ2.05mです。窓は幅1m、高さ1.2mです。
+
 **Ten-storey building and the person.** Our own designs.
 
 **10階建てのビルと人。** 独自のデザインです。

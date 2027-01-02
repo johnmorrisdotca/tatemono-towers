@@ -254,6 +254,12 @@ Vite and webpack need nothing special, and the types come with the package. Ther
 
 Vite や webpack では特別な設定はいりません。型定義もパッケージに入っています。カスタム要素やフレームワーク用の部品はありません。図は文字列なので、React、Vue、Svelte、Angular のどれでも表示できます。
 
+### The Sunken City / 沈んだ街
+
+[The Sunken City](docs/guides/pages-and-bundlers.md) has sixteen blocks with streets, eight kinds of buildings, a park and a fountain. Import `city` from `./places/city` and use `loadDivePlace` from `./three` for a close or distant view. The mesh includes collision boxes and clear paths through the streets and shops.
+
+[沈んだ街](docs/guides/ja/pages-and-bundlers.md)には16の街区があり、道、8種類の建物、公園、噴水があります。`./places/city` から `city` を読み込み、`./three` の `loadDivePlace` で近くから見るか遠くから見るかを選びます。メッシュには衝突判定用の箱と、道や店の中を通れるルートが付いています。
+
 ### In three.js / three.js で使う
 
 ```js
@@ -445,9 +451,9 @@ More towers and buildings. Real ones are traced from pictures and drawings of th
 
 ## Where it comes from, and where it is used / 由来と使われている場所
 
-The Eiffel Tower follows plate I of Gustave Eiffel's book of 1900, and the Statue of Liberty the measured drawings HAER NY-138, both in the public domain. The newer towers are traced from photographs, architects' drawings and engineers' papers, and their heights come mostly from the Council on Tall Buildings and Urban Habitat. No photograph or drawing is in the package. The ten-storey building and the person are our own designs. [NOTICE.md](NOTICE.md) names every source with its author and licence, and [docs/open-sources.md](docs/open-sources.md) says what else was looked at.
+The Eiffel Tower follows plate I of Gustave Eiffel's book of 1900, and the Statue of Liberty the measured drawings HAER NY-138, both in the public domain. The newer towers are traced from photographs, architects' drawings and engineers' papers, and their heights come mostly from the Council on Tall Buildings and Urban Habitat. No photograph or drawing is in the package. The Sunken City, the ten-storey building and the person are our own designs. [NOTICE.md](NOTICE.md) names every source with its author and licence, and [docs/open-sources.md](docs/open-sources.md) says what else was looked at.
 
-エッフェル塔はギュスターヴ・エッフェルの1900年の本の図版Iに、自由の女神像は実測図 HAER NY-138 に合わせています。どちらもパブリックドメインです。そのほかの塔は、写真や設計図をなぞり、構造の論文ももとにして作りました。高さの多くは、高層建築の記録を管理する団体 CTBUH の数字です。写真や図面はパッケージに入っていません。10階建てのビルと人は独自のデザインです。出典は、作者とライセンスを付けてすべて [NOTICE.md](NOTICE.md) に書いています。ほかに調べた資料は [docs/open-sources.md](docs/open-sources.md)（英語）を見てください。
+エッフェル塔はギュスターヴ・エッフェルの1900年の本の図版Iに、自由の女神像は実測図 HAER NY-138 に合わせています。どちらもパブリックドメインです。そのほかの塔は、写真や設計図をなぞり、構造の論文ももとにして作りました。高さの多くは、高層建築の記録を管理する団体 CTBUH の数字です。写真や図面はパッケージに入っていません。沈んだ街、10階建てのビル、人は独自のデザインです。出典は、作者とライセンスを付けてすべて [NOTICE.md](NOTICE.md) に書いています。ほかに調べた資料は [docs/open-sources.md](docs/open-sources.md)（英語）を見てください。
 
 ### Used by / 利用例
 
