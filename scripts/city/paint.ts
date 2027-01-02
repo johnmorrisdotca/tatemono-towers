@@ -35,7 +35,17 @@ export function surfaces(near: boolean) {
 		const [key, hex] = colours[tile] ?? ["", paint.plaster];
 		const u = ((x % size) + 0.5) / size;
 		const v = ((y % size) + 0.5) / size;
+		if (key === "glassDeck" || key === "glassSmoke") {
+			const count = key === "glassDeck" ? 5 : 2;
+			const pane = ((u - 0.1) * count) / 0.8;
+			const edge = Math.abs(pane - Math.floor(pane) - 0.5);
+			if (edge > 0.28) return 0xffefc9;
+			if (edge > 0.21) return 0x214455;
+			if (Math.abs(v - 0.5) < 0.04) return 0xe4eee0;
+			return v < 0.5 ? 0x81bac0 : 0x467790;
+		}
 		if (key === "glass" || key === "glassLit") {
+			if (Math.min(u, v, 1 - u, 1 - v) < 0.15) return 0x214455;
 			if (Math.abs(u - 0.5) < 0.025 || Math.abs(v - 0.4) < 0.022) return 0xe4eee0;
 			if (u + v < 0.7 || (u + v > 0.8 && u + v < 0.86)) return key === "glass" ? 0x81bac0 : 0xffe69b;
 		}
@@ -76,6 +86,8 @@ const boards = [
 	["SUN", "FUEL", 0xc83238],
 	["KITE", "SCHOOL", 0x294b67],
 	["DIVE", "IN", 0x245d81],
+	["MINT", "CAFE", 0xa73746],
+	["TIDE", "BOOKS", 0x48406c],
 ] as const;
 export function signs(near: boolean) {
 	const size = near ? 128 : 64;

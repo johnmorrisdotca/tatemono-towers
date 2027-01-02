@@ -1,4 +1,4 @@
-import { Builder, flatten } from "../../src/mesh.ts";
+import { Builder, flatten, type Group } from "../../src/mesh.ts";
 import type { DiveBox, DivePart, DiveWay } from "../../src/places/mesh.ts";
 import { add, scale, type Vec3 } from "../../src/vec.ts";
 
@@ -41,12 +41,15 @@ export const paint = {
 	glassJade: "#78bb67",
 	glassSilver: "#dae2cc",
 	red: "#c74952",
+	glassDeck: "#467790",
+	glassSmoke: "#467790",
 } as const;
 
 export type Paint = keyof typeof paint;
 const colours = Object.keys(paint);
 
 export class Drawing {
+	private placed: Group[] = [];
 	readonly builder = new Builder();
 	readonly boxes: DiveBox[] = [];
 	readonly ways: DiveWay[] = [];
@@ -110,12 +113,45 @@ export class Drawing {
 		this.boxes.push([x - width / 2, y, z - 0.01, x + width / 2, y + height, z + 0.01]);
 	}
 
+	// Turn a local front towards a street, keeping the standalone drawing intact.
+	place(x: number, z: number, turn: number) {
+		const rotate = ([a, y, b]: Vec3): Vec3 => {
+			switch (turn) {
+				case 1:
+					return [b, y, -a];
+				case 2:
+					return [-a, y, -b];
+				case 3:
+					return [-b, y, a];
+				default:
+					return [a, y, b];
+			}
+		};
+		const point = (p: Vec3) => add(rotate(p), [x, 0, z]);
+		const result = new Drawing(this.near);
+		result.placed = flatten(this.builder.done()).groups.map((group) => {
+			const transform = (values: number[], fn: (p: Vec3) => Vec3) => {
+				const output: number[] = [];
+				for (let i = 0; i < values.length; i += 3) output.push(...fn([values[i], values[i + 1], values[i + 2]]));
+				return output;
+			};
+			return { ...group, positions: transform(group.positions, point), normals: transform(group.normals, rotate) };
+		});
+		for (const box of this.boxes) {
+			const a = point(box.slice(0, 3) as Vec3);
+			const b = point(box.slice(3) as Vec3);
+			result.boxes.push([Math.min(a[0], b[0]), a[1], Math.min(a[2], b[2]), Math.max(a[0], b[0]), b[1], Math.max(a[2], b[2])]);
+		}
+		for (const way of this.ways) result.way(point(way.start), point(way.end));
+		return result;
+	}
+
 	way(start: Vec3, end: Vec3) {
 		this.ways.push({ start, end, radius: 0.35 });
 	}
 
-	parts(block: string, offset: Vec3, ground?: Drawing): DivePart[] {
-		const groups = flatten({ groups: [...(ground?.builder.done().groups ?? []), ...this.builder.done().groups] }).groups;
+	parts(block: string, offset: Vec3, additions: Drawing[] = []): DivePart[] {
+		const groups = flatten({ groups: [...this.builder.done().groups, ...additions.flatMap((item) => item.placed.concat(item.builder.done().groups))] }).groups;
 		return [0, 1].flatMap((material) => {
 			const positions: number[] = [];
 			const normals: number[] = [];
@@ -133,15 +169,16 @@ export class Drawing {
 					const tile = material ? group.shades[k / 3] : colours.indexOf(group.material);
 					if (tile < 0) throw new Error(group.material);
 					// Match the paint on opposite road edges as well as their geometry.
-					const road = group.material === "anodized" || group.material === "white";
+					const road = group.material === "anodized" || group.material === "white" || group.material === "opening";
 					const u = road ? Math.abs(point[0]) : Math.abs(normal[0]) > 0.5 ? -point[2] : point[0];
 					const v = road ? Math.abs(point[2]) : Math.abs(normal[1]) > 0.5 ? point[2] : -point[1];
 					const span = material ? 4 : 8;
 					const corner = (k / 3) % 4;
-					const sash = group.material === "glass" || group.material === "glassLit";
+					const sash = group.material === "glass" || group.material === "glassLit" || group.material === "glassDeck" || group.material === "glassSmoke";
 					const right = corner === 1 || corner === 2;
-					const s = material ? (normal[2] === 1 && right ? 0.99 : 0.01) : sash ? (right ? 0.9 : 0.1) : 0.5 + 0.36 * Math.sin(u * 0.72 + v * 0.33);
-					const t = material ? (normal[2] === 1 && corner < 2 ? 0.99 : 0.01) : sash ? (corner < 2 ? 0.9 : 0.1) : 0.5 + 0.36 * Math.sin(v * 0.74 - u * 0.15);
+					const lettering = material && (k / 3) % 24 < 4;
+					const s = material ? (lettering && right ? 0.99 : 0.01) : sash ? (right ? 0.9 : 0.1) : 0.5 + 0.36 * Math.sin(u * 0.72 + v * 0.33);
+					const t = material ? (lettering && corner < 2 ? 0.99 : 0.01) : sash ? (corner < 2 ? 0.9 : 0.1) : 0.5 + 0.36 * Math.sin(v * 0.74 - u * 0.15);
 					uv.push(((tile % span) + s) / span, (Math.floor(tile / span) + t) / (material ? 2 : span));
 				}
 			}

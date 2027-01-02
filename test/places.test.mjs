@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { city, readDiveMesh } from "@johnmorrisdotca/tatemono-towers/places/city";
 import { build } from "esbuild";
-import { houses } from "../scripts/city/buildings.ts";
+import { houses, styleOf } from "../scripts/city/buildings.ts";
 import { draw, plan } from "../scripts/city/model.ts";
 
 test("the main entry has no place or three.js imports", async () => {
@@ -31,13 +31,59 @@ test("the two versions fit in 10 MB and have their own maps", () => {
 });
 
 test("the plan has all eight building types, a park and a square, with different neighbours", () => {
-	assert.deepEqual(new Set(plan.flat()), new Set([...Object.keys(houses), "park", "square"]));
+	assert.deepEqual(new Set(plan.flat()), new Set([...houses, "park", "square"]));
 	for (const [row, line] of plan.entries()) {
 		for (const [col, kind] of line.entries()) {
 			assert.notEqual(kind, line[col + 1]);
 			assert.notEqual(kind, plan[row + 1]?.[col]);
 		}
 	}
+});
+
+test("the built blocks face all four streets and open shops lead into two yards", () => {
+	const { designs, buildings } = draw(true);
+	const streets = new Map();
+	const frontages = new Set();
+	let open = 0;
+	let through = 0;
+	for (const [name, design] of designs) {
+		const { kind, key, front, turn, w, d, along } = design;
+		if (kind === "station") continue;
+		assert.ok(14 - front >= 3 && 14 - front <= 4, name);
+		assert.ok(front - 2 * d >= 4, name);
+		const sides = streets.get(key) ?? [[], [], [], []];
+		sides[turn].push([along - w, along + w]);
+		streets.set(key, sides);
+		const house = buildings.get(name);
+		const { floors, wall, roof } = styleOf(design);
+		assert.ok(floors >= 2 && (kind === "office" ? floors > 6 : floors <= 6), name);
+		const signature = [kind, w.toFixed(2), floors, wall, roof].join(":");
+		assert.ok(!frontages.has(signature), name);
+		frontages.add(signature);
+		if (kind === "shop") {
+			assert.ok(
+				house.ways.some(({ start, end }) => start[2] > d && end[2] === 0 && start[0] > 0),
+				name,
+			);
+			open++;
+			if (house.ways.some(({ start, end }) => start[2] > d && end[2] < -d)) through++;
+		}
+	}
+	assert.equal(streets.size, 13);
+	for (const key of ["2,1", "3,2", "2,3", "1,2"]) assert.ok(streets.has(key));
+	for (const [key, sides] of streets) {
+		const count = sides.flat().length;
+		assert.ok(count >= 4 && count <= 8, key);
+		for (const side of sides) {
+			assert.ok(side.length, key);
+			for (let i = 1; i < side.length; i++) {
+				const gap = side[i][0] - side[i - 1][1];
+				assert.ok(gap >= 0 && gap <= 2, key);
+			}
+		}
+	}
+	assert.ok(open >= 12);
+	assert.equal(through, 2);
 });
 
 for (const near of [true, false]) {
@@ -62,7 +108,7 @@ for (const near of [true, false]) {
 			triangles += indices.length / 3;
 		}
 		assert.equal(blocks.size, 16);
-		assert.ok(triangles <= (near ? 400_000 : 60_000), triangles);
+		assert.ok(triangles <= (near ? 300_000 : 60_000), triangles);
 	});
 
 	test(`${detail} has matching profiles at every edge of every block`, () => {
@@ -123,7 +169,7 @@ for (const near of [true, false]) {
 	});
 
 	test(`${detail} has clear ways for a camera of radius 0.35 m`, () => {
-		assert.equal(mesh.ways.length, 24);
+		assert.equal(mesh.ways.length, 63);
 		for (const { start, end, radius } of mesh.ways) {
 			assert.equal(radius, 0.35);
 			for (const box of mesh.boxes) {
@@ -134,11 +180,12 @@ for (const near of [true, false]) {
 	});
 
 	test(`${detail} closes each building on every side and keeps the doors and windows to scale`, () => {
-		const { buildings } = draw(near);
-		assert.equal(buildings.size, 14);
+		const { buildings, designs } = draw(near);
+		assert.equal(buildings.size, designs.size);
+		assert.equal(buildings.size, 61);
 		for (const [name, building] of buildings) {
 			const [kind] = name.split("-");
-			const { w, d } = houses[kind];
+			const { w, d } = designs.get(name);
 			const parts = building.parts(name, [0, 0, 0]);
 			const edges = new Map();
 			const sides = new Set();
@@ -167,7 +214,9 @@ for (const near of [true, false]) {
 			);
 			assert.ok(
 				sizes.some(([x, y, z]) =>
-					kind === "office" ? y === 180 && (x === 1320 || z === 1320) : y === 120 && (x === 100 || z === 100 || x === 160 || z === 160),
+					kind === "office"
+						? y === 180 && (x === Math.round(200 * w - 80) || z === Math.round(200 * d - 80))
+						: y === 120 && (!near || x === 100 || z === 100 || x === 160 || z === 160),
 				),
 				name,
 			);
